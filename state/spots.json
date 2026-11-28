@@ -16354,5 +16354,63 @@
    "name": "Cala Brandinchi",
    "q": "Cala Brandinchi"
   }
+ ],
+ "Dolomites": [
+  {
+   "name": "Lago di Braies",
+   "q": "Lago di Braies"
+  },
+  {
+   "name": "Seceda",
+   "q": "Seceda"
+  },
+  {
+   "name": "Tre Cime di Lavaredo",
+   "q": "Tre Cime Lavaredo"
+  },
+  {
+   "name": "Alpe di Siusi",
+   "q": "Alpe di Siusi"
+  },
+  {
+   "name": "Val di Funes",
+   "q": "Val di Funes"
+  },
+  {
+   "name": "Lago di Carezza",
+   "q": "Lago di Carezza"
+  },
+  {
+   "name": "Passo Giau",
+   "q": "Passo Giau"
+  },
+  {
+   "name": "Lago di Sorapis",
+   "q": "Lago di Sorapis"
+  },
+  {
+   "name": "Cadini di Misurina",
+   "q": "Cadini di Misurina"
+  },
+  {
+   "name": "St. John Church in Ranui",
+   "q": "Ranui Church"
+  },
+  {
+   "name": "Passo Gardena",
+   "q": "Passo Gardena"
+  },
+  {
+   "name": "Lago Antorno",
+   "q": "Lago Antorno"
+  },
+  {
+   "name": "Marmolada",
+   "q": "Marmolada"
+  },
+  {
+   "name": "Passo Pordoi",
+   "q": "Passo Pordoi"
+  }
  ]
 }

@@ -7182,5 +7182,46 @@
    "id": "17980518945141263",
    "url": "https://www.instagram.com/stories/rahulblogsyt/4040241534660575145"
   }
+ },
+ {
+  "id": "2026-11-28-18-15",
+  "date": "2026-11-28T18:23:28.487Z",
+  "places": [
+   "Lago di Braies",
+   "Seceda",
+   "Val di Funes",
+   "Lago di Carezza",
+   "Passo Giau",
+   "Marmolada"
+  ],
+  "hook": "Dolomites / 6 must-visit spots",
+  "sub": "6 must-visit spots",
+  "music": "Tears of Joy.mp3",
+  "seconds": 19.37,
+  "clips": [
+   "Pixabay https://pixabay.com/videos/id-85373/",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Pragser_wildsee.JPG",
+   "Pixabay https://pixabay.com/videos/id-278548/",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Val_di_Funes_(Unsplash).jpg",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Karersee_1_Mattes_2011.jpg",
+   "Pixabay https://pixabay.com/videos/id-11947/",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Marmolada,_Italy.jpg",
+   "Pixabay https://pixabay.com/videos/id-222076/"
+  ],
+  "dry": false,
+  "fb": {
+   "id": "1158527299971337",
+   "url": "https://www.facebook.com/reel/1158527299971337/"
+  },
+  "ig": {
+   "id": "17929229733204208",
+   "url": "https://www.instagram.com/reel/DgS5CiRhDFw/"
+  },
+  "fbStory": {
+   "id": "1003011099539587"
+  },
+  "igStory": {
+   "error": "upload failed: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  }
  }
 ]

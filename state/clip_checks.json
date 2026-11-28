@@ -22354,5 +22354,50 @@
   "v": 3,
   "ok": true,
   "s": 9
+ },
+ "pxb278548|Seceda": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc19125363|Lago di Braies": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc111440600|Lago di Carezza": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc61801185|Val di Funes": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb137822|Cadini di Misurina": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb11947|Passo Giau": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc48736202|Marmolada": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb85373|Dolomites": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb222076|Dolomites": {
+  "v": 3,
+  "ok": true,
+  "s": 9
  }
 }

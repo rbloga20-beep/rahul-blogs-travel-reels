@@ -1368,3 +1368,11 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-11-28-08-21 | Gorropu Gorge | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Goorroppu2.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-11-28-08-21 | Cala Brandinchi | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:San_Teodoro_-_Sardinia_-_2017_-_Cala_Brandinchi.JPG | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-11-28-08-21 | Sardinia | Pixabay (mariancroitoru) | https://pixabay.com/videos/id-197942/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-11-28-18-15 | Dolomites | Pixabay (Ambient_Nature_Atmosphere) | https://pixabay.com/videos/id-85373/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-11-28-18-15 | Lago di Braies | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Pragser_wildsee.JPG | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-11-28-18-15 | Seceda | Pixabay (Felix-Mittermeier) | https://pixabay.com/videos/id-278548/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-11-28-18-15 | Val di Funes | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Val_di_Funes_(Unsplash).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-11-28-18-15 | Lago di Carezza | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Karersee_1_Mattes_2011.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-11-28-18-15 | Passo Giau | Pixabay (Hans) | https://pixabay.com/videos/id-11947/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-11-28-18-15 | Marmolada | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Marmolada,_Italy.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-11-28-18-15 | Dolomites | Pixabay (Ambient_Nature_Atmosphere) | https://pixabay.com/videos/id-222076/ | Pixabay Content License, commercial use, no attribution needed |
