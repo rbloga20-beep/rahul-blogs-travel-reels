@@ -16412,5 +16412,63 @@
    "name": "Passo Pordoi",
    "q": "Passo Pordoi"
   }
+ ],
+ "Lake Como": [
+  {
+   "name": "Villa del Balbianello",
+   "q": "Villa del Balbianello"
+  },
+  {
+   "name": "Salita Serbelloni",
+   "q": "Salita Serbelloni Bellagio"
+  },
+  {
+   "name": "Villa Monastero",
+   "q": "Villa Monastero Varenna"
+  },
+  {
+   "name": "Orrido di Nesso",
+   "q": "Orrido di Nesso"
+  },
+  {
+   "name": "Castello di Vezio",
+   "q": "Castello di Vezio"
+  },
+  {
+   "name": "Villa Carlotta",
+   "q": "Villa Carlotta Tremezzo"
+  },
+  {
+   "name": "Varenna Lovers Walkway",
+   "q": "Varenna Lovers Walkway"
+  },
+  {
+   "name": "Villa Melzi Gardens",
+   "q": "Villa Melzi Gardens"
+  },
+  {
+   "name": "Grand Hotel Tremezzo",
+   "q": "Grand Hotel Tremezzo"
+  },
+  {
+   "name": "Villa d'Este",
+   "q": "Villa d Este"
+  },
+  {
+   "name": "Orrido di Bellano",
+   "q": "Orrido di Bellano"
+  },
+  {
+   "name": "Brunate Funicular",
+   "q": "Como Brunate Funicular"
+  },
+  {
+   "name": "Duomo di Como",
+   "q": "Duomo di Como"
+  },
+  {
+   "name": "Menaggio Waterfront",
+   "q": "Menaggio Waterfront"
+  }
  ]
 }

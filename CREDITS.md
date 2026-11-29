@@ -1376,3 +1376,7 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-11-28-18-15 | Passo Giau | Pixabay (Hans) | https://pixabay.com/videos/id-11947/ | Pixabay Content License, commercial use, no attribution needed |
 | 2026-11-28-18-15 | Marmolada | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Marmolada,_Italy.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-11-28-18-15 | Dolomites | Pixabay (Ambient_Nature_Atmosphere) | https://pixabay.com/videos/id-222076/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-11-29-08-48 | Lake Como | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Villa_Melzi_(Bellagio)_-_DSC02746.JPG | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-11-29-08-48 | Villa Carlotta | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Villa_Carlotta_(Tremezzo)_-_DSC02262.JPG | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-11-29-08-48 | Villa Melzi Gardens | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Villa_Melzi_(Bellagio)_-_DSC02736.JPG | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-11-29-08-48 | Brunate Funicular | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Funicolare_Como_Brunate_-_Veicolo_in_direzione_Como.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |

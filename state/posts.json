@@ -7223,5 +7223,40 @@
   "igStory": {
    "error": "upload failed: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
   }
+ },
+ {
+  "id": "2026-11-29-08-48",
+  "date": "2026-11-29T08:53:02.984Z",
+  "places": [
+   "Villa Carlotta",
+   "Villa Melzi Gardens",
+   "Brunate Funicular"
+  ],
+  "hook": "Lake Como / Top 3 Lake Como spots",
+  "sub": "Top 3 Lake Como spots",
+  "music": "A Special Feeling.mp3",
+  "seconds": 12.8,
+  "clips": [
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Villa_Melzi_(Bellagio)_-_DSC02746.JPG",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Villa_Carlotta_(Tremezzo)_-_DSC02262.JPG",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Villa_Melzi_(Bellagio)_-_DSC02736.JPG",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Funicolare_Como_Brunate_-_Veicolo_in_direzione_Como.jpg"
+  ],
+  "dry": false,
+  "fb": {
+   "id": "1802731260785680",
+   "url": "https://www.facebook.com/reel/1802731260785680/"
+  },
+  "ig": {
+   "id": "18110998939953183",
+   "url": "https://www.instagram.com/reel/DgUcjT5Sp7Y/"
+  },
+  "fbStory": {
+   "id": "2214166929495157"
+  },
+  "igStory": {
+   "id": "17958022152338496",
+   "url": "https://www.instagram.com/stories/rahulblogsyt/4040980751272483207"
+  }
  }
 ]

@@ -22399,5 +22399,65 @@
   "v": 3,
   "ok": true,
   "s": 9
+ },
+ "wmc150078798|Salita Serbelloni": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc73087948|Villa Carlotta": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "wmc81878336|Villa Carlotta": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "wmc15145284|Villa Carlotta": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc196031926|Villa Carlotta": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc15153982|Villa Melzi Gardens": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc15153984|Villa Melzi Gardens": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc152793417|Brunate Funicular": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc18742717|Villa d'Este": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc69482016|Villa d'Este": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc99792812|Villa d'Este": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc44810947|Villa d'Este": {
+  "v": 3,
+  "ok": false,
+  "s": 8
  }
 }
