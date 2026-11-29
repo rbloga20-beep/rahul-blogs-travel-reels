@@ -22459,5 +22459,95 @@
   "v": 3,
   "ok": false,
   "s": 8
+ },
+ "wmc50442599|Vernazza Harbour": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb325866|Via dell'Amore": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb325869|Via dell'Amore": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "wmc50442535|Castello Doria": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc50442659|Castello Doria": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc39620781|Nessun Dorma Terrace": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc120346976|Sentiero Azzurro": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc178102810|Sentiero Azzurro": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc39620775|Nessun Dorma Terrace": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc62630616|Nessun Dorma Terrace": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc39620772|Nessun Dorma Terrace": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc50333000|Torre Aurora": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc50332947|Torre Aurora": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc102341414|Monterosso Old Town": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc84127349|Santa Margherita d'Antiochia": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc12429633|Santa Margherita d'Antiochia": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb114852|Cinque Terre": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb315229|Cinque Terre": {
+  "v": 3,
+  "ok": true,
+  "s": 9
  }
 }

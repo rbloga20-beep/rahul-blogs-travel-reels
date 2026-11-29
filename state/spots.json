@@ -16470,5 +16470,63 @@
    "name": "Menaggio Waterfront",
    "q": "Menaggio Waterfront"
   }
+ ],
+ "Cinque Terre": [
+  {
+   "name": "Manarola Overlook",
+   "q": "Manarola Overlook"
+  },
+  {
+   "name": "Vernazza Harbour",
+   "q": "Vernazza Harbour"
+  },
+  {
+   "name": "Riomaggiore Marina",
+   "q": "Riomaggiore Marina"
+  },
+  {
+   "name": "Castello Doria",
+   "q": "Castello Doria"
+  },
+  {
+   "name": "Fegina Beach",
+   "q": "Fegina Beach"
+  },
+  {
+   "name": "Via dell'Amore",
+   "q": "Via dell'Amore"
+  },
+  {
+   "name": "Sentiero Azzurro",
+   "q": "Sentiero Azzurro"
+  },
+  {
+   "name": "Nessun Dorma Terrace",
+   "q": "Nessun Dorma"
+  },
+  {
+   "name": "Corniglia Viewpoint",
+   "q": "Corniglia Viewpoint"
+  },
+  {
+   "name": "Monterosso Old Town",
+   "q": "Monterosso Old Town"
+  },
+  {
+   "name": "Piazza Marconi",
+   "q": "Piazza Marconi"
+  },
+  {
+   "name": "Torre Aurora",
+   "q": "Torre Aurora"
+  },
+  {
+   "name": "Santa Margherita d'Antiochia",
+   "q": "Santa Margherita"
+  },
+  {
+   "name": "Lardarina Staircase",
+   "q": "Lardarina Staircase"
+  }
  ]
 }
