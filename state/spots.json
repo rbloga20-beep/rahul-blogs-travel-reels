@@ -16586,5 +16586,63 @@
    "name": "La Croisette",
    "q": "Cannes, Beachfront"
   }
+ ],
+ "Provence": [
+  {
+   "name": "Valensole Plateau",
+   "q": "Valensole Lavender Fields"
+  },
+  {
+   "name": "Sénanque Abbey",
+   "q": "Senanque Abbey"
+  },
+  {
+   "name": "Verdon Gorge",
+   "q": "Verdon Gorge"
+  },
+  {
+   "name": "Gordes",
+   "q": "Gordes Village"
+  },
+  {
+   "name": "Roussillon",
+   "q": "Roussillon Ochre Trail"
+  },
+  {
+   "name": "Calanques of Cassis",
+   "q": "Calanques Cassis"
+  },
+  {
+   "name": "Pont du Gard",
+   "q": "Pont du Gard"
+  },
+  {
+   "name": "Les Baux-de-Provence",
+   "q": "Les Baux Castle"
+  },
+  {
+   "name": "Palais des Papes",
+   "q": "Palais des Papes"
+  },
+  {
+   "name": "Camargue Regional Park",
+   "q": "Camargue Flamingos"
+  },
+  {
+   "name": "Moustiers-Sainte-Marie",
+   "q": "Moustiers Sainte Marie"
+  },
+  {
+   "name": "Cascade du Sillans",
+   "q": "Sillans Waterfall"
+  },
+  {
+   "name": "Arles Amphitheatre",
+   "q": "Arles Arena"
+  },
+  {
+   "name": "Aix-en-Provence Old Town",
+   "q": "Cours Mirabeau"
+  }
  ]
 }

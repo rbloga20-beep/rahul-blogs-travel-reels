@@ -22702,5 +22702,141 @@
   "v": 3,
   "ok": true,
   "s": 8
+ },
+ "wmc156563031|Valensole Plateau": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc61885282|Sénanque Abbey": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc156845334|Valensole Plateau": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "pxb353058|Gordes": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc181315719|Roussillon": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb353057|Gordes": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc155410001|Roussillon": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc6870224|Roussillon": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc29837051|Roussillon": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc7021703|Calanques of Cassis": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc180448123|Les Baux-de-Provence": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc60499019|Palais des Papes": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb282557|Pont du Gard": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb282556|Pont du Gard": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc168805137|Cascade du Sillans": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc196398680|Cascade du Sillans": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc168805033|Cascade du Sillans": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc22670371|Aix-en-Provence Old Town": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "wmc76098812|Aix-en-Provence Old Town": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc55439178|Aix-en-Provence Old Town": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc147119511|Aix-en-Provence Old Town": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc33034152|Arles Amphitheatre": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc73639657|Arles Amphitheatre": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc151856|Arles Amphitheatre": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc9485393|Arles Amphitheatre": null,
+ "pxb100524|Provence": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb34152|Provence": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb199813|Provence": {
+  "v": 3,
+  "ok": true,
+  "s": 8
  }
 }
