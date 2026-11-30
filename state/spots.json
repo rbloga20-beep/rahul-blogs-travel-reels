@@ -16528,5 +16528,63 @@
    "name": "Lardarina Staircase",
    "q": "Lardarina Staircase"
   }
+ ],
+ "French Riviera": [
+  {
+   "name": "Promenade des Anglais",
+   "q": "Nice, Mediterranean"
+  },
+  {
+   "name": "Eze Village",
+   "q": "Eze, Medieval"
+  },
+  {
+   "name": "Old Town Nice",
+   "q": "Vieux Nice, Colorful"
+  },
+  {
+   "name": "Monte Carlo Casino",
+   "q": "Monaco, Luxury"
+  },
+  {
+   "name": "Saint-Paul-de-Vence",
+   "q": "Artistic, Cobblestone"
+  },
+  {
+   "name": "Menton Old Town",
+   "q": "Menton, Pastel"
+  },
+  {
+   "name": "Port of Antibes",
+   "q": "Antibes, Superyachts"
+  },
+  {
+   "name": "Palais des Festivals",
+   "q": "Cannes, Red Carpet"
+  },
+  {
+   "name": "Villa Ephrussi de Rothschild",
+   "q": "Saint-Jean-Cap-Ferrat, Gardens"
+  },
+  {
+   "name": "Villefranche-sur-Mer",
+   "q": "Villefranche, Bay"
+  },
+  {
+   "name": "Cap d'Antibes",
+   "q": "Coastal, Cliffs"
+  },
+  {
+   "name": "Place du Casino",
+   "q": "Monaco, Monte Carlo"
+  },
+  {
+   "name": "Port Hercule",
+   "q": "Monaco, Harbor"
+  },
+  {
+   "name": "La Croisette",
+   "q": "Cannes, Beachfront"
+  }
  ]
 }

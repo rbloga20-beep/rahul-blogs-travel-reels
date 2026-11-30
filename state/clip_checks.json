@@ -22549,5 +22549,158 @@
   "v": 3,
   "ok": true,
   "s": 9
+ },
+ "pxb33280|Promenade des Anglais": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc125698784|Old Town Nice": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc7291528|Eze Village": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc133813993|Old Town Nice": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc133819454|Old Town Nice": null,
+ "wmc133825791|Old Town Nice": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb31719|Monte Carlo Casino": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc112945560|Saint-Paul-de-Vence": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc95021692|Menton Old Town": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc9399295|Saint-Paul-de-Vence": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc19723418|Menton Old Town": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc112782930|Saint-Paul-de-Vence": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc95017974|Menton Old Town": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc26066079|Menton Old Town": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc33214534|Palais des Festivals": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc15252644|Villa Ephrussi de Rothschild": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc15252652|Villa Ephrussi de Rothschild": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc15252646|Villa Ephrussi de Rothschild": null,
+ "wmc15252638|Villa Ephrussi de Rothschild": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc131690144|Palais des Festivals": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "pxb385349|Cap d'Antibes": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc76115259|Villefranche-sur-Mer": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc112943324|Villefranche-sur-Mer": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc175917005|Villefranche-sur-Mer": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb388562|Cap d'Antibes": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb388825|Cap d'Antibes": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb388823|Cap d'Antibes": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc131381672|La Croisette": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc130954607|La Croisette": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "wmc131369405|La Croisette": null,
+ "wmc85424707|La Croisette": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb279893|French Riviera": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb279892|French Riviera": {
+  "v": 3,
+  "ok": true,
+  "s": 8
  }
 }
