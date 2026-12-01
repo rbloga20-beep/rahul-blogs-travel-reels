@@ -22838,5 +22838,226 @@
   "v": 3,
   "ok": true,
   "s": 8
+ },
+ "pxb174715|Ponta da Piedade": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb343959|Praia do Camilo": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc63915854|Albufeira Old Town": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb343957|Praia do Camilo": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc67162038|Albufeira Old Town": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc63955872|Albufeira Old Town": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc1217635|Albufeira Old Town": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc154347202|Ferragudo": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc61830396|Sagres Fortress": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc134660333|Ria Formosa": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc135947129|Praia da Rocha": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc61825213|Quiraing": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc61917650|Elgol": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc61362348|Talisker Bay": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "wmc88848437|Sligachan Old Bridge": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc40841342|Brother's Point": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc40997086|Brother's Point": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc41520388|Brother's Point": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc37281495|Brother's Point": null,
+ "pxb339938|Claigan Coral Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb336187|Claigan Coral Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb259196|Eilean Donan Castle": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb369881|Glencoe": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "wmc120438100|Glenfinnan Viaduct": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb388562|Glencoe": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "wmc120438097|Glenfinnan Viaduct": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb388401|Glencoe": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb388567|Glencoe": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb45085|Eilean Donan Castle": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc195220298|Glenfinnan Viaduct": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "pxb383986|Neist Point Lighthouse": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb370044|Fairy Pools": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb143027|Fairy Pools": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb388825|Neist Point Lighthouse": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb384789|Neist Point Lighthouse": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb388562|Neist Point Lighthouse": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb144944|Fairy Pools": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb235734|Fairy Pools": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb279598|Stac Pollaidh": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb315492|Loch Lomond": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb47329|Stac Pollaidh": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb281217|Stac Pollaidh": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc61896180|Three Sisters of Glencoe": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb379889|Scottish Highlands": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb379891|Scottish Highlands": {
+  "v": 3,
+  "ok": true,
+  "s": 8
  }
 }

@@ -16644,5 +16644,179 @@
    "name": "Aix-en-Provence Old Town",
    "q": "Cours Mirabeau"
   }
+ ],
+ "Algarve": [
+  {
+   "name": "Benagil Cave",
+   "q": "Benagil, Sea Cave"
+  },
+  {
+   "name": "Praia da Marinha",
+   "q": "Marinha Beach, Limestone Cliffs"
+  },
+  {
+   "name": "Ponta da Piedade",
+   "q": "Ponta da Piedade, Lagos"
+  },
+  {
+   "name": "Praia do Camilo",
+   "q": "Camilo Beach, Wooden Stairs"
+  },
+  {
+   "name": "Albufeira Old Town",
+   "q": "Albufeira, Algarve Streets"
+  },
+  {
+   "name": "Praia da Falésia",
+   "q": "Falesia Beach, Red Cliffs"
+  },
+  {
+   "name": "Tavira Island",
+   "q": "Tavira, Ilha de Tavira"
+  },
+  {
+   "name": "Praia de Dona Ana",
+   "q": "Dona Ana, Lagos"
+  },
+  {
+   "name": "Ferragudo",
+   "q": "Ferragudo, Fishing Village"
+  },
+  {
+   "name": "Sagres Fortress",
+   "q": "Sagres, Cape Saint Vincent"
+  },
+  {
+   "name": "Ria Formosa",
+   "q": "Ria Formosa, Natural Park"
+  },
+  {
+   "name": "Carvoeiro",
+   "q": "Carvoeiro, Algarve Coast"
+  },
+  {
+   "name": "Praia da Rocha",
+   "q": "Praia da Rocha, Portimao"
+  },
+  {
+   "name": "Seven Hanging Valleys Trail",
+   "q": "Seven Hanging Valleys, Hiking"
+  }
+ ],
+ "Isle of Skye": [
+  {
+   "name": "Old Man of Storr",
+   "q": "Storr, Pinnacles"
+  },
+  {
+   "name": "Quiraing",
+   "q": "Quiraing, Landslip"
+  },
+  {
+   "name": "Fairy Pools",
+   "q": "Fairy Pools, Waterfalls"
+  },
+  {
+   "name": "Neist Point Lighthouse",
+   "q": "Neist Point, Lighthouse"
+  },
+  {
+   "name": "Kilt Rock",
+   "q": "Kilt Rock, Mealt Falls"
+  },
+  {
+   "name": "Fairy Glen",
+   "q": "Fairy Glen, Conical hills"
+  },
+  {
+   "name": "Portree Harbour",
+   "q": "Portree, Colorful houses"
+  },
+  {
+   "name": "Dunvegan Castle",
+   "q": "Dunvegan, Castle"
+  },
+  {
+   "name": "Elgol",
+   "q": "Elgol, Cuillin mountains"
+  },
+  {
+   "name": "Talisker Bay",
+   "q": "Talisker, Black sand"
+  },
+  {
+   "name": "Sligachan Old Bridge",
+   "q": "Sligachan, Stone bridge"
+  },
+  {
+   "name": "Brother's Point",
+   "q": "Brother's Point, Rubha nam Brathairean"
+  },
+  {
+   "name": "Claigan Coral Beach",
+   "q": "Coral Beach, Turquoise water"
+  },
+  {
+   "name": "Lealt Falls",
+   "q": "Lealt Falls, Gorge"
+  }
+ ],
+ "Scottish Highlands": [
+  {
+   "name": "Glenfinnan Viaduct",
+   "q": "Harry Potter train"
+  },
+  {
+   "name": "Eilean Donan Castle",
+   "q": "Scottish castle"
+  },
+  {
+   "name": "Glencoe",
+   "q": "dramatic mountains"
+  },
+  {
+   "name": "Isle of Skye",
+   "q": "Old Man of Storr"
+  },
+  {
+   "name": "Loch Ness",
+   "q": "Urquhart Castle"
+  },
+  {
+   "name": "Quiraing",
+   "q": "Skye landscape"
+  },
+  {
+   "name": "Fairy Pools",
+   "q": "crystal water"
+  },
+  {
+   "name": "Ben Nevis",
+   "q": "highest peak"
+  },
+  {
+   "name": "Neist Point Lighthouse",
+   "q": "dramatic cliffs"
+  },
+  {
+   "name": "Loch Lomond",
+   "q": "Trossachs"
+  },
+  {
+   "name": "Stac Pollaidh",
+   "q": "highland hiking"
+  },
+  {
+   "name": "Kilt Rock",
+   "q": "Mealt Falls"
+  },
+  {
+   "name": "Three Sisters of Glencoe",
+   "q": "Glencoe valley"
+  },
+  {
+   "name": "Fairy Glen",
+   "q": "Uig Skye"
+  }
  ]
 }

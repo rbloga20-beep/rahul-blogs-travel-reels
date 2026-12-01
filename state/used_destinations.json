@@ -1146,5 +1146,17 @@
  "Provence": {
   "date": "2026-11-30",
   "status": "posted"
+ },
+ "Algarve": {
+  "date": "2026-12-01",
+  "status": "no footage"
+ },
+ "Isle of Skye": {
+  "date": "2026-12-01",
+  "status": "no footage"
+ },
+ "Scottish Highlands": {
+  "date": "2026-12-01",
+  "status": "posted"
  }
 }

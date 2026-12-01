@@ -1403,3 +1403,9 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-11-30-23-25 | Cascade du Sillans | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Cascade_de_Sillans_HDR.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-11-30-23-25 | Aix-en-Provence Old Town | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_The_Pigeon_Tower_at_Bellevue_-_1936.19_-_Cleveland_Museum_of_Art.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-11-30-23-25 | Provence | Pixabay (EpsialonVisual) | https://pixabay.com/videos/id-199813/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-01-17-24 | Scottish Highlands | Pixabay (Media_Hopper_Studio) | https://pixabay.com/videos/id-379889/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-01-17-24 | Neist Point Lighthouse | Pixabay (Razzak_100) | https://pixabay.com/videos/id-383986/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-01-17-24 | Loch Lomond | Pixabay (Jacko-007) | https://pixabay.com/videos/id-315492/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-01-17-24 | Stac Pollaidh | Pixabay (CLEARSTREAMFILM) | https://pixabay.com/videos/id-47329/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-01-17-24 | Three Sisters of Glencoe | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Glencoe,_United_Kingdom_(Unsplash_kuq8hXjdimY).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-01-17-24 | Scottish Highlands | Pixabay (Media_Hopper_Studio) | https://pixabay.com/videos/id-379891/ | Pixabay Content License, commercial use, no attribution needed |
