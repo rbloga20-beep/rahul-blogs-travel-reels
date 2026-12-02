@@ -16818,5 +16818,63 @@
    "name": "Fairy Glen",
    "q": "Uig Skye"
   }
+ ],
+ "Lake District": [
+  {
+   "name": "Buttermere",
+   "q": "Buttermere lake reflection"
+  },
+  {
+   "name": "Catbells",
+   "q": "Catbells hiking view"
+  },
+  {
+   "name": "Derwentwater",
+   "q": "Derwentwater jetty"
+  },
+  {
+   "name": "Wastwater",
+   "q": "Wastwater mountains"
+  },
+  {
+   "name": "Aira Force",
+   "q": "Aira Force waterfall"
+  },
+  {
+   "name": "Grasmere",
+   "q": "Grasmere village"
+  },
+  {
+   "name": "Windermere",
+   "q": "Windermere lake"
+  },
+  {
+   "name": "Helvellyn",
+   "q": "Helvellyn ridge"
+  },
+  {
+   "name": "Ullswater",
+   "q": "Ullswater steamer"
+  },
+  {
+   "name": "Coniston Water",
+   "q": "Coniston jetty"
+  },
+  {
+   "name": "Langdale Pikes",
+   "q": "Langdale valley"
+  },
+  {
+   "name": "Ashness Bridge",
+   "q": "Ashness Bridge"
+  },
+  {
+   "name": "Friar's Crag",
+   "q": "Friars Crag view"
+  },
+  {
+   "name": "Kirkstone Pass",
+   "q": "Kirkstone Pass road"
+  }
  ]
 }

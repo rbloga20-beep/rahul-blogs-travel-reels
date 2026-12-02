@@ -1409,3 +1409,8 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-01-17-24 | Stac Pollaidh | Pixabay (CLEARSTREAMFILM) | https://pixabay.com/videos/id-47329/ | Pixabay Content License, commercial use, no attribution needed |
 | 2026-12-01-17-24 | Three Sisters of Glencoe | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Glencoe,_United_Kingdom_(Unsplash_kuq8hXjdimY).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-01-17-24 | Scottish Highlands | Pixabay (Media_Hopper_Studio) | https://pixabay.com/videos/id-379891/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-02-22-44 | Lake District | Pixabay (NarcSurvivor) | https://pixabay.com/videos/id-302608/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-02-22-44 | Grasmere | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Grasmere_Lake_2007.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-02-22-44 | Ullswater | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Ullswater_Steamers.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-02-22-44 | Langdale Pikes | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Great_Langdale_and_Copt_Howe.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-02-22-44 | Lake District | Pixabay (NarcSurvivor) | https://pixabay.com/videos/id-294242/ | Pixabay Content License, commercial use, no attribution needed |
