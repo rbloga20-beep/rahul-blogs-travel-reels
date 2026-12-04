@@ -23319,5 +23319,90 @@
   "v": 3,
   "ok": false,
   "s": 5
+ },
+ "pxb33332|Hohenzollern Castle": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc5460778|Triberg Waterfalls": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb325934|Lake Titisee": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "pxb53688|Hohenzollern Castle": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb325938|Lake Titisee": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc137718979|Triberg Waterfalls": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc137718991|Triberg Waterfalls": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc89965496|Mummelsee": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc5908129|Ravenna Gorge Viaduct": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc89965513|Mummelsee": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "pxb19599|Lichtentaler Allee": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc10432324|Feldberg": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc31517795|Schiltach": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb214273|Black Forest": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb214271|Black Forest": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb214259|Black Forest": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb214258|Black Forest": {
+  "v": 3,
+  "ok": true,
+  "s": 8
  }
 }

@@ -1433,3 +1433,11 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-04-13-53 | Lake Walchensee | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Lovis_Corinth_Walchensee_mit_L%C3%A4rche_1921.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-04-13-53 | Oberammergau | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Bell_Tower,_Oberammergau,_Bavaria,_Germany.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-04-13-53 | Bavarian Alps | Pixabay (Ronin_Studio_Munich) | https://pixabay.com/videos/id-57374/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-04-23-15 | Black Forest | Pixabay (danielp87) | https://pixabay.com/videos/id-214271/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-04-23-15 | Triberg Waterfalls | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Triberg_Waterfall.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-23-15 | Lake Titisee | Pixabay (It_is_I) | https://pixabay.com/videos/id-325934/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-04-23-15 | Hohenzollern Castle | Pixabay (OrcaTec) | https://pixabay.com/videos/id-33332/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-04-23-15 | Mummelsee | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Mummelsee_2020-03-14_09.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-23-15 | Lichtentaler Allee | Pixabay (OrcaTec) | https://pixabay.com/videos/id-19599/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-04-23-15 | Feldberg | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Feldberg_NNW_01.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-23-15 | Black Forest | Pixabay (danielp87) | https://pixabay.com/videos/id-214258/ | Pixabay Content License, commercial use, no attribution needed |
