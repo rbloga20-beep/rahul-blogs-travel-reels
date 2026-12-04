@@ -16934,5 +16934,63 @@
    "name": "Charlestown Harbour",
    "q": "Charlestown Harbour"
   }
+ ],
+ "Bavarian Alps": [
+  {
+   "name": "Neuschwanstein Castle",
+   "q": "Neuschwanstein Castle"
+  },
+  {
+   "name": "Lake Eibsee",
+   "q": "Eibsee Lake"
+  },
+  {
+   "name": "Zugspitze",
+   "q": "Zugspitze Peak"
+  },
+  {
+   "name": "Lake Königssee",
+   "q": "Konigssee"
+  },
+  {
+   "name": "St. Bartholomew's Church",
+   "q": "St Bartholoma"
+  },
+  {
+   "name": "Partnach Gorge",
+   "q": "Partnachklamm"
+  },
+  {
+   "name": "Eagle's Nest",
+   "q": "Kehlsteinhaus"
+  },
+  {
+   "name": "Linderhof Palace",
+   "q": "Linderhof Palace"
+  },
+  {
+   "name": "Lake Hintersee",
+   "q": "Hintersee Ramsau"
+  },
+  {
+   "name": "Hohenschwangau Castle",
+   "q": "Hohenschwangau"
+  },
+  {
+   "name": "Mittenwald",
+   "q": "Mittenwald"
+  },
+  {
+   "name": "Lake Walchensee",
+   "q": "Walchensee"
+  },
+  {
+   "name": "Oberammergau",
+   "q": "Oberammergau"
+  },
+  {
+   "name": "Lake Tegernsee",
+   "q": "Tegernsee"
+  }
  ]
 }

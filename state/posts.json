@@ -7496,5 +7496,54 @@
    "id": "18102545816451568",
    "url": "https://www.instagram.com/stories/rahulblogsyt/4044399109405557306"
   }
+ },
+ {
+  "id": "2026-12-04-13-53",
+  "date": "2026-12-04T14:12:07.868Z",
+  "places": [
+   "Neuschwanstein Castle",
+   "Lake Eibsee",
+   "Zugspitze",
+   "Lake Königssee",
+   "Partnach Gorge",
+   "Lake Hintersee",
+   "Hohenschwangau Castle",
+   "Mittenwald",
+   "Lake Walchensee",
+   "Oberammergau"
+  ],
+  "hook": "Bavarian Alps / 10 Bavarian Alps spots",
+  "sub": "10 Bavarian Alps spots",
+  "music": "Slow Pop.mp3",
+  "seconds": 27.83,
+  "clips": [
+   "Pixabay https://pixabay.com/videos/id-48881/",
+   "Pixabay https://pixabay.com/videos/id-299717/",
+   "Pixabay https://pixabay.com/videos/id-278373/",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Petrides_Zugspitze_mit_Eibsee_Petrides.jpg",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:August_Wilhelm_Leu_-_Blick_auf_den_Watzmann_und_den_K%C3%B6nigssee_(1856).jpg",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Partnachklamm,_Alps,_Germany_04.jpg",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Forests_in_a_mountain_valley_(Unsplash).jpg",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Hohenschwangau_Castle_and_Neuschwanstein_Castle.jpg",
+   "Pixabay https://pixabay.com/videos/id-84917/",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Lovis_Corinth_Walchensee_mit_L%C3%A4rche_1921.jpg",
+   "Wikimedia Commons https://commons.wikimedia.org/wiki/File:Bell_Tower,_Oberammergau,_Bavaria,_Germany.jpg",
+   "Pixabay https://pixabay.com/videos/id-57374/"
+  ],
+  "dry": false,
+  "fb": {
+   "id": "1692277295691345",
+   "url": "https://www.facebook.com/reel/1692277295691345/"
+  },
+  "ig": {
+   "error": "upload failed: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  },
+  "fbStory": {
+   "id": "1810009716929626"
+  },
+  "igStory": {
+   "id": "18124553308952983",
+   "url": "https://www.instagram.com/stories/rahulblogsyt/4044765369155235771"
+  }
  }
 ]

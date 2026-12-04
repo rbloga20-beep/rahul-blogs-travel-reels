@@ -23174,5 +23174,150 @@
   "v": 3,
   "ok": true,
   "s": 8
+ },
+ "pxb48881|Neuschwanstein Castle": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb278374|Lake Eibsee": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc33336169|Zugspitze": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc20287448|Zugspitze": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb278373|Lake Eibsee": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb57374|Lake Eibsee": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc141632771|Lake Königssee": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc175057673|Partnach Gorge": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc55126664|Lake Königssee": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc132092610|Lake Königssee": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc194522744|Lake Königssee": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc61895595|Lake Hintersee": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc52111433|Eagle's Nest": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "wmc114592624|Eagle's Nest": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc61880420|Lake Hintersee": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc157229020|Eagle's Nest": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc114593046|Eagle's Nest": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc146967125|Hohenschwangau Castle": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc12348297|Lake Walchensee": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc145478875|Hohenschwangau Castle": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc641652|Lake Walchensee": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc49221453|Lake Walchensee": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc15624631|Lake Walchensee": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb84917|Mittenwald": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb315875|Lake Tegernsee": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc31621168|Oberammergau": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc31623368|Oberammergau": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc31760895|Oberammergau": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc50946694|Oberammergau": {
+  "v": 3,
+  "ok": false,
+  "s": 5
  }
 }

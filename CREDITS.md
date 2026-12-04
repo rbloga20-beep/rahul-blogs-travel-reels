@@ -1421,3 +1421,15 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-04-02-00 | Lost Gardens of Heligan | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Lost_Gardens_of_Heligan_-_Cornwall,_England_-_DSC02790.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-04-02-00 | Lizard Point | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Lizard_Point.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-04-02-00 | Cornwall | Pixabay (InspiredImages) | https://pixabay.com/videos/id-2725/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-04-13-53 | Bavarian Alps | Pixabay (DrFrank) | https://pixabay.com/videos/id-48881/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-04-13-53 | Neuschwanstein Castle | Pixabay (RomanDiesel) | https://pixabay.com/videos/id-299717/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-04-13-53 | Lake Eibsee | Pixabay (Felix-Mittermeier) | https://pixabay.com/videos/id-278373/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-04-13-53 | Zugspitze | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Petrides_Zugspitze_mit_Eibsee_Petrides.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-13-53 | Lake Königssee | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:August_Wilhelm_Leu_-_Blick_auf_den_Watzmann_und_den_K%C3%B6nigssee_(1856).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-13-53 | Partnach Gorge | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Partnachklamm,_Alps,_Germany_04.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-13-53 | Lake Hintersee | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Forests_in_a_mountain_valley_(Unsplash).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-13-53 | Hohenschwangau Castle | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Hohenschwangau_Castle_and_Neuschwanstein_Castle.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-13-53 | Mittenwald | Pixabay (DrFrank) | https://pixabay.com/videos/id-84917/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-04-13-53 | Lake Walchensee | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Lovis_Corinth_Walchensee_mit_L%C3%A4rche_1921.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-13-53 | Oberammergau | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Bell_Tower,_Oberammergau,_Bavaria,_Germany.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-13-53 | Bavarian Alps | Pixabay (Ronin_Studio_Munich) | https://pixabay.com/videos/id-57374/ | Pixabay Content License, commercial use, no attribution needed |
