@@ -16876,5 +16876,63 @@
    "name": "Kirkstone Pass",
    "q": "Kirkstone Pass road"
   }
+ ],
+ "Cornwall": [
+  {
+   "name": "St Michael's Mount",
+   "q": "St Michaels Mount"
+  },
+  {
+   "name": "Kynance Cove",
+   "q": "Kynance Cove"
+  },
+  {
+   "name": "Minack Theatre",
+   "q": "Minack Theatre"
+  },
+  {
+   "name": "Eden Project",
+   "q": "Eden Project"
+  },
+  {
+   "name": "Tintagel Castle",
+   "q": "Tintagel Castle"
+  },
+  {
+   "name": "Land's End",
+   "q": "Lands End"
+  },
+  {
+   "name": "Bedruthan Steps",
+   "q": "Bedruthan Steps"
+  },
+  {
+   "name": "St Ives",
+   "q": "St Ives Harbour"
+  },
+  {
+   "name": "Mousehole",
+   "q": "Mousehole Harbour"
+  },
+  {
+   "name": "Port Isaac",
+   "q": "Port Isaac"
+  },
+  {
+   "name": "Lost Gardens of Heligan",
+   "q": "Heligan"
+  },
+  {
+   "name": "Lizard Point",
+   "q": "Lizard Point"
+  },
+  {
+   "name": "Botallack Mine",
+   "q": "Botallack Mine"
+  },
+  {
+   "name": "Charlestown Harbour",
+   "q": "Charlestown Harbour"
+  }
  ]
 }

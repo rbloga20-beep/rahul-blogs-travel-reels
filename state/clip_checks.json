@@ -23114,5 +23114,65 @@
   "v": 3,
   "ok": true,
   "s": 10
+ },
+ "wmc6021858|Kynance Cove": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb178330|St Michael's Mount": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb347076|Land's End": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc22211521|Tintagel Castle": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "wmc33223664|Lizard Point": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc57721015|Lost Gardens of Heligan": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc5084602|Lost Gardens of Heligan": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc33223588|Lizard Point": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc142854005|Lizard Point": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc3398921|Lizard Point": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb4706|Cornwall": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb2725|Cornwall": {
+  "v": 3,
+  "ok": true,
+  "s": 8
  }
 }

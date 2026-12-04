@@ -1414,3 +1414,10 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-02-22-44 | Ullswater | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Ullswater_Steamers.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-02-22-44 | Langdale Pikes | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Great_Langdale_and_Copt_Howe.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-02-22-44 | Lake District | Pixabay (NarcSurvivor) | https://pixabay.com/videos/id-294242/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-04-02-00 | Cornwall | Pixabay (InspiredImages) | https://pixabay.com/videos/id-4706/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-04-02-00 | St Michael's Mount | Pixabay (37857966) | https://pixabay.com/videos/id-178330/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-04-02-00 | Kynance Cove | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Kynance_087.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-02-00 | Tintagel Castle | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Thomas_Rowlandson_-_Tintagel_Castle_-_Google_Art_Project.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-02-00 | Lost Gardens of Heligan | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Lost_Gardens_of_Heligan_-_Cornwall,_England_-_DSC02790.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-02-00 | Lizard Point | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Lizard_Point.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-04-02-00 | Cornwall | Pixabay (InspiredImages) | https://pixabay.com/videos/id-2725/ | Pixabay Content License, commercial use, no attribution needed |
