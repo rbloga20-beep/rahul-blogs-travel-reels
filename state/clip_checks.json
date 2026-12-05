@@ -1442,7 +1442,7 @@
   "s": 10
  },
  "pxb319874|Interlaken": {
-  "v": 2,
+  "v": 3,
   "ok": true,
   "s": 8
  },
@@ -23401,6 +23401,91 @@
   "s": 8
  },
  "pxb214258|Black Forest": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb9143|Lauterbrunnen Valley": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb89480|Lauterbrunnen Valley": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc17034575|First Cliff Walk": null,
+ "wmc17034542|First Cliff Walk": null,
+ "wmc129508124|First Cliff Walk": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "wmc195273295|Staubbach Falls": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc33133383|Staubbach Falls": null,
+ "wmc33133587|Staubbach Falls": null,
+ "wmc33124237|Staubbach Falls": null,
+ "wmc33129562|Bachalpsee": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "wmc151197020|Schilthorn": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc159365381|Schilthorn": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc151196764|Mürren": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb134561|Lake Brienz": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb8097|Lake Thun": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc158650973|Mürren": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb134562|Lake Brienz": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc151196751|Mürren": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb308832|Lake Thun": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc62218661|Oeschinensee": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb319856|Interlaken": {
   "v": 3,
   "ok": true,
   "s": 8

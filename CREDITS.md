@@ -1441,3 +1441,11 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-04-23-15 | Lichtentaler Allee | Pixabay (OrcaTec) | https://pixabay.com/videos/id-19599/ | Pixabay Content License, commercial use, no attribution needed |
 | 2026-12-04-23-15 | Feldberg | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Feldberg_NNW_01.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-04-23-15 | Black Forest | Pixabay (danielp87) | https://pixabay.com/videos/id-214258/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-05-09-05 | Interlaken | Pixabay (D-GM) | https://pixabay.com/videos/id-319856/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-05-09-05 | Lauterbrunnen Valley | Pixabay (LisaRedfern) | https://pixabay.com/videos/id-9143/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-05-09-05 | Schilthorn | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Schilthorn_Lauterbrunnen_2022-10-02_01.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-05-09-05 | Mürren | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:M%C3%BCrren_Lauterbrunnen_2022-10-02_04.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-05-09-05 | Lake Brienz | Pixabay (vbernhard) | https://pixabay.com/videos/id-134561/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-05-09-05 | Lake Thun | Pixabay (lukasbieri) | https://pixabay.com/videos/id-8097/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-05-09-05 | Oeschinensee | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Lake_Oeschinen_(Unsplash).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-05-09-05 | Interlaken | Pixabay (D-GM) | https://pixabay.com/videos/id-319874/ | Pixabay Content License, commercial use, no attribution needed |

@@ -17050,5 +17050,63 @@
    "name": "Baumwipfelpfad Schwarzwald",
    "q": "Baumwipfelpfad Bad Wildbad"
   }
+ ],
+ "Interlaken": [
+  {
+   "name": "Harder Kulm",
+   "q": "Harder Kulm"
+  },
+  {
+   "name": "Iseltwald Pier",
+   "q": "Iseltwald"
+  },
+  {
+   "name": "Lauterbrunnen Valley",
+   "q": "Lauterbrunnen"
+  },
+  {
+   "name": "Staubbach Falls",
+   "q": "Staubbach Falls"
+  },
+  {
+   "name": "First Cliff Walk",
+   "q": "Grindelwald First"
+  },
+  {
+   "name": "Bachalpsee",
+   "q": "Bachalpsee"
+  },
+  {
+   "name": "Jungfraujoch",
+   "q": "Jungfraujoch"
+  },
+  {
+   "name": "Schilthorn",
+   "q": "Schilthorn"
+  },
+  {
+   "name": "St. Beatus Caves",
+   "q": "St Beatus Caves"
+  },
+  {
+   "name": "Mürren",
+   "q": "Murren"
+  },
+  {
+   "name": "Lake Brienz",
+   "q": "Lake Brienz"
+  },
+  {
+   "name": "Lake Thun",
+   "q": "Lake Thun"
+  },
+  {
+   "name": "Blausee",
+   "q": "Blausee"
+  },
+  {
+   "name": "Oeschinensee",
+   "q": "Oeschinensee"
+  }
  ]
 }
