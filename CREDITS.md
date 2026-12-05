@@ -1449,3 +1449,8 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-05-09-05 | Lake Thun | Pixabay (lukasbieri) | https://pixabay.com/videos/id-8097/ | Pixabay Content License, commercial use, no attribution needed |
 | 2026-12-05-09-05 | Oeschinensee | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Lake_Oeschinen_(Unsplash).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-05-09-05 | Interlaken | Pixabay (D-GM) | https://pixabay.com/videos/id-319874/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-05-18-47 | Zermatt | Pixabay (xat-ch) | https://pixabay.com/videos/id-83928/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-05-18-47 | Matterhorn | Pixabay (Relaxing_Guru) | https://pixabay.com/videos/id-40035/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-05-18-47 | Gornergrat | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Gornergrat_railway.JPG | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-05-18-47 | Matterhorn Glacier Paradise | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Seilbahn_kleinmatterhorn.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-05-18-47 | Zermatt | Pixabay (RoyBuri) | https://pixabay.com/videos/id-73550/ | Pixabay Content License, commercial use, no attribution needed |

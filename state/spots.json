@@ -17108,5 +17108,63 @@
    "name": "Oeschinensee",
    "q": "Oeschinensee"
   }
+ ],
+ "Zermatt": [
+  {
+   "name": "Matterhorn",
+   "q": "Matterhorn"
+  },
+  {
+   "name": "Gornergrat",
+   "q": "Gornergrat"
+  },
+  {
+   "name": "Riffelsee",
+   "q": "Riffelsee"
+  },
+  {
+   "name": "Matterhorn Glacier Paradise",
+   "q": "Klein Matterhorn"
+  },
+  {
+   "name": "Stellisee",
+   "q": "Stellisee"
+  },
+  {
+   "name": "Sunnegga",
+   "q": "Sunnegga"
+  },
+  {
+   "name": "Kirchbrücke Viewpoint",
+   "q": "Kirchbruecke Zermatt"
+  },
+  {
+   "name": "Hinterdorfstrasse",
+   "q": "Hinterdorfstrasse"
+  },
+  {
+   "name": "Gorner Gorge",
+   "q": "Gornerschlucht"
+  },
+  {
+   "name": "Charles Kuonen Suspension Bridge",
+   "q": "Charles Kuonen Bridge"
+  },
+  {
+   "name": "Schwarzsee",
+   "q": "Schwarzsee Zermatt"
+  },
+  {
+   "name": "Rothorn",
+   "q": "Unterrothorn"
+  },
+  {
+   "name": "Grindjisee",
+   "q": "Grindjisee"
+  },
+  {
+   "name": "Five Lakes Trail",
+   "q": "5-Seenweg"
+  }
  ]
 }

@@ -1447,9 +1447,9 @@
   "s": 8
  },
  "pxb379375|Zermatt": {
-  "v": 2,
+  "v": 3,
   "ok": false,
-  "s": 8
+  "s": 6
  },
  "pxb270940|Zermatt": {
   "v": 2,
@@ -23489,5 +23489,93 @@
   "v": 3,
   "ok": true,
   "s": 8
+ },
+ "wmc41657450|Gornergrat": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc202025375|Gornergrat": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb40035|Matterhorn": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb36658|Matterhorn": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc12309839|Matterhorn Glacier Paradise": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc55838264|Matterhorn Glacier Paradise": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc33173924|Gorner Gorge": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "wmc33174142|Gorner Gorge": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc33174295|Gorner Gorge": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc33174138|Gorner Gorge": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc197319903|Rothorn": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc170246340|Rothorn": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "wmc194739288|Rothorn": null,
+ "wmc194739860|Rothorn": null,
+ "wmc58219398|Five Lakes Trail": null,
+ "wmc58219412|Five Lakes Trail": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc58202453|Five Lakes Trail": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc58219387|Five Lakes Trail": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb83928|Zermatt": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb73550|Zermatt": {
+  "v": 3,
+  "ok": true,
+  "s": 9
  }
 }
