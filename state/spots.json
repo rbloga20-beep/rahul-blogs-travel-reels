@@ -17166,5 +17166,63 @@
    "name": "Five Lakes Trail",
    "q": "5-Seenweg"
   }
+ ],
+ "Chiang Mai": [
+  {
+   "name": "Wat Phra That Doi Suthep",
+   "q": "Doi Suthep"
+  },
+  {
+   "name": "Wat Pha Lat",
+   "q": "Wat Pha Lat"
+  },
+  {
+   "name": "Wat Sri Suphan",
+   "q": "Silver Temple"
+  },
+  {
+   "name": "Wat Chedi Luang",
+   "q": "Wat Chedi Luang"
+  },
+  {
+   "name": "Tha Phae Gate",
+   "q": "Tha Phae Gate"
+  },
+  {
+   "name": "Bua Thong Sticky Waterfalls",
+   "q": "Sticky Waterfall"
+  },
+  {
+   "name": "Doi Inthanon National Park",
+   "q": "Doi Inthanon"
+  },
+  {
+   "name": "Kew Mae Pan Nature Trail",
+   "q": "Kew Mae Pan"
+  },
+  {
+   "name": "Elephant Nature Park",
+   "q": "Elephant Nature Park"
+  },
+  {
+   "name": "Mon Jam",
+   "q": "Mon Jam"
+  },
+  {
+   "name": "Mae Kampong Village",
+   "q": "Mae Kampong"
+  },
+  {
+   "name": "Chiang Mai Grand Canyon",
+   "q": "Chiang Mai Canyon"
+  },
+  {
+   "name": "Royal Park Rajapruek",
+   "q": "Royal Park Rajapruek"
+  },
+  {
+   "name": "Wat Phra Singh",
+   "q": "Wat Phra Singh"
+  }
  ]
 }
