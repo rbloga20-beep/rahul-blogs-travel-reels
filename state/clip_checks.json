@@ -23727,5 +23727,121 @@
   "v": 3,
   "ok": true,
   "s": 10
+ },
+ "pxb243720|Fisherman's Village": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc156945452|Wat Plai Laem": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb325381|Fisherman's Village": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "wmc156945437|Big Buddha Temple": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb325380|Fisherman's Village": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc157417648|Big Buddha Temple": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "pxb325379|Fisherman's Village": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc60539581|Hin Ta and Hin Yai Rocks": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb273804|Silver Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc172192794|Ang Thong National Marine Park": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb326395|Silver Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb324678|Silver Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb373326|Silver Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc123520922|Overlap Stone": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb84150|Chaweng Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc57853790|Overlap Stone": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc190928717|Overlap Stone": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc190928715|Overlap Stone": null,
+ "wmc77882850|Jungle Club": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc157227652|Jungle Club": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc145694166|Jungle Club": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc155777405|Jungle Club": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb84149|Koh Samui": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb206071|Koh Samui": {
+  "v": 3,
+  "ok": true,
+  "s": 9
  }
 }

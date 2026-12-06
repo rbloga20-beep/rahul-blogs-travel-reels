@@ -1462,3 +1462,10 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-06-08-52 | Mae Kampong Village | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Wat_Khantha_Phrueksa_-_2017-07-09_(001).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-06-08-52 | Wat Phra Singh | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Temple_du_seigneur_Lion_Wat_Phra_Singh_2.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-06-08-52 | Chiang Mai | Pixabay (uncleHygia) | https://pixabay.com/videos/id-241809/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-06-18-44 | Koh Samui | Pixabay (slabejmarek) | https://pixabay.com/videos/id-84149/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-06-18-44 | Big Buddha Temple | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Big_Buddha_Temple_(Wat_Phra_Yai),_Ko_Samui,_Thailand_(54150554696).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-06-18-44 | Wat Plai Laem | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Wat_Plai_Laem_Temple,_Ko_Samui,_Thailand_(54150965614).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-06-18-44 | Hin Ta and Hin Yai Rocks | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Grandfather_Rock_02.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-06-18-44 | Silver Beach | Pixabay (TatianaTz) | https://pixabay.com/videos/id-373326/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-06-18-44 | Chaweng Beach | Pixabay (slabejmarek) | https://pixabay.com/videos/id-84150/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-06-18-44 | Koh Samui | Pixabay (D-GM) | https://pixabay.com/videos/id-206071/ | Pixabay Content License, commercial use, no attribution needed |
