@@ -23843,5 +23843,280 @@
   "v": 3,
   "ok": true,
   "s": 9
+ },
+ "wmc53004770|Phra Nang Cave Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc329805|Phra Nang Cave Beach": null,
+ "wmc61827343|Phra Nang Cave Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc1689584|Emerald Pool": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc68225593|Emerald Pool": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb235724|Hong Island Lagoon": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb88957|Hong Island Lagoon": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb235726|Hong Island Lagoon": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb89301|Hong Island Lagoon": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc31423135|Bamboo Island": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc64144727|Bamboo Island": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc131573521|Bamboo Island": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb59303|Ao Nang Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb7667|Ao Nang Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb110934|Ti Top Island": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb11490|Ti Top Island": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb153907|Ti Top Island": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb169441|Ti Top Island": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc93213111|Bai Tho Mountain": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb374808|Lan Ha Bay": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb370446|Lan Ha Bay": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb116648|Cat Ba Island": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb39889|Cat Ba Island": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc194957471|Cua Van Floating Village": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb131919|Cat Ba Island": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "pxb213130|Cat Ba Island": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc185184475|Dragon Eye Island": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc185184513|Dragon Eye Island": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc185184515|Dragon Eye Island": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc185184450|Dragon Eye Island": null,
+ "wmc168300963|Tuan Chau Island": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc158959710|Bai Tu Long Bay": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc158946951|Bai Tu Long Bay": null,
+ "wmc158665523|Bai Tu Long Bay": null,
+ "wmc158724537|Bai Tu Long Bay": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb385890|Japanese Covered Bridge": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb33933|Hoi An Ancient Town": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "pxb190346|Hoi An Ancient Town": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb135760|Ba Mu Temple Gate": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb372358|Hoi An Night Market": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "pxb1542|Ba Mu Temple Gate": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb311704|Ba Mu Temple Gate": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb228675|Ba Mu Temple Gate": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb375454|An Bang Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb225415|Tra Que Vegetable Village": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb34649|Eagle Square": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc103432995|Tanjung Rhu Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc11303090|Pantai Cenang": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc103433666|Tanjung Rhu Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc4460366|Pantai Cenang": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc119107208|Pulau Payar Marine Park": null,
+ "wmc67733798|Seven Wells Waterfall": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc66662151|Seven Wells Waterfall": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc159319726|Seven Wells Waterfall": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc47057808|Seven Wells Waterfall": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc76004963|Art in Paradise 3D Museum": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc4592298|Art in Paradise 3D Museum": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb29867|Langkawi": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb34649|Langkawi": {
+  "v": 3,
+  "ok": true,
+  "s": 9
  }
 }
