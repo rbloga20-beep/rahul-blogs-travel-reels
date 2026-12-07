@@ -1469,3 +1469,7 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-06-18-44 | Silver Beach | Pixabay (TatianaTz) | https://pixabay.com/videos/id-373326/ | Pixabay Content License, commercial use, no attribution needed |
 | 2026-12-06-18-44 | Chaweng Beach | Pixabay (slabejmarek) | https://pixabay.com/videos/id-84150/ | Pixabay Content License, commercial use, no attribution needed |
 | 2026-12-06-18-44 | Koh Samui | Pixabay (D-GM) | https://pixabay.com/videos/id-206071/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-07-23-52 | Langkawi | Pixabay (lawlaw91) | https://pixabay.com/videos/id-29867/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-07-23-52 | Eagle Square | Pixabay (epolizm) | https://pixabay.com/videos/id-34649/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-07-23-52 | Pantai Cenang | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Langkawi_Pantai_Cenang.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-07-23-52 | Langkawi | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:The_boat_Langkawai._(50957868798).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
