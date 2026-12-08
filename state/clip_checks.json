@@ -24144,5 +24144,222 @@
   "ok": false,
   "s": 7
  },
- "wmc40809379|Seven Wells Waterfall": null
+ "wmc40809379|Seven Wells Waterfall": null,
+ "wmc51119348|Big Lagoon": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc150257808|Big Lagoon": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb297927|Puerto Princesa Underground River": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc185033106|Twin Lagoon": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc39385670|Small Lagoon": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb327335|Puerto Princesa Underground River": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc185033017|Twin Lagoon": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc185033052|Twin Lagoon": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc185033032|Twin Lagoon": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "pxb371517|Secret Lagoon": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc61302526|Las Cabañas Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb329058|Secret Lagoon": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc52580636|Snake Island": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc196002395|Mount Tapyas": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb114827|White Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc59679367|Willy's Rock": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc61643656|Willy's Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb389895|White Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb114826|White Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb386805|White Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb353559|Magic Island": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb41066|Magic Island": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb369689|Crystal Cove Island": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb33000|Crystal Cove Island": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb65102|Magic Island": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb342445|Magic Island": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb371517|Crystal Cove Island": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb369021|Crystal Cove Island": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb336665|Crocodile Island": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc59679358|Balinghai Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc160973633|Otaru Canal": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb301084|Shirogane Blue Pond": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc195928574|Otaru Canal": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc195772318|Shikisai-no-Oka": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc195772313|Shikisai-no-Oka": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc195958455|Mount Hakodate": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc111009672|Mount Yotei": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc105879743|Mount Yotei": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc9894463|Niseko Ski Resort": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc9894313|Niseko Ski Resort": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc18639022|Abashiri Drift Ice": null,
+ "wmc24630415|Abashiri Drift Ice": null,
+ "pxb349437|Odori Park": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb330512|Hokkaido": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb330527|Hokkaido": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ }
 }

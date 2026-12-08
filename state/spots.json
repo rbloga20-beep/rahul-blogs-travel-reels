@@ -17572,5 +17572,179 @@
    "name": "Black Sand Beach",
    "q": "Pantai Pasir Hitam"
   }
+ ],
+ "Palawan": [
+  {
+   "name": "Kayangan Lake",
+   "q": "Kayangan Lake"
+  },
+  {
+   "name": "Big Lagoon",
+   "q": "Big Lagoon"
+  },
+  {
+   "name": "Nacpan Beach",
+   "q": "Nacpan Beach"
+  },
+  {
+   "name": "Puerto Princesa Underground River",
+   "q": "Underground River"
+  },
+  {
+   "name": "Twin Lagoon",
+   "q": "Twin Lagoon"
+  },
+  {
+   "name": "Small Lagoon",
+   "q": "Small Lagoon"
+  },
+  {
+   "name": "Barracuda Lake",
+   "q": "Barracuda Lake"
+  },
+  {
+   "name": "Secret Lagoon",
+   "q": "Secret Lagoon"
+  },
+  {
+   "name": "Las Cabañas Beach",
+   "q": "Las Cabanas"
+  },
+  {
+   "name": "Snake Island",
+   "q": "Snake Island"
+  },
+  {
+   "name": "Port Barton",
+   "q": "Port Barton"
+  },
+  {
+   "name": "Malcapuya Island",
+   "q": "Malcapuya Island"
+  },
+  {
+   "name": "Onok Island",
+   "q": "Onok Island"
+  },
+  {
+   "name": "Mount Tapyas",
+   "q": "Mount Tapyas"
+  }
+ ],
+ "Boracay": [
+  {
+   "name": "White Beach",
+   "q": "White Beach"
+  },
+  {
+   "name": "Willy's Rock",
+   "q": "Willys Rock"
+  },
+  {
+   "name": "Puka Shell Beach",
+   "q": "Puka Beach"
+  },
+  {
+   "name": "Bulabog Beach",
+   "q": "Bulabog Beach"
+  },
+  {
+   "name": "Boracay Keyhole",
+   "q": "Boracay Keyhole"
+  },
+  {
+   "name": "Diniwid Beach",
+   "q": "Diniwid Beach"
+  },
+  {
+   "name": "Mount Luho Viewpoint",
+   "q": "Mount Luho"
+  },
+  {
+   "name": "Crystal Cove Island",
+   "q": "Crystal Cove"
+  },
+  {
+   "name": "Magic Island",
+   "q": "Magic Island"
+  },
+  {
+   "name": "Crocodile Island",
+   "q": "Crocodile Island"
+  },
+  {
+   "name": "Ilig-Iligan Beach",
+   "q": "Ilig Iligan"
+  },
+  {
+   "name": "D'Mall",
+   "q": "DMall Boracay"
+  },
+  {
+   "name": "Balinghai Beach",
+   "q": "Balinghai Beach"
+  },
+  {
+   "name": "Tambisaan Beach",
+   "q": "Tambisaan Beach"
+  }
+ ],
+ "Hokkaido": [
+  {
+   "name": "Shirogane Blue Pond",
+   "q": "Blue Pond Biei"
+  },
+  {
+   "name": "Farm Tomita",
+   "q": "Farm Tomita"
+  },
+  {
+   "name": "Otaru Canal",
+   "q": "Otaru Canal"
+  },
+  {
+   "name": "Jigokudani Hell Valley",
+   "q": "Jigokudani Noboribetsu"
+  },
+  {
+   "name": "Shikisai-no-Oka",
+   "q": "Shikisai no Oka"
+  },
+  {
+   "name": "Mount Hakodate",
+   "q": "Mount Hakodate"
+  },
+  {
+   "name": "Cape Kamui",
+   "q": "Cape Kamui"
+  },
+  {
+   "name": "Mount Yotei",
+   "q": "Mount Yotei"
+  },
+  {
+   "name": "Unkai Terrace",
+   "q": "Unkai Terrace Tomamu"
+  },
+  {
+   "name": "Niseko Ski Resort",
+   "q": "Niseko"
+  },
+  {
+   "name": "Lake Toya",
+   "q": "Lake Toya"
+  },
+  {
+   "name": "Asahiyama Zoo",
+   "q": "Asahiyama Zoo"
+  },
+  {
+   "name": "Abashiri Drift Ice",
+   "q": "Abashiri Drift Ice"
+  },
+  {
+   "name": "Odori Park",
+   "q": "Odori Park Sapporo"
+  }
  ]
 }

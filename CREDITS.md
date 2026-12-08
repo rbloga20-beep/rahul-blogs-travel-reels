@@ -1473,3 +1473,9 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-07-23-52 | Eagle Square | Pixabay (epolizm) | https://pixabay.com/videos/id-34649/ | Pixabay Content License, commercial use, no attribution needed |
 | 2026-12-07-23-52 | Pantai Cenang | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Langkawi_Pantai_Cenang.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-07-23-52 | Langkawi | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:The_boat_Langkawai._(50957868798).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-08-11-52 | Hokkaido | Pixabay (Solarselle77) | https://pixabay.com/videos/id-330512/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-08-11-52 | Shirogane Blue Pond | Pixabay (u_x91fjukxjb) | https://pixabay.com/videos/id-301084/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-08-11-52 | Shikisai-no-Oka | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Shikisai-no-oka_2.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-08-11-52 | Mount Hakodate | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Hakodate_-_Hakodate922.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-08-11-52 | Niseko Ski Resort | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Niseko-Higashiyama.JPG | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-08-11-52 | Hokkaido | Pixabay (Solarselle77) | https://pixabay.com/videos/id-330527/ | Pixabay Content License, commercial use, no attribution needed |
