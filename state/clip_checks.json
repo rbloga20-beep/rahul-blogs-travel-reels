@@ -24361,5 +24361,140 @@
   "v": 3,
   "ok": true,
   "s": 10
+ },
+ "wmc196832761|Shuri Castle": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc56924375|Shuri Castle": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc63844382|Shuri Castle": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb56785|Heart Rock Kouri": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc182763112|Kouri Bridge": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb363508|Kabira Bay": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc182763114|Kouri Bridge": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb363503|Kabira Bay": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "wmc182763107|Kouri Bridge": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc182763111|Kouri Bridge": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb362469|Heart Rock Kouri": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc157771018|Mihama American Village": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc44820331|Yonaha Maehama Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc157709642|Mihama American Village": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc157709630|Mihama American Village": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc157709615|Mihama American Village": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc106755280|Yonaha Maehama Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc106755275|Yonaha Maehama Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc31037191|Yonaha Maehama Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc4154628|Nirai Kanai Bridge": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc136177955|Taketomi Village": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc136177984|Taketomi Village": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc136177896|Taketomi Village": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "wmc136177921|Taketomi Village": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc23115292|Cape Zanpa": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb357529|Okinawa": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb357528|Okinawa": {
+  "v": 3,
+  "ok": true,
+  "s": 9
  }
 }

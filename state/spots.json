@@ -17746,5 +17746,63 @@
    "name": "Odori Park",
    "q": "Odori Park Sapporo"
   }
+ ],
+ "Okinawa": [
+  {
+   "name": "Shuri Castle",
+   "q": "Shuri Castle"
+  },
+  {
+   "name": "Churaumi Aquarium",
+   "q": "Churaumi Aquarium"
+  },
+  {
+   "name": "Cape Manzamo",
+   "q": "Cape Manzamo"
+  },
+  {
+   "name": "Kouri Bridge",
+   "q": "Kouri Bridge"
+  },
+  {
+   "name": "Kabira Bay",
+   "q": "Kabira Bay"
+  },
+  {
+   "name": "Heart Rock Kouri",
+   "q": "Heart Rock"
+  },
+  {
+   "name": "Mihama American Village",
+   "q": "American Village"
+  },
+  {
+   "name": "Yonaha Maehama Beach",
+   "q": "Yonaha Maehama"
+  },
+  {
+   "name": "Sunayama Beach",
+   "q": "Sunayama Beach"
+  },
+  {
+   "name": "Taketomi Village",
+   "q": "Taketomi Island"
+  },
+  {
+   "name": "Nirai Kanai Bridge",
+   "q": "Nirai Kanai"
+  },
+  {
+   "name": "Blue Cave",
+   "q": "Maeda Blue Cave"
+  },
+  {
+   "name": "Gyokusendo Cave",
+   "q": "Gyokusendo Cave"
+  },
+  {
+   "name": "Cape Zanpa",
+   "q": "Cape Zanpa"
+  }
  ]
 }

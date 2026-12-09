@@ -1479,3 +1479,10 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-08-11-52 | Mount Hakodate | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Hakodate_-_Hakodate922.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-08-11-52 | Niseko Ski Resort | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Niseko-Higashiyama.JPG | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-08-11-52 | Hokkaido | Pixabay (Solarselle77) | https://pixabay.com/videos/id-330527/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-09-00-06 | Okinawa | Pixabay (FreemanGoldFamily) | https://pixabay.com/videos/id-357529/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-09-00-06 | Shuri Castle | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Ryutan_and_Shuri_Castle_01.JPG | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-09-00-06 | Kabira Bay | Pixabay (Solarselle77) | https://pixabay.com/videos/id-363508/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-09-00-06 | Yonaha Maehama Beach | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Yonaha_Bay_in_Miyako_Island.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-09-00-06 | Taketomi Village | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Walk_in_Taketomi_Island_9.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-09-00-06 | Cape Zanpa | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:USMC-120511-M-FJ370-363.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-09-00-06 | Okinawa | Pixabay (FreemanGoldFamily) | https://pixabay.com/videos/id-357528/ | Pixabay Content License, commercial use, no attribution needed |
