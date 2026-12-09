@@ -24496,5 +24496,75 @@
   "v": 3,
   "ok": true,
   "s": 9
+ },
+ "wmc114120726|Chichen Itza": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "wmc158652268|Cenote Ik Kil": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc158652270|Cenote Ik Kil": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc81324106|Tulum Ruins": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc52138434|Chichen Itza": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc81324105|Tulum Ruins": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc160007204|Playa Delfines": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc62052187|Akumal Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc188484414|Coba Pyramid": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "wmc10717903|Coba Pyramid": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc62070922|Akumal Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc61918730|Akumal Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb81101|Cancun": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb81098|Cancun": {
+  "v": 3,
+  "ok": true,
+  "s": 8
  }
 }

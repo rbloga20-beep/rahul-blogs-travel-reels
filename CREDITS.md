@@ -1486,3 +1486,11 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-09-00-06 | Taketomi Village | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Walk_in_Taketomi_Island_9.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-09-00-06 | Cape Zanpa | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:USMC-120511-M-FJ370-363.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-09-00-06 | Okinawa | Pixabay (FreemanGoldFamily) | https://pixabay.com/videos/id-357528/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-09-12-47 | Cancun | Pixabay (Navihdz) | https://pixabay.com/videos/id-81101/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-09-12-47 | Chichen Itza | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Osario,_Chichen_Itza,_1923.tif | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-09-12-47 | Cenote Ik Kil | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Cenote_Ik_Kil_23.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-09-12-47 | Tulum Ruins | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Tulum_2001_by_Gary_Todd_03.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-09-12-47 | Playa Delfines | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Playa_Delfines.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-09-12-47 | Akumal Beach | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Ocean_bay_(Unsplash_eUobvePZrec).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-09-12-47 | Coba Pyramid | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Descending_or_Diving_God_at_Coba_Archaeological_Zone.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-09-12-47 | Cancun | Pixabay (Navihdz) | https://pixabay.com/videos/id-81098/ | Pixabay Content License, commercial use, no attribution needed |

@@ -17804,5 +17804,63 @@
    "name": "Cape Zanpa",
    "q": "Cape Zanpa"
   }
+ ],
+ "Cancun": [
+  {
+   "name": "Chichen Itza",
+   "q": "Chichen Itza"
+  },
+  {
+   "name": "Cenote Ik Kil",
+   "q": "Cenote Ik Kil"
+  },
+  {
+   "name": "Tulum Ruins",
+   "q": "Tulum Ruins"
+  },
+  {
+   "name": "Cenote Suytun",
+   "q": "Cenote Suytun"
+  },
+  {
+   "name": "Playa Delfines",
+   "q": "Playa Delfines"
+  },
+  {
+   "name": "Cenote Dos Ojos",
+   "q": "Cenote Dos Ojos"
+  },
+  {
+   "name": "Playa Norte",
+   "q": "Playa Norte Isla Mujeres"
+  },
+  {
+   "name": "Las Coloradas",
+   "q": "Las Coloradas Pink Lake"
+  },
+  {
+   "name": "Xcaret Park",
+   "q": "Xcaret Park"
+  },
+  {
+   "name": "Bacalar Lagoon",
+   "q": "Bacalar Lagoon"
+  },
+  {
+   "name": "Cenote Calavera",
+   "q": "Cenote Calavera"
+  },
+  {
+   "name": "MUSA Underwater Museum",
+   "q": "MUSA Underwater Museum"
+  },
+  {
+   "name": "Akumal Beach",
+   "q": "Akumal Beach"
+  },
+  {
+   "name": "Coba Pyramid",
+   "q": "Coba Ruins"
+  }
  ]
 }
