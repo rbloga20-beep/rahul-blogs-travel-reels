@@ -17862,5 +17862,63 @@
    "name": "Coba Pyramid",
    "q": "Coba Ruins"
   }
+ ],
+ "Russia": [
+  {
+   "name": "Saint Basil's Cathedral",
+   "q": "Saint Basils Cathedral"
+  },
+  {
+   "name": "Red Square",
+   "q": "Red Square Moscow"
+  },
+  {
+   "name": "Moscow Kremlin",
+   "q": "Moscow Kremlin"
+  },
+  {
+   "name": "Church of the Savior on Spilled Blood",
+   "q": "Savior Spilled Blood"
+  },
+  {
+   "name": "Winter Palace",
+   "q": "Winter Palace Hermitage"
+  },
+  {
+   "name": "Peterhof Palace",
+   "q": "Peterhof Palace"
+  },
+  {
+   "name": "Catherine Palace",
+   "q": "Catherine Palace Tsarskoye"
+  },
+  {
+   "name": "Lake Baikal",
+   "q": "Lake Baikal"
+  },
+  {
+   "name": "Mount Elbrus",
+   "q": "Mount Elbrus"
+  },
+  {
+   "name": "Kizhi Island",
+   "q": "Kizhi Pogost"
+  },
+  {
+   "name": "Lena Pillars",
+   "q": "Lena Pillars"
+  },
+  {
+   "name": "Valley of Geysers",
+   "q": "Valley of Geysers"
+  },
+  {
+   "name": "Ruskeala Mountain Park",
+   "q": "Ruskeala"
+  },
+  {
+   "name": "Suzdal",
+   "q": "Suzdal Kremlin"
+  }
  ]
 }

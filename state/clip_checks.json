@@ -24566,5 +24566,155 @@
   "v": 3,
   "ok": true,
   "s": 8
+ },
+ "pxb44263|Saint Basil's Cathedral": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb41884|Red Square": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb43252|Saint Basil's Cathedral": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb32373|Moscow Kremlin": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "pxb41884|Moscow Kremlin": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb43252|Red Square": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb44263|Red Square": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb291426|Moscow Kremlin": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc15532555|Church of the Savior on Spilled Blood": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc197454837|Peterhof Palace": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc155616900|Church of the Savior on Spilled Blood": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc146932335|Peterhof Palace": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc155969917|Winter Palace": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "wmc146540230|Winter Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc146540622|Winter Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc146540231|Winter Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb152464|Mount Elbrus": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc14049884|Kizhi Island": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc67537991|Valley of Geysers": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc99420364|Lena Pillars": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc67538043|Valley of Geysers": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc17065100|Valley of Geysers": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc16865525|Valley of Geysers": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc85520722|Ruskeala Mountain Park": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc165636920|Suzdal": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc85913626|Ruskeala Mountain Park": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "wmc195096038|Ruskeala Mountain Park": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc64845319|Ruskeala Mountain Park": {
+  "v": 3,
+  "ok": false,
+  "s": 0
+ },
+ "pxb92748|Russia": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb43348|Russia": {
+  "v": 3,
+  "ok": true,
+  "s": 7
  }
 }
