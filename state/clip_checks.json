@@ -24716,5 +24716,138 @@
   "v": 3,
   "ok": true,
   "s": 7
+ },
+ "pxb88778|Monster Building": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb973|Victoria Peak": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb24419|Victoria Harbour": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb134867|Monster Building": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb160699|Victoria Harbour": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc145160794|Tian Tan Buddha": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb137506|Tai O Fishing Village": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb79335|Tai O Fishing Village": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc33531133|Tian Tan Buddha": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc58826610|Choi Hung Estate": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb80127|Tai O Fishing Village": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc62140495|Choi Hung Estate": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc145160792|Tian Tan Buddha": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb79504|Tai O Fishing Village": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb370465|Dragon's Back": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb155699|Avenue of Stars": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "pxb205743|Dragon's Back": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb133066|Dragon's Back": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb205739|Dragon's Back": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc153357891|Central Mid-Levels Escalator": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "wmc202785324|Hong Kong Disneyland": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc92857364|Hong Kong Disneyland": null,
+ "wmc108943445|Hong Kong Disneyland": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc92857362|Hong Kong Disneyland": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc79999108|Central Mid-Levels Escalator": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "wmc153357894|Central Mid-Levels Escalator": null,
+ "wmc153357908|Central Mid-Levels Escalator": null,
+ "pxb83111|Hong Kong": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb84720|Hong Kong": {
+  "v": 3,
+  "ok": true,
+  "s": 9
  }
 }

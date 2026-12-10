@@ -17920,5 +17920,63 @@
    "name": "Suzdal",
    "q": "Suzdal Kremlin"
   }
+ ],
+ "Hong Kong": [
+  {
+   "name": "Victoria Peak",
+   "q": "Victoria Peak"
+  },
+  {
+   "name": "Victoria Harbour",
+   "q": "Victoria Harbour"
+  },
+  {
+   "name": "Monster Building",
+   "q": "Monster Building"
+  },
+  {
+   "name": "Choi Hung Estate",
+   "q": "Choi Hung Estate"
+  },
+  {
+   "name": "Tian Tan Buddha",
+   "q": "Tian Tan Buddha"
+  },
+  {
+   "name": "Tai O Fishing Village",
+   "q": "Tai O"
+  },
+  {
+   "name": "Ngong Ping 360",
+   "q": "Ngong Ping 360"
+  },
+  {
+   "name": "Man Mo Temple",
+   "q": "Man Mo Temple"
+  },
+  {
+   "name": "Nan Lian Garden",
+   "q": "Nan Lian Garden"
+  },
+  {
+   "name": "Avenue of Stars",
+   "q": "Avenue of Stars"
+  },
+  {
+   "name": "Dragon's Back",
+   "q": "Dragons Back"
+  },
+  {
+   "name": "Sai Wan Swimming Shed",
+   "q": "Sai Wan Swimming Shed"
+  },
+  {
+   "name": "Central Mid-Levels Escalator",
+   "q": "Mid Levels Escalator"
+  },
+  {
+   "name": "Hong Kong Disneyland",
+   "q": "Hong Kong Disneyland"
+  }
  ]
 }
