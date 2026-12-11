@@ -1238,5 +1238,37 @@
  "Hong Kong": {
   "date": "2026-12-10",
   "status": "posted"
+ },
+ "Macau": {
+  "date": "2026-12-11",
+  "status": "no footage"
+ },
+ "Saint Barthélemy": {
+  "date": "2026-12-11",
+  "status": "no footage"
+ },
+ "Easter Island": {
+  "date": "2026-12-11",
+  "status": "no footage"
+ },
+ "Svalbard": {
+  "date": "2026-12-11",
+  "status": "no footage"
+ },
+ "Serengeti": {
+  "date": "2026-12-11",
+  "status": "no footage"
+ },
+ "Masai Mara": {
+  "date": "2026-12-11",
+  "status": "no footage"
+ },
+ "Victoria Falls": {
+  "date": "2026-12-11",
+  "status": "no footage"
+ },
+ "Niagara Falls": {
+  "date": "2026-12-11",
+  "status": "no footage"
  }
 }

@@ -17978,5 +17978,469 @@
    "name": "Hong Kong Disneyland",
    "q": "Hong Kong Disneyland"
   }
+ ],
+ "Macau": [
+  {
+   "name": "Ruins of St. Paul's",
+   "q": "St Pauls Ruins"
+  },
+  {
+   "name": "Senado Square",
+   "q": "Senado Square"
+  },
+  {
+   "name": "The Venetian Macao",
+   "q": "Venetian Gondola"
+  },
+  {
+   "name": "The Parisian Macao",
+   "q": "Parisian Eiffel Tower"
+  },
+  {
+   "name": "The Londoner Macao",
+   "q": "Londoner Macao"
+  },
+  {
+   "name": "Macau Tower",
+   "q": "Macau Tower"
+  },
+  {
+   "name": "Fisherman's Wharf",
+   "q": "Fishermans Wharf"
+  },
+  {
+   "name": "Wynn Palace",
+   "q": "Wynn Palace Fountain"
+  },
+  {
+   "name": "A-Ma Temple",
+   "q": "AMa Temple"
+  },
+  {
+   "name": "Taipa Village",
+   "q": "Rua do Cunha"
+  },
+  {
+   "name": "Studio City",
+   "q": "Golden Reel"
+  },
+  {
+   "name": "Guia Fortress",
+   "q": "Guia Lighthouse"
+  },
+  {
+   "name": "Coloane Village",
+   "q": "Coloane Village"
+  },
+  {
+   "name": "Mount Fortress",
+   "q": "Mount Fortress"
+  }
+ ],
+ "Saint Barthélemy": [
+  {
+   "name": "St. Jean Beach",
+   "q": "St Jean Beach"
+  },
+  {
+   "name": "Gustavia Harbor",
+   "q": "Gustavia Harbor"
+  },
+  {
+   "name": "Eden Rock",
+   "q": "Eden Rock"
+  },
+  {
+   "name": "Colombier Beach",
+   "q": "Anse de Colombier"
+  },
+  {
+   "name": "Gouverneur Beach",
+   "q": "Anse du Gouverneur"
+  },
+  {
+   "name": "Saline Beach",
+   "q": "Grande Saline Beach"
+  },
+  {
+   "name": "Shell Beach",
+   "q": "Shell Beach"
+  },
+  {
+   "name": "Grand Cul-de-Sac",
+   "q": "Grand Cul de Sac"
+  },
+  {
+   "name": "Flamands Beach",
+   "q": "Anse des Flamands"
+  },
+  {
+   "name": "Toiny Natural Pools",
+   "q": "Toiny Natural Pools"
+  },
+  {
+   "name": "Fort Gustave Lighthouse",
+   "q": "Fort Gustave"
+  },
+  {
+   "name": "Corossol Village",
+   "q": "Corossol"
+  },
+  {
+   "name": "Lorient Beach",
+   "q": "Anse de Lorient"
+  },
+  {
+   "name": "Fort Karl Viewpoint",
+   "q": "Fort Karl"
+  }
+ ],
+ "Easter Island": [
+  {
+   "name": "Ahu Tongariki",
+   "q": "Ahu Tongariki"
+  },
+  {
+   "name": "Rano Raraku",
+   "q": "Rano Raraku"
+  },
+  {
+   "name": "Anakena Beach",
+   "q": "Anakena Beach"
+  },
+  {
+   "name": "Rano Kau",
+   "q": "Rano Kau"
+  },
+  {
+   "name": "Orongo Ceremonial Village",
+   "q": "Orongo"
+  },
+  {
+   "name": "Ahu Tahai",
+   "q": "Ahu Tahai"
+  },
+  {
+   "name": "Ahu Akivi",
+   "q": "Ahu Akivi"
+  },
+  {
+   "name": "Puna Pau",
+   "q": "Puna Pau"
+  },
+  {
+   "name": "Ana Kakenga",
+   "q": "Ana Kakenga"
+  },
+  {
+   "name": "Ahu Ko Te Riku",
+   "q": "Ahu Ko Te Riku"
+  },
+  {
+   "name": "Ana Kai Tangata",
+   "q": "Ana Kai Tangata"
+  },
+  {
+   "name": "Terevaka",
+   "q": "Terevaka"
+  },
+  {
+   "name": "Ahu Vinapu",
+   "q": "Ahu Vinapu"
+  },
+  {
+   "name": "Ana Te Pahu",
+   "q": "Ana Te Pahu"
+  }
+ ],
+ "Svalbard": [
+  {
+   "name": "Svalbard Global Seed Vault",
+   "q": "Global Seed Vault"
+  },
+  {
+   "name": "Pyramiden Ghost Town",
+   "q": "Pyramiden"
+  },
+  {
+   "name": "Nordenskiöld Glacier",
+   "q": "Nordenskiöld Glacier"
+  },
+  {
+   "name": "Barentsburg",
+   "q": "Barentsburg"
+  },
+  {
+   "name": "Magdalenefjorden",
+   "q": "Magdalenefjorden"
+  },
+  {
+   "name": "Alkefjellet Bird Cliff",
+   "q": "Alkefjellet"
+  },
+  {
+   "name": "Ny-Ålesund",
+   "q": "Ny-Ålesund"
+  },
+  {
+   "name": "Tempelfjellet Mountain",
+   "q": "Tempelfjellet"
+  },
+  {
+   "name": "Poolepynten Walrus Reserve",
+   "q": "Poolepynten"
+  },
+  {
+   "name": "Isfjord Radio",
+   "q": "Isfjord Radio"
+  },
+  {
+   "name": "Hornsund Fjord",
+   "q": "Hornsund"
+  },
+  {
+   "name": "Svalbard Church",
+   "q": "Svalbard Church"
+  },
+  {
+   "name": "Esmark Glacier",
+   "q": "Esmarkbreen"
+  },
+  {
+   "name": "Longyearbyen Polar Bear Sign",
+   "q": "Polar Bear Sign"
+  }
+ ],
+ "Serengeti": [
+  {
+   "name": "Mara River",
+   "q": "Mara River"
+  },
+  {
+   "name": "Retima Hippo Pool",
+   "q": "Retima Hippo Pool"
+  },
+  {
+   "name": "Seronera Valley",
+   "q": "Seronera Valley"
+  },
+  {
+   "name": "Moru Kopjes",
+   "q": "Moru Kopjes"
+  },
+  {
+   "name": "Naabi Hill",
+   "q": "Naabi Hill"
+  },
+  {
+   "name": "Grumeti River",
+   "q": "Grumeti River"
+  },
+  {
+   "name": "Simba Kopjes",
+   "q": "Simba Kopjes"
+  },
+  {
+   "name": "Lake Ndutu",
+   "q": "Lake Ndutu"
+  },
+  {
+   "name": "Ngorongoro Crater",
+   "q": "Ngorongoro Crater"
+  },
+  {
+   "name": "Lobo Valley",
+   "q": "Lobo Valley"
+  },
+  {
+   "name": "Ol Doinyo Lengai",
+   "q": "Ol Doinyo Lengai"
+  },
+  {
+   "name": "Lake Natron",
+   "q": "Lake Natron"
+  },
+  {
+   "name": "Olduvai Gorge",
+   "q": "Olduvai Gorge"
+  },
+  {
+   "name": "Maasai Boma Village",
+   "q": "Maasai Boma"
+  }
+ ],
+ "Masai Mara": [
+  {
+   "name": "Mara River",
+   "q": "Mara River"
+  },
+  {
+   "name": "Oloololo Escarpment",
+   "q": "Oloololo Escarpment"
+  },
+  {
+   "name": "Mara Triangle",
+   "q": "Mara Triangle"
+  },
+  {
+   "name": "Musiara Marsh",
+   "q": "Musiara Marsh"
+  },
+  {
+   "name": "Talek River",
+   "q": "Talek River"
+  },
+  {
+   "name": "Rhino Ridge",
+   "q": "Rhino Ridge"
+  },
+  {
+   "name": "Leopard Gorge",
+   "q": "Leopard Gorge"
+  },
+  {
+   "name": "Paradise Plain",
+   "q": "Paradise Plain"
+  },
+  {
+   "name": "Mara Hippo Pool",
+   "q": "Mara Hippo Pool"
+  },
+  {
+   "name": "Sand River",
+   "q": "Sand River"
+  },
+  {
+   "name": "Mara North Conservancy",
+   "q": "Mara North"
+  },
+  {
+   "name": "Naboisho Conservancy",
+   "q": "Naboisho Conservancy"
+  },
+  {
+   "name": "Olare Motorogi Conservancy",
+   "q": "Olare Motorogi"
+  },
+  {
+   "name": "Aitong Hills",
+   "q": "Aitong Hills"
+  }
+ ],
+ "Victoria Falls": [
+  {
+   "name": "Devil's Pool",
+   "q": "Devils Pool"
+  },
+  {
+   "name": "Victoria Falls Bridge",
+   "q": "Victoria Falls Bridge"
+  },
+  {
+   "name": "Knife-Edge Bridge",
+   "q": "Knife Edge Bridge"
+  },
+  {
+   "name": "Livingstone Island",
+   "q": "Livingstone Island"
+  },
+  {
+   "name": "Flight of Angels",
+   "q": "Flight of Angels"
+  },
+  {
+   "name": "The Lookout Cafe",
+   "q": "Lookout Cafe"
+  },
+  {
+   "name": "Batoka Gorge",
+   "q": "Batoka Gorge"
+  },
+  {
+   "name": "Zambezi River Cruise",
+   "q": "Zambezi River"
+  },
+  {
+   "name": "The Boiling Pot",
+   "q": "Boiling Pot"
+  },
+  {
+   "name": "Victoria Falls Bungee",
+   "q": "Victoria Falls Bungee"
+  },
+  {
+   "name": "Danger Point",
+   "q": "Danger Point"
+  },
+  {
+   "name": "Main Falls Viewpoint",
+   "q": "Main Falls"
+  },
+  {
+   "name": "Royal Livingstone Hotel Grounds",
+   "q": "Royal Livingstone"
+  },
+  {
+   "name": "Cataract Island",
+   "q": "Cataract Island"
+  }
+ ],
+ "Niagara Falls": [
+  {
+   "name": "Horseshoe Falls",
+   "q": "Horseshoe Falls"
+  },
+  {
+   "name": "American Falls",
+   "q": "American Falls"
+  },
+  {
+   "name": "Maid of the Mist",
+   "q": "Maid of the Mist"
+  },
+  {
+   "name": "Cave of the Winds",
+   "q": "Cave of the Winds"
+  },
+  {
+   "name": "Journey Behind the Falls",
+   "q": "Behind the Falls"
+  },
+  {
+   "name": "Skylon Tower",
+   "q": "Skylon Tower"
+  },
+  {
+   "name": "Niagara SkyWheel",
+   "q": "Niagara SkyWheel"
+  },
+  {
+   "name": "Whirlpool Aero Car",
+   "q": "Whirlpool Aero Car"
+  },
+  {
+   "name": "White Water Walk",
+   "q": "White Water Walk"
+  },
+  {
+   "name": "Clifton Hill",
+   "q": "Clifton Hill"
+  },
+  {
+   "name": "Goat Island",
+   "q": "Goat Island"
+  },
+  {
+   "name": "Butterfly Conservatory",
+   "q": "Butterfly Conservatory"
+  },
+  {
+   "name": "Whirlpool Jet Boat",
+   "q": "Whirlpool Jet Boat"
+  },
+  {
+   "name": "Niagara Parks Power Station",
+   "q": "Niagara Power Station"
+  }
  ]
 }

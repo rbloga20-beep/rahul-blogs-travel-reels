@@ -24849,5 +24849,387 @@
   "v": 3,
   "ok": true,
   "s": 9
+ },
+ "pxb51698|Ruins of St. Paul's": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb53570|The Venetian Macao": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc3670445|Senado Square": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "pxb41830|The Venetian Macao": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb48682|The Venetian Macao": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb28301|The Venetian Macao": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb187670|Macau Tower": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb391033|The Parisian Macao": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb391032|The Parisian Macao": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc148044130|The Londoner Macao": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc147938068|The Londoner Macao": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc147992641|The Londoner Macao": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc147938041|The Londoner Macao": null,
+ "pxb28939|Fisherman's Wharf": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc141306572|Wynn Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb168048|A-Ma Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc141306544|Wynn Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb228675|A-Ma Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc141306557|Wynn Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb224512|A-Ma Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb224511|A-Ma Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc141306565|Wynn Palace": null,
+ "pxb57154|Studio City": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb58933|Studio City": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc155194570|Taipa Village": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc102843961|Guia Fortress": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc155194577|Taipa Village": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc155194552|Taipa Village": null,
+ "pxb58934|Studio City": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc155194564|Taipa Village": null,
+ "pxb105438|Studio City": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb202813|Mount Fortress": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb205154|Mount Fortress": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb122406|Mount Fortress": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb161077|Mount Fortress": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc41681765|St. Jean Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc15667107|St. Jean Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc84964667|St. Jean Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc36765380|St. Jean Beach": null,
+ "wmc160724295|Eden Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc154785664|Eden Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc161302006|Eden Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc194851420|Eden Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc11684104|Colombier Beach": null,
+ "wmc197389983|Gouverneur Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc83132476|Lake Natron": null,
+ "wmc131643376|Lake Natron": null,
+ "wmc61897194|Lobo Valley": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc193686492|Lobo Valley": null,
+ "wmc115009317|Lobo Valley": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc30605|Lobo Valley": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc49617434|Ol Doinyo Lengai": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc42158695|Maasai Boma Village": null,
+ "wmc14084617|Olduvai Gorge": null,
+ "wmc39343443|Olduvai Gorge": null,
+ "wmc3187267|Olduvai Gorge": null,
+ "wmc43915022|Leopard Gorge": null,
+ "wmc83930644|Leopard Gorge": null,
+ "wmc34521084|Paradise Plain": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc34521081|Paradise Plain": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc173581540|Paradise Plain": null,
+ "wmc173581537|Paradise Plain": null,
+ "wmc163266458|Mara North Conservancy": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc163190076|Mara North Conservancy": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc163190166|Mara North Conservancy": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "pxb103302|Sand River": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb103304|Sand River": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb297320|Sand River": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb103299|Sand River": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc133462183|Knife-Edge Bridge": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc133474667|Knife-Edge Bridge": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc133422433|Knife-Edge Bridge": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc133479076|Knife-Edge Bridge": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb33865|Flight of Angels": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc78079587|The Lookout Cafe": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "pxb132055|Flight of Angels": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc125848531|The Lookout Cafe": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb132054|Flight of Angels": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb132046|Flight of Angels": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc11534194|The Lookout Cafe": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc97541841|The Lookout Cafe": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc195931604|Zambezi River Cruise": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "pxb92717|The Boiling Pot": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc195806699|Batoka Gorge": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb83195|The Boiling Pot": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc195806692|Batoka Gorge": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb28670|Main Falls Viewpoint": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc104875499|Danger Point": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb28704|Main Falls Viewpoint": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc784319|Victoria Falls Bungee": {
+  "v": 3,
+  "ok": false,
+  "s": 8
  }
 }
