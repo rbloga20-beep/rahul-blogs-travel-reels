@@ -8307,8 +8307,16 @@
   "ok": false,
   "s": 3
  },
- "wmc194734715|Heart Reef": null,
- "wmc187421677|Heart Reef": null,
+ "wmc194734715|Heart Reef": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc187421677|Heart Reef": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
  "wmc34379648|Three Sisters": {
   "v": 3,
   "ok": false,
@@ -25231,5 +25239,192 @@
   "v": 3,
   "ok": false,
   "s": 8
+ },
+ "pxb78713|Hill Inlet": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb145636|Hill Inlet": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb78712|Hill Inlet": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc62755202|Heart Reef": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb3392|Hill Inlet": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb216899|Fitzroy Island": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc12764500|Lady Elliot Island": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc88158445|Lady Elliot Island": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc12764116|Lady Elliot Island": null,
+ "wmc12764444|Lady Elliot Island": null,
+ "pxb23825|Lizard Island": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc104093788|Hardy Reef": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb367167|Lizard Island": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb372634|Lizard Island": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb199001|Low Isles": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb98086|Low Isles": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb172319|Heron Island": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb272820|Low Isles": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc163514871|Lady Musgrave Island": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc109674018|Cod Hole": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc59399479|Cod Hole": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc45991372|Cod Hole": null,
+ "wmc45969080|Cod Hole": null,
+ "wmc23325100|Brazilian Falls Walkway": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc152305927|Parque das Aves": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc33843731|Lower Circuit": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc25554540|Lower Circuit": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc105259648|Parque das Aves": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc152305925|Parque das Aves": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc21218871|Three Borders Landmark": null,
+ "wmc131991547|Three Borders Landmark": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc131991545|Three Borders Landmark": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc23325100|Hotel das Cataratas": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc64497233|Train Cemetery": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "wmc82520117|Licancabur Volcano": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc92350006|Licancabur Volcano": null,
+ "wmc12780222|Licancabur Volcano": null,
+ "wmc64497294|Tunupa Volcano": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc64497467|Colchani Salt Village": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc17857292|Tunupa Volcano": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc119995412|Tunupa Volcano": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc64496719|Palacio de Sal Hotel": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc64496766|Palacio de Sal Hotel": {
+  "v": 3,
+  "ok": true,
+  "s": 6
  }
 }

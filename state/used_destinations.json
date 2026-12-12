@@ -1270,5 +1270,17 @@
  "Niagara Falls": {
   "date": "2026-12-11",
   "status": "no footage"
+ },
+ "Great Barrier Reef": {
+  "date": "2026-12-12",
+  "status": "no footage"
+ },
+ "Iguazu Falls": {
+  "date": "2026-12-12",
+  "status": "no footage"
+ },
+ "Salar de Uyuni": {
+  "date": "2026-12-12",
+  "status": "posted"
  }
 }

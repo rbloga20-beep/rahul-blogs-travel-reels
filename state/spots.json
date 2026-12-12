@@ -18442,5 +18442,175 @@
    "name": "Niagara Parks Power Station",
    "q": "Niagara Power Station"
   }
+ ],
+ "Great Barrier Reef": [
+  {
+   "name": "Whitehaven Beach",
+   "q": "Whitehaven Beach"
+  },
+  {
+   "name": "Heart Reef",
+   "q": "Heart Reef"
+  },
+  {
+   "name": "Hill Inlet",
+   "q": "Hill Inlet"
+  },
+  {
+   "name": "Lady Elliot Island",
+   "q": "Lady Elliot Island"
+  },
+  {
+   "name": "Fitzroy Island",
+   "q": "Fitzroy Island"
+  },
+  {
+   "name": "Green Island",
+   "q": "Green Island Cairns"
+  },
+  {
+   "name": "Agincourt Reef",
+   "q": "Agincourt Reef"
+  },
+  {
+   "name": "Hardy Reef",
+   "q": "Hardy Reef"
+  },
+  {
+   "name": "Lizard Island",
+   "q": "Lizard Island"
+  },
+  {
+   "name": "Lady Musgrave Island",
+   "q": "Lady Musgrave Island"
+  },
+  {
+   "name": "Low Isles",
+   "q": "Low Isles"
+  },
+  {
+   "name": "Heron Island",
+   "q": "Heron Island"
+  },
+  {
+   "name": "Michaelmas Cay",
+   "q": "Michaelmas Cay"
+  },
+  {
+   "name": "Cod Hole",
+   "q": "Cod Hole"
+  }
+ ],
+ "Iguazu Falls": [
+  {
+   "name": "Devil's Throat",
+   "q": "Garganta del Diablo"
+  },
+  {
+   "name": "Brazilian Falls Walkway",
+   "q": "Trilha das Cataratas"
+  },
+  {
+   "name": "Upper Circuit",
+   "q": "Circuito Superior Iguazu"
+  },
+  {
+   "name": "Lower Circuit",
+   "q": "Circuito Inferior Iguazu"
+  },
+  {
+   "name": "Gran Aventura Boat Ride",
+   "q": "Gran Aventura Iguazu"
+  },
+  {
+   "name": "Parque das Aves",
+   "q": "Parque das Aves"
+  },
+  {
+   "name": "Three Borders Landmark",
+   "q": "Marco das Tres Fronteiras"
+  },
+  {
+   "name": "Salto Bossetti",
+   "q": "Salto Bossetti"
+  },
+  {
+   "name": "Ecological Jungle Train",
+   "q": "Tren Ecologico Iguazu"
+  },
+  {
+   "name": "Itaipu Dam",
+   "q": "Itaipu Dam"
+  },
+  {
+   "name": "Salto San Martín",
+   "q": "Salto San Martin"
+  },
+  {
+   "name": "Macuco Safari",
+   "q": "Macuco Safari"
+  },
+  {
+   "name": "Hotel das Cataratas",
+   "q": "Belmond Hotel das Cataratas"
+  },
+  {
+   "name": "Salto Dos Hermanas",
+   "q": "Salto Dos Hermanas"
+  }
+ ],
+ "Salar de Uyuni": [
+  {
+   "name": "Isla Incahuasi",
+   "q": "Incahuasi Island"
+  },
+  {
+   "name": "Train Cemetery",
+   "q": "Train Cemetery Uyuni"
+  },
+  {
+   "name": "Laguna Colorada",
+   "q": "Laguna Colorada"
+  },
+  {
+   "name": "Laguna Verde",
+   "q": "Laguna Verde"
+  },
+  {
+   "name": "Sol de Mañana Geysers",
+   "q": "Sol de Manana"
+  },
+  {
+   "name": "Árbol de Piedra",
+   "q": "Arbol de Piedra"
+  },
+  {
+   "name": "Dali Desert",
+   "q": "Desierto Dali"
+  },
+  {
+   "name": "Laguna Hedionda",
+   "q": "Laguna Hedionda"
+  },
+  {
+   "name": "Licancabur Volcano",
+   "q": "Licancabur"
+  },
+  {
+   "name": "Colchani Salt Village",
+   "q": "Colchani"
+  },
+  {
+   "name": "Tunupa Volcano",
+   "q": "Tunupa"
+  },
+  {
+   "name": "Laguna Blanca",
+   "q": "Laguna Blanca"
+  },
+  {
+   "name": "Palacio de Sal Hotel",
+   "q": "Palacio de Sal"
+  }
  ]
 }
