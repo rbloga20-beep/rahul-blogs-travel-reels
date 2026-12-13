@@ -18612,5 +18612,121 @@
    "name": "Palacio de Sal Hotel",
    "q": "Palacio de Sal"
   }
+ ],
+ "Atacama Desert": [
+  {
+   "name": "Valle de la Luna",
+   "q": "Valle de Luna"
+  },
+  {
+   "name": "El Tatio Geysers",
+   "q": "El Tatio"
+  },
+  {
+   "name": "Lagunas Miscanti y Miñiques",
+   "q": "Laguna Miscanti"
+  },
+  {
+   "name": "Mano del Desierto",
+   "q": "Mano del Desierto"
+  },
+  {
+   "name": "Piedras Rojas",
+   "q": "Piedras Rojas"
+  },
+  {
+   "name": "Laguna Chaxa",
+   "q": "Laguna Chaxa"
+  },
+  {
+   "name": "Lagunas Escondidas de Baltinache",
+   "q": "Baltinache"
+  },
+  {
+   "name": "Termas de Puritama",
+   "q": "Termas de Puritama"
+  },
+  {
+   "name": "Laguna Cejar",
+   "q": "Laguna Cejar"
+  },
+  {
+   "name": "Valle de la Muerte",
+   "q": "Valle de Muerte"
+  },
+  {
+   "name": "Salar de Tara",
+   "q": "Salar de Tara"
+  },
+  {
+   "name": "Laguna Tebinquiche",
+   "q": "Laguna Tebinquiche"
+  },
+  {
+   "name": "ALMA Observatory",
+   "q": "ALMA Observatory"
+  },
+  {
+   "name": "Pukará de Quitor",
+   "q": "Pukara de Quitor"
+  }
+ ],
+ "Amazon Rainforest": [
+  {
+   "name": "Meeting of Waters",
+   "q": "Meeting of Waters Manaus"
+  },
+  {
+   "name": "Anavilhanas Archipelago",
+   "q": "Anavilhanas Archipelago"
+  },
+  {
+   "name": "Yasuni National Park",
+   "q": "Yasuni National Park"
+  },
+  {
+   "name": "Tambopata Macaw Clay Lick",
+   "q": "Tambopata Macaw Clay"
+  },
+  {
+   "name": "Lake Sandoval",
+   "q": "Lake Sandoval"
+  },
+  {
+   "name": "Pacaya Samiria Reserve",
+   "q": "Pacaya Samiria"
+  },
+  {
+   "name": "Cuyabeno Reserve",
+   "q": "Cuyabeno Wildlife Reserve"
+  },
+  {
+   "name": "Alter do Chão",
+   "q": "Alter do Chao"
+  },
+  {
+   "name": "Madidi National Park",
+   "q": "Madidi National Park"
+  },
+  {
+   "name": "Presidente Figueiredo Waterfalls",
+   "q": "Presidente Figueiredo"
+  },
+  {
+   "name": "Mamirauá Reserve",
+   "q": "Mamiraua Reserve"
+  },
+  {
+   "name": "Jaú National Park",
+   "q": "Jau National Park"
+  },
+  {
+   "name": "Puerto Nariño",
+   "q": "Puerto Narino"
+  },
+  {
+   "name": "Sacha Lodge Canopy Walk",
+   "q": "Sacha Lodge Canopy"
+  }
  ]
 }

@@ -25426,5 +25426,70 @@
   "v": 3,
   "ok": true,
   "s": 6
+ },
+ "wmc32160471|Piedras Rojas": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb29342|ALMA Observatory": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc175671671|Meeting of Waters": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc149391054|Meeting of Waters": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc44943572|Meeting of Waters": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc3551422|Pacaya Samiria Reserve": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc77916080|Cuyabeno Reserve": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc129311395|Presidente Figueiredo Waterfalls": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc129311407|Presidente Figueiredo Waterfalls": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc5696653|Puerto Nariño": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb216058|Amazon Rainforest": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb267371|Amazon Rainforest": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb215374|Amazon Rainforest": {
+  "v": 3,
+  "ok": true,
+  "s": 9
  }
 }
