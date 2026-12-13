@@ -25491,5 +25491,55 @@
   "v": 3,
   "ok": true,
   "s": 9
+ },
+ "wmc203667149|Nungwi Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc152983799|Tarangire National Park": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc152858419|Tarangire National Park": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc133016652|Pemba Island": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc155439252|Pemba Island": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc130271459|Pemba Island": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc61761410|Pemba Island": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc192081619|Nyerere National Park": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb252128|Mount Kilimanjaro": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb252127|Mount Kilimanjaro": {
+  "v": 3,
+  "ok": true,
+  "s": 10
  }
 }

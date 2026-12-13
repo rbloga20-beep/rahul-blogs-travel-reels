@@ -18728,5 +18728,63 @@
    "name": "Sacha Lodge Canopy Walk",
    "q": "Sacha Lodge Canopy"
   }
+ ],
+ "Mount Kilimanjaro": [
+  {
+   "name": "Mount Kilimanjaro",
+   "q": "Kilimanjaro Uhurupeak"
+  },
+  {
+   "name": "Serengeti National Park",
+   "q": "Serengeti Migration"
+  },
+  {
+   "name": "Ngorongoro Crater",
+   "q": "Ngorongoro Crater"
+  },
+  {
+   "name": "Stone Town",
+   "q": "Stone Town Zanzibar"
+  },
+  {
+   "name": "Nungwi Beach",
+   "q": "Nungwi Beach"
+  },
+  {
+   "name": "Tarangire National Park",
+   "q": "Tarangire Baobab"
+  },
+  {
+   "name": "Lake Manyara National Park",
+   "q": "Lake Manyara Flamingo"
+  },
+  {
+   "name": "Paje Beach",
+   "q": "Paje Beach Kitesurf"
+  },
+  {
+   "name": "Prison Island",
+   "q": "Changuu Giant Tortoise"
+  },
+  {
+   "name": "Mafia Island",
+   "q": "Mafia Island Whaleshark"
+  },
+  {
+   "name": "Pemba Island",
+   "q": "Pemba Sandbank"
+  },
+  {
+   "name": "Ol Doinyo Lengai",
+   "q": "Ol Doinyo Lengai"
+  },
+  {
+   "name": "Nyerere National Park",
+   "q": "Selous Rufiji River"
+  },
+  {
+   "name": "Ruaha National Park",
+   "q": "Ruaha Baobab Elephant"
+  }
  ]
 }
