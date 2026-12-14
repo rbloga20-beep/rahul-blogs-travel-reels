@@ -25541,5 +25541,230 @@
   "v": 3,
   "ok": true,
   "s": 10
+ },
+ "pxb252122|Firmihin Forest": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb251903|Firmihin Forest": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc9411431|Detwah Lagoon": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc172655124|Hadibo": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb280907|Piton de la Fournaise": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb337102|Piton de la Fournaise": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb369428|Piton de la Fournaise": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb365642|Piton de la Fournaise": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc150784124|Cirque de Salazie": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb378275|Piton des Neiges": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc61646973|Le Voile de la Mariée": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb192576|Trou de Fer": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb168085|Trou de Fer": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "wmc19257809|Le Voile de la Mariée": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb384559|Trou de Fer": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb158075|Trou de Fer": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc86347104|Le Voile de la Mariée": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc62178921|Le Voile de la Mariée": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb378277|Piton des Neiges": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb378268|Piton des Neiges": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "pxb378269|Piton des Neiges": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc4288343|Cirque de Cilaos": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb44612|Plage de l'Ermitage": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "pxb256054|Grand Bassin": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb2578|Grand Bassin": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb103315|Plage de l'Ermitage": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb168754|Plage de l'Ermitage": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc4288363|Cirque de Cilaos": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb298040|Grand Bassin": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb103300|Plage de l'Ermitage": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb305871|Grand Bassin": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb168569|Grand Étang": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb205345|Le Maïdo": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb28268|Cap Méchant": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb22619|Cap Méchant": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb275568|Le Maïdo": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb86576|Cap Méchant": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb22609|Le Maïdo": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb1890|Cap Méchant": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb37223|Le Maïdo": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb85016|Grand Étang": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb254787|Grand Étang": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb146993|Grand Étang": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb219300|Plaine des Sables": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb204899|Plaine des Sables": {
+  "v": 3,
+  "ok": false,
+  "s": 8
  }
 }

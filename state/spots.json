@@ -18786,5 +18786,121 @@
    "name": "Ruaha National Park",
    "q": "Ruaha Baobab Elephant"
   }
+ ],
+ "Socotra": [
+  {
+   "name": "Detwah Lagoon",
+   "q": "Detwah Lagoon"
+  },
+  {
+   "name": "Firmihin Forest",
+   "q": "Dragon Blood Trees"
+  },
+  {
+   "name": "Diksam Plateau",
+   "q": "Diksam Plateau"
+  },
+  {
+   "name": "Homhil Protected Area",
+   "q": "Homhil"
+  },
+  {
+   "name": "Qalansiyah Beach",
+   "q": "Qalansiyah"
+  },
+  {
+   "name": "Arher Beach",
+   "q": "Arher Beach"
+  },
+  {
+   "name": "Wadi Dirhur",
+   "q": "Wadi Dirhur"
+  },
+  {
+   "name": "Zahek Sand Dunes",
+   "q": "Zahek"
+  },
+  {
+   "name": "Hoq Cave",
+   "q": "Hoq Cave"
+  },
+  {
+   "name": "Dihamri Marine Reserve",
+   "q": "Dihamri"
+  },
+  {
+   "name": "Qaria Lagoon",
+   "q": "Qaria Lagoon"
+  },
+  {
+   "name": "Aomak Beach",
+   "q": "Aomak"
+  },
+  {
+   "name": "Skand Mountains",
+   "q": "Skand"
+  },
+  {
+   "name": "Hadibo",
+   "q": "Hadibo"
+  }
+ ],
+ "Reunion Island": [
+  {
+   "name": "Piton de la Fournaise",
+   "q": "volcano, lava"
+  },
+  {
+   "name": "Cirque de Mafate",
+   "q": "Mafate, hiking"
+  },
+  {
+   "name": "Cirque de Salazie",
+   "q": "Salazie, waterfalls"
+  },
+  {
+   "name": "Trou de Fer",
+   "q": "canyon, waterfall"
+  },
+  {
+   "name": "Le Voile de la Mariée",
+   "q": "waterfall, Salazie"
+  },
+  {
+   "name": "Piton des Neiges",
+   "q": "summit, hiking"
+  },
+  {
+   "name": "Cirque de Cilaos",
+   "q": "Cilaos, mountains"
+  },
+  {
+   "name": "Grand Bassin",
+   "q": "waterfall, hiking"
+  },
+  {
+   "name": "Plage de l'Ermitage",
+   "q": "lagoon, beach"
+  },
+  {
+   "name": "Cap Méchant",
+   "q": "cliffs, waves"
+  },
+  {
+   "name": "Grand Étang",
+   "q": "lake, nature"
+  },
+  {
+   "name": "Le Maïdo",
+   "q": "viewpoint, sunrise"
+  },
+  {
+   "name": "Cascade de Grand Galet",
+   "q": "waterfall, Langevin"
+  },
+  {
+   "name": "Plaine des Sables",
+   "q": "volcanic, landscape"
+  }
  ]
 }

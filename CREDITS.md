@@ -1528,3 +1528,10 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-13-22-52 | Tarangire National Park | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:%C3%80_la_D%C3%A9couverte_des_Merveilles_de_la_Nature_en_Tanzanie.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-13-22-52 | Ol Doinyo Lengai | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:ETH-BIB-Einbruchskrater_des_Lengai-Kilimanjaroflug_1929-30-LBS_MH02-07-0098.tif | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-13-22-52 | Mount Kilimanjaro | Pixabay (DragonPiao) | https://pixabay.com/videos/id-252127/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-14-15-39 | Reunion Island | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Piton_des_Neiges_2.JPG | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-14-15-39 | Piton de la Fournaise | Pixabay (doktorkleinmusic) | https://pixabay.com/videos/id-365642/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-14-15-39 | Piton des Neiges | Pixabay (mostafa_meraji) | https://pixabay.com/videos/id-378269/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-14-15-39 | Cirque de Cilaos | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Piton_des_Neiges1.JPG | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-14-15-39 | Plage de l'Ermitage | Pixabay (Jackdrafahl) | https://pixabay.com/videos/id-44612/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-14-15-39 | Cap Méchant | Pixabay (bellergy) | https://pixabay.com/videos/id-1890/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-14-15-39 | Le Maïdo | Pixabay (anujchaurasiya123) | https://pixabay.com/videos/id-37223/ | Pixabay Content License, commercial use, no attribution needed |
