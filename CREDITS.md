@@ -1535,3 +1535,9 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-14-15-39 | Plage de l'Ermitage | Pixabay (Jackdrafahl) | https://pixabay.com/videos/id-44612/ | Pixabay Content License, commercial use, no attribution needed |
 | 2026-12-14-15-39 | Cap Méchant | Pixabay (bellergy) | https://pixabay.com/videos/id-1890/ | Pixabay Content License, commercial use, no attribution needed |
 | 2026-12-14-15-39 | Le Maïdo | Pixabay (anujchaurasiya123) | https://pixabay.com/videos/id-37223/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-15-12-40 | Guadeloupe | Pixabay (Axwax666) | https://pixabay.com/videos/id-234735/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-15-12-40 | La Soufrière Volcano | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:South_lip,_Crater,_Soufriere_YORYM-TA0192.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-15-12-40 | Chutes du Carbet | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Wild_(Unsplash).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-15-12-40 | Cascade aux Écrevisses | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Ruisseau_de_la_cascade_aux_%C3%A9crevisses.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-15-12-40 | Îlet du Gosier | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:%C3%8Elet_du_Gosier_2025.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-15-12-40 | Guadeloupe | Pixabay (Axwax666) | https://pixabay.com/videos/id-234577/ | Pixabay Content License, commercial use, no attribution needed |

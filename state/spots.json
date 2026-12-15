@@ -18902,5 +18902,63 @@
    "name": "Plaine des Sables",
    "q": "volcanic, landscape"
   }
+ ],
+ "Guadeloupe": [
+  {
+   "name": "Plage de Grande Anse",
+   "q": "Grande Anse Deshaies"
+  },
+  {
+   "name": "La Soufrière Volcano",
+   "q": "La Soufriere"
+  },
+  {
+   "name": "Les Saintes Bay",
+   "q": "Les Saintes"
+  },
+  {
+   "name": "Chutes du Carbet",
+   "q": "Carbet Falls"
+  },
+  {
+   "name": "Plage de la Caravelle",
+   "q": "Caravelle Sainte-Anne"
+  },
+  {
+   "name": "Réserve Cousteau",
+   "q": "Reserve Cousteau"
+  },
+  {
+   "name": "Pointe des Châteaux",
+   "q": "Pointe des Chateaux"
+  },
+  {
+   "name": "Cascade aux Écrevisses",
+   "q": "Cascade aux Ecrevisses"
+  },
+  {
+   "name": "Îlet du Gosier",
+   "q": "Ilet du Gosier"
+  },
+  {
+   "name": "Pain de Sucre",
+   "q": "Pain de Sucre"
+  },
+  {
+   "name": "Jardin Botanique de Deshaies",
+   "q": "Deshaies Botanical Garden"
+  },
+  {
+   "name": "Anse du Souffleur",
+   "q": "Anse du Souffleur"
+  },
+  {
+   "name": "Grand Cul-de-Sac Marin",
+   "q": "Cul-de-Sac Marin"
+  },
+  {
+   "name": "Porte d'Enfer",
+   "q": "Porte d'Enfer"
+  }
  ]
 }

@@ -19228,7 +19228,11 @@
   "ok": true,
   "s": 7
  },
- "wmc103539913|La Soufrière Volcano": null,
+ "wmc103539913|La Soufrière Volcano": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
  "wmc103404708|La Soufrière Volcano": {
   "v": 3,
   "ok": false,
@@ -25766,5 +25770,72 @@
   "v": 3,
   "ok": false,
   "s": 8
+ },
+ "pxb276488|Les Saintes Bay": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "wmc31634725|La Soufrière Volcano": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc31634695|La Soufrière Volcano": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb141224|Les Saintes Bay": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb17340|Les Saintes Bay": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "pxb369602|Les Saintes Bay": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc61781577|Chutes du Carbet": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc170455140|Îlet du Gosier": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc162565535|Cascade aux Écrevisses": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc137148111|Porte d'Enfer": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc26273874|Porte d'Enfer": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc136965279|Porte d'Enfer": null,
+ "wmc131610254|Porte d'Enfer": null,
+ "pxb234735|Guadeloupe": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb234577|Guadeloupe": {
+  "v": 3,
+  "ok": true,
+  "s": 9
  }
 }
