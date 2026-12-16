@@ -18960,5 +18960,63 @@
    "name": "Porte d'Enfer",
    "q": "Porte d'Enfer"
   }
+ ],
+ "Martinique": [
+  {
+   "name": "Jardin de Balata",
+   "q": "Jardin de Balata"
+  },
+  {
+   "name": "Mont Pelée",
+   "q": "Mont Pelee"
+  },
+  {
+   "name": "Diamond Rock",
+   "q": "Rocher du Diamant"
+  },
+  {
+   "name": "Plage des Salines",
+   "q": "Plage des Salines"
+  },
+  {
+   "name": "Les Anses-d'Arlet",
+   "q": "Anses-d'Arlet"
+  },
+  {
+   "name": "Cap 110 Memorial",
+   "q": "Cap 110"
+  },
+  {
+   "name": "Habitation Clément",
+   "q": "Habitation Clement"
+  },
+  {
+   "name": "Schoelcher Library",
+   "q": "Bibliotheque Schoelcher"
+  },
+  {
+   "name": "Baignoire de Joséphine",
+   "q": "Baignoire de Josephine"
+  },
+  {
+   "name": "Anse Couleuvre",
+   "q": "Anse Couleuvre"
+  },
+  {
+   "name": "Anse Noire",
+   "q": "Anse Noire"
+  },
+  {
+   "name": "Caravelle Peninsula",
+   "q": "Presqu'ile de Caravelle"
+  },
+  {
+   "name": "Saint-Pierre Ruins",
+   "q": "Saint-Pierre ruins"
+  },
+  {
+   "name": "Gorges de la Falaise",
+   "q": "Gorges de la Falaise"
+  }
  ]
 }

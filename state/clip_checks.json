@@ -25930,5 +25930,222 @@
   "v": 3,
   "ok": true,
   "s": 7
+ },
+ "pxb31090|Marina Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb339783|Marina Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb135739|Marina Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb62246|Marina Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb145755|Shore Temple, Mahabalipuram": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb283497|Shore Temple, Mahabalipuram": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb311542|Shore Temple, Mahabalipuram": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb108223|Promenade Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb103301|White Town": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb311485|Promenade Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb103307|White Town": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb201008|Promenade Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb103311|White Town": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb31090|Promenade Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb18391|White Town": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb110934|Paradise Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb118659|Paradise Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb41352|Paradise Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb251264|Paradise Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb185841|Serenity Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb18586|Serenity Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb348908|Serenity Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb197539|Serenity Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb210804|Z Point Kemmangundi": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb154603|Z Point Kemmangundi": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb185841|Z Point Kemmangundi": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb213035|Z Point Kemmangundi": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc166598163|Mont Pelée": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc49944075|Diamond Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc166599828|Mont Pelée": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc49917310|Diamond Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc166599834|Mont Pelée": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc187057874|Diamond Rock": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "wmc166599226|Mont Pelée": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc151029982|Diamond Rock": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb13312|Cap 110 Memorial": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb17733|Cap 110 Memorial": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb185729|Cap 110 Memorial": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb27560|Cap 110 Memorial": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc150324810|Caravelle Peninsula": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb155554|Anse Couleuvre": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc150327127|Caravelle Peninsula": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "wmc150326221|Caravelle Peninsula": null,
+ "wmc150326217|Caravelle Peninsula": null,
+ "pxb155555|Anse Couleuvre": {
+  "v": 3,
+  "ok": true,
+  "s": 9
  }
 }
