@@ -2189,7 +2189,11 @@
   "ok": true,
   "s": 6
  },
- "wmc17814221|Chinese Fishing Nets": null,
+ "wmc17814221|Chinese Fishing Nets": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
  "wmc47927867|Jew Town": {
   "v": 3,
   "ok": false,
@@ -2200,7 +2204,11 @@
   "ok": true,
   "s": 8
  },
- "wmc1769935|Santa Cruz Basilica": null,
+ "wmc1769935|Santa Cruz Basilica": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
  "wmc47908129|Santa Cruz Basilica": {
   "v": 3,
   "ok": false,
@@ -25837,5 +25845,90 @@
   "v": 3,
   "ok": true,
   "s": 9
+ },
+ "pxb63715|Top Station": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb221954|Top Station": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb102592|Top Station": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc172057203|Avalanche Lake": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc30146543|Avalanche Lake": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc29614616|Avalanche Lake": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb389841|Pillar Rocks": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb158507|Pillar Rocks": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb222631|Pillar Rocks": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb130431|Pillar Rocks": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb155340|Dolphin's Nose": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb110315|Dolphin's Nose": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb110317|Dolphin's Nose": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb91679|Silver Cascade Falls": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc110551623|Venugopala Swamy Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc1569417|Jaganmohan Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb395295|Kochi": {
+  "v": 3,
+  "ok": true,
+  "s": 7
  }
 }
