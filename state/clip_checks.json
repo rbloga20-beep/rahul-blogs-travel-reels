@@ -3180,14 +3180,26 @@
   "ok": true,
   "s": 6
  },
- "wmc167227978|Vagamon Pine Forest": null,
- "wmc167227979|Vagamon Pine Forest": null,
+ "wmc167227978|Vagamon Pine Forest": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc167227979|Vagamon Pine Forest": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
  "wmc169566527|Vagamon Meadows": {
   "v": 3,
   "ok": true,
   "s": 8
  },
- "wmc167227979|Vagamon Meadows": null,
+ "wmc167227979|Vagamon Meadows": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
  "pxb103188|Barren Hills": {
   "v": 3,
   "ok": false,
@@ -3293,7 +3305,11 @@
   "ok": false,
   "s": 1
  },
- "wmc58716788|Lady Canning's Seat": null,
+ "wmc58716788|Lady Canning's Seat": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
  "wmc58716797|Lady Canning's Seat": null,
  "wmc1138763|Lady Canning's Seat": {
   "v": 3,
@@ -26281,5 +26297,277 @@
   "v": 3,
   "ok": true,
   "s": 6
- }
+ },
+ "pxb152932|Barren Hills": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb105203|Barren Hills": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb176669|Barren Hills": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb89763|Barren Hills": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb168667|Lamb's Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb151009|Lamb's Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 0
+ },
+ "pxb171390|Lamb's Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb132896|Lamb's Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc58716799|Lady Canning's Seat": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc60501247|Lady Canning's Seat": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc175410165|Lady Canning's Seat": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb202825|32 Km Loop Road": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb21368|32 Km Loop Road": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb81676|32 Km Loop Road": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb375662|32 Km Loop Road": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb136017|Pagoda Point": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb172497|Pagoda Point": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb83438|Botanical Garden": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb134329|Rose Garden": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb32800|Rose Garden": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb39270|Botanical Garden": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "pxb145816|Rose Garden": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb126235|Botanical Garden": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb197946|Botanical Garden": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "pxb145871|Rose Garden": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb23353|Gent's Seat": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb110862|Gent's Seat": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb145755|Shore Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb77401|Shore Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb311542|Shore Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc67715241|Mahishasuramardini Cave Temple": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc109166783|Varaha Cave Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc156979016|Ganesh Ratha": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc156978966|Ganesh Ratha": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc156979142|Ganesh Ratha": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc156979036|Ganesh Ratha": null,
+ "wmc158525296|Saraswathi Mahal Library": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb73236|Thanjavur Art Gallery": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc20123846|Schwartz Church": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "pxb11467|Thanjavur Art Gallery": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc34415338|Schwartz Church": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "pxb378079|Thanjavur Art Gallery": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc34413866|Schwartz Church": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb167802|Thanjavur Art Gallery": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc34415344|Schwartz Church": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "pxb35516|Thanjavur Royal Museum": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb46091|Thanjavur Royal Museum": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb46092|Thanjavur Royal Museum": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb175868|Thanjavur Clock Tower": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb207307|Thanjavur Clock Tower": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb170388|Thanjavur Clock Tower": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb197668|Thanjavur Clock Tower": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb203501|Thanjavur Railway Junction": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb81707|Thanjavur Railway Junction": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb215092|Thanjavur Railway Junction": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc5461373|Malpe Sea Walk": null
 }
