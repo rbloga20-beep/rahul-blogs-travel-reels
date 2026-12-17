@@ -3048,7 +3048,11 @@
  },
  "wmc33254091|Panchamukhi Hanuman Temple": null,
  "wmc71358097|Panchamukhi Hanuman Temple": null,
- "wmc71320171|Panchamukhi Hanuman Temple": null,
+ "wmc71320171|Panchamukhi Hanuman Temple": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
  "wmc33254252|Panchamukhi Hanuman Temple": null,
  "wmc131349794|APJ Abdul Kalam Memorial": {
   "v": 3,
@@ -3107,13 +3111,21 @@
   "s": 8
  },
  "wmc156066741|Simhachalam Temple": null,
- "wmc175408034|Tenneti Park": null,
+ "wmc175408034|Tenneti Park": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
  "wmc142692077|Simhachalam Temple": {
   "v": 3,
   "ok": true,
   "s": 7
  },
- "wmc146414073|Thotlakonda": null,
+ "wmc146414073|Thotlakonda": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
  "wmc152148680|Thotlakonda": {
   "v": 3,
   "ok": false,
@@ -3145,8 +3157,16 @@
   "ok": false,
   "s": 5
  },
- "wmc149964948|Sri Govindaraja Swamy Temple": null,
- "wmc149914544|Sri Govindaraja Swamy Temple": null,
+ "wmc149964948|Sri Govindaraja Swamy Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "wmc149914544|Sri Govindaraja Swamy Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
  "wmc149965042|Sri Govindaraja Swamy Temple": null,
  "wmc99602247|Sri Govindaraja Swamy Temple": null,
  "wmc8787820|Sri Venkateswara Zoological Park": null,
@@ -3155,7 +3175,11 @@
   "ok": false,
   "s": 4
  },
- "wmc14962496|Mangala Devi Temple": null,
+ "wmc14962496|Mangala Devi Temple": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
  "wmc167227978|Vagamon Pine Forest": null,
  "wmc167227979|Vagamon Pine Forest": null,
  "wmc169566527|Vagamon Meadows": {
@@ -26147,5 +26171,115 @@
   "v": 3,
   "ok": true,
   "s": 9
+ },
+ "pxb28268|Om Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb70796|Om Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb236316|Om Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb32657|Om Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb23014|Paradise Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb279122|Paradise Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb47491|Paradise Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb274741|Paradise Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc142330991|Panchamukhi Hanuman Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc9955840|Panchamukhi Hanuman Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc150315650|Panchamukhi Hanuman Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb28268|RK Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb236316|RK Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb70796|RK Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb32657|RK Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "pxb78917|TU 142 Aircraft Museum": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb119278|TU 142 Aircraft Museum": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "pxb51022|TU 142 Aircraft Museum": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb129855|TU 142 Aircraft Museum": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb210104|Ross Hill Church": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc152148673|Thotlakonda": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc152148692|Thotlakonda": {
+  "v": 3,
+  "ok": true,
+  "s": 6
  }
 }
