@@ -1562,3 +1562,9 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-18-13-53 | Patna Waterfall | Pixabay (moshehar) | https://pixabay.com/videos/id-111611/ | Pixabay Content License, commercial use, no attribution needed |
 | 2026-12-18-13-53 | Ganga Beach | Pixabay (adege) | https://pixabay.com/videos/id-132758/ | Pixabay Content License, commercial use, no attribution needed |
 | 2026-12-18-13-53 | Rishikesh | Pixabay (thenomadwanderer) | https://pixabay.com/videos/id-298795/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-18-20-32 | Varanasi | Pixabay (artosuraj) | https://pixabay.com/videos/id-346548/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-18-20-32 | Scindia Ghat | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Benares._The_Maharajah%27s_of_Nagbur_Ghat_LCCN2017658167.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-18-20-32 | Kashi Vishwanath Temple | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Benares-_The_Golden_Temple,_India,_ca._1915_(IMP-CSCNWW33-OS14-66).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-18-20-32 | Dhamek Stupa | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Dhamek_Stupa,_2025.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-18-20-32 | Chaukhandi Stupa | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Chaukhandi_Stupa-2.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-18-20-32 | Varanasi | Pixabay (artosuraj) | https://pixabay.com/videos/id-346722/ | Pixabay Content License, commercial use, no attribution needed |

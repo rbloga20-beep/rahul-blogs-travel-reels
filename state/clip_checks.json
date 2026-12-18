@@ -27048,5 +27048,53 @@
   "v": 3,
   "ok": false,
   "s": 9
+ },
+ "wmc68078837|Scindia Ghat": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc68078856|Scindia Ghat": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc30895506|Kashi Vishwanath Temple": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc170144740|Dhamek Stupa": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc170144742|Dhamek Stupa": null,
+ "wmc152542630|Dhamek Stupa": null,
+ "wmc152542582|Dhamek Stupa": null,
+ "wmc6010367|Chaukhandi Stupa": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc6010794|Chaukhandi Stupa": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "wmc90302090|Panchganga Ghat": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb346548|Varanasi": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb346722|Varanasi": {
+  "v": 3,
+  "ok": true,
+  "s": 9
  }
 }
