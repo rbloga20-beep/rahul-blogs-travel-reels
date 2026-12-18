@@ -3484,7 +3484,11 @@
   "ok": true,
   "s": 9
  },
- "wmc23444056|Samudra Beach": null,
+ "wmc23444056|Samudra Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
  "pxb322663|Vizhinjam Marine Aquarium": {
   "v": 3,
   "ok": false,
@@ -3505,7 +3509,11 @@
   "ok": false,
   "s": 9
  },
- "wmc4664788|Ashok Beach": null,
+ "wmc4664788|Ashok Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
  "wmc72882581|Thiruvallam Parasurama Temple": {
   "v": 3,
   "ok": false,
@@ -26569,5 +26577,255 @@
   "ok": false,
   "s": 7
  },
- "wmc5461373|Malpe Sea Walk": null
+ "wmc5461373|Malpe Sea Walk": null,
+ "pxb75278|Vizhinjam Lighthouse": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb223459|Hawa Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb201308|Hawa Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb22059|Vizhinjam Lighthouse": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb206272|Hawa Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb17896|Hawa Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "pxb231804|Vizhinjam Lighthouse": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb26591|Vizhinjam Lighthouse": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb129597|Vizhinjam Marine Aquarium": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb385792|Vizhinjam Marine Aquarium": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb264272|Vizhinjam Marine Aquarium": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb110879|Vizhinjam Marine Aquarium": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "wmc26466007|Kanaka Durga Temple": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc26483334|Kanaka Durga Temple": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc179466915|Victoria Museum": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc203383381|Ramappa Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc103051067|Kolanupaka Jain Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc103051238|Kolanupaka Jain Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc103051137|Kolanupaka Jain Temple": null,
+ "wmc103125264|Kolanupaka Jain Temple": null,
+ "wmc178528257|Amini Island": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc194008359|Amini Island": null,
+ "wmc194008361|Amini Island": null,
+ "wmc194008364|Amini Island": null,
+ "wmc121315347|Cheriyam Island": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "wmc108412000|Aguada Fort": null,
+ "wmc197145421|Colva Beach": null,
+ "wmc111443746|Baga Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc2654047|Baga Beach": null,
+ "wmc198839698|Cabo de Rama Fort": null,
+ "pxb363397|Butterfly Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc194788400|Church of Our Lady of the Immaculate Conception": null,
+ "pxb190573|Miramar Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb44368|Miramar Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb190570|Miramar Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb40576|Miramar Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc62059512|Old Manali": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb153493|Mall Road": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc62269623|Old Manali": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb52441|Mall Road": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "pxb52442|Mall Road": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb52437|Mall Road": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc192737573|Jogini Waterfall": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc61854455|Manu Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc71270291|Manu Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc61844285|Manu Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc61844275|Manu Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb236224|Hawa Mahal": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb58210|Amer Fort": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb32084|Amer Fort": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb139060|City Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb210941|City Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb21797|City Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb100611|City Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb386728|Albert Hall Museum": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb201413|Jaipur": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb236224|Jaipur": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
+ "pxb386728|Jaipur": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ }
 }

@@ -1550,3 +1550,6 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-16-17-57 | Anse Couleuvre | Pixabay (gregos95) | https://pixabay.com/videos/id-155554/ | Pixabay Content License, commercial use, no attribution needed |
 | 2026-12-16-17-57 | Caravelle Peninsula | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:R%C3%A9serve_naturelle_nationale_de_la_presqu%27%C3%AEle_de_la_Caravelle_(La_Trinit%C3%A9,_Martinique)_-_34.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-16-17-57 | Martinique | Pixabay (gregos95) | https://pixabay.com/videos/id-155555/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-18-06-41 | Hawa Mahal | Pixabay (Mudit_verma) | https://pixabay.com/videos/id-236224/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-18-06-41 | Panna Meena ka Kund | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Panna_Meena_Ka_Kund.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-18-06-41 | Albert Hall Museum | Pixabay (Skumarvisuals) | https://pixabay.com/videos/id-386728/ | Pixabay Content License, commercial use, no attribution needed |
