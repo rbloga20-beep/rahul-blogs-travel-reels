@@ -1553,3 +1553,12 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-18-06-41 | Hawa Mahal | Pixabay (Mudit_verma) | https://pixabay.com/videos/id-236224/ | Pixabay Content License, commercial use, no attribution needed |
 | 2026-12-18-06-41 | Panna Meena ka Kund | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Panna_Meena_Ka_Kund.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-18-06-41 | Albert Hall Museum | Pixabay (Skumarvisuals) | https://pixabay.com/videos/id-386728/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-18-13-53 | Rishikesh | Pixabay (Ambient_Nature_Atmosphere) | https://pixabay.com/videos/id-46279/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-18-13-53 | Laxman Jhula | Pixabay (jeffplay) | https://pixabay.com/videos/id-127304/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-18-13-53 | Neer Garh Waterfall | Pixabay (xat-ch) | https://pixabay.com/videos/id-83927/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-18-13-53 | Shivpuri | Pixabay (JayShawflybydrones) | https://pixabay.com/videos/id-158054/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-18-13-53 | Vashistha Gufa | Pixabay (Vimeo-Free-Videos) | https://pixabay.com/videos/id-1106/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-18-13-53 | Tera Manzil Temple | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Tryambakeshwar_Temple_(_Tera_Manzil_Mandir).jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-18-13-53 | Patna Waterfall | Pixabay (moshehar) | https://pixabay.com/videos/id-111611/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-18-13-53 | Ganga Beach | Pixabay (adege) | https://pixabay.com/videos/id-132758/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-18-13-53 | Rishikesh | Pixabay (thenomadwanderer) | https://pixabay.com/videos/id-298795/ | Pixabay Content License, commercial use, no attribution needed |

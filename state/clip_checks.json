@@ -26827,5 +26827,226 @@
   "v": 3,
   "ok": true,
   "s": 10
+ },
+ "pxb266966|Shanti Stupa": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb210941|Stok Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc155326592|Hall of Fame": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc140455905|Hall of Fame": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb50847|Pari Mahal": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb231291|Dal Lake": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb44927|Floating Vegetable Market": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "pxb145566|Dal Lake": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb250330|Floating Vegetable Market": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb165419|Floating Vegetable Market": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb55287|Floating Vegetable Market": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb160824|Indira Gandhi Memorial Tulip Garden": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb210753|Indira Gandhi Memorial Tulip Garden": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "pxb161816|Indira Gandhi Memorial Tulip Garden": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb92747|Laxman Jhula": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb206414|Ram Jhula": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb183199|Laxman Jhula": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb339551|Laxman Jhula": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb127304|Laxman Jhula": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb83927|Neer Garh Waterfall": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb142331|Neer Garh Waterfall": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb125829|Triveni Ghat": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "pxb46279|Neer Garh Waterfall": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb1106|Vashistha Gufa": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "wmc193984423|Tera Manzil Temple": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb45340|Vashistha Gufa": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb73217|Shivpuri": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc193984424|Tera Manzil Temple": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb158054|Shivpuri": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb291854|Vashistha Gufa": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb239056|Vashistha Gufa": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb298795|Shivpuri": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb5647|Jumpin Heights": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb284657|Patna Waterfall": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb65068|Ganga Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb152467|Ganga Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb174706|Patna Waterfall": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb79232|Patna Waterfall": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb132758|Ganga Beach": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "pxb47909|Ganga Beach": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb111611|Patna Waterfall": null,
+ "pxb205345|Kunjapuri Devi Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb275568|Kunjapuri Devi Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb22609|Kunjapuri Devi Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb106140|Kunjapuri Devi Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 9
  }
 }
