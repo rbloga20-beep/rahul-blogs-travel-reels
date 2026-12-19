@@ -5,6 +5,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { runDm } from '../scripts/dm-core.mjs';
 import bundled from '../guides.json';
+import privacy from './privacy.html';
 
 const GRAPH = 'https://graph.facebook.com/v26.0';
 const GUIDES = 'https://raw.githubusercontent.com/rbloga20-beep/rahul-blogs-travel-reels/main/guides.json';
@@ -36,6 +37,9 @@ export default {
   async fetch(req, env) {
     const u = new URL(req.url);
     if (req.method === 'GET' && u.pathname.startsWith('/itinerary/')) return pdf(u.pathname);
+    if (req.method === 'GET' && u.pathname === '/privacy') return new Response(privacy, { headers: { 'content-type': 'text/html; charset=utf-8',
+      'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'strict-transport-security': 'max-age=31536000',
+      'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" } });
     if (!same(u.pathname.slice(1), env.HOOK_PATH)) return plain('Not found', 404);
     if (req.method === 'GET') {
       const q = u.searchParams;

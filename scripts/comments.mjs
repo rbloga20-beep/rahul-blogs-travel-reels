@@ -1,5 +1,6 @@
 // Replies to new comments on the latest reels (Facebook page + Instagram) in the commenter's own language.
-// usage: node scripts/comments.mjs      (DRY_RUN=true only prints the replies)
+// The logs are public (public repo), so they never show comment texts or replies.
+// usage: node scripts/comments.mjs      (DRY_RUN=true writes no replies, it only logs the comment ids)
 import { ENV, on, log, sleep, graph, readJson, writeJson, aiJson, pageToken, short } from './lib.mjs';
 
 const MAX_PER_RUN = parseInt(ENV.MAX_REPLIES_PER_RUN || '25', 10);
@@ -44,7 +45,7 @@ async function main() {
           const s = await graph(`${c.id}/comments`, { message: reply }, 'POST', tok);
           if (!s.ok) { log(`fb reply failed: ${short(s.body)}`); continue; }
         }
-        log(`fb ${dry ? '(dry) ' : ''}reply to "${c.message.slice(0, 60)}": ${reply || '(skipped)'}`);
+        log(`fb ${dry ? '(dry) ' : ''}reply ${c.id}: ${reply ? 'sent' : 'skipped'}`);
         replied[c.id] = reply ? 'replied' : 'skipped'; count++;
         if (!dry) writeJson('state/replied.json', replied); // saved at once: a crash later must not cause a second reply
         await sleep(2500);
@@ -66,7 +67,7 @@ async function main() {
           const s = await graph(`${c.id}/replies`, { message: reply }, 'POST', tok);
           if (!s.ok) { log(`ig reply failed: ${short(s.body)}`); continue; }
         }
-        log(`ig ${dry ? '(dry) ' : ''}reply to "${c.text.slice(0, 60)}": ${reply || '(skipped)'}`);
+        log(`ig ${dry ? '(dry) ' : ''}reply ${c.id}: ${reply ? 'sent' : 'skipped'}`);
         replied[c.id] = reply ? 'replied' : 'skipped'; count++;
         if (!dry) writeJson('state/replied.json', replied); // saved at once: a crash later must not cause a second reply
         await sleep(2500);
