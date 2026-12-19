@@ -26,8 +26,13 @@ const pdfPath = (g) => `/itinerary/${g.country.toLowerCase().replace(/[^a-z0-9]+
 async function pdf(path) {
   const g = (await loadGuides(console.log)).find((x) => x.file && pdfPath(x) === path);
   if (!g) return plain('Not found', 404);
-  // a new address every 10 minutes, so a PDF replaced on Drive reaches people quickly
-  const r = await fetch(`${g.file}&t=${Math.floor(Date.now() / 600e3)}`, { cf: { cacheTtl: 600, cacheEverything: true } });
+  // Drive redirects to a second address, and the cache remembers that one: so it gets a new name every 10 minutes,
+  // and a PDF replaced on Drive reaches people quickly
+  const hop = await fetch(g.file, { redirect: 'manual' });
+  const to = new URL(hop.headers.get('location') || g.file, g.file);
+  if (!/(^|\.)google(usercontent)?\.com$/.test(to.hostname)) return plain('Please try again later', 502);
+  to.searchParams.set('t', Math.floor(Date.now() / 600e3));
+  const r = await fetch(to, { cf: { cacheTtl: 600, cacheEverything: true } });
   if (!r.ok || /text\/html/.test(r.headers.get('content-type') || '')) return plain('Please try again later', 502);
   return new Response(r.body, { headers: { 'content-type': 'application/pdf', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex',
     'content-disposition': `inline; filename="${g.country}_Itinerary_RahulBlogs.pdf"`, 'cache-control': 'public, max-age=300' } });
