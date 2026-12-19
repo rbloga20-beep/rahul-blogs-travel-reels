@@ -1,0 +1,90 @@
+// Guide DM bot on Cloudflare (free plan). Meta's webhook only WAKES the bot: the payload is never trusted or read, the bot
+// asks Meta itself what is new. So a forged call can at most cause one extra check. A cron wakes it too, as a backstop.
+// One Durable Object runs everything one after another, so nobody is messaged twice.
+// Switch: MODE = off | test | on (wrangler.jsonc). Secrets: PAGE_TOKEN, HOOK_PATH.
+import { DurableObject } from 'cloudflare:workers';
+import { runDm } from '../scripts/dm-core.mjs';
+import bundled from '../guides.json';
+
+const GRAPH = 'https://graph.facebook.com/v26.0';
+const GUIDES = 'https://raw.githubusercontent.com/rbloga20-beep/rahul-blogs-travel-reels/main/guides.json';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const plain = (text, status = 200) => new Response(text, { status, headers: { 'content-type': 'text/plain; charset=utf-8',
+  'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'cache-control': 'no-store', 'x-robots-tag': 'noindex',
+  'strict-transport-security': 'max-age=31536000' } });
+const same = (a, b) => {
+  const x = new TextEncoder().encode(a || ''), y = new TextEncoder().encode(b || '');
+  return x.length === y.length && x.length > 0 && crypto.subtle.timingSafeEqual(x, y);
+};
+const loadGuides = async (log) => {
+  try { const r = await fetch(GUIDES, { cf: { cacheTtl: 300 } }); if (r.ok) return await r.json(); } catch { /* next line */ }
+  log('guides: using the bundled list'); return bundled;
+};
+// Drive sends the file as "octet-stream", which Instagram refuses (100/2018007); this hands on the same Drive file as a real PDF
+const pdfPath = (g) => `/itinerary/${g.country.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf`;
+async function pdf(path) {
+  const g = (await loadGuides(console.log)).find((x) => x.file && pdfPath(x) === path);
+  if (!g) return plain('Not found', 404);
+  const r = await fetch(g.file, { cf: { cacheTtl: 86400, cacheEverything: true } });
+  if (!r.ok || /text\/html/.test(r.headers.get('content-type') || '')) return plain('Please try again later', 502);
+  return new Response(r.body, { headers: { 'content-type': 'application/pdf', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex',
+    'content-disposition': `inline; filename="${g.country}_Itinerary_RahulBlogs.pdf"`, 'cache-control': 'public, max-age=3600' } });
+}
+const bot = (env) => env.BOT.get(env.BOT.idFromName('bot'));
+
+export default {
+  async fetch(req, env) {
+    const u = new URL(req.url);
+    if (req.method === 'GET' && u.pathname.startsWith('/itinerary/')) return pdf(u.pathname);
+    if (!same(u.pathname.slice(1), env.HOOK_PATH)) return plain('Not found', 404);
+    if (req.method === 'GET') {
+      const q = u.searchParams;
+      return q.get('hub.mode') === 'subscribe' && same(q.get('hub.verify_token'), env.VERIFY_WORD)
+        ? plain(q.get('hub.challenge') || '') : plain('Forbidden', 403);
+    }
+    if (req.method !== 'POST') return plain('Method not allowed', 405);
+    if (env.MODE !== 'off') await bot(env).wake(1500);
+    return plain('ok');
+  },
+  async scheduled(_e, env) { if (env.MODE !== 'off') await bot(env).wake(0); },
+};
+
+export class Bot extends DurableObject {
+  // many webhooks close together become one run
+  async wake(ms) {
+    const s = this.ctx.storage;
+    if ((await s.getAlarm()) === null) await s.setAlarm(Date.now() + ms);
+  }
+  async alarm() {
+    const { env } = this, s = this.ctx.storage;
+    if (env.MODE === 'off') return;
+    const test = env.MODE !== 'on';
+    const log = (m) => console.log(m);
+    // conversations from before the switch-on are never touched
+    let since = await s.get('since');
+    if (!test && !since) { since = Date.now(); await s.put('since', since); }
+    let guides = (await loadGuides(log)).map((g) => (g.file ? { ...g, file: env.SELF_URL + pdfPath(g) } : g));
+    if (test) guides = guides.map((g, i) => (i === guides.length - 1 ? { ...g, ig_media_id: env.TEST_IG_MEDIA || '', fb_post_id: env.TEST_FB_POST || '' } : { ...g, ig_media_id: '', fb_post_id: '' }));
+    // free plan: 50 outside calls per run, so the 4 newest guides every time and the older ones in turn
+    else if (guides.length > 6) {
+      const old = guides.slice(0, -4), n = (await s.get('turn')) || 0;
+      await s.put('turn', n + 1);
+      guides = [old[n % old.length], ...guides.slice(-4)];
+    }
+    const graph = async (path, params, method) => {
+      const get = method === 'GET';
+      const url = `${GRAPH}/${path}${get ? '?' + new URLSearchParams(params) : ''}`;
+      try {
+        const r = await fetch(url, { method, signal: AbortSignal.timeout(20000), headers: { authorization: `Bearer ${env.PAGE_TOKEN}`,
+          ...(get ? {} : { 'content-type': 'application/json' }) }, ...(get ? {} : { body: JSON.stringify(params) }) });
+        return { ok: r.ok, status: r.status, body: await r.json().catch(() => ({})) };
+      } catch { return { ok: false, status: 0, body: {} }; }
+    };
+    const pre = test ? 'test:' : 'c:';
+    const r = await runDm({ graph, guides, log, sleep, testCode: test ? env.TEST_CODE || 'no-code-set' : '',
+      store: { get: (k) => s.get(pre + k), set: (k, v) => s.put(pre + k, v) },
+      pageId: env.PAGE_ID, igId: env.IG_ID, igName: env.IG_NAME, since: since || 0, maxSend: 10, maxPages: 2, chats: 20 });
+    log(`run done (${env.MODE}): ${r.sent} sent, ${r.failed} failed`);
+    if (r.more) await s.setAlarm(Date.now() + 5000);
+  }
+}

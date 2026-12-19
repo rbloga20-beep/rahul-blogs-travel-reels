@@ -9,7 +9,7 @@ import { ROOT, GRAPH, ENV } from './lib.mjs';
 const ps = (c) => execFileSync('powershell', ['-NoProfile', '-Command', c], { encoding: 'utf8' });
 const die = (m) => { console.log('❌ ' + m + '\nकुछ नहीं बदला।'); process.exit(1); };
 const NEED = ['pages_show_list', 'business_management', 'instagram_basic', 'instagram_manage_comments', 'instagram_content_publish',
-  'pages_read_engagement', 'pages_read_user_content', 'pages_manage_posts', 'pages_manage_engagement', 'instagram_manage_messages', 'pages_messaging'];
+  'pages_read_engagement', 'pages_read_user_content', 'pages_manage_posts', 'pages_manage_engagement', 'instagram_manage_messages', 'pages_messaging', 'pages_manage_metadata'];
 
 const tok = ps('Get-Clipboard -Raw').trim();
 if (!/^EAA[A-Za-z0-9]{50,}$/.test(tok)) die('क्लिपबोर्ड में Meta का टोकन नहीं है। Meta में टोकन Copy करके यह कमांड फिर चलाइए।');

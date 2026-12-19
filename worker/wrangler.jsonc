@@ -1,0 +1,15 @@
+{
+  "name": "rahul-blogs-dm",
+  "account_id": "9c9aa8ce0d52775c61858ba9f59a3a14",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // MODE: off | test (only chats/comments with TEST_CODE) | on
+  "vars": { "MODE": "test", "SELF_URL": "https://rahul-blogs-dm.rbloga20.workers.dev", "VERIFY_WORD": "rahul-blogs-dm", "TEST_CODE": "trip7391", "TEST_IG_MEDIA": "18205479046378789", "TEST_FB_POST": "",
+            "PAGE_ID": "1383422028193399", "IG_ID": "17841476545910387", "IG_NAME": "rahulblogsyt" },
+  "durable_objects": { "bindings": [{ "name": "BOT", "class_name": "Bot" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Bot"] }],
+  "triggers": { "crons": ["*/5 * * * *"] }
+}
