@@ -1,0 +1,48 @@
+name: Guide DMs
+
+on:
+  schedule:
+    - cron: '3-59/10 * * * *'  # every 10 min (GitHub may start it later)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Send nothing, only count'
+        type: boolean
+        default: true
+
+# own group: GitHub keeps only ONE waiting run per group, so sharing "state" would cancel waiting reel runs
+concurrency:
+  group: dm
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  dm:
+    if: vars.DM_REPLIES == 'on' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    env:
+      META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_USERNAME: ${{ secrets.IG_USERNAME }}
+      DM_REPLIES: 'on'
+      DRY_RUN: ${{ inputs.dry_run || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/dm.mjs
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "reels-bot"
+          git config user.email "reels-bot@users.noreply.github.com"
+          [ -f state/dm.json ] && git add state/dm.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "dm state $(date -u +%F' '%H:%M)"
+          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 5; done
+          exit 1
