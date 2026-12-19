@@ -1,10 +1,12 @@
 // Posts one finished guide video as a reel on Instagram + Facebook and writes the ids into guides.json (the DM bot reads them).
 // A platform that already has an id is skipped, and a publish step is never repeated, so nothing goes out twice.
-// usage: node scripts/guide_post.mjs Thailand video.mp4 cover.jpg coverMs
+// Instagram's direct upload refused files above some 10 MB (2026-12-19, ProcessingFailedError on every address), so it gets a
+// public link to the file instead (a temporary GitHub release asset).
+// usage: node scripts/guide_post.mjs Thailand video.mp4 cover.jpg coverMs https://link/to/video.mp4
 import fs from 'node:fs';
 import { ENV, GRAPH, log, sleep, http, short, readJson, writeJson, pageToken, graph } from './lib.mjs';
 
-const [country, file, cover, coverMs] = process.argv.slice(2);
+const [country, file, cover, coverMs, link] = process.argv.slice(2);
 const entry = () => { const all = readJson('guides.json', []); return [all, all.find((g) => g.country === country)]; };
 const save = (k, id) => { const [all, g] = entry(); g[k] = id; writeJson('guides.json', all); };
 if (!entry()[1]) throw new Error('no such guide: ' + country);
@@ -17,9 +19,10 @@ async function upload(url) {
   if (!r.ok || !r.body.success) throw new Error('upload failed: ' + short(r.body));
 }
 async function instagram() {
-  const c = await graph(`${ENV.IG_USER_ID}/media`, { media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: true, thumb_offset: +coverMs }, 'POST');
+  const c = await graph(`${ENV.IG_USER_ID}/media`, { media_type: 'REELS', video_url: link, caption, share_to_feed: true,
+    thumb_offset: +coverMs, is_ai_generated: true }, 'POST');
   if (!c.body.id) throw new Error('container: ' + short(c.body));
-  await upload(`https://rupload.facebook.com/ig-api-upload/v26.0/${c.body.id}`); log('ig uploaded');
+  log('ig is fetching the video');
   let st = {};
   for (let k = 0; k < 90 && st.status_code !== 'FINISHED'; k++) {
     await sleep(8000); st = (await graph(c.body.id, { fields: 'status_code,status' })).body;
