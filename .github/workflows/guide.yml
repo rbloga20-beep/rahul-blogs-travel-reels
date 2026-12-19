@@ -1,0 +1,55 @@
+name: Daily guide reel
+
+on:
+  schedule:
+    # GitHub starts these up to a few hours late, so the first ones start early and the job itself waits for 7:30 PM IST (14:00 UTC)
+    - cron: '20 9 * * *'
+    - cron: '40 11 * * *'
+    - cron: '10 13 * * *'
+    - cron: '20 14 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only check the next reel, post nothing'
+        type: boolean
+        default: true
+
+concurrency:
+  group: guide
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  guide:
+    if: github.event_name != 'schedule' || vars.GUIDE_POST != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_USERNAME: ${{ secrets.IG_USERNAME }}
+      DRY_RUN: ${{ inputs.dry_run || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Post the guide reel
+        run: node scripts/guide_daily.mjs
+      - name: Save state
+        if: always() && env.DRY_RUN != 'true'
+        run: |
+          git config user.name "reels-bot"
+          git config user.email "reels-bot@users.noreply.github.com"
+          git add guides.json stock.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "guide reel $(date -u +%F)"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          echo "could not save the state"; exit 1

@@ -1,0 +1,16 @@
+[
+ {
+  "approved": false,
+  "not_before": "2026-12-20",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/vietnam.mp4",
+  "bytes": 95814148,
+  "seconds": 151.9,
+  "cover_ms": 4000,
+  "guide": {
+   "country": "Vietnam",
+   "words": ["vietnam", "वियतनाम", "hanoi", "da nang", "danang", "hoi an", "ha long", "halong"],
+   "link": "",
+   "file": ""
+  }
+ }
+]
