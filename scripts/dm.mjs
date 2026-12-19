@@ -7,6 +7,9 @@
 import { ENV, on, log, sleep, graph, readJson, writeJson, pageToken } from './lib.mjs';
 
 const MAX = parseInt(ENV.MAX_DM_PER_RUN || '40', 10);
+// test mode: only chats/comments that contain this code are answered, nothing is saved
+const CODE = (ENV.DM_TEST_CODE || '').toLowerCase();
+const coded = (t) => !CODE || String(t || '').toLowerCase().includes(CODE);
 const HOUR = 3600e3, DAY = 24 * HOUR;
 const me = `@${ENV.IG_USERNAME || 'rahulblogsyt'}`;
 const BUTTON = 'Follow कर लिया ✅';
@@ -18,13 +21,23 @@ const T = {
   notYet: () => `${MARK} अभी आपका Follow नहीं दिख रहा। पहले ${me} को Follow कीजिए, फिर नीचे वाला बटन दबाइए या "YES" लिखिए, PDF तुरंत मिल जाएगी।`,
   pdf: (g) => `${MARK} ये रही आपकी ${g.country} की पूरी Itinerary (PDF):\n${g.link}\n\nSave कर लीजिए और साथ जाने वाले दोस्तों को भी भेज दीजिए। शुभ यात्रा! ✈️`,
 };
-const PUBLIC_OK = 'आपको DM कर दिया है 📩 (न दिखे तो Message Requests देखिए)';
+// public line under the comment, only after the DM really went out; they take turns so it never looks copy-pasted
+const PUBLIC_OK = [
+  "Thank you for commenting! ❤️ I've sent the itinerary to your inbox, please check 📩",
+  'Thanks for the love! 🙌 Your itinerary is waiting in your inbox, go check your DMs 📩',
+  "Thank you so much! 😍 Just sent you a DM for the itinerary, please check your inbox ✈️",
+  "Done! ✅ Thanks for commenting, check your DMs for the itinerary 📩 (see Message Requests too)",
+  "Sent! 🚀 Thank you for commenting, your itinerary is in your inbox. Happy travels! 🌴",
+];
+let turn = Math.floor(Math.random() * PUBLIC_OK.length);
 const SPAM = /(https?:\/\/|www\.|t\.me|crypto|bitcoin|porn)/i;
 
 // Error number only: Meta's error texts can contain user ids
 const err = (r) => `HTTP ${r.status} code ${r.body?.error?.code ?? '-'}/${r.body?.error?.error_subcode ?? '-'}`;
 
 const guides = readJson('guides.json', []);
+// test mode can borrow an already posted reel, because the guide reel itself is not posted yet
+if (CODE && guides.length) { const g = guides[guides.length - 1]; g.ig_media_id = ENV.DM_TEST_IG_MEDIA || ''; g.fb_post_id = ENV.DM_TEST_FB_POST || ''; }
 const latest = guides[guides.length - 1];
 const byText = (t) => guides.find((g) => g.words.some((w) => String(t || '').toLowerCase().includes(w)));
 
@@ -36,7 +49,7 @@ async function main() {
   const state = readJson('state/dm.json', { since: null, comments: {} });
   // conversations from before the switch-on are never touched
   if (!state.since) state.since = new Date().toISOString();
-  const save = () => { if (!dry) writeJson('state/dm.json', state); };
+  const save = () => { if (!dry && !CODE) writeJson('state/dm.json', state); };
   save();
   const since = Date.parse(state.since);
   let sent = 0, failed = 0;
@@ -44,7 +57,8 @@ async function main() {
 
   const send = async (ch, recipient, message) => {
     if (dry) { sent++; return true; }
-    const r = await graph(`${ch.id}/messages`, { recipient, message, ...(ch.fb ? { messaging_type: 'RESPONSE' } : {}) }, 'POST', tok);
+    // Instagram too goes through the PAGE id: <IG id>/messages refuses with 200/2534066 (tested 2026-12-19)
+    const r = await graph(`${ENV.FB_PAGE_ID}/messages`, { recipient, message, ...(ch.fb ? { messaging_type: 'RESPONSE' } : {}) }, 'POST', tok);
     if (!r.ok) { failed++; log(`${ch.name} message failed: ${err(r)}`); return false; }
     sent++; await sleep(1500); return true;
   };
@@ -67,7 +81,7 @@ async function main() {
         for (const c of r.body.data || []) {
           if (stop()) break;
           const own = ch.fb ? c.from?.id === ch.id : c.username?.toLowerCase() === (ENV.IG_USERNAME || '').toLowerCase();
-          if (state.comments[c.id] || own) continue;
+          if (state.comments[c.id] || own || !coded(c.text || c.message)) continue;
           const age = Date.now() - Date.parse(c.timestamp || c.created_time);
           if (age > 6.8 * DAY || SPAM.test(c.text || c.message || '')) { state.comments[c.id] = 'skip'; continue; }
           // marked before sending: a crash must never lead to a second message
@@ -75,7 +89,7 @@ async function main() {
           const ok = await send(ch, { comment_id: c.id }, { text: ch.fb ? T.askFB(g) : T.askIG(g) });
           state.comments[c.id] = ok ? 'sent' : 'failed'; save();
           if (ok && !dry) {
-            const p = await graph(`${c.id}/${ch.replyPath}`, { message: PUBLIC_OK }, 'POST', tok);
+            const p = await graph(`${c.id}/${ch.replyPath}`, { message: PUBLIC_OK[turn++ % PUBLIC_OK.length] }, 'POST', tok);
             if (!p.ok) log(`${ch.name} public reply failed: ${err(p)}`);
           }
         }
@@ -94,11 +108,12 @@ async function main() {
       const last = msgs[0];
       if (!last || mine(ch, last)) continue; // nothing new from the person
       const t = Date.parse(last.created_time);
-      if (t < since || Date.now() - t > 23 * HOUR) continue;
+      if (CODE && !msgs.some((m) => (mine(ch, m) ? (m.message || '').startsWith(MARK) : coded(m.message)))) continue;
+      if ((!CODE && t < since) || Date.now() - t > 23 * HOUR) continue;
       const ours = msgs.filter((m) => mine(ch, m));
       const bot = ours.filter((m) => (m.message || '').startsWith(MARK));
       // Rahul is chatting with this person himself -> stay out of it
-      if (ours.some((m) => m.message && !m.message.startsWith(MARK) && Date.now() - Date.parse(m.created_time) < 3 * DAY)) continue;
+      if (!CODE && ours.some((m) => m.message && !m.message.startsWith(MARK) && Date.now() - Date.parse(m.created_time) < 3 * DAY)) continue;
       const lastBot = bot[0]?.message;
       const guide = byText(last.message) || guides.find((x) => lastBot?.includes(x.country)) || latest;
       if (bot.some((m) => m.message.includes(guide.link))) continue; // already has this PDF
