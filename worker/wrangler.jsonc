@@ -7,7 +7,7 @@
   "preview_urls": false,
   "observability": { "enabled": true },
   // MODE: off | test (only chats/comments with TEST_CODE) | on
-  "vars": { "MODE": "test", "SELF_URL": "https://rahul-blogs-dm.rbloga20.workers.dev", "VERIFY_WORD": "rahul-blogs-dm", "TEST_CODE": "trip7391", "TEST_IG_MEDIA": "18205479046378789", "TEST_FB_POST": "",
+  "vars": { "MODE": "test", "SELF_URL": "https://rahul-blogs-dm.rbloga20.workers.dev", "VERIFY_WORD": "rahul-blogs-dm", "TEST_CODE": "trip7391", "TEST_IG_MEDIA": "18205479046378789", "TEST_FB_POST": "1003822995782053",
             "PAGE_ID": "1383422028193399", "IG_ID": "17841476545910387", "IG_NAME": "rahulblogsyt" },
   "durable_objects": { "bindings": [{ "name": "BOT", "class_name": "Bot" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Bot"] }],
