@@ -1027,9 +1027,9 @@
   "s": 9
  },
  "pxb313893|Golden Temple": {
-  "v": 2,
+  "v": 3,
   "ok": false,
-  "s": 10
+  "s": 9
  },
  "pxb298782|Golden Temple": {
   "v": 2,
@@ -4782,7 +4782,11 @@
   "ok": false,
   "s": 5
  },
- "wmc145438906|Sadda Pind": null,
+ "wmc145438906|Sadda Pind": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
  "wmc145438896|Sadda Pind": {
   "v": 3,
   "ok": false,
@@ -4807,8 +4811,16 @@
  "wmc127757049|Maharaja Ranjit Singh Museum": null,
  "wmc127757047|Maharaja Ranjit Singh Museum": null,
  "wmc171952237|Maharaja Ranjit Singh Museum": null,
- "wmc191139815|Gurdwara Baba Atal Rai": null,
- "wmc127784571|Gurdwara Baba Atal Rai": null,
+ "wmc191139815|Gurdwara Baba Atal Rai": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "wmc127784571|Gurdwara Baba Atal Rai": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
  "wmc134252642|Gurdwara Baba Atal Rai": null,
  "wmc151487098|Gurdwara Baba Atal Rai": {
   "v": 3,
@@ -4836,13 +4848,21 @@
   "ok": false,
   "s": 8
  },
- "wmc49758897|Naini Lake": null,
+ "wmc49758897|Naini Lake": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
  "pxb21758|Snow View Point": {
   "v": 3,
   "ok": false,
   "s": 8
  },
- "wmc109012956|Naina Peak": null,
+ "wmc109012956|Naina Peak": {
+  "v": 3,
+  "ok": true,
+  "s": 10
+ },
  "wmc145000518|Raj Bhawan": {
   "v": 3,
   "ok": false,
@@ -27096,5 +27116,307 @@
   "v": 3,
   "ok": true,
   "s": 9
- }
+ },
+ "wmc102266440|Nathula Pass": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc17259658|Nathula Pass": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc79089681|Nathula Pass": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb23066|Jaisalmer Fort": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb74796|Gadisar Lake": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "pxb125113|Desert National Park": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb62036|Desert National Park": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb65983|Desert National Park": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb163339|Desert National Park": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb145755|Golden Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb168048|Golden Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb37229|Golden Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb116705|Amritsar Heritage Street": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb267895|Amritsar Heritage Street": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb199768|Amritsar Heritage Street": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb97897|Amritsar Heritage Street": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc127727155|Gurdwara Baba Atal Rai": null,
+ "pxb58490|Hall Bazaar": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb154603|Snow View Point": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb213035|Snow View Point": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb203513|Snow View Point": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb175481|Snow View Point": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb104230|Cloud's End": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc34304644|Gun Hill": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "pxb177155|Cloud's End": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "wmc49535417|Gun Hill": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb42137|Cloud's End": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc179012957|George Everest House": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb396129|Happy Valley": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb144806|Happy Valley": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc4106926|Landour Clock Tower": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc156830434|Sister's Bazaar": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc135590230|Sister's Bazaar": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc146436966|Sister's Bazaar": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "wmc67392607|Sister's Bazaar": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc146074624|Tsuglagkhang Complex": null,
+ "wmc146074629|Tsuglagkhang Complex": null,
+ "wmc145381563|Tsuglagkhang Complex": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc146074622|Tsuglagkhang Complex": null,
+ "pxb230342|St. John in the Wilderness": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb339963|Howrah Bridge": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb115882|Victoria Memorial": {
+  "v": 3,
+  "ok": true,
+  "s": 7
+ },
+ "pxb215255|Howrah Bridge": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb51698|St. Paul's Cathedral": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb105247|Park Street": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb176408|St. Paul's Cathedral": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb6920|St. Paul's Cathedral": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb142707|Park Street": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb221591|Park Street": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb215290|Park Street": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "pxb45157|Marble Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb6463|Marble Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb378577|College Street": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb35935|Marble Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb127669|Marble Palace": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc94563343|Eden Gardens": null,
+ "wmc100202786|Eden Gardens": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc8769226|Eden Gardens": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb169047|Victoria Memorial Gardens": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb228002|Mullick Ghat Flower Market": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb165629|Mullick Ghat Flower Market": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb169058|Victoria Memorial Gardens": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb58490|Mullick Ghat Flower Market": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb209456|Mullick Ghat Flower Market": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "wmc126454735|Varaha Temple": null,
+ "wmc126454745|Varaha Temple": null
 }
