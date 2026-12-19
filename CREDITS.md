@@ -1568,3 +1568,9 @@ Pixabay Content License and Mixkit Stock Video Free License: free commercial use
 | 2026-12-18-20-32 | Dhamek Stupa | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Dhamek_Stupa,_2025.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-18-20-32 | Chaukhandi Stupa | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Chaukhandi_Stupa-2.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
 | 2026-12-18-20-32 | Varanasi | Pixabay (artosuraj) | https://pixabay.com/videos/id-346722/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-19-13-21 | Mount Abu | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Brahma_Kumaris_Om_Shanti_Bhawan_(Universal_Peace_Hall)_at_Mount_Abu_1.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |
+| 2026-12-19-13-21 | Dilwara Temples | Pixabay (caelan) | https://pixabay.com/videos/id-34016/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-19-13-21 | Sunset Point | Pixabay (redzy) | https://pixabay.com/videos/id-189927/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-19-13-21 | Mount Abu Wildlife Sanctuary | Pixabay (juniasa) | https://pixabay.com/videos/id-219300/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-19-13-21 | Honeymoon Point | Pixabay (jamboo7809) | https://pixabay.com/videos/id-18534/ | Pixabay Content License, commercial use, no attribution needed |
+| 2026-12-19-13-21 | Universal Peace Hall | Wikimedia Commons () | https://commons.wikimedia.org/wiki/File:Brahma_Kumaris_Universal_Peace_Hall_at_Mount_Abu.jpg | Wikimedia Commons Content License, commercial use, no attribution needed |

@@ -27418,5 +27418,405 @@
   "s": 6
  },
  "wmc126454735|Varaha Temple": null,
- "wmc126454745|Varaha Temple": null
+ "wmc126454745|Varaha Temple": null,
+ "pxb31122|Guru Shikhar": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb34016|Dilwara Temples": {
+  "v": 3,
+  "ok": true,
+  "s": 6
+ },
+ "pxb116941|Nakki Lake": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb223244|Guru Shikhar": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb114408|Dilwara Temples": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb187094|Nakki Lake": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb213633|Guru Shikhar": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb216723|Nakki Lake": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb201016|Guru Shikhar": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb210804|Nakki Lake": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb214766|Sunset Point": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb181373|Achalgarh Fort": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb153821|Sunset Point": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb316512|Achalgarh Fort": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb102095|Sunset Point": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb213633|Toad Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb189927|Sunset Point": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb223244|Toad Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb264395|Achalgarh Fort": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb156220|Achalgarh Fort": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb234762|Toad Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb202683|Toad Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc170252423|Trevor's Tank": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "pxb84450|Peace Park": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb219300|Mount Abu Wildlife Sanctuary": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "wmc170287996|Trevor's Tank": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc170252439|Trevor's Tank": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb201737|Mount Abu Wildlife Sanctuary": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb212604|Mount Abu Wildlife Sanctuary": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb211641|Mount Abu Wildlife Sanctuary": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb140025|Honeymoon Point": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb94712|Gaumukh Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc183084583|Universal Peace Hall": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb176695|Honeymoon Point": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc150035567|Universal Peace Hall": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ },
+ "wmc150035563|Universal Peace Hall": {
+  "v": 3,
+  "ok": true,
+  "s": 9
+ },
+ "pxb18534|Honeymoon Point": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "wmc150035572|Universal Peace Hall": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb75721|Honeymoon Point": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb176193|Adhar Devi Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb141457|Adhar Devi Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 6
+ },
+ "pxb171066|Adhar Devi Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb239056|Adhar Devi Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb86179|Nakki Lake": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb44531|Nakki Lake": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb179217|Nakki Lake": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb44130|Nakki Lake": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb205455|Guru Shikhar": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb181178|Guru Shikhar": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb204564|Guru Shikhar": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb221948|Guru Shikhar": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb383541|Sunset Point": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb295629|Achalgarh Fort": {
+  "v": 3,
+  "ok": false,
+  "s": 10
+ },
+ "pxb225057|Sunset Point": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb223071|Toad Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb172545|Achalgarh Fort": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb218958|Toad Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb224512|Achalgarh Fort": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb77345|Toad Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb134286|Toad Rock": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb119242|Sunset Point": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb149247|Sunset Point": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb128273|Achalgarh Fort": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb145519|Mount Abu Wildlife Sanctuary": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb51317|Mount Abu Wildlife Sanctuary": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb62385|Mount Abu Wildlife Sanctuary": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb201174|Mount Abu Wildlife Sanctuary": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb33652|Honeymoon Point": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc150035565|Universal Peace Hall": {
+  "v": 3,
+  "ok": true,
+  "s": 8
+ },
+ "pxb137211|Honeymoon Point": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "pxb233747|Honeymoon Point": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "pxb137200|Honeymoon Point": {
+  "v": 3,
+  "ok": false,
+  "s": 8
+ },
+ "wmc98003543|Raghunath Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 2
+ },
+ "wmc135843246|Raghunath Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "pxb115660|Adhar Devi Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 7
+ },
+ "pxb324425|Adhar Devi Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 9
+ },
+ "wmc117921779|Raghunath Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 3
+ },
+ "wmc37321764|Raghunath Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 5
+ },
+ "pxb138314|Adhar Devi Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 1
+ },
+ "pxb191400|Adhar Devi Temple": {
+  "v": 3,
+  "ok": false,
+  "s": 4
+ }
 }
