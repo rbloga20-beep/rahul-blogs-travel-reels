@@ -38,7 +38,7 @@ async function facebook() {
   const page = ENV.FB_PAGE_ID, s = await graph(`${page}/video_reels`, { upload_phase: 'start' }, 'POST'), vid = s.body.video_id;
   if (!vid) throw new Error('start: ' + short(s.body));
   await upload(`https://rupload.facebook.com/video-upload/v26.0/${vid}`); log('fb uploaded');
-  const f = await graph(`${page}/video_reels`, { upload_phase: 'finish', video_id: vid, video_state: 'PUBLISHED', title: `${country} Full Travel Guide`, description: caption }, 'POST');
+  const f = await graph(`${page}/video_reels`, { upload_phase: 'finish', video_id: vid, video_state: 'PUBLISHED', title: `${country} Full Travel Guide`, description: caption, is_ai_generated: true }, 'POST');
   if (!f.ok && f.status !== 0) throw new Error('publish: ' + short(f.body));
   for (let k = 0; k < 90; k++) {
     await sleep(8000); const v = (await graph(vid, { fields: 'status,permalink_url' })).body, t = v.status || {};
