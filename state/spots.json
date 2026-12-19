@@ -19018,5 +19018,121 @@
    "name": "Gorges de la Falaise",
    "q": "Gorges de la Falaise"
   }
+ ],
+ "Anguilla": [
+  {
+   "name": "Shoal Bay East",
+   "q": "Shoal Bay"
+  },
+  {
+   "name": "Sandy Island",
+   "q": "Sandy Island"
+  },
+  {
+   "name": "Little Bay",
+   "q": "Little Bay"
+  },
+  {
+   "name": "Meads Bay",
+   "q": "Meads Bay"
+  },
+  {
+   "name": "Crocus Bay",
+   "q": "Crocus Bay"
+  },
+  {
+   "name": "Scilly Cay",
+   "q": "Scilly Cay"
+  },
+  {
+   "name": "Anguillita",
+   "q": "Anguillita"
+  },
+  {
+   "name": "Barnes Bay",
+   "q": "Barnes Bay"
+  },
+  {
+   "name": "Maundays Bay",
+   "q": "Maundays Bay"
+  },
+  {
+   "name": "Sandy Ground",
+   "q": "Sandy Ground"
+  },
+  {
+   "name": "Dolphin Discovery",
+   "q": "Dolphin Discovery"
+  },
+  {
+   "name": "Captain's Bay",
+   "q": "Captain's Bay"
+  },
+  {
+   "name": "Island Harbour",
+   "q": "Island Harbour"
+  },
+  {
+   "name": "Savannah Bay",
+   "q": "Savannah Bay"
+  }
+ ],
+ "Tasmania": [
+  {
+   "name": "Wineglass Bay",
+   "q": "Freycinet"
+  },
+  {
+   "name": "Cradle Mountain",
+   "q": "Dove Lake"
+  },
+  {
+   "name": "Bay of Fires",
+   "q": "Orange boulders"
+  },
+  {
+   "name": "MONA",
+   "q": "Hobart museum"
+  },
+  {
+   "name": "Russell Falls",
+   "q": "Mount Field"
+  },
+  {
+   "name": "Port Arthur",
+   "q": "Historic site"
+  },
+  {
+   "name": "The Nut",
+   "q": "Stanley"
+  },
+  {
+   "name": "Salamanca Market",
+   "q": "Hobart"
+  },
+  {
+   "name": "Cape Raoul",
+   "q": "Tasman Peninsula"
+  },
+  {
+   "name": "Bridestowe Lavender Estate",
+   "q": "Lavender fields"
+  },
+  {
+   "name": "Gordon River",
+   "q": "Strahan"
+  },
+  {
+   "name": "Mount Wellington",
+   "q": "kunanyi"
+  },
+  {
+   "name": "Tasman Arch",
+   "q": "Eaglehawk Neck"
+  },
+  {
+   "name": "Friendly Beaches",
+   "q": "Freycinet"
+  }
  ]
 }

@@ -244,7 +244,7 @@
   "status": "posted"
  },
  "Gulmarg": {
-  "date": "2026-11-04",
+  "date": "2026-12-19",
   "status": "no footage"
  },
  "Pahalgam": {
@@ -252,7 +252,7 @@
   "status": "posted"
  },
  "Spiti Valley": {
-  "date": "2026-11-04",
+  "date": "2026-12-19",
   "status": "no footage"
  },
  "Andaman Islands": {
@@ -264,7 +264,7 @@
   "status": "posted"
  },
  "Kasol": {
-  "date": "2026-11-04",
+  "date": "2026-12-19",
   "status": "no footage"
  },
  "Lonavala": {
@@ -1309,6 +1309,14 @@
  },
  "Martinique": {
   "date": "2026-12-16",
+  "status": "posted"
+ },
+ "Anguilla": {
+  "date": "2026-12-19",
+  "status": "no footage"
+ },
+ "Tasmania": {
+  "date": "2026-12-19",
   "status": "posted"
  }
 }
