@@ -3,7 +3,8 @@
 // Shared by worker/index.mjs (live, Cloudflare) and scripts/dm.mjs (local test run).
 // Meta rules: one private reply per comment within 7 days; other messages only within 24 h of the person's own message.
 // Instagram shows the follow only for people who have written to us before (else error 230), so new people get the question.
-// Facebook has no follow check at all: there YES brings the itinerary.
+// Facebook: no follow check exists, and Messenger refuses every later message to outsiders without App Review (error 10,
+// tested 2026-12-19). Only the one private reply to a comment is allowed, so there the link goes out in that first DM.
 // PRIVACY: names, user ids and message texts are never stored or logged; only comment ids are stored.
 const HOUR = 3600e3, DAY = 24 * HOUR;
 const MARK = '🧳'; // starts every bot message, so messages Rahul typed himself can be told apart
@@ -12,8 +13,9 @@ const SPAM = /(https?:\/\/|www\.|t\.me|crypto|bitcoin|porn)/i;
 
 const texts = (me) => ({
   ask: (g) => `${MARK} Thank you! ❤️ आपकी ${g.country} की पूरी Itinerary तैयार है।\n\nHave you followed me? 👇`,
-  notYet: (fb) => `${MARK} आपने अभी Follow नहीं किया है। पहले ${fb ? 'हमारे Page "Rahul Blogs"' : me} को Follow कर लीजिए, फिर YES दबाइए, मैं आपको Itinerary भेज दूँगा।`,
+  notYet: () => `${MARK} आपने अभी Follow नहीं किया है। पहले ${me} को Follow कर लीजिए, फिर YES दबाइए, मैं आपको Itinerary भेज दूँगा।`,
   pdf: (g) => `${MARK} ये रही आपकी ${g.country} की पूरी Itinerary (PDF):\n${g.link}\n\nSave कर लीजिए और साथ जाने वाले दोस्तों को भी भेज दीजिए। शुभ यात्रा! ✈️`,
+  fb: (g) => `${MARK} Thank you! ❤️ ये रही आपकी ${g.country} की पूरी Itinerary (PDF):\n${g.link}\n\nऐसी और guides के लिए हमारे Page "Rahul Blogs" को Follow कर लीजिए। शुभ यात्रा! ✈️`,
 });
 // public line under the comment, only after the DM really went out; they take turns so it never looks copy-pasted
 export const PUBLIC_OK = [
@@ -73,7 +75,7 @@ export async function runDm({ graph, guides, store, log, sleep, pageId, igId, ig
           // marked before sending: a crash must never lead to a second message
           await store.set(c.id, 'tried');
           const known = !ch.fb && (await follows(c.from?.id)).body?.is_user_follow_business === true;
-          const ok = await send(ch, { comment_id: c.id }, known ? { text: T.pdf(g) } : { text: T.ask(g), quick_replies: yesNo });
+          const ok = await send(ch, { comment_id: c.id }, ch.fb ? { text: T.fb(g) } : known ? { text: T.pdf(g) } : { text: T.ask(g), quick_replies: yesNo });
           // the file itself is only allowed within 24 h of the person's own message; the link above is enough otherwise
           if (ok && known && g.file && !dry)
             await graph(`${pageId}/messages`, { recipient: { id: c.from.id }, message: { attachment: { type: 'file', payload: { url: g.file } } } }, 'POST');
@@ -87,8 +89,9 @@ export async function runDm({ graph, guides, store, log, sleep, pageId, igId, ig
         if (!after || !fresh) break; // newest first: a page without anything new means the rest is done
       }
     }
-    // 2) messages: follow check (Instagram) -> PDF
-    const conv = await graph(`${pageId}/conversations`, { platform: ch.fb ? 'messenger' : 'instagram', limit: String(chats),
+    // 2) messages: follow check -> PDF. Instagram only: Messenger chats are Rahul's own to answer (see the top)
+    if (ch.fb) continue;
+    const conv = await graph(`${pageId}/conversations`, { platform: 'instagram', limit: String(chats),
       fields: 'updated_time,messages.limit(20){id,created_time,from,message}' }, 'GET');
     if (!conv.ok) { log(`${ch.name} conversations failed: ${err(conv)}`); continue; }
     for (const cv of conv.body.data || []) {
@@ -106,16 +109,12 @@ export async function runDm({ graph, guides, store, log, sleep, pageId, igId, ig
       const guide = byText(last.message) || guides.find((x) => lastBot?.includes(x.country)) || latest;
       if (lastBot?.includes(guide.link)) continue; // just got this PDF (a newer comment asks again, so then it is sent again)
       const to = { id: last.from.id };
-      if (bot.length && NO.test(last.message || '')) { await send(ch, to, { text: T.notYet(ch.fb), quick_replies: yesNo }); continue; }
-      if (ch.fb) {
-        if (!bot.length) { await send(ch, to, { text: T.ask(guide), quick_replies: yesNo }); continue; }
-      } else {
-        const u = await follows(to.id);
-        if (!u.ok) { failed++; log(`ig follow check failed: ${err(u)}`); continue; }
-        if (u.body.is_user_follow_business !== true) {
-          await send(ch, to, { text: bot.length ? T.notYet(false) : T.ask(guide), quick_replies: yesNo });
-          continue;
-        }
+      if (bot.length && NO.test(last.message || '')) { await send(ch, to, { text: T.notYet(), quick_replies: yesNo }); continue; }
+      const u = await follows(to.id);
+      if (!u.ok) { failed++; log(`ig follow check failed: ${err(u)}`); continue; }
+      if (u.body.is_user_follow_business !== true) {
+        await send(ch, to, { text: bot.length ? T.notYet() : T.ask(guide), quick_replies: yesNo });
+        continue;
       }
       // link first (always works), then the PDF itself as an attachment
       if (await send(ch, to, { text: T.pdf(guide) }) && guide.file)
