@@ -1,17 +1,18 @@
-// Guide reels: any comment -> DM "follow first, then write YES" -> follow check (Instagram) -> itinerary link + PDF.
+// Guide reels: any comment -> follow check -> follower: itinerary at once; everyone else: "Have you followed me?" YES / NO.
+// YES -> follow check again -> itinerary, or "please follow first". NO -> "please follow first". (Rahul's rule, 2026-12-19)
 // Shared by worker/index.mjs (live, Cloudflare) and scripts/dm.mjs (local test run).
 // Meta rules: one private reply per comment within 7 days; other messages only within 24 h of the person's own message.
-// Instagram tells us whether the person follows, but only after they have written to us. Facebook has no such check.
+// Instagram shows the follow only for people who have written to us before (else error 230), so new people get the question.
+// Facebook has no follow check at all: there YES brings the itinerary.
 // PRIVACY: names, user ids and message texts are never stored or logged; only comment ids are stored.
 const HOUR = 3600e3, DAY = 24 * HOUR;
 const MARK = '🧳'; // starts every bot message, so messages Rahul typed himself can be told apart
-const BUTTON = 'Follow कर लिया ✅';
+const NO = /^\s*(no+|nope|nahi+n?|नहीं|नही|ना)(?![\p{L}\p{M}])/iu;
 const SPAM = /(https?:\/\/|www\.|t\.me|crypto|bitcoin|porn)/i;
 
 const texts = (me) => ({
-  askIG: (g) => `${MARK} धन्यवाद! आपकी ${g.country} की पूरी Itinerary PDF तैयार है।\n\n1️⃣ पहले ${me} को Follow कीजिए\n2️⃣ फिर यहीं "YES" लिखकर भेजिए\n\nPDF यहीं मिल जाएगी।`,
-  askFB: (g) => `${MARK} धन्यवाद! आपकी ${g.country} की पूरी Itinerary PDF तैयार है।\n\n1️⃣ पहले हमारे Page "Rahul Blogs" को Follow कीजिए\n2️⃣ फिर यहीं "YES" लिखकर भेजिए\n\nPDF यहीं मिल जाएगी।`,
-  notYet: () => `${MARK} अभी आपका Follow नहीं दिख रहा। पहले ${me} को Follow कीजिए, फिर नीचे वाला बटन दबाइए या "YES" लिखिए, PDF तुरंत मिल जाएगी।`,
+  ask: (g) => `${MARK} Thank you! ❤️ आपकी ${g.country} की पूरी Itinerary तैयार है।\n\nHave you followed me? 👇`,
+  notYet: (fb) => `${MARK} आपने अभी Follow नहीं किया है। पहले ${fb ? 'हमारे Page "Rahul Blogs"' : me} को Follow कर लीजिए, फिर YES दबाइए, मैं आपको Itinerary भेज दूँगा।`,
   pdf: (g) => `${MARK} ये रही आपकी ${g.country} की पूरी Itinerary (PDF):\n${g.link}\n\nSave कर लीजिए और साथ जाने वाले दोस्तों को भी भेज दीजिए। शुभ यात्रा! ✈️`,
 });
 // public line under the comment, only after the DM really went out; they take turns so it never looks copy-pasted
@@ -45,11 +46,12 @@ export async function runDm({ graph, guides, store, log, sleep, pageId, igId, ig
     sent++; await sleep(1000); return true;
   };
   const channels = [
-    { name: 'ig', fb: false, id: igId, post: 'ig_media_id', fields: 'id,text,username,timestamp', replyPath: 'replies' },
+    { name: 'ig', fb: false, id: igId, post: 'ig_media_id', fields: 'id,text,username,timestamp,from{id}', replyPath: 'replies' },
     { name: 'fb', fb: true, id: pageId, post: 'fb_post_id', fields: 'id,message,from{id},created_time', replyPath: 'comments' },
   ].filter((c) => c.id);
   const mine = (ch, m) => m.from?.id === ch.id || (!ch.fb && !!name && m.from?.username?.toLowerCase() === name);
-  const button = [{ content_type: 'text', title: BUTTON, payload: 'FOLLOWED' }];
+  const yesNo = [{ content_type: 'text', title: 'YES ✅', payload: 'YES' }, { content_type: 'text', title: 'NO ❌', payload: 'NO' }];
+  const follows = async (id) => (id ? graph(id, { fields: 'is_user_follow_business' }, 'GET') : { ok: false, status: 0 });
 
   for (const ch of channels) {
     // 1) comments on the guide reels -> one private reply + one public line
@@ -70,7 +72,11 @@ export async function runDm({ graph, guides, store, log, sleep, pageId, igId, ig
           if (age > 6.8 * DAY || SPAM.test(c.text || c.message || '')) { await store.set(c.id, 'skip'); continue; }
           // marked before sending: a crash must never lead to a second message
           await store.set(c.id, 'tried');
-          const ok = await send(ch, { comment_id: c.id }, { text: ch.fb ? T.askFB(g) : T.askIG(g) });
+          const known = !ch.fb && (await follows(c.from?.id)).body?.is_user_follow_business === true;
+          const ok = await send(ch, { comment_id: c.id }, known ? { text: T.pdf(g) } : { text: T.ask(g), quick_replies: yesNo });
+          // the file itself is only allowed within 24 h of the person's own message; the link above is enough otherwise
+          if (ok && known && g.file && !dry)
+            await graph(`${pageId}/messages`, { recipient: { id: c.from.id }, message: { attachment: { type: 'file', payload: { url: g.file } } } }, 'POST');
           await store.set(c.id, ok ? 'sent' : 'failed');
           if (ok && !dry) {
             const p = await graph(`${c.id}/${ch.replyPath}`, { message: PUBLIC_OK[turn++ % PUBLIC_OK.length] }, 'POST');
@@ -98,16 +104,16 @@ export async function runDm({ graph, guides, store, log, sleep, pageId, igId, ig
       if (!code && ours.some((m) => m.message && !m.message.startsWith(MARK) && Date.now() - Date.parse(m.created_time) < 3 * DAY)) continue;
       const lastBot = bot[0]?.message;
       const guide = byText(last.message) || guides.find((x) => lastBot?.includes(x.country)) || latest;
-      if (bot.some((m) => m.message.includes(guide.link))) continue; // already has this PDF
+      if (lastBot?.includes(guide.link)) continue; // just got this PDF (a newer comment asks again, so then it is sent again)
       const to = { id: last.from.id };
+      if (bot.length && NO.test(last.message || '')) { await send(ch, to, { text: T.notYet(ch.fb), quick_replies: yesNo }); continue; }
       if (ch.fb) {
-        // no follow check exists on Facebook: first message asks, the next answer gets the PDF
-        if (!bot.length) { await send(ch, to, { text: T.askFB(guide), quick_replies: button }); continue; }
+        if (!bot.length) { await send(ch, to, { text: T.ask(guide), quick_replies: yesNo }); continue; }
       } else {
-        const u = await graph(to.id, { fields: 'is_user_follow_business' }, 'GET');
+        const u = await follows(to.id);
         if (!u.ok) { failed++; log(`ig follow check failed: ${err(u)}`); continue; }
         if (u.body.is_user_follow_business !== true) {
-          await send(ch, to, { text: bot.length ? T.notYet() : T.askIG(guide), quick_replies: button });
+          await send(ch, to, { text: bot.length ? T.notYet(false) : T.ask(guide), quick_replies: yesNo });
           continue;
         }
       }
