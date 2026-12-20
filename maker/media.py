@@ -45,7 +45,7 @@ def pix(q, video):
 
 ASK = """You choose pictures for a travel guide about {name} ({region}, India). Each image is a sheet of numbered pictures for one subject; their titles and tags are listed below.
 Return JSON {{"picks":[{{"sheet":0,"best":[{{"n":3,"x":0.5,"y":0.5}}]}}]}} with every sheet once. "best": up to {top} numbers, best first; [] when nothing fits. x and y (0 to 1) = the point that must be in the middle of the cut: the main subject's centre, for an animal its head (a tall 9:16 cut is made around it).
-A picture fits only if it really shows the sheet's subject (check the title and tags, and what you see), is a real sharp photo or clip, bright and attractive, without watermark, text, borders, drawings, big faces, weapons, or anything unpleasant. For "scenery" sheets it must really be {name} or its region. When unsure, leave it out.
+A picture fits only if it really shows the sheet's subject (check the title and tags, and what you see), is a real sharp photo or clip, bright and attractive, without watermark, text, borders, drawings, big faces, weapons, or anything unpleasant. For "scenery" sheets it must really be {name} or its region. For "sight" sheets that very sight must be visible (a temple sheet needs the temple itself, not hills near it). When unsure, leave it out.
 {sheets}"""
 
 
@@ -54,7 +54,7 @@ def find(F, work):
     keys = {w for w in norm(name + ' ' + region + ' ' + t['voy']).split() if len(w) > 2 and w not in ('west', 'south', 'north', 'east', 'pradesh', 'nadu', 'mount')}
     J.append(('scenery: clips of ' + name, None, [('v', q) for q in F['clips'][:3] + [name, region + ' india']] + [('c', name), ('i', name)], 8))
     for d in F['days']:
-        for s in d['spots']: J.append((s['en'], s, [('c', s['en'] + ' ' + name), ('o', s['en'] + ' ' + name), ('v', s['en']), ('i', s['en'] + ' ' + name)] + [('c', q) for q in s.get('media', [])[:2]], 2))
+        for s in d['spots']: J.append(('sight: ' + s['en'], s, [('c', s['en'] + ' ' + name), ('o', s['en'] + ' ' + name), ('v', s['en']), ('i', s['en'] + ' ' + name)] + [('c', q) for q in s.get('media', [])[:2]], 2))
     for f in F['foods'][:2]: J.append(('food: ' + f['en'], f, [('i', f['en']), ('v', f['en']), ('c', f['en'] + ' food')], 2))
 
     def one(kq):
@@ -65,13 +65,14 @@ def find(F, work):
     def small(x):
         try: im = Image.open(io.BytesIO(get(x['small'], UA, tries=2, binary=True))).convert('RGB'); im.thumbnail((320, 225)); return im
         except Exception: return None
+    plain = set('mall road bazaar street lane town village bridge tower house temple park valley lake national point view viewpoint museum water waterfall waterfalls falls fall pass dam fort palace beach garden gardens hill hills hot springs spring church monastery island river cave caves market station castle city old great folk culture museum'.split()) | keys
     sheets, imgs, info = [], [], []
     for title, o, qs, top in J:
-        R, seen = [], set(); food = title.startswith('food'); sp = [w for w in norm(o['en']).split() if len(w) > 3] if o else []
+        R, seen = [], set(); food = title.startswith('food'); sp = [w for w in norm(o['en']).split() if len(w) > 2] if o else []; own = [w for w in sp if w not in plain and len(w) > 3]        # a sight's picture must carry the sight's own name
         with cf.ThreadPoolExecutor(3) as ex: found = sum(ex.map(one, qs), [])
         for x in found:
             n = norm(x['name']).split()
-            named = any(w in n for w in norm(o['en']).split() if len(w) > 2) if food else any(w in n for w in keys) or (len(sp) > 1 and all(w in n for w in sp))
+            named = any(w in n for w in norm(o['en']).split() if len(w) > 2) if food else (all(w in n for w in sp) and any(w in n for w in keys) if o and not own else any(any(q.startswith(w[:6]) for q in n) for w in own) if o else any(w in n for w in keys))
             if x['url'] in seen or not named: continue
             seen.add(x['url']); R.append(x)
         R = R[:16]

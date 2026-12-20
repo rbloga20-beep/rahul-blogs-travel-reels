@@ -36,7 +36,7 @@ def voice(W, P):
 
 
 LOOK = """These are frames from a finished Hindi travel reel about {name}, India, in order (numbers in red). The style is a cartoon guide boy in front of real photos, clips and drawn scenes.
-Report only real defects that a viewer would notice: text cut off at the edge, text covering other text, unreadable text, a broken or empty scene, a picture that is ugly, offensive or clearly not from {name}/{region} or not the thing named in the title.
+Report only real defects that a viewer would notice: text cut off at the edge, text covering other text, unreadable text, a broken or empty scene, a picture that is ugly, offensive or clearly not from {name}/{region} or not the thing named in the title (a title naming a temple, fort, museum or waterfall over a sharp photo that does not show it is serious).
 NOT defects: blurred backgrounds behind a map pin, the guide boy standing in front of a picture, animation poses, empty space, mixed Hindi and English, prices you cannot verify.
 Return JSON {{"problems":[{{"frame":3,"what":"short English","serious":true}}]}} - empty list when fine. serious = the reel must not be published like this."""
 
@@ -127,7 +127,7 @@ def publish(r, git, again):
 
     def change():
         s = load(STOCK, []); s = [g for g in s if g['guide']['country'] != name or g.get('tried')] + [entry]; save(STOCK, s); open(f'{ROOT}/guides/{name.lower()}.txt', 'w', encoding='utf-8', newline='\n').write(caption(F) + '\n')
-        st = load(STATE, dict(turn=0, used=[], failed={})); st['turn'] += 1; st['used'].append(dict(slug=t['slug'], date=today, name=name)); st['failed'].pop(t['slug'], None); save(STATE, st); c = HERE + '/CREDITS.md'
+        st = load(STATE, dict(turn=0, used=[], failed={})); st['turn'] += 1; st['used'] = [u for u in st['used'] if u['name'] != name] + [dict(slug=t['slug'], date=today, name=name)]; st['failed'].pop(t['slug'], None); save(STATE, st); c = HERE + '/CREDITS.md'
         old = open(c, encoding='utf-8').read() if os.path.exists(c) else '# Credits of the automatic guides\n\nEverything is free for commercial use. Fonts: Baloo 2 (SIL OFL 1.1). Map: Natural Earth (public domain).\n'
         open(c, 'w', encoding='utf-8', newline='\n').write(old + f'\n## {name}, {today}\n\nMusic: {r["song"]} (Mixkit Stock Music Free License)\n\n| Page | By | Licence |\n|---|---|---|\n' + ''.join(f'| {u} | {str(b).replace("|", " ")} | {l} |\n' for _, u, b, l in r['media']['credits']))
     put(git, change, f'stock: {name} guide'); print(f'IN STOCK: {name}, {r["seconds"]} s')
@@ -169,7 +169,7 @@ def main():
         try:
             r = make(t, st['turn'])
             if keep: print('KEPT', r['video'], r['seconds']); return
-            publish(r, git, t['slug'] in used); return
+            publish(r, git, any(g.get('tried') and g['guide']['country'] == t['name'] for g in load(STOCK, []))); return
         except Exception as e:
             why = f'{type(e).__name__}: {e}'[:400]; print('FAILED', t['name'], why); traceback.print_exc()
             if keep: sys.exit(1)
