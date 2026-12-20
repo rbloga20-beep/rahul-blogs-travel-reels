@@ -53,13 +53,15 @@ def the_map(F):
             if len(z) > 2: o['india' if k == 'IND' else 'land'] += 'M' + 'L'.join(f'{a},{b}' for a, b in z) + 'Z'
     d = pr(*F['at']); air = pr(*AIR[F['topic']['iata']]); d = air if math.dist(d, air) < 40 else d; names = {v[0]: v for v in CITY.values()}; B = []; fr = []
 
-    def label(p, text, fs):                                        # first free place around the dot
-        w = len(text) * fs * .58
-        for dx, dy, an in ((26, 14, 'start'), (-26, 14, 'end'), (26, -26, 'start'), (-26, -26, 'end'), (26, 50, 'start'), (-26, 50, 'end'), (0, -64, 'middle'), (0, 72, 'middle'), (0, -104, 'middle'), (40, 92, 'start'), (-40, 92, 'end'), (60, -60, 'start'), (-60, -60, 'end'), (70, 130, 'start')):
-            x = p[0] + dx - (w if an == 'end' else w / 2 if an == 'middle' else 0); b = (x - 6, p[1] + dy - fs, x + w + 6, p[1] + dy + 10)
-            if b[0] < 190 or b[2] > 1065 or any(b[0] < c[2] and b[2] > c[0] and b[1] < c[3] and b[3] > c[1] for c in B): continue
-            B.append(b); return [p[0] + dx, p[1] + dy, an]
-        return [p[0] + 26, p[1] + 14, 'start']
+    def label(p, text, fs):                                        # nearest free place around the dot, else the one that covers least
+        w = len(text) * fs * .58; best = None; hit = lambda b, c: max(0, min(b[2], c[2]) - max(b[0], c[0])) * max(0, min(b[3], c[3]) - max(b[1], c[1]))
+        spots = [(x, y, an) for y in range(-130, 171, 12) for x, an in ((26, 'start'), (-26, 'end'), (70, 'start'), (-70, 'end'))] + [(0, y, 'middle') for y in (-64, -104, 72, 100)]
+        for dx, dy, an in sorted(spots, key=lambda q: abs(q[0]) + 1.3 * abs(q[1] - 14)):
+            x = p[0] + dx - (w if an == 'end' else w / 2 if an == 'middle' else 0); b = (x - 8, p[1] + dy - fs * 1.08, x + w + 8, p[1] + dy + fs * .56)
+            cost = sum(hit(b, c) for c in B) + 1e6 * (b[0] < 190 or b[2] > 1065)
+            if best is None or cost < best[0]: best = (cost, b, [p[0] + dx, p[1] + dy, an])
+            if not cost: break
+        B.append(best[1]); return best[2]
     hot = F['money']['cities_en']; L = [n for n in ('Delhi', 'Bengaluru') if n not in hot and math.dist(pr(*names[n][2:]), d) > 12] + hot
     for n in L: p = pr(*names[n][2:]); B.append((p[0] - 18, p[1] - 18, p[0] + 18, p[1] + 18))
     B += [(490, 1565, 1080, 1920), (0, 1130, 400, 1920)]            # the fare card and the guide boy

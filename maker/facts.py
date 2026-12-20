@@ -4,6 +4,7 @@ import datetime, re, statistics as st, urllib.parse
 from net import *
 from hindi import MEN
 from coords import AIR, KM
+from rail import rail
 
 CITY = {'DEL': ('Delhi', 'दिल्ली', 77.10, 28.56), 'BLR': ('Bengaluru', 'बेंगलुरु', 77.70, 13.20), 'BOM': ('Mumbai', 'मुंबई', 72.87, 19.09), 'HYD': ('Hyderabad', 'हैदराबाद', 78.43, 17.24),
         'MAA': ('Chennai', 'चेन्नई', 80.17, 12.99), 'CCU': ('Kolkata', 'कोलकाता', 88.45, 22.65), 'AMD': ('Ahmedabad', 'अहमदाबाद', 72.63, 23.07), 'PNQ': ('Pune', 'पुणे', 73.92, 18.58), 'COK': ('Kochi', 'कोच्चि', 76.40, 10.15)}
@@ -24,8 +25,8 @@ def flights(iata):
         R.append(dict(code=c, city=CITY[c][0], hi=CITY[c][1], low=low, lo=min(low, a), top=max(low, b)))
     R.sort(key=lambda r: (r['low'] + r['lo']) / 2)
     ok = []
-    for r in R:                                                  # second source for the cities that will be named
-        if len(ok) >= 3: break
+    for i, r in enumerate(R):                                    # second source for the cities that will be named, and for Delhi and Bengaluru (every trip starts there)
+        if i > 2 and r['code'] not in ('DEL', 'BLR'): continue
         y = text(get(f'https://www.momondo.in/flights/{r["city"].lower().replace("bengaluru", "bangalore")}/{MOM.get(iata, "x")}', tries=1)) if iata in MOM else ''
         z = sorted(num(q) for q in re.findall(r'₹ ?([\d,]{5,7})', y)); z = [q for q in z if q > 1500]
         r['second'] = 'momondo' if any(r['lo'] * .75 <= q <= r['top'] * 1.25 for q in z) else ''
@@ -209,8 +210,10 @@ def collect(t):
     if not (h['cheap'] or h['quart']): raise RuntimeError('no second hotel price source')
     room = int(round(st.mean(rooms) / 100) * 100); lo, hi = r500(min(r['lo'] for r in top)), r500(max(r['top'] for r in top), True)
     if hi > lo * 2: hi = r500(lo * 2)
+    home = next((r for r in fl if r['code'] in ('DEL', 'BLR') and r.get('second')), None)
+    if not home: raise RuntimeError('flight price from Delhi or Bengaluru not confirmed')
     mix = lambda k, step: int(round((b[k][0] * .6 + b[k][1] * .4) / step) * step)
-    F['money'] = dict(flight=[lo, hi], flight_used=r500((lo + hi) / 2, True), cities=[r['hi'] for r in top], cities_en=[r['city'] for r in top], table=[[r['city'], r['lo'], r['top']] for r in fl],
+    F['money'] = dict(flight=[lo, hi], flight_used=r500((home['lo'] + min(home['top'], home['lo'] * 2)) / 2, True), home=home['city'], home_hi=home['hi'], cities=[r['hi'] for r in top], cities_en=[r['city'] for r in top], table=[[r['city'], r['lo'], r['top']] for r in fl],
                       room=max(600, room), food=max(300, mix('food', 50)), local=max(100, mix('local', 50)), src=dict(daily=b['url'], scope=b['scope'], hotel=h['url']))
     P = pages(t); print('  pages', {k: len(p['text']) for k, p in P.items()})
     if len({SITE[k] for k in P}) < 3: raise RuntimeError('fewer than 3 websites opened')
@@ -226,13 +229,15 @@ def collect(t):
     except Exception: F['at'] = list(AIR[t['iata']])
     if abs(F['at'][0] - AIR[t['iata']][0]) + abs(F['at'][1] - AIR[t['iata']][1]) > 5: F['at'] = list(AIR[t['iata']])
     F['sources'] = {k: p['url'] for k, p in P.items()}
-    # money: one person, room shared by two
+    # money: one person, room shared by two; inside India the way there is counted by train (sleeper), flight is the second choice
+    F['rail'] = rail(t['slug']); print('  train', F['rail'] and (F['rail']['station'], [(r['city'], r['sl'], r['ac'], r['fast']) for r in F['rail']['table']]))
     n, M = t['nights'], F['money']; fees = [s.get('price') or s.get('single') or 0 for d in F['days'] for s in d['spots']]
-    M['way'] = 0 if F['air_km'] <= 15 else int(round(F['air_km'] * 2 * 2.5 / 50) * 50)       # airport and back by bus / shared taxi, Rs 2.5 a km
+    road = F['rail']['road'] if F['rail'] else F['air_km']; M['way'] = 0 if road <= 15 else int(round(road * 2 * 2.5 / 50) * 50)       # station or airport and back by bus / shared taxi, Rs 2.5 a km
     M['stay_sum'] = int(round(M['room'] * n / 2 / 50) * 50); M['food_sum'] = int(round(M['food'] * (n + 1) / 100) * 100)
     M['move_sum'] = int(round((M['local'] * (n + 1) + M['way']) / 100) * 100); M['tickets'] = int(-(-max(sum(fees), b['fun'][0]) // 100) * 100)
-    plain = M['flight_used'] + M['stay_sum'] + M['food_sum'] + M['move_sum'] + M['tickets']; M['flight_used'] += r500(plain, True) - plain          # the rows add up to a round total
-    M['total'] = M['flight_used'] + M['stay_sum'] + M['food_sum'] + M['move_sum'] + M['tickets']; M['round'] = M['total']; M['land'] = M['total'] - M['flight_used']
+    M['go'] = 'Train' if F['rail'] else 'Flight'; M['go_sum'] = 2 * F['rail']['base']['sl'] if F['rail'] else M['flight_used']; M['land'] = M['stay_sum'] + M['food_sum'] + M['move_sum'] + M['tickets']
+    more = r500(M['go_sum'] + M['land'], True) - M['go_sum'] - M['land']; M['move_sum'] += more; M['land'] += more; M['total'] = M['round'] = M['go_sum'] + M['land']          # the rows add up to a round total
+    M['by_air'] = M['land'] + M['flight_used']
     return F
 
 

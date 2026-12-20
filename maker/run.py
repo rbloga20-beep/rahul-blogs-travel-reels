@@ -5,6 +5,7 @@ import datetime, io, os, re, shutil, subprocess, sys, traceback
 from PIL import Image
 from net import *
 import build, facts, media, pdf, plan, voice_make
+from hindi import inr
 
 REPO = os.environ.get('GITHUB_REPOSITORY') or 'rbloga20-beep/rahul-blogs-travel-reels'
 SELF = 'https://rahul-blogs-dm.rbloga20.workers.dev'; HF = 'hyperframes@0.10.56'; TARGET = int(os.environ.get('STOCK_TARGET') or 15)
@@ -110,6 +111,14 @@ def release(tag, file, name):
     raise RuntimeError('uploaded file is not the same: ' + u)
 
 
+def caption(F):
+    """Price first, then the line of the AI, Save, the DM line and five hashtags."""
+    t, M, L = F['topic'], F['money'], F.get('rail'); tag = re.sub(r'[^A-Za-z]', '', t['name']); reg = ''.join(w.capitalize() for w in t['region'].split()[:2])
+    how = f'{L["base"]["city"]} से train, hotel, खाना और घूमना मिलाकर। Flight कहाँ से सस्ती मिलेगी, वो भी बताया है।' if L else f'{M["home"]} से flight, hotel, खाना और घूमना मिलाकर।'
+    tags = list(dict.fromkeys([tag, tag + 'Trip', reg, 'BudgetTravel', 'TravelGuide', 'RahulBlogs']))
+    return f'📍 {t["name"]}: {t["nights"] + 1} दिन का पूरा trip, लगभग {inr(M["round"])} से शुरू 😍\n{how}\n{F["caption"].strip()}\n\n🔖 Save कर लो, booking के time काम आएगा।\n📩 पूरी Itinerary PDF चाहिए? Follow करके कुछ भी Comment कर दो, मैं तुमको DM कर दूँगा!\n\n' + ' '.join('#' + x for x in tags if x)
+
+
 def publish(r, git, again):
     F = r['F']; t = F['topic']; name = t['name'] + (now.strftime(' %B %Y') if again else ''); slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
     v, p = release('stock', r['video'], slug + '.mp4'), release('itinerary', r['pdf'], slug + '.pdf')
@@ -117,7 +126,7 @@ def publish(r, git, again):
                  fare=dict(iata=t['iata'], cities=F['money']['cities_en'], range=F['money']['flight'], date=today, slug=t['slug']), guide=dict(country=name, words=sorted({w.lower() for w in [t['name'], t['hi'], *F['words']]}), link=f'{SELF}/itinerary/{slug}.pdf', file=p))
 
     def change():
-        s = load(STOCK, []); s = [g for g in s if g['guide']['country'] != name or g.get('tried')] + [entry]; save(STOCK, s); open(f'{ROOT}/guides/{name.lower()}.txt', 'w', encoding='utf-8', newline='\n').write(F['caption'].strip() + '\n')
+        s = load(STOCK, []); s = [g for g in s if g['guide']['country'] != name or g.get('tried')] + [entry]; save(STOCK, s); open(f'{ROOT}/guides/{name.lower()}.txt', 'w', encoding='utf-8', newline='\n').write(caption(F) + '\n')
         st = load(STATE, dict(turn=0, used=[], failed={})); st['turn'] += 1; st['used'].append(dict(slug=t['slug'], date=today, name=name)); st['failed'].pop(t['slug'], None); save(STATE, st); c = HERE + '/CREDITS.md'
         old = open(c, encoding='utf-8').read() if os.path.exists(c) else '# Credits of the automatic guides\n\nEverything is free for commercial use. Fonts: Baloo 2 (SIL OFL 1.1). Map: Natural Earth (public domain).\n'
         open(c, 'w', encoding='utf-8', newline='\n').write(old + f'\n## {name}, {today}\n\nMusic: {r["song"]} (Mixkit Stock Music Free License)\n\n| Page | By | Licence |\n|---|---|---|\n' + ''.join(f'| {u} | {str(b).replace("|", " ")} | {l} |\n' for _, u, b, l in r['media']['credits']))
