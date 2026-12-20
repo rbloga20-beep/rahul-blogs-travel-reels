@@ -2,11 +2,11 @@
 import json, os
 T = """
 Munnar|मुन्नार|3|COK|कोच्चि|kerala/munnar|india/munnar|munnar|Munnar|kerala
-Manali|मनाली|4|KUU|कुल्लू|himachal/manali|india/kullu|manali|Manali|himachal
-Goa|गोवा|3|GOI|गोवा|goa|india/goa|goa|Goa|goa
+Manali|मनाली|4|IXC|चंडीगढ़|himachal/manali|india/kullu|kullu|Manali|himachal
+Goa|गोवा|3|GOI|गोवा|goa|india/goa|calangute|Goa|goa
 Jaipur|जयपुर|2|JAI|जयपुर|rajasthan/jaipur|india/jaipur|jaipur|Jaipur|rajasthan
 Srinagar|श्रीनगर|4|SXR|श्रीनगर|jammu-kashmir/srinagar|india/srinagar|srinagar|Srinagar|kashmir
-Darjeeling|दार्जिलिंग|3|IXB|बागडोगरा|west-bengal/darjeeling|india/darjiling|darjeeling|Darjeeling|west bengal
+Darjeeling|दार्जिलिंग|3|IXB|बागडोगरा|west-bengal/darjeeling|india/darjiling|darjiling|Darjeeling|west bengal
 Udaipur|उदयपुर|2|UDR|उदयपुर|rajasthan/udaipur|india/udaipur|udaipur|Udaipur|rajasthan
 Rishikesh|ऋषिकेश|3|DED|देहरादून|uttarakhand/rishikesh|india/rishikesh|rishikesh|Rishikesh|uttarakhand
 Gangtok|गंगटोक|4|IXB|बागडोगरा|sikkim/gangtok|india/gangtok|gangtok|Gangtok|sikkim
@@ -15,20 +15,19 @@ Varanasi|वाराणसी|2|VNS|वाराणसी|uttar-pradesh/varanas
 Shillong|शिलॉन्ग|4|GAU|गुवाहाटी|meghalaya/shillong|india/shillong|shillong|Shillong|meghalaya
 Leh|लेह|5|IXL|लेह|jammu-kashmir/ladakh|india/leh|leh|Leh|ladakh
 Coorg|कूर्ग|2|IXE|मंगलुरु|karnataka/coorg|india/madikeri|madikeri|Kodagu|karnataka
-Hampi|हम्पी|2|VDY|विद्यानगर|karnataka/hampi|india/hampi|hampi|Hampi|karnataka
+Hampi|हम्पी|2|HBX|हुबली|karnataka/hampi|india/hampi|hampi|Hampi|karnataka
 Shimla|शिमला|3|IXC|चंडीगढ़|himachal/shimla|india/shimla|shimla|Shimla|himachal
-Jaisalmer|जैसलमेर|2|JSA|जैसलमेर|rajasthan/jaisalmer|india/jaisalmer|jaisalmer|Jaisalmer|rajasthan
+Jaisalmer|जैसलमेर|2|JDH|जोधपुर|rajasthan/jaisalmer|india/jaisalmer|jaisalmer|Jaisalmer|rajasthan
 Wayanad|वायनाड|3|CCJ|कोझिकोड|kerala/wayanad|india/wayanad|wayanad|Wayanad|kerala
 Kodaikanal|कोडाइकनाल|3|IXM|मदुरै|tamilnadu/kodaikanal|india/kodaikanal|kodaikanal|Kodaikanal|tamil nadu
-Alleppey|अलेप्पी|2|COK|कोच्चि|kerala/alleppey|india/alappuzha|alappuzha|Alappuzha|kerala
+Alleppey|अलेप्पी|2|COK|कोच्चि|kerala/alleppey|india/alappuzha|alleppey|Alappuzha|kerala
 Amritsar|अमृतसर|2|ATQ|अमृतसर|punjab/amritsar|india/amritsar|amritsar|Amritsar|punjab
-Nainital|नैनीताल|3|PGH|पंतनगर|uttarakhand/nainital|india/nainital|nainital|Nainital|uttarakhand
-Mysore|मैसूर|2|MYQ|मैसूर|karnataka/mysore|india/mysuru|mysore|Mysore|karnataka
+Nainital|नैनीताल|3|PGH|पंतनगर|uttarakhand/nainital|india/nainital|naini-tal|Nainital|uttarakhand
 Agra|आगरा|2|AGR|आगरा|uttar-pradesh/agra|india/agra|agra|Agra|uttar pradesh
-Pondicherry|पॉन्डिचेरी|2|MAA|चेन्नई|tamilnadu/pondicherry|india/pondicherry|pondicherry|Puducherry|pondicherry
+Pondicherry|पॉन्डिचेरी|2|MAA|चेन्नई|tamilnadu/pondicherry|india/pondicherry|puducherry|Puducherry|pondicherry
 Mahabaleshwar|महाबलेश्वर|2|PNQ|पुणे|maharashtra/mahabaleshwar|india/mahabaleshwar|mahabaleshwar|Mahabaleshwar|maharashtra
 Puri|पुरी|2|BBI|भुवनेश्वर|orissa/puri|india/puri|puri|Puri|odisha
-Dharamshala|धर्मशाला|3|DHM|धर्मशाला|himachal/dharamshala|india/dharamshala|dharamshala|Dharamsala|himachal
+Dharamshala|धर्मशाला|3|DHM|धर्मशाला|himachal/dharamshala|india/dharamshala|dharamsala|Dharamsala|himachal
 Jodhpur|जोधपुर|2|JDH|जोधपुर|rajasthan/jodhpur|india/jodhpur|jodhpur|Jodhpur|rajasthan
 Mount Abu|माउंट आबू|2|UDR|उदयपुर|rajasthan/mount-abu|india/mount-abu|mount-abu|Mount Abu|rajasthan
 Mussoorie|मसूरी|3|DED|देहरादून|uttarakhand/mussoorie|india/mussoorie|mussoorie|Mussoorie|uttarakhand
@@ -40,12 +39,12 @@ Varkala|वर्कला|2|TRV|तिरुवनंतपुरम|kerala/var
 Khajuraho|खजुराहो|2|HJR|खजुराहो|madhya-pradesh/khajuraho|india/khajuraho|khajuraho|Khajuraho|madhya pradesh
 Pachmarhi|पचमढ़ी|2|BHO|भोपाल|madhya-pradesh/pachmarhi|india/pachmarhi|pachmarhi|Pachmarhi|madhya pradesh
 Aurangabad|औरंगाबाद|2|IXU|औरंगाबाद|maharashtra/aurangabad|india/aurangabad|aurangabad|Aurangabad|ajanta ellora
-Tawang|तवांग|5|TEZ|तेज़पुर|arunachal-pradesh/tawang|india/tawang|tawang|Tawang|arunachal
-Kanyakumari|कन्याकुमारी|2|TRV|तिरुवनंतपुरम|tamilnadu/kanyakumari|india/kanyakumari|kanyakumari|Kanyakumari|tamil nadu
+Tawang|तवांग|5|GAU|गुवाहाटी|arunachal-pradesh/tawang|india/tawang|tawang|Tawang|arunachal
+Kanyakumari|कन्याकुमारी|2|TRV|तिरुवनंतपुरम|tamilnadu/kanyakumari|india/kanyakumari|kanniyakumari|Kanyakumari|tamil nadu
 Visakhapatnam|विशाखापट्टनम|2|VTZ|विशाखापट्टनम|andhra/visakhapatnam|india/visakhapatnam|visakhapatnam|Visakhapatnam|araku andhra
 Hyderabad|हैदराबाद|2|HYD|हैदराबाद|telangana/hyderabad|india/hyderabad|hyderabad|Hyderabad|telangana
-Bhubaneswar|भुवनेश्वर|2|BBI|भुवनेश्वर|orissa/bhubaneswar|india/bhubaneswar|bhubaneswar|Bhubaneswar|odisha konark
-Ajmer Pushkar|अजमेर पुष्कर|2|KQH|किशनगढ़|rajasthan/pushkar|india/pushkar|pushkar|Pushkar|rajasthan
+Bhubaneswar|भुवनेश्वर|2|BBI|भुवनेश्वर|orissa/bhubaneswar|india/bhubaneswar|bhubaneshwar|Bhubaneswar|odisha konark
+Ajmer Pushkar|अजमेर पुष्कर|2|JAI|जयपुर|rajasthan/pushkar|india/pushkar|pushkar|Pushkar|rajasthan
 """.strip()
 K = 'name hi nights iata air_hi trawell byt momondo voy region'.split()
 R = [dict(zip(K, l.split('|'))) for l in T.splitlines()]

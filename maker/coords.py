@@ -2,5 +2,5 @@
 AIR = {'COK': (76.40, 10.15), 'KUU': (77.15, 31.88), 'GOI': (73.83, 15.38), 'JAI': (75.81, 26.82), 'SXR': (74.77, 33.99), 'IXB': (88.33, 26.68), 'UDR': (73.90, 24.62), 'DED': (78.18, 30.19), 'CJB': (77.04, 11.03),
        'VNS': (82.86, 25.45), 'GAU': (91.59, 26.11), 'IXL': (77.55, 34.14), 'IXE': (74.89, 12.96), 'VDY': (76.64, 15.17), 'IXC': (76.79, 30.67), 'JSA': (70.86, 26.89), 'CCJ': (75.95, 11.14), 'IXM': (78.09, 9.83),
        'ATQ': (74.80, 31.71), 'PGH': (79.47, 29.03), 'MYQ': (76.66, 12.23), 'AGR': (77.96, 27.16), 'MAA': (80.17, 12.99), 'PNQ': (73.92, 18.58), 'BBI': (85.82, 20.24), 'DHM': (76.26, 32.17), 'JDH': (73.05, 26.25),
-       'TRV': (76.92, 8.48), 'HJR': (79.92, 24.82), 'BHO': (77.34, 23.29), 'IXU': (75.40, 19.86), 'TEZ': (92.78, 26.71), 'VTZ': (83.22, 17.72), 'HYD': (78.43, 17.24), 'KQH': (74.81, 26.59)}
-KM = {'hampi': 40, 'mysore': 12, 'jaisalmer': 17, 'shillong': 118, 'ajmer-pushkar': 45, 'shimla': 115, 'goa': 30, 'leh': 5, 'visakhapatnam': 12, 'pondicherry': 150, 'tawang': 320}   # where the airport we use is not the one on the Trawell page
+       'TRV': (76.92, 8.48), 'HJR': (79.92, 24.82), 'BHO': (77.34, 23.29), 'IXU': (75.40, 19.86), 'TEZ': (92.78, 26.71), 'VTZ': (83.22, 17.72), 'HYD': (78.43, 17.24), 'KQH': (74.81, 26.59), 'HBX': (75.08, 15.36)}
+KM = {'hampi': 165, 'mysore': 12, 'jaisalmer': 285, 'manali': 295, 'shillong': 118, 'ajmer-pushkar': 145, 'shimla': 115, 'goa': 30, 'leh': 5, 'visakhapatnam': 12, 'pondicherry': 150, 'tawang': 450}   # where the airport we use is not the one on the Trawell page

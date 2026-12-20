@@ -34,9 +34,9 @@ def flights(iata):
     return R
 
 
-MOM = {'COK': 'kochi', 'KUU': 'kullu', 'GOI': 'goa', 'JAI': 'jaipur', 'SXR': 'srinagar', 'IXB': 'bagdogra', 'UDR': 'udaipur', 'DED': 'dehradun', 'CJB': 'coimbatore', 'VNS': 'varanasi', 'GAU': 'guwahati', 'IXL': 'leh',
-       'IXE': 'mangalore', 'IXC': 'chandigarh', 'JSA': 'jaisalmer', 'CCJ': 'kozhikode', 'IXM': 'madurai', 'ATQ': 'amritsar', 'MAA': 'chennai', 'PNQ': 'pune', 'BBI': 'bhubaneswar', 'DHM': 'dharamsala', 'JDH': 'jodhpur',
-       'TRV': 'thiruvananthapuram', 'HJR': 'khajuraho', 'BHO': 'bhopal', 'IXU': 'aurangabad', 'VTZ': 'visakhapatnam', 'HYD': 'hyderabad', 'MYQ': 'mysore', 'AGR': 'agra'}
+MOM = {'COK': 'kochi', 'KUU': 'kullu', 'GOI': 'goa', 'JAI': 'jaipur', 'SXR': 'srinagar', 'IXB': 'bagdogra', 'UDR': 'udaipur', 'DED': 'dehra-dun', 'CJB': 'coimbatore', 'VNS': 'varanasi', 'GAU': 'guwahati', 'IXL': 'leh',
+       'IXE': 'mangalore', 'IXC': 'chandigarh', 'JSA': 'jaisalmer', 'CCJ': 'kozhikode', 'IXM': 'madurai', 'ATQ': 'amritsar', 'MAA': 'chennai', 'PNQ': 'pune', 'BBI': 'bhubaneshwar', 'DHM': 'dharamsala', 'JDH': 'jodhpur',
+       'TRV': 'thiruvananthapuram', 'HJR': 'khajuraho', 'BHO': 'bhopal', 'IXU': 'aurangabad', 'PGH': 'pantnagar', 'HBX': 'hubli', 'VTZ': 'visakhapatnam', 'HYD': 'hyderabad', 'MYQ': 'mysore', 'AGR': 'agra'}
 
 
 def byt(slug):
