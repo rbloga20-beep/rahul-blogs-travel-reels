@@ -3,3 +3,4 @@
 - **Sri Lanka:** ETA free for Indians since 25 May 2026 but still mandatory (eta.gov.lk), 30 days. Train: only Nanu Oya-Ella-Badulla runs (since 20 Jun 2026), NOT from Kandy. Sigiriya SAARC about $20 (LKR 6,720, bring passport). Car + driver $50-65 a day. Delhi-Colombo return Rs 16-26k (weak source). Hotel prices and whale watching still open.
 - **Nepal:** no visa. Kathmandu-Pokhara tourist bus NPR 800-2,000, 6-8 h; flight 25 min. Pashupatinath, Chandragiri cable car, hotel prices still open.
 - **Dubai:** parked (US embassy Level 3 alert, 2026-12-11).
+- **Every next guide:** list the Indian cities with the cheapest flights and their fares; main city Bangalore, Delhi optional. Opening = how cheap the trip is.

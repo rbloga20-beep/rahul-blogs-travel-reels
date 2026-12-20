@@ -9,7 +9,8 @@ import { log, sleep, readJson, writeJson } from './lib.mjs';
 const dry = process.env.DRY_RUN === 'true', now = process.env.NOW === 'true';
 const ist = (d = new Date()) => new Date(d.getTime() + 19800000).toISOString(), today = ist().slice(0, 10);
 const stock = readJson('stock.json', []);
-const ready = stock.filter((g) => g.approved && !g.tried && (g.not_before || '') <= today);
+const due = stock.filter((g) => g.approved && !g.tried && (g.not_before || '') <= today), ready = due.filter((g) => g.guide.link && g.guide.file);
+for (const g of due) if (!g.guide.file) log(`${g.guide.country}: waiting for its itinerary PDF link, skipped`);
 log(`today ${today} (IST), ready in stock: ${ready.length}`);
 if (!dry && stock.some((g) => g.tried === today)) { log('a guide reel was already sent today'); process.exit(0); }
 const g = ready[0];
