@@ -1,0 +1,11 @@
+{
+ "turn": 1,
+ "used": [
+  {
+   "slug": "munnar",
+   "date": "2026-12-20",
+   "name": "Munnar"
+  }
+ ],
+ "failed": {}
+}

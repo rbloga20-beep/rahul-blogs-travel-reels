@@ -87,5 +87,41 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/sri-lanka.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/sri-lanka.pdf"
   }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "not_before": "2026-12-21",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/munnar.mp4",
+  "bytes": 73099116,
+  "seconds": 116.57,
+  "cover_ms": 2690,
+  "fare": {
+   "iata": "COK",
+   "cities": [
+    "Bengaluru",
+    "Chennai"
+   ],
+   "range": [
+    7000,
+    13500
+   ],
+   "date": "2026-12-20",
+   "slug": "munnar"
+  },
+  "guide": {
+   "country": "Munnar",
+   "words": [
+    "eravikulam",
+    "kerala",
+    "mattupetty",
+    "munnar",
+    "tea garden",
+    "केरल",
+    "मुन्नार"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/munnar.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/munnar.pdf"
+  }
  }
 ]

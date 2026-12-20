@@ -1,0 +1,21 @@
+# Credits of the automatic guides
+
+Everything is free for commercial use. Fonts: Baloo 2 (SIL OFL 1.1). Map: Natural Earth (public domain).
+
+## Munnar, 2026-12-20
+
+Music: A Special Feeling.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://wordpress.org/photos/photo/66764d84cd/ | mujuonly | CC0 |
+| https://commons.wikimedia.org/wiki/File:Munnar_Echo_Point.jpg | Vinay~commonswiki | Public domain |
+| https://commons.wikimedia.org/wiki/File:Nilgiri_Tahr_Spotted_at_Eravikulam_National_Park.jpg | Rasnamv | CC0 |
+| https://pixabay.com/photos/fish-curry-red-gravy-fish-3688482/ | pratyksh | Pixabay Content License |
+| https://pixabay.com/photos/banana-chips-frying-deep-fried-285223/ | pucho | Pixabay Content License |
+| https://pixabay.com/photos/munnar-kerala-tea-plantation-green-4769654/ | saxanrappai | Pixabay Content License |
+| https://pixabay.com/photos/plantation-hills-morning-trees-7470027/ | nandhukumar | Pixabay Content License |
+| https://pixabay.com/videos/id-208687/ | 43413641 | Pixabay Content License |
+| https://pixabay.com/photos/mountains-field-plantation-nature-8864812/ | Anshul_Tilondiya | Pixabay Content License |
+| https://pixabay.com/photos/landscape-nature-tree-agriculture-3080146/ | rabiaworks | Pixabay Content License |
+| https://pixabay.com/photos/plantation-hills-morning-trees-7470031/ | nandhukumar | Pixabay Content License |
