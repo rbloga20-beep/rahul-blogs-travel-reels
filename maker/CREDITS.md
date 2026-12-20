@@ -34,3 +34,16 @@ Music: Harp Relax.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941788/ | thestorychef | Pixabay Content License |
 | https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941787/ | thestorychef | Pixabay Content License |
 | https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941810/ | thestorychef | Pixabay Content License |
+
+## Manali, 2026-12-20
+
+Music: Tears of Joy.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/manali-himachal-pardesh-mandi-2035750/ | punit-sharma | Pixabay Content License |
+| https://pixabay.com/photos/mountains-india-himalayas-rothang-2637517/ | louisredon | Pixabay Content License |
+| https://pixabay.com/photos/manali-himachal-pradesh-india-5104279/ | AnirMitra | Pixabay Content License |
+| https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941787/ | thestorychef | Pixabay Content License |
+| https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941788/ | thestorychef | Pixabay Content License |
+| https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941810/ | thestorychef | Pixabay Content License |
