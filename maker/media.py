@@ -1,0 +1,143 @@
+"""Finds free photos and clips (CC0 / public domain / Pixabay), lets the AI look at them, and prepares the chosen ones.
+Nothing is shown as a place unless the file's own title or tags name that place or its region."""
+import io, os, subprocess, urllib.parse
+import concurrent.futures as cf
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+from net import *
+
+UA = {'User-Agent': 'TravelGuideMediaFinder/1.0'}
+norm = lambda s: re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
+
+
+def commons(q):
+    u = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', generator='search', gsrsearch=q + ' haslicense:unrestricted filetype:bitmap', gsrnamespace=6, gsrlimit=20, prop='imageinfo', iiprop='url|size|extmetadata|user', iiurlwidth=2560)); R = []
+    x = get(u, UA)
+    for p in sorted(json.loads(x).get('query', {}).get('pages', {}).values(), key=lambda p: p['index']) if x else []:
+        i = p['imageinfo'][0]; lic = i['extmetadata'].get('LicenseShortName', {}).get('value', '')
+        if not re.search('CC0|Public domain|^PD', lic, re.I) or min(i['width'], i['height']) < 1100: continue
+        t = i.get('thumburl') or i['url']
+        R.append(dict(kind='photo', small=re.sub(r'/\d+px-', '/500px-', t), url=t, page=i['descriptionurl'], name=p['title'][5:].rsplit('.', 1)[0], lic=lic, by=i['user']))
+    return R[:8]
+
+
+def openverse(q):
+    x = get('https://api.openverse.org/v1/images/?' + urllib.parse.urlencode(dict(q=q, license='cc0,pdm', page_size=12)), UA, tries=2); R = []
+    for i in json.loads(x).get('results', []) if x else []:
+        if min(i.get('width') or 0, i.get('height') or 0) < 1100: continue
+        R.append(dict(kind='photo', small=i['thumbnail'], url=i['url'], page=i['foreign_landing_url'], name=(i.get('title') or '') + ' ' + ' '.join(t['name'] for t in (i.get('tags') or [])[:12]), lic='CC0' if i['license'] == 'cc0' else 'Public domain', by=i.get('creator') or '?'))
+    return R[:6]
+
+
+def pix(q, video):
+    x = get(f"https://pixabay.com/api/{'videos/' if video else ''}?" + urllib.parse.urlencode(dict(key=env('PIXABAY_API_KEY'), q=q[:100], per_page=12, safesearch='true')), UA); R = []
+    for h in json.loads(x).get('hits', []) if x else []:
+        if h.get('isAiGenerated') or re.search(r'\bai (generated|art)\b|ai-generated', h['tags'], re.I): continue
+        slug = h['pageURL'].rstrip('/').split('/')[-1].rsplit('-', 1)[0].replace('-', ' ')
+        if video:
+            v = h['videos'].get('large') or {}; v = v if v.get('url') else h['videos']['medium']
+            if h['duration'] < 5 or min(v['width'], v['height']) < 1000: continue
+            R.append(dict(kind='clip', small=h['videos']['medium']['thumbnail'], url=v['url'], page=h['pageURL'], name=slug + ' ' + h['tags'], lic='Pixabay Content License', by=h['user'], sec=h['duration']))
+        else:
+            if min(h['imageWidth'], h['imageHeight']) < 1100: continue
+            R.append(dict(kind='photo', small=h['webformatURL'], url=h['largeImageURL'], page=h['pageURL'], name=slug + ' ' + h['tags'], lic='Pixabay Content License', by=h['user']))
+    return R[:6]
+
+
+ASK = """You choose pictures for a travel guide about {name} ({region}, India). Each image is a sheet of numbered pictures for one subject; their titles and tags are listed below.
+Return JSON {{"picks":[{{"sheet":0,"best":[{{"n":3,"x":0.5,"y":0.5}}]}}]}} with every sheet once. "best": up to {top} numbers, best first; [] when nothing fits. x and y (0 to 1) = the point that must be in the middle of the cut: the main subject's centre, for an animal its head (a tall 9:16 cut is made around it).
+A picture fits only if it really shows the sheet's subject (check the title and tags, and what you see), is a real sharp photo or clip, bright and attractive, without watermark, text, borders, drawings, big faces, weapons, or anything unpleasant. For "scenery" sheets it must really be {name} or its region. When unsure, leave it out.
+{sheets}"""
+
+
+def find(F, work):
+    t = F['topic']; name, region = t['name'], t['region']; J = []
+    keys = {w for w in norm(name + ' ' + region + ' ' + t['voy']).split() if len(w) > 2 and w not in ('west', 'south', 'north', 'east', 'pradesh', 'nadu', 'mount')}
+    J.append(('scenery: clips of ' + name, None, [('v', q) for q in F['clips'][:3] + [name, region + ' india']] + [('c', name), ('i', name)], 8))
+    for d in F['days']:
+        for s in d['spots']: J.append((s['en'], s, [('c', s['en'] + ' ' + name), ('o', s['en'] + ' ' + name), ('v', s['en']), ('i', s['en'] + ' ' + name)] + [('c', q) for q in s.get('media', [])[:2]], 2))
+    for f in F['foods'][:2]: J.append(('food: ' + f['en'], f, [('i', f['en']), ('v', f['en']), ('c', f['en'] + ' food')], 2))
+
+    def one(kq):
+        k, q = kq
+        try: return dict(c=commons, o=openverse).get(k, lambda q: pix(q, k == 'v'))(q)
+        except Exception as e: print('   search', k, q, type(e).__name__); return []
+
+    def small(x):
+        try: im = Image.open(io.BytesIO(get(x['small'], UA, tries=2, binary=True))).convert('RGB'); im.thumbnail((320, 225)); return im
+        except Exception: return None
+    sheets, imgs, info = [], [], []
+    for title, o, qs, top in J:
+        R, seen = [], set(); food = title.startswith('food'); sp = [w for w in norm(o['en']).split() if len(w) > 3] if o else []
+        with cf.ThreadPoolExecutor(3) as ex: found = sum(ex.map(one, qs), [])
+        for x in found:
+            n = norm(x['name']).split()
+            named = any(w in n for w in norm(o['en']).split() if len(w) > 2) if food else any(w in n for w in keys) or (len(sp) > 1 and all(w in n for w in sp))
+            if x['url'] in seen or not named: continue
+            seen.add(x['url']); R.append(x)
+        R = R[:16]
+        with cf.ThreadPoolExecutor(3) as ex: T = [(x, i) for x, i in zip(R, ex.map(small, R)) if i]
+        print(f'   {title}: {len(T)} candidates')
+        if not T: continue
+        W = Image.new('RGB', (4 * 330, -(-len(T) // 4) * 260), 'white'); d = ImageDraw.Draw(W)
+        for i, (x, im) in enumerate(T): p = (i % 4 * 330, i // 4 * 260); W.paste(im, p); d.text((p[0] + 4, p[1] + 228), f'#{i} {x["kind"]}', fill='red', font_size=26)
+        b = io.BytesIO(); W.save(b, 'JPEG', quality=80); imgs.append(b.getvalue()); K = [x for x, _ in T]; info.append((title, o, K))
+        sheets.append(f'Sheet {len(info) - 1}, subject "{title}":\n' + '\n'.join(f'  #{i} {x["name"][:130]}' for i, x in enumerate(K)))
+    P = []
+    for a in range(0, len(info), 5):                              # a few sheets at a time, so the AI looks carefully
+        part = list(range(a, min(a + 5, len(info))))
+        r = gemini(ASK.format(name=name, region=region, top=8, sheets='\n'.join(sheets[i] for i in part)), [imgs[i] for i in part], temp=.2, check=lambda j, part=part: '' if {p.get('sheet') for p in j.get('picks', [])} >= set(part) else f'sheets {part} once each')
+        P += [p for p in r['picks'] if p['sheet'] in part]
+    used, cred, clips = set(), [], []; by = {p['sheet']: p.get('best') or [] for p in P}
+
+    def take(x, c, n):
+        if x['url'] in used: return None
+        try: m = prepare(x, float(c.get('x', .5)), float(c.get('y', .5)), n, work)
+        except Exception as e: print('   media failed', x['page'], str(e)[:90]); return None
+        used.add(x['url']); cred.append([n, x['page'], x['by'], x['lic']]); return m
+    for i in sorted(range(len(info)), key=lambda i: info[i][1] is None):        # the sights choose first, the rest is scenery
+        title, o, K = info[i]
+        for c in by.get(i, []):
+            if not isinstance(c.get('n'), int) or not 0 <= c['n'] < len(K): continue
+            if o is None and len(clips) >= 8: break
+            m = take(K[c['n']], c, f'm{len(cred)}')
+            if m and o is not None: o['pic'] = m; break
+            if m: clips.append(m)
+    clips.sort(key=lambda m: m['kind'] != 'clip')                  # a moving opening when there is one
+    spots = [s for d in F['days'] for s in d['spots']]; got = sum(1 for s in spots if s.get('pic'))
+    if len(clips) < 5: clips += [s['pic'] for s in spots if s.get('pic')][:5 - len(clips)]
+    print(f'   pictures: {got} of {len(spots)} sights, {len(clips)} scenery')
+    if len(clips) < 2 or len(used) < 6: raise RuntimeError(f'too few real pictures of {name}')
+    return dict(clips=clips, credits=cred)
+
+
+def probe(s, what): return subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', what, '-of', 'csv=p=0:s=x', s], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def prepare(x, cx, cy, n, work):
+    os.makedirs(work + '/src', exist_ok=True); os.makedirs(work + '/assets', exist_ok=True); s = f'{work}/src/{n}' + ('.mp4' if x['kind'] == 'clip' else '.img')
+    b = get(x['url'], UA, tries=4, timeout=180, binary=True)
+    if not b: raise RuntimeError('download')
+    open(s, 'wb').write(b)
+    if x['kind'] == 'photo':
+        im = Image.open(s).convert('RGB'); w, h = im.size; cw, ch = min(w, h * 9 / 16), min(h, w * 16 / 9)
+        l = min(max(0, cx * w - cw / 2), w - cw); t = min(max(0, cy * h - ch * .5), h - ch)
+        im = im.crop((round(l), round(t), round(l + cw), round(t + ch))).resize((1200, 2134), Image.LANCZOS); im.save(f'{work}/assets/{n}.jpg', quality=90)
+        im.crop((0, 440, 1200, 1640)).resize((700, 700)).save(f'{work}/src/{n}_pdf.jpg', quality=85); soft(im, n, work)
+        return dict(kind='photo', id=n)
+    w, h = map(int, probe(s, 'stream=width,height').split('x')[:2]); cw, ch = min(w, h * 9 / 16), min(h, w * 16 / 9); l = min(max(0, cx * w - cw / 2), w - cw)
+    crop = f'{int(cw) // 2 * 2}:{int(ch) // 2 * 2}:{int(l)}:(ih-oh)/2'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '2', '-i', s, '-frames:v', '1', '-vf', f'crop={crop},scale=1080:1920', f'{work}/src/{n}_still.jpg'], check=True)
+    im = Image.open(f'{work}/src/{n}_still.jpg').convert('RGB'); im.crop((0, 420, 1080, 1500)).save(f'{work}/src/{n}_pdf.jpg', quality=88); soft(im, n, work)
+    return dict(kind='clip', id=n, crop=crop, sec=x['sec'])
+
+
+def soft(im, n, work):
+    """Blurred scenery: the background for a sight that has no free picture of its own (so no wrong place is ever shown as it)."""
+    ImageEnhance.Brightness(im.resize((600, 1067)).filter(ImageFilter.GaussianBlur(9))).enhance(.82).resize((1200, 2134), Image.BICUBIC).save(f'{work}/assets/{n}_s.jpg', quality=85)
+
+
+def cut(m, out, need, work, start=0):
+    """A clip exactly as long as its scene. Too short: slowed down a little, then repeated."""
+    s = f'{work}/src/{m["id"]}.mp4'; have = float(probe(s, 'format=duration')); ss = min(start, max(0, have - need - .3)); k = min(1.6, max(1, need / max(1, have - ss - .15)))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-stream_loop', '3', '-ss', f'{ss:.2f}', '-i', s, '-t', f'{need:.2f}', '-an', '-vf', f"setpts={k:.3f}*PTS,crop={m['crop']},scale=1080:1920:flags=lanczos,fps=30,setsar=1",
+                    '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-g', '15', '-pix_fmt', 'yuv420p', out], check=True)

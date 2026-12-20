@@ -30,8 +30,10 @@ async function pdf(path) {
   // and a PDF replaced on Drive reaches people quickly
   const hop = await fetch(g.file, { redirect: 'manual' });
   const to = new URL(hop.headers.get('location') || g.file, g.file);
-  if (!/(^|\.)google(usercontent)?\.com$/.test(to.hostname)) return plain('Please try again later', 502);
-  to.searchParams.set('t', Math.floor(Date.now() / 600e3));
+  const drive = /(^|\.)google(usercontent)?\.com$/.test(to.hostname);
+  // the automatic guides keep their PDF as a release file on GitHub (its second address is signed, so nothing may be added to it)
+  if (!drive && !/(^|\.)githubusercontent\.com$/.test(to.hostname)) return plain('Please try again later', 502);
+  if (drive) to.searchParams.set('t', Math.floor(Date.now() / 600e3));
   const r = await fetch(to, { cf: { cacheTtl: 600, cacheEverything: true } });
   if (!r.ok || /text\/html/.test(r.headers.get('content-type') || '')) return plain('Please try again later', 502);
   return new Response(r.body, { headers: { 'content-type': 'application/pdf', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex',

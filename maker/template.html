@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>__NAME__ full guide</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Baloo 2"; src: url("fonts/Baloo2-Variable.ttf"); font-weight: 400 800; }
+* { box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; }
+body { margin: 0; background: #1b1f2b; font-family: "Baloo 2"; font-weight: 800; color: #14204a; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; --a: __A__; --b: __B__; --t: __TX__; --c: __C__; }
+.sc { position: absolute; inset: 0; overflow: hidden; display: none; }
+.full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.row { position: absolute; display: flex; justify-content: center; align-items: flex-start; }
+.el { flex: none; opacity: 0; }
+.title { text-align: center; white-space: nowrap; line-height: 1; display: flex; flex-direction: column; align-items: center; }
+.bg { background: var(--b); color: var(--t); border-radius: 60px; padding: 18px 40px 5px; font-size: 66px; margin-bottom: -10px; position: relative; z-index: 1; border: 7px solid #fff; }
+.t1 { font-size: 136px; padding: 26px 44px 6px; }
+.t2 { font-size: 82px; background: var(--b); color: var(--t); border-radius: 60px; padding: 17px 40px 4px; margin-top: 24px; }
+.s0 .t1 { background: var(--a); color: #fff; border: 9px solid var(--b); border-radius: 34px; box-shadow: 0 0 0 9px var(--a), 0 18px 0 4px rgba(10,10,30,.4); }
+.s1 .t1 { background: #fff; color: var(--a); border: 12px solid var(--a); border-radius: 20px; box-shadow: 16px 16px 0 var(--a); }
+.s1 .t2 { border-radius: 14px; border: 7px solid var(--a); }
+.s2 .t1 { color: #fff; background: linear-gradient(var(--a), var(--a)) center 58%/100% 78% no-repeat; padding: 30px 60px 4px; clip-path: polygon(0 12%, 100% 4%, 97% 50%, 100% 96%, 0 90%, 3% 50%); }
+.s2 .t2 { border-radius: 0; margin-top: 8px; }
+.card { background: #fffdf3; border-radius: 22px; text-align: center; white-space: nowrap; line-height: 1.16; padding: 38px 52px 24px; }
+.c0 .card { border: 8px solid var(--c); outline: 5px dashed var(--c); outline-offset: -26px; box-shadow: 0 14px 0 rgba(10,20,40,.4); }
+.c1 .card { border: 10px solid #14204a; border-radius: 40px; box-shadow: 0 16px 0 #14204a; }
+.c2 .card { border: 0; border-top: 30px solid var(--a); box-shadow: 0 18px 40px rgba(10,20,40,.45); }
+.card.hi { background: #ffe9a8; }
+.stamp { border: 12px solid #e5263b; color: #e5263b; border-radius: 30px; background: #fff; padding: 16px 44px 4px; white-space: nowrap; line-height: 1.2; text-align: center; }
+.stamp.g { border-color: #12924a; color: #12924a; }
+.red { color: #e5263b; } .grn { color: #12924a; }
+video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+svg { overflow: visible; display: block; }
+#c1 { position: absolute; left: 0; top: 1100px; width: 400px; height: 800px; }
+.rw { display: flex; align-items: center; width: 900px; height: 92px; background: #fff; border: 7px solid #14204a; border-radius: 26px; padding: 12px 36px 0; font-size: 56px; line-height: 1; white-space: nowrap; } .rw b { margin-left: auto; font-weight: 800; color: #12924a; }
+.mon { width: 222px; height: 138px; border: 7px solid #1b1f2b; border-radius: 70px; background: #fff; text-align: center; font-size: 58px; line-height: 1; padding-top: 44px; }
+#bill { position: absolute; left: 250px; top: 196px; width: 800px; height: 124px; display: none; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="__D__">
+  <div id="stage"></div>
+__VIDEOS__
+  <div id="front"></div>
+  <div id="c1"></div>
+  <div id="bill"><svg width="800" height="124" id="line"></svg></div>
+  <svg class="full" width="1080" height="1920" id="wipe"></svg>
+  <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="__D__" data-track-index="5" data-volume="1"></audio>
+</div>
+
+<script>
+const MAP = __MAP__, ENV = __ENV__, C = __CUES__, D = __D__, P = __PLAN__, TH = __THEME__, LAY = __LAY__, VID = __VIDS__;
+__CHARACTER__
+const A=P.at, T=(q)=>C[q[0]][A[q[0]+"."+q[1]]][0];
+const PL="M62 0Q62-13 40-13H10L-18-62H-36L-20-13H-44L-58-32H-70L-62 0L-70 32H-58L-44 13H-20L-36 62H-18L10 13H40Q62 13 62 0Z";
+const full=(h="",id="")=>`<svg class="full" width="1080" height="1920" id="${id}">${h}</svg>`;
+/* ---------- backgrounds: six hand-drawn patterns ---------- */
+const PAT={
+ lotus:c=>[[930,1010,1.25],[90,820,.8],[500,1500,.9],[1000,330,.6]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="9">${Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M0-60Q44-130 0-210Q-44-130 0-60Z"/>`).join("")}<circle r="50"/><circle r="26"/><circle r="232" stroke-dasharray="4 26" stroke-width="16" stroke-linecap="round"/></g>`).join(""),
+ rays:c=>Array.from({length:12},(_,i)=>`<path d="M540 1000L${540+2200*Math.cos(i*Math.PI/6)} ${1000+2200*Math.sin(i*Math.PI/6)}L${540+2200*Math.cos(i*Math.PI/6+.26)} ${1000+2200*Math.sin(i*Math.PI/6+.26)}Z" fill="${c}" opacity=".55"/>`).join(""),
+ waves:c=>Array.from({length:13},(_,r)=>Array.from({length:7},(_,k)=>`<g transform="translate(${k*200+(r%2)*100-60} ${r*150+60})" fill="none" stroke="${c}" stroke-width="8"><path d="M-100 0a100 100 0 0 1 200 0M-66 0a66 66 0 0 1 132 0M-32 0a32 32 0 0 1 64 0"/></g>`).join("")).join(""),
+ hills:c=>`<circle cx="850" cy="560" r="120" fill="${c}" opacity=".6"/><path d="M0 1250L260 820L430 1080L690 700L1080 1230V1920H0Z" fill="${c}" opacity=".45"/><path d="M0 1480L330 1130L560 1380L860 1080L1080 1330V1920H0Z" fill="${c}" opacity=".6"/>`,
+ tiles:c=>Array.from({length:60},(_,i)=>{const x=(i%6)*190+65,y=(i/6|0)*190+60;return `<g transform="translate(${x} ${y})" fill="none" stroke="${c}" stroke-width="8"><path d="M0-70L70 0L0 70L-70 0Z"/><path d="M0-34L34 0L0 34L-34 0Z" fill="${c}"/></g>`}).join(""),
+ leaf:c=>[[60,520,30,1.2],[1030,640,200,1.3],[40,1100,-20,1],[1050,1200,160,1.1],[520,1560,80,1]].map(([x,y,r,s])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="${c}" opacity=".7">${[-70,-42,-16,10,36,62].map(a=>`<path transform="rotate(${a})" d="M0 0Q150-60 360 0Q150 50 0 0Z"/>`).join("")}</g>`).join("")};
+const toon=n=>{const [b,c]=TH.bg[n%TH.bg.length];return `<div class="full" style="background:${b}"></div>${full(`<g opacity=".5">${PAT[TH.pat](c)}</g><path d="M0 1752q45-46 90 0t90 0t90 0t90 0t90 0t90 0t90 0t90 0t90 0t90 0t90 0t90 0V1920H0Z" fill="${TH.a}"/><path d="M0 1800q45-46 90 0t90 0t90 0t90 0t90 0t90 0t90 0t90 0t90 0t90 0t90 0t90 0" fill="none" stroke="${TH.b}" stroke-width="10"/>`)}`;};
+const S=`stroke="${O}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"`;
+const ART={
+ bed:`<svg width="560" height="300" viewBox="0 0 620 330"><path d="M30 310V70M590 310V190" stroke="${O}" stroke-width="30" stroke-linecap="round"/><rect x="30" y="180" width="560" height="84" rx="20" fill="${TH.a}" ${S}/><path d="M220 180Q230 110 320 112H520Q590 116 590 180Z" fill="${TH.b}" ${S}/><rect x="58" y="112" width="150" height="72" rx="32" fill="#fff" ${S}/></svg>`,
+ thali:`<svg width="520" height="300" viewBox="0 0 560 320"><ellipse cx="280" cy="190" rx="270" ry="118" fill="#dfe6ee" ${S}/><ellipse cx="280" cy="180" rx="222" ry="90" fill="#f4f7fa"/><path d="M170 190Q190 96 280 92T390 190Q280 226 170 190Z" fill="#fffdf6" ${S}/>${[[110,160,"#e5603b"],[180,104,"#f2b630"],[386,104,"#4aa35a"],[454,160,"#a5562a"]].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y}" rx="52" ry="30" fill="#cfd8e2" stroke="${O}" stroke-width="9"/><ellipse cx="${x}" cy="${y-4}" rx="37" ry="18" fill="${c}"/>`).join("")}</svg>`,
+ bus:`<svg width="600" height="320" viewBox="0 0 620 330"><rect x="20" y="30" width="580" height="230" rx="36" fill="${TH.a}" ${S}/><path d="M20 170H600" stroke="${TH.b}" stroke-width="22"/>${[60,172,284,396].map(x=>`<rect x="${x}" y="66" width="92" height="76" rx="12" fill="#bfe6f7" stroke="${O}" stroke-width="9"/>`).join("")}<path d="M508 66H572V200H508Z" fill="#bfe6f7" stroke="${O}" stroke-width="9"/>${[140,470].map(x=>`<circle cx="${x}" cy="264" r="50" fill="#2b2f45" ${S}/><circle cx="${x}" cy="264" r="19" fill="#fff"/>`).join("")}</svg>`,
+ train:`<svg width="600" height="320" viewBox="0 0 620 330"><path d="M20 250V60H430Q560 66 600 200V250Z" fill="${TH.a}" ${S}/><path d="M20 190H590" stroke="${TH.b}" stroke-width="20"/><path d="M440 96Q516 104 548 168H440Z" fill="#bfe6f7" stroke="${O}" stroke-width="9"/>${[50,146,242,338].map(x=>`<rect x="${x}" y="92" width="76" height="70" rx="12" fill="#bfe6f7" stroke="${O}" stroke-width="9"/>`).join("")}${[100,210,420,520].map(x=>`<circle cx="${x}" cy="262" r="33" fill="#2b2f45" stroke="${O}" stroke-width="9"/>`).join("")}<path d="M0 304H620" stroke="${O}" stroke-width="14"/></svg>`,
+ pin:`<svg width="360" height="380" viewBox="0 0 360 380"><ellipse cx="180" cy="350" rx="110" ry="22" fill="rgba(10,16,50,.2)"/><path d="M180 340Q50 200 50 132A130 130 0 0 1 310 132Q310 200 180 340Z" fill="${TH.a}" ${S}/><circle cx="180" cy="134" r="56" fill="#fff" ${S}/></svg>`,
+ ticket:`<svg width="560" height="280" viewBox="0 0 560 280"><g transform="rotate(-6 280 140)"><path d="M30 50H530V104a36 36 0 0 0 0 72V230H30V176a36 36 0 0 0 0-72Z" fill="${TH.b}" ${S}/><path d="M370 70V212" stroke="${O}" stroke-width="10" stroke-dasharray="20 16"/><path d="M90 112H310M90 168H250" stroke="${O}" stroke-width="18" stroke-linecap="round"/></g></svg>`};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const photo=n=>`<img class="full ph" src="assets/${n}.jpg" alt=""/><div class="full" style="background:linear-gradient(rgba(8,14,40,.34),transparent 30%,transparent 60%,rgba(8,14,40,.3))"></div>`;
+/* ---------- every scene comes from the plan; LAY holds the measured sizes and places ---------- */
+const box=(k,t,end,fx,r,html)=>{const l=LAY[k]||[1,60,960,345];return `<div class="row" data-k="${k}" style="left:${l[1]}px;width:${l[2]}px;top:${l[3]}px"><div class="el" data-t="${t}" data-o="${end}" data-fx="${fx}" data-r="${r}"><div class="z" style="zoom:${l[0]}">${html}</div></div></div>`;};
+const SH=P.scenes.map((s,n)=>{ const t0=T(s.at),g=s.bg; let h=g.k==="toon"||g.k==="cal"||g.k==="table"?toon(g.n||0):g.k==="photo"?photo(g.id):g.k==="map"?`<div class="full" style="background:${TH.sea}"></div>${full("","map")}`:"";
+  s.titles.forEach((q,i)=>{ const nx=s.titles[i+1]; h+=box(`${n}t${i}`,T(q.at),nx?T(nx.at):999,"pop",0,`<div class="title ${TH.ts}">${q.badge?`<div class="bg">${q.badge}</div>`:""}<div class="t1">${q.a}</div>${q.b?`<div class="t2">${q.b}</div>`:""}</div>`); });
+  if(g.art) h+=box(`${n}a`,t0+.2,999,"pop",0,ART[g.art]);
+  if(g.k==="table") h+=box(`${n}a`,t0+.1,999,"left",0,g.rows.map(([a,b])=>`<div class="rw" style="margin-bottom:12px">${a}<b>${b}</b></div>`).join(""));
+  if(g.k==="cal") h+=box(`${n}a`,t0+.1,999,"pop",0,`<div style="display:grid;grid-template-columns:repeat(4,222px);gap:16px 22px">${MON.map((m,i)=>`<div class="mon" id="mo${i}">${m}</div>`).join("")}</div>`);
+  s.cards.forEach((c,i)=>{ const st=c.st==="stamp"; h+=box(`${n}c${i}`,T(c.at),c.end?T(c.end):999,st?"slam":"pop",st?-4:0,st?`<div class="stamp ${c.h==="ध्यान रहे!"||c.h==="ग़लत!"?"":"g"}" style="font-size:${c.size}px">${c.h}</div>`:`<div class="card ${c.st?"hi":""}" style="font-size:${c.size}px">${c.h}</div>`); });
+  return {t:t0,x:s.x,h,wipe:s.wipe,v:g.k==="clip"?"v"+n:null,g,n}; });
+SH.forEach((s,n)=>{ const d=document.createElement("div"); d.className="sc "+TH.cs; d.innerHTML=s.h; $(s.v?"front":"stage").appendChild(d); s.d=d; s.ph=d.querySelector(".ph"); s.els=[...d.querySelectorAll(".el")].map(e=>({e,t:+e.dataset.t,o:+e.dataset.o,fx:e.dataset.fx,r:+e.dataset.r})); });
+/* run once by the build: measures every box, shrinks what is too wide and stacks the cards where nothing is in the way */
+window.__layout=()=>{ const L={},size=k=>{const e=document.querySelector(`[data-k="${k}"] .z`); e.style.zoom=1; const d=e.closest(".sc"),v=d.style.display; d.style.display="block"; const w=e.firstElementChild?Math.max(...[...e.children].map(q=>q.offsetWidth||q.getBoundingClientRect().width)):e.offsetWidth,h=e.offsetHeight; d.style.display=v; return [w,h];};
+  P.scenes.forEach((s,n)=>{ const top=s.open||s.cover?240:345; let y=top; s.titles.forEach((q,i)=>{ const [w,h]=size(`${n}t${i}`),z=Math.min(s.cover?1.5:1.12,950/w,(s.cover?430:330)/h); L[`${n}t${i}`]=[z,60,960,top]; y=Math.max(y,top+h*z); }); y+=60;
+    const side=s.x>300?[24,580]:[456,600]; let sy=1130; const map=s.bg.k==="map";
+    if(s.bg.art||s.bg.rows||s.bg.k==="cal"){ const k=`${n}a`,[w,h]=size(k),lim=(s.bg.rows||s.bg.k==="cal")?1075-y:Math.min(330,1075-y),z=Math.min(1,930/w,lim/h); L[k]=[z,60,960,y]; y+=h*z+46; }
+    s.cards.forEach((c,i)=>{ const k=`${n}c${i}`,[w,h]=size(k); if(map){ const z=Math.min(1,540/w); L[k]=[z,500,560,1590]; return; } const prev=i&&s.cards[i-1].end; if(prev){ const p=L[`${n}c${i-1}`]; const z=Math.min(1,(p[2]===960?900:p[2]-20)/w); L[k]=[z,p[1],p[2],p[3]]; return; }
+      let z=Math.min(1.15,900/w); if(y+h*z<=1085){ L[k]=[z,60,960,y]; y+=h*z+46; return; }
+      z=Math.min(1,(side[1]-24)/w,330/h); L[k]=[z,side[0],side[1],sy]; sy+=h*z+44; }); });
+  return L; };
+/* ---------- map ---------- */
+const curve=(a,b,k,u)=>{const c=[(a[0]+b[0])/2+k,(a[1]+b[1])/2-Math.abs(k)*.6];return [0,1].map(i=>(1-u)*(1-u)*a[i]+2*(1-u)*u*c[i]+u*u*b[i]);};
+const ms=SH.find(s=>s.g.k==="map");
+if(ms) $("map").innerHTML=`<path d="${MAP.land}" fill="${TH.land}" stroke="#b7bfa8" stroke-width="2"/><path d="${MAP.india}" fill="${TH.b}" stroke="${O}" stroke-width="4"/><g id="routes"></g>`;
+const mapAnim=t=>{ const first=T(ms.g.first),hot=T(ms.g.hot[0]); let h="";
+  MAP.from.forEach((f,j)=>{ const red=f.hot,t0=(red?hot:first)+(j%2)*.25; if(t<t0) return; const u=io(p(t,t0,1.2)),B=MAP.dest,k=f.bend,dim=!red&&t>hot?.4:1; let d=`M${f.p}`; for(let q=1;q<=20;q++) d+="L"+curve(f.p,B,k,u*q/20).map(z=>z.toFixed(1)); const a=curve(f.p,B,k,u),b=curve(f.p,B,k,Math.min(1,u)+.02),c=red?"#d92332":"#1565c0";
+    h+=`<g opacity="${dim}"><path d="${d}" fill="none" stroke="${c}" stroke-width="${red?12:8}" stroke-dasharray="20 14" stroke-linecap="round"/><circle cx="${f.p[0]}" cy="${f.p[1]}" r="${red?16+4*Math.sin(t*9):13}" fill="${c}" stroke="#fff" stroke-width="6"/>${u<1?`<g transform="translate(${a}) rotate(${Math.atan2(b[1]-a[1],b[0]-a[0])*57.3}) scale(.8)"><path d="${PL}" fill="#fff" stroke="${O}" stroke-width="7"/></g>`:""}<text x="${f.l[0]}" y="${f.l[1]}" text-anchor="${f.l[2]}" font-size="42" font-weight="800" fill="${c}" stroke="#fff" stroke-width="11" paint-order="stroke">${f.n}</text></g>`; });
+  const s=1+.08*Math.sin(t*6),q=MAP.dest; h+=`<g transform="translate(${q}) scale(${s})"><path d="M0 0Q-30-34-30-58A30 30 0 0 1 30-58Q30-34 0 0Z" fill="#12924a" stroke="#fff" stroke-width="7"/><circle cy="-58" r="11" fill="#fff"/></g><text x="${MAP.dl[0]}" y="${MAP.dl[1]}" text-anchor="${MAP.dl[2]}" font-size="52" font-weight="800" fill="#0b6b36" stroke="#fff" stroke-width="13" paint-order="stroke">${MAP.dn}</text>`;
+  $("routes").innerHTML=h; };
+/* ---------- the running money line ---------- */
+const PAY=P.pay.map(([q,v])=>({t:T(q)+.1,v})), inr=v=>"₹"+Math.round(v).toLocaleString("en-IN");
+const spent=t=>PAY.reduce((a,x)=>a+x.v*io(p(t,x.t+.55,.6)),0);
+const WAL=(s=1)=>`<g transform="scale(${s})"><rect x="14" y="-62" width="124" height="60" rx="8" fill="#7fd6a4" stroke="#0e3b2c" stroke-width="7" transform="rotate(-7)"/><rect x="0" y="-38" width="160" height="104" rx="20" fill="#a5562a" stroke="#3b1a0a" stroke-width="9"/><path d="M12-18H148" stroke="#f0b27a" stroke-width="5" stroke-dasharray="11 8"/><rect x="104" y="-4" width="66" height="38" rx="19" fill="#7c3a18" stroke="#3b1a0a" stroke-width="8"/><circle cx="126" cy="15" r="8" fill="#ffc53d"/></g>`;
+const BILLI=`<g><path d="M10-58H130V62L110 46L90 62L70 46L50 62L30 46L10 62Z" fill="#fff" stroke="${O}" stroke-width="8" stroke-linejoin="round"/><path d="M34-28H106M34-4H106M34 20H80" stroke="${O}" stroke-width="8" stroke-linecap="round"/></g>`;
+const EA=T([P.scenes.find(s=>s.at[0]==="end").at[0],0])-.05, BA=T(["flight",0])-.05, NQ=P.scenes.filter(s=>s.titles.some(q=>/^सवाल/.test(q.badge)||/सवाल/.test(q.badge))).length;
+const bill=t=>{ const e=$("bill"); if(t<BA||t>EA){e.style.display="none";return;} e.style.display="block"; tf(e,mix(900,0,back(p(t,BA,.45))),0);
+  const hit=PAY.find(x=>t>=x.t&&t<x.t+1.15),k=hit?t-hit.t:9,w=P.start>0,v=w?P.start-spent(t):spent(t),show=hit&&k<.75,sh=show?7*Math.sin(t*60):0;
+  let lab=w?"जेब में":"अब तक"; if(P.concept==="quiz"){ let n=0; P.scenes.forEach(s=>{const m=s.titles[0]&&/सवाल (\d+)/.exec(s.titles[0].badge||""); if(m&&t>=T(s.at)) n=+m[1];}); if(n) lab=`${n} / ${NQ} सवाल`; } if(P.concept==="days"){ let n=0; P.scenes.forEach(s=>{if(s.day&&t>=T(s.at)&&t<T(s.at)+9) n=s.day;}); if(n&&!show) lab=`दिन ${n} / ${P.days}`; }
+  $("line").innerHTML=`<rect x="90" y="10" width="700" height="104" rx="${TH.ts==="s1"?24:52}" fill="${show?(w?"#d92332":"#12924a"):TH.a}" stroke="${TH.b}" stroke-width="8"/><g transform="translate(${24+sh} 62)">${w?WAL(.86):BILLI}</g><text x="200" y="80" font-size="46" font-weight="700" fill="#fff">${lab}</text><text x="750" y="88" text-anchor="end" font-size="76" font-weight="800" fill="${show?"#fff":TH.b}">${show?(w?"- ":"+ ")+inr(hit.v):inr(v)}</text>`; };
+/* ---------- play ---------- */
+const PH=Object.values(C).filter(Array.isArray).flat().map(a=>a[0]).sort((a,b)=>a-b);
+const R=[[20,14,78,28],[22,20,118,30],[128,34,128,34],[60,95,22,14],[78,28,20,14],[40,80,40,80],[118,30,22,20],[60,95,118,26]];
+const gest=n=>R[(n*5+((n/3)|0))%R.length];
+function draw(t){
+  let s=0; while(s<SH.length-1&&t>=SH[s+1].t-(SH[s+1].wipe?0:.03)) s++;
+  const S=SH[s],l=t-S.t;
+  SH.forEach((x,i)=>{ x.d.style.display=i===s?"block":"none"; });
+  VID.forEach(v=>{ const on=S.v===v; $(v).style.display=on?"block":"none"; if(on) tf($("z_"+v),0,0,1.02+.025*l); });
+  if(S.ph) tf(S.ph,(s%2?-1:1)*(6*l-12),0,1.04+.03*l+.12*(1-out(p(l,0,.3))));
+  S.els.forEach(a=>{ const e=a.e,u=t-a.t,first=a.t<.3; if((u<0&&!first)||t>=a.o){ e.style.opacity=0; return; }
+    e.style.opacity=1; const w=first?0:.9*Math.sin(t*2.7+a.t);
+    if(a.fx==="slam") tf(e,0,0,mix(2.2,1,out(p(u,0,.2)))+.025*Math.sin(t*3),a.r);
+    else if(a.fx==="left") tf(e,mix(-1150,0,back(p(u,0,.42))),0,1,a.r);
+    else tf(e,0,0,first?1+.02*Math.sin(t*6):Math.max(.001,back(p(u,0,.34))),a.r+w); });
+  if(S===ms) mapAnim(t);
+  if(S.g.k==="cal"){ const g=S.g; for(let i=0;i<12;i++){ const G=t>T(g.good[0])&&g.good[1].includes(i),B=g.bad&&t>T(g.bad[0])&&g.bad[1].includes(i); $("mo"+i).style.background=G?"#7fdba0":B?"#8fc4ff":"#fff"; tf($("mo"+i),0,0,(G||B)?1.03+.03*Math.sin(t*9):1); } }
+  let n=0; while(n<PH.length-1&&t>=PH[n+1]) n++;
+  bill(t);
+  const px=s&&SH[s-1].x!==S.x?mix(S.x>300?1150:-480,S.x,back(p(l,0,.4))):S.x;
+  $("c1").style.transform=`translate(${px.toFixed(1)}px,0px)`;
+  pose(1,t,lerpPose(gest(Math.max(0,n-1)),gest(n),out(p(t,PH[n],.3))),R.indexOf(gest(n))===2&&t-PH[n]<.4?45*Math.sin((t-PH[n])/.4*Math.PI):0);
+  let w=""; SH.forEach(x=>{ if(!x.wipe) return; const u=(t-x.t+.25)/.5; if(u>0&&u<1){ const y0=u<.5?mix(2050,-140,io(u*2)):-140,y1=u<.5?2300:mix(2300,-140,io(u*2-1)),wv=(k)=>TH.wipe==="wave"?Array.from({length:7},()=>`q45 ${k} 90 0t90 0`).join(""):TH.wipe==="zig"?Array.from({length:12},()=>`l45 ${k} l45 ${-k}`).join(""):"L1080 "; 
+    [[TH.c,0],[TH.b,70],[TH.a,120]].forEach(([c,d])=>{ const y=y0+d; w+=TH.wipe==="slant"?`<path d="M0 ${y+160}L1080 ${y-160}V${y1}H0Z" fill="${c}"/>`:`<path d="M0 ${y}${wv(-70)}V${y1}H0Z" fill="${c}"/>`; }); } });
+  $("wipe").innerHTML=w;
+}
+const tl=gsap.timeline({paused:true}),o={t:0};
+tl.to(o,{t:D,duration:D,ease:"none",onUpdate:()=>draw(o.t)},0);
+draw(0);
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
+</script>
+</body>
+</html>

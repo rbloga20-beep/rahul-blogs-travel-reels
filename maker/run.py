@@ -1,0 +1,174 @@
+"""The whole factory: picks the next place, collects and checks facts, voice, pictures, video and PDF, checks the result and puts it into the stock.
+usage: run.py [slug] [--keep]     --keep = make everything but publish nothing
+Nothing reaches the stock unless every check passes. A place that fails is skipped and tried again on another day."""
+import datetime, io, os, re, shutil, subprocess, sys, traceback
+from PIL import Image
+from net import *
+import build, facts, media, pdf, plan, voice_make
+
+REPO = os.environ.get('GITHUB_REPOSITORY') or 'rbloga20-beep/rahul-blogs-travel-reels'
+SELF = 'https://rahul-blogs-dm.rbloga20.workers.dev'; HF = 'hyperframes@0.10.56'; TARGET = int(os.environ.get('STOCK_TARGET') or 15)
+STATE = HERE + '/state.json'; STOCK = ROOT + '/stock.json'
+now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5.5))); today = now.strftime('%Y-%m-%d')
+waiting = lambda s: [g for g in s if g.get('approved') and not g.get('tried')]
+
+
+def sh(*a, cwd=None, env=None, timeout=3600):
+    r = subprocess.run(a, cwd=cwd, env=env, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=timeout, shell=os.name == 'nt' and a[0] == 'npx')
+    if r.returncode: raise RuntimeError(f'{a[0]} {a[1]}: ' + (r.stderr or r.stdout)[-700:])
+    return r.stdout + r.stderr
+
+
+def voice(W, P):
+    """One take for the whole script; at most two takes, the clearer one must pass."""
+    e = dict(os.environ, WORK=W); best = None
+    for n in (1, 2):
+        voice_make.tts(P['script'], W + '/voice/full1.wav'); tempo = 1.05
+        while True:
+            print('  ' + sh(sys.executable, '-X', 'utf8', HERE + '/voice.py', str(tempo), env=e).strip().splitlines()[-1]); end = load(W + '/voice/cues.json')['_end']
+            if end <= 172: break
+            tempo = round(tempo * end / 170, 3)
+            if tempo > 1.27: raise RuntimeError(f'voice too long: {end} s')
+        q = voice_make.heard(W); low, mean = min(q.values()), sum(q.values()) / len(q); print('  heard', q)
+        if low >= .6 and mean >= .72: return
+    raise RuntimeError(f'voice not clear enough: {q}')
+
+
+LOOK = """These are frames from a finished Hindi travel reel about {name}, India, in order (numbers in red). The style is a cartoon guide boy in front of real photos, clips and drawn scenes.
+Report only real defects that a viewer would notice: text cut off at the edge, text covering other text, unreadable text, a broken or empty scene, a picture that is ugly, offensive or clearly not from {name}/{region} or not the thing named in the title.
+NOT defects: blurred backgrounds behind a map pin, the guide boy standing in front of a picture, animation poses, empty space, mixed Hindi and English, prices you cannot verify.
+Return JSON {{"problems":[{{"frame":3,"what":"short English","serious":true}}]}} - empty list when fine. serious = the reel must not be published like this."""
+
+
+def look(W, F, shots):
+    b = []
+    for a in range(0, len(shots), 8):
+        G = Image.new('RGB', (4 * 400, 2 * 711))
+        for i, s in enumerate(shots[a:a + 8]):
+            from PIL import ImageDraw
+            G.paste(Image.open(s).convert('RGB').resize((400, 711)), (i % 4 * 400, i // 4 * 711)); ImageDraw.Draw(G).text((i % 4 * 400 + 8, i // 4 * 711 + 4), str(a + i), fill='red', font_size=40)
+        o = io.BytesIO(); G.save(o, 'JPEG', quality=86); b.append(o.getvalue())
+    j = gemini(LOOK.format(name=F['topic']['name'], region=F['topic']['region']), b, temp=0, check=lambda j: '' if isinstance(j.get('problems'), list) else 'problems list'); print('  look', j['problems'])
+    return [p for p in j['problems'] if p.get('serious')]
+
+
+def probe(f):
+    x = json.loads(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=codec_type,width,height', '-of', 'json', f)); v = next(s for s in x['streams'] if s['codec_type'] == 'video'); sec = float(x['format']['duration'])
+    r = sh('ffmpeg', '-hide_banner', '-i', f, '-vf', 'blackdetect=d=0.4:pix_th=0.06', '-af', 'silencedetect=n=-50dB:d=1.6,ebur128', '-f', 'null', '-'); bad = re.findall(r'black_start:[\d.]+', r) + [s for s in re.findall(r'silence_start: ([\d.]+)', r) if float(s) < sec - 2]
+    l = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1])
+    if (v['width'], v['height']) != (1080, 1920) or not any(s['codec_type'] == 'audio' for s in x['streams']): bad.append('format')
+    if not 60 < sec < 178: bad.append(f'length {sec}')
+    if not -16 < l < -12: bad.append(f'loudness {l}')
+    if bad: raise RuntimeError(f'finished video: {bad}')
+    return sec
+
+
+def make(t, turn):
+    W = f'{HERE}/work/{t["slug"]}'; shutil.rmtree(W, ignore_errors=True)
+    for d in ('assets', 'voice', 'src', 'out'): os.makedirs(f'{W}/{d}')
+    F = facts.collect(t); save(W + '/facts.json', F); m = media.find(F, W); save(W + '/facts.json', F); save(W + '/media.json', m)
+    P = plan.make(F, turn, m); P['media'] = m; save(W + '/plan.json', P); save(W + '/script.json', P['script']); print('  plan', P['concept'], len(P['scenes']), 'scenes'); [print('   ', *x) for x in P['script']]
+    th = load(HERE + '/themes.json')[turn * 3 % 8]; pdf.make(F, m, th, W, W + '/out/itinerary.pdf')          # cheap steps first, the voice quota is small
+    voice(W, P); songs = sorted(f for f in os.listdir(ROOT + '/music') if f.endswith('.mp3')); song = songs[turn * 5 % len(songs)]
+    D = build.build(W, F, P, th, f'{ROOT}/music/{song}'); C = load(W + '/voice/cues.json'); ts = [C[s['at'][0]][P['at'][f"{s['at'][0]}.{s['at'][1]}"]][0] for s in P['scenes']] + [D]
+    shots = [max(0, x - .45) for x in ts[1:]]; o = build.boxes(W); print('  overlaps', o)
+    if [x for x in o if x[0] != 'character' or x[-1] - x[-2] > 2.5]: raise RuntimeError(f'texts overlap: {o}')
+    l = sh('npx', '--yes', HF, 'lint', cwd=W); n = re.search(r'(\d+) error', l)
+    if not n or int(n[1]): raise RuntimeError('lint: ' + l[-600:])
+    print('  rendering', datetime.datetime.now().strftime('%H:%M')); sh('npx', '--yes', HF, 'render', '--quality', 'high', '--fps', '30', '--output', 'out/raw.mp4', cwd=W, timeout=7200); print('  rendered ', datetime.datetime.now().strftime('%H:%M'))
+    f = W + '/out/final.mp4'; print('  ' + sh(sys.executable, '-X', 'utf8', HERE + '/watermark.py', W + '/out/raw.mp4', f, ROOT + '/brand', env=dict(os.environ, WORK=W)).strip()); sec = probe(f); L = []
+    for i, s in enumerate(shots): L.append(f'{W}/src/f{i}.jpg'); sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{min(s, sec - .3):.2f}', '-i', f, '-frames:v', '1', '-q:v', '3', L[-1])
+    bad = look(W, F, L)
+    if bad: raise RuntimeError(f'frames: {bad}')
+    return dict(W=W, F=F, video=f, pdf=W + '/out/itinerary.pdf', seconds=round(sec, 2), cover=int(shots[0] * 1000), song=song, media=m, concept=P['concept'])
+
+
+def put(git, change, msg):
+    """Saves small files into the repository; the newest version is fetched first, so nobody's change is lost."""
+    for a in range(6):
+        if git: sh('git', 'fetch', '-q', 'origin', 'main', cwd=ROOT); sh('git', 'reset', '-q', '--hard', 'origin/main', cwd=ROOT)
+        change()
+        if not git: return
+        sh('git', 'add', 'stock.json', 'guides', 'maker/state.json', 'maker/CREDITS.md', cwd=ROOT)
+        if not sh('git', 'status', '--porcelain', '-uno', cwd=ROOT).strip(): return
+        sh('git', 'commit', '-q', '-m', msg, cwd=ROOT)
+        try: sh('git', 'push', '-q', 'origin', 'HEAD:main', cwd=ROOT); return
+        except RuntimeError as e: print('  push again', str(e)[-120:]); time.sleep(8 * (a + 1))
+    raise RuntimeError('could not save to the repository')
+
+
+def release(tag, file, name):
+    d = os.path.dirname(file) + '/' + name
+    if d != file: shutil.copy(file, d)
+    try: sh('gh', 'release', 'view', tag, '-R', REPO)
+    except RuntimeError: sh('gh', 'release', 'create', tag, '-R', REPO, '--title', tag, '--notes', 'Files for the daily guide reels', '--latest=false')
+    sh('gh', 'release', 'upload', tag, d, '-R', REPO, '--clobber'); u = f'https://github.com/{REPO}/releases/download/{tag}/{name}'
+    for a in range(6):
+        b = get(u + f'?t={int(time.time())}', tries=2, timeout=300, binary=True)
+        if b == open(file, 'rb').read(): return u
+        time.sleep(10)
+    raise RuntimeError('uploaded file is not the same: ' + u)
+
+
+def publish(r, git, again):
+    F = r['F']; t = F['topic']; name = t['name'] + (now.strftime(' %B %Y') if again else ''); slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+    v, p = release('stock', r['video'], slug + '.mp4'), release('itinerary', r['pdf'], slug + '.pdf')
+    entry = dict(approved=True, auto=True, not_before=(now + datetime.timedelta(days=1)).strftime('%Y-%m-%d'), video=v, bytes=os.path.getsize(r['video']), seconds=r['seconds'], cover_ms=r['cover'],
+                 fare=dict(iata=t['iata'], cities=F['money']['cities_en'], range=F['money']['flight'], date=today, slug=t['slug']), guide=dict(country=name, words=sorted({w.lower() for w in [t['name'], t['hi'], *F['words']]}), link=f'{SELF}/itinerary/{slug}.pdf', file=p))
+
+    def change():
+        s = load(STOCK, []); s = [g for g in s if g['guide']['country'] != name or g.get('tried')] + [entry]; save(STOCK, s); open(f'{ROOT}/guides/{name.lower()}.txt', 'w', encoding='utf-8', newline='\n').write(F['caption'].strip() + '\n')
+        st = load(STATE, dict(turn=0, used=[], failed={})); st['turn'] += 1; st['used'].append(dict(slug=t['slug'], date=today, name=name)); st['failed'].pop(t['slug'], None); save(STATE, st); c = HERE + '/CREDITS.md'
+        old = open(c, encoding='utf-8').read() if os.path.exists(c) else '# Credits of the automatic guides\n\nEverything is free for commercial use. Fonts: Baloo 2 (SIL OFL 1.1). Map: Natural Earth (public domain).\n'
+        open(c, 'w', encoding='utf-8', newline='\n').write(old + f'\n## {name}, {today}\n\nMusic: {r["song"]} (Mixkit Stock Music Free License)\n\n| Page | By | Licence |\n|---|---|---|\n' + ''.join(f'| {u} | {str(b).replace("|", " ")} | {l} |\n' for _, u, b, l in r['media']['credits']))
+    put(git, change, f'stock: {name} guide'); print(f'IN STOCK: {name}, {r["seconds"]} s')
+
+
+def recheck(git):
+    """The next two waiting automatic reels: when the fares moved a lot since they were made, take the reel out and make it again."""
+    for g in [g for g in waiting(load(STOCK, [])) if g.get('fare')][:2]:
+        a = g['fare']
+        if (now.date() - datetime.date.fromisoformat(a.get('checked') or a['date'])).days < 3: continue
+        R = [r for r in facts.flights(a['iata']) if r['city'] in a['cities']]
+        if not R: continue
+        lo, hi = min(r['lo'] for r in R), max(r['top'] for r in R); mid, was = (lo + hi) / 2, sum(a['range']) / 2; ok = .77 < mid / was < 1.27; print('  fares', g['guide']['country'], a['range'], '->', [lo, hi], 'fine' if ok else 'CHANGED')
+
+        def change():
+            s = load(STOCK, [])
+            for x in s:
+                if x['video'] != g['video'] or x.get('tried'): continue
+                if ok: x['fare']['checked'] = today
+                else: x['approved'] = False; x['why'] = f'fares changed to {lo}-{hi}'
+            if not ok: st = load(STATE); st['used'] = [u for u in st['used'] if u['name'] != g['guide']['country']]; save(STATE, st)
+            save(STOCK, s)
+        put(git, change, f'fares checked: {g["guide"]["country"]}')
+
+
+def main():
+    keep = '--keep' in sys.argv; one = next((a for a in sys.argv[1:] if not a.startswith('-')), ''); git = bool(os.environ.get('GITHUB_ACTIONS')); T = load(HERE + '/topics.json')
+    if not keep:
+        try: recheck(git)
+        except Exception as e: print('fare check failed:', e)
+    n = len(waiting(load(STOCK, []))); st = load(STATE, dict(turn=0, used=[], failed={})); print(f'stock {n} of {TARGET}, made so far {st["turn"]}')
+    if n >= TARGET and not one: print('stock is full'); return
+    used = {u['slug']: u['date'] for u in st['used']}; age = lambda s: (now.date() - datetime.date.fromisoformat(used[s])).days if s in used else 999
+    L = [t for t in T if t['slug'] == one] if one else [t for t in T if t['slug'] not in used] + sorted((t for t in T if t['slug'] in used and age(t['slug']) >= 60), key=lambda t: used[t['slug']])
+    wait = lambda f: {1: 1, 2: 4}.get(f['n'], 20)                # days until a failed place is tried again
+    if not one: L = [t for t in L if t['slug'] not in st['failed'] or (now.date() - datetime.date.fromisoformat(st['failed'][t['slug']]['date'])).days >= wait(st['failed'][t['slug']])]
+    for t in L[:3]:
+        print(f'=== {t["name"]}', flush=True)
+        try:
+            r = make(t, st['turn'])
+            if keep: print('KEPT', r['video'], r['seconds']); return
+            publish(r, git, t['slug'] in used); return
+        except Exception as e:
+            why = f'{type(e).__name__}: {e}'[:400]; print('FAILED', t['name'], why); traceback.print_exc()
+            if keep: sys.exit(1)
+
+            def change(): s = load(STATE, dict(turn=0, used=[], failed={})); f = s['failed'].get(t['slug'], dict(n=0)); s['failed'][t['slug']] = dict(n=f['n'] + 1, date=today, why=why); save(STATE, s)
+            put(git, change, f'maker: {t["name"]} not made')
+            if why.startswith('RuntimeError: voice: 429'): print('voice quota is used up for today'); break
+    print('nothing new this time'); sys.exit(1 if n < 4 else 0)     # GitHub sends an email only when the stock gets low
+
+
+if __name__ == '__main__': sys.stdout.reconfigure(line_buffering=True); main()
