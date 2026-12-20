@@ -19,3 +19,18 @@ Music: A Special Feeling.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/mountains-field-plantation-nature-8864812/ | Anshul_Tilondiya | Pixabay Content License |
 | https://pixabay.com/photos/landscape-nature-tree-agriculture-3080146/ | rabiaworks | Pixabay Content License |
 | https://pixabay.com/photos/plantation-hills-morning-trees-7470031/ | nandhukumar | Pixabay Content License |
+
+## Manali, 2026-12-20
+
+Music: Harp Relax.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/drone-view-temple-india-scenic-4685852/ | socialsudo | Pixabay Content License |
+| https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941788/ | thestorychef | Pixabay Content License |
+| https://pixabay.com/photos/mountains-india-himalayas-rothang-2637517/ | louisredon | Pixabay Content License |
+| https://pixabay.com/photos/fish-trout-brown-trout-fins-scales-5566855/ | LivingFlyLegacy | Pixabay Content License |
+| https://pixabay.com/photos/manali-himachal-pradesh-india-5104279/ | AnirMitra | Pixabay Content License |
+| https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941788/ | thestorychef | Pixabay Content License |
+| https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941787/ | thestorychef | Pixabay Content License |
+| https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941810/ | thestorychef | Pixabay Content License |

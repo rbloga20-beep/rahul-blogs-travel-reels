@@ -123,5 +123,39 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/munnar.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/munnar.pdf"
   }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "not_before": "2026-12-21",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/manali.mp4",
+  "bytes": 81762557,
+  "seconds": 132.2,
+  "cover_ms": 3010,
+  "fare": {
+   "iata": "IXC",
+   "cities": [
+    "Delhi",
+    "Ahmedabad"
+   ],
+   "range": [
+    5500,
+    11000
+   ],
+   "date": "2026-12-20",
+   "slug": "manali"
+  },
+  "guide": {
+   "country": "Manali",
+   "words": [
+    "himachal",
+    "manali",
+    "rohtang pass",
+    "solang valley",
+    "मनाली"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/manali.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/manali.pdf"
+  }
  }
 ]
