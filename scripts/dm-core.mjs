@@ -11,11 +11,12 @@ const MARK = '🧳'; // starts every bot message, so messages Rahul typed himsel
 const NO = /^\s*(no+|nope|nahi+n?|नहीं|नही|ना)(?![\p{L}\p{M}])/iu;
 const SPAM = /(https?:\/\/|www\.|t\.me|crypto|bitcoin|porn)/i;
 
+const doc = (g) => g.what || `${g.country} की पूरी Itinerary`;      // a tips reel sends a checklist, not an itinerary
 const texts = (me) => ({
-  ask: (g) => `${MARK} Thank you! ❤️ आपकी ${g.country} की पूरी Itinerary तैयार है।\n\nHave you followed me? 👇`,
-  notYet: () => `${MARK} आपने अभी Follow नहीं किया है। पहले ${me} को Follow कर लीजिए, फिर YES दबाइए, मैं आपको Itinerary भेज दूँगा।`,
-  pdf: (g) => `${MARK} ये रही आपकी ${g.country} की पूरी Itinerary (PDF):\n${g.link}\n\nSave कर लीजिए और साथ जाने वाले दोस्तों को भी भेज दीजिए। शुभ यात्रा! ✈️`,
-  fb: (g) => `${MARK} Thank you! ❤️ ये रही आपकी ${g.country} की पूरी Itinerary (PDF):\n${g.link}\n\nऐसी और guides के लिए हमारे Page "Rahul Blogs" को Follow कर लीजिए। शुभ यात्रा! ✈️`,
+  ask: (g) => `${MARK} Thank you! ❤️ आपकी ${doc(g)} तैयार है।\n\nHave you followed me? 👇`,
+  notYet: () => `${MARK} आपने अभी Follow नहीं किया है। पहले ${me} को Follow कर लीजिए, फिर YES दबाइए, मैं आपको PDF भेज दूँगा।`,
+  pdf: (g) => `${MARK} ये रही आपकी ${doc(g)} (PDF):\n${g.link}\n\nSave कर लीजिए और साथ जाने वाले दोस्तों को भी भेज दीजिए। शुभ यात्रा! ✈️`,
+  fb: (g) => `${MARK} Thank you! ❤️ ये रही आपकी ${doc(g)} (PDF):\n${g.link}\n\nऐसी और guides के लिए हमारे Page "Rahul Blogs" को Follow कर लीजिए। शुभ यात्रा! ✈️`,
 });
 // public line under the comment, only after the DM really went out; they take turns so it never looks copy-pasted
 export const PUBLIC_OK = [
@@ -81,7 +82,7 @@ export async function runDm({ graph, guides, store, log, sleep, pageId, igId, ig
             await graph(`${pageId}/messages`, { recipient: { id: c.from.id }, message: { attachment: { type: 'file', payload: { url: g.file } } } }, 'POST');
           await store.set(c.id, ok ? 'sent' : 'failed');
           if (ok && !dry) {
-            const p = await graph(`${c.id}/${ch.replyPath}`, { message: PUBLIC_OK[turn++ % PUBLIC_OK.length] }, 'POST');
+            const p = await graph(`${c.id}/${ch.replyPath}`, { message: PUBLIC_OK[turn++ % PUBLIC_OK.length].replace('itinerary', g.what ? 'checklist' : 'itinerary') }, 'POST');
             if (!p.ok) log(`${ch.name} public reply failed: ${err(p)}`);
           }
         }

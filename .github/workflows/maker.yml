@@ -13,7 +13,7 @@ on:
         description: 'One place from maker/topics.json (slug), empty = the next one'
         default: ''
       series:
-        description: 'Make one short series reel of that place: choose, pack or apps (empty = a main guide)'
+        description: 'Make one short series reel of that place: choose, pack or apps; tips = the tips reel named in place (maker/tips.json); empty = a main guide'
         default: ''
       keep:
         description: 'Only make it, put nothing into the stock'
@@ -41,6 +41,7 @@ jobs:
       KEEP: ${{ inputs.keep && '--keep' || '' }}
       SER: ${{ inputs.series && format('--series {0}', inputs.series) || '' }}
       SERIES: ${{ vars.GUIDE_SERIES || 'off' }}
+      TIPS: ${{ vars.GUIDE_TIPS || 'off' }}
       HYPERFRAMES_NO_TELEMETRY: '1'
       DO_NOT_TRACK: '1'
     steps:

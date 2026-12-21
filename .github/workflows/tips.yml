@@ -1,0 +1,51 @@
+name: Weekly tips reel
+
+on:
+  schedule:
+    # Wednesday 1 PM IST (07:30 UTC); tips reels never go out on Saturday or Sunday (Rahul 2026-12-21). Early starts, the job waits.
+    - cron: '30 3 * * 3'
+    - cron: '0 5 * * 3'
+    - cron: '50 6 * * 3'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only check the next reel, post nothing'
+        type: boolean
+        default: true
+
+concurrency:
+  group: tips
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  tips:
+    if: github.event_name != 'schedule' || vars.GUIDE_TIPS == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_USERNAME: ${{ secrets.IG_USERNAME }}
+      DRY_RUN: ${{ inputs.dry_run || 'false' }}
+      TIPS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Post the tips reel
+        run: node scripts/guide_daily.mjs
+      - name: Save state
+        if: always() && env.DRY_RUN != 'true'
+        run: |
+          git config user.name "reels-bot"
+          git config user.email "reels-bot@users.noreply.github.com"
+          node scripts/state_save.mjs

@@ -7,12 +7,16 @@ import { spawnSync } from 'node:child_process';
 import { log, sleep, readJson, writeJson } from './lib.mjs';
 
 const dry = process.env.DRY_RUN === 'true', now = process.env.NOW === 'true';
+// TIPS=true: the weekly tips reel (Rahul 2026-12-21: weekdays only, never Saturday or Sunday), at 1 PM IST, apart from the daily guide
+const tips = process.env.TIPS === 'true', HOUR = tips ? '07:30' : '14:00';
 const ist = (d = new Date()) => new Date(d.getTime() + 19800000).toISOString(), today = ist().slice(0, 10);
 const stock = readJson('stock.json', []);
-const due = stock.filter((g) => g.approved && !g.tried && (g.not_before || '') <= today), ready = due.filter((g) => g.guide.link && g.guide.file);
+const due = stock.filter((g) => g.approved && !g.tried && (g.not_before || '') <= today && !!g.tips === tips), ready = due.filter((g) => g.guide.link && g.guide.file);
 for (const g of due) if (!g.guide.file) log(`${g.guide.country}: waiting for its itinerary PDF link, skipped`);
 log(`today ${today} (IST), ready in stock: ${ready.length}`);
-if (!dry && stock.some((g) => g.tried === today)) { log('a guide reel was already sent today'); process.exit(0); }
+const day = new Date(`${today}T12:00:00Z`).getUTCDay();
+if (tips && (day === 0 || day === 6)) { log('no tips reel on Saturday or Sunday'); process.exit(0); }
+if (!dry && stock.some((g) => g.tried === today && !!g.tips === tips)) { log('this reel was already sent today'); process.exit(0); }
 // Order (Rahul's rule 2026-12-20): after a place's main guide come the short reels of its series (which part, packing, apps),
 // the newest posted place first; only when none is ready does the next main guide go out.
 const key = (x) => x.guide.id || x.guide.country;
@@ -22,7 +26,7 @@ for (const x of readJson('guides.json', [])) if (!x.id && !posted.has(x.country)
 const KIND = ['choose', 'pack', 'apps'];
 const next = ready.filter((x) => x.series && posted.has(x.guide.country))
   .sort((a, b) => posted.get(b.guide.country).localeCompare(posted.get(a.guide.country)) || KIND.indexOf(a.series.kind) - KIND.indexOf(b.series.kind));
-const g = next[0] || ready.find((x) => !x.series);
+const g = tips ? ready[0] : next[0] || ready.find((x) => !x.series);
 if (!g) { log(stock.some((x) => x.approved && !x.tried) ? 'the next reel is for a later day' : 'STOCK IS EMPTY'); process.exit(0); }
 
 const caption = `guides/${key(g).toLowerCase()}.txt`;
@@ -41,7 +45,7 @@ if (head !== '%PDF') throw new Error('itinerary PDF does not open');
 log(`${key(g)}: video ${sec} s, cover and PDF are fine`);
 if (dry) { log('dry run, nothing posted'); process.exit(0); }
 
-const target = Date.parse(`${today}T14:00:00Z`);                         // 7:30 PM IST
+const target = Date.parse(`${today}T${HOUR}:00Z`);                       // 7:30 PM IST, tips 1 PM IST
 // a run GitHub started very late (after midnight IST) would wait almost a whole day and block the next run: stop it
 if (!now && target - Date.now() > 6 * 3600000) { log('started too late for today and too early for tomorrow, the next run will post'); process.exit(0); }
 if (!now) while (Date.now() < target) await sleep(Math.min(60000, target - Date.now()));

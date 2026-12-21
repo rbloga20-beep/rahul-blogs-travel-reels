@@ -211,6 +211,58 @@ def series_run(git, keep, only=None):
 
 
 
+# ------------------------------------------------------------------ tips reels (tips.py), one a week on a weekday
+def make_tips(t, turn):
+    import tips
+    W = f'{HERE}/work/tips-{t["slug"]}'; shutil.rmtree(W, ignore_errors=True)
+    for d in ('assets', 'voice', 'src', 'out'): os.makedirs(f'{W}/{d}')
+    j = tips.research(t); save(W + '/research.json', j); m = tips.clips(j, W); save(W + '/media.json', m)
+    F = dict(topic=dict(name='travel rules for Indians: ' + t['en'], region='airports and travel', voy='India', country='India', slug=t['slug']), clips=[], days=[dict(spots=[])], foods=[])
+    P = tips.plan(t, j, turn, m); P['media'] = m; save(W + '/plan.json', P); save(W + '/script.json', P['script']); [print('   ', *x) for x in P['script']]
+    tips.pdf(t, j, W + '/out/itinerary.pdf')
+    r = finish(W, F, P, theme(turn), turn, m, lo=25); r.update(t=t, research=j); return r
+
+
+def publish_tips(r, git):
+    import tips
+    t, j = r['t'], r['research']; key = 'Tips ' + t['slug']; slug = 'tips-' + t['slug']
+    v = release('stock', r['video'], slug + '.mp4'); fu = release('itinerary', r['pdf'], slug + '.pdf') if git else r['pdf']
+    entry = dict(approved=True, auto=True, tips=dict(slug=t['slug']), not_before=(now + datetime.timedelta(days=1)).strftime('%Y-%m-%d'), video=v, bytes=os.path.getsize(r['video']),
+                 seconds=r['seconds'], cover_ms=r['cover'], guide=dict(country='Travel Tips', id=key, title=j['screen'], what=f'"{j["screen"]}" की पूरी Checklist', words=[], link=f'{SELF}/itinerary/{slug}.pdf', file=fu))
+
+    def change():
+        s = load(STOCK, []); s = [g for g in s if g['guide'].get('id') != key or g.get('tried')] + [entry]; save(STOCK, s)
+        open(f'{ROOT}/guides/{key.lower()}.txt', 'w', encoding='utf-8', newline='\n').write(tips.caption(t, j) + '\n')
+        st = load(STATE, dict(turn=0, used=[], failed={})); st['turn'] += 1; st.setdefault('tips', {})[t['slug']] = dict(date=today, done=True); save(STATE, st)
+        c = HERE + '/CREDITS.md'; old = open(c, encoding='utf-8').read()
+        if 'Noto Emoji' not in old: old += '\nIcons in the series and tips reels: Noto Emoji by Google (Apache License 2.0), github.com/googlefonts/noto-emoji\n'
+        open(c, 'w', encoding='utf-8', newline='\n').write(old + f'\n## {key}, {today}\n\nMusic: {r["song"]} (Mixkit Stock Music Free License)\nFacts: ' + ', '.join(j['sources'].values()) + '\n\n| Page | By | Licence |\n|---|---|---|\n' + ''.join(f'| {u} | {str(b).replace("|", " ")} | {l} |\n' for _, u, b, l in r['media']['credits']))
+    put(git, change, f'stock: {key}'); print(f'IN STOCK: {key}, {r["seconds"]} s')
+
+
+def tips_run(git, keep, only=None):
+    """Keeps two tips reels ready in the stock (one goes out a week). True when one was made."""
+    import tips
+    st = load(STATE, dict(turn=0, used=[], failed={})); S = load(STOCK, []); T = st.get('tips', {})
+    if not only and sum(1 for g in S if g.get('tips') and g.get('approved') and not g.get('tried')) >= 2: return False
+    ok = lambda h: not h.get('done') and h.get('n', 0) < 3 and (not h.get('date') or (now.date() - datetime.date.fromisoformat(h['date'])).days >= {1: 1, 2: 4}.get(h.get('n', 0), 20))
+    L = [tips.topic(only)] if only else [t for t in tips.TOPICS if ok(T.get(t['slug']) or {})]
+    for t in L[:1]:
+        print(f'=== tips {t["slug"]}', flush=True)
+        try:
+            r = make_tips(t, st['turn'])
+            if keep: print('KEPT', r['video'], r['seconds']); return True
+            publish_tips(r, git); return True
+        except Exception as e:
+            why = f'{type(e).__name__}: {e}'[:400]; print('FAILED tips', t['slug'], why); traceback.print_exc()
+            if keep: sys.exit(1)
+            def change():
+                s = load(STATE, dict(turn=0, used=[], failed={})); h = s.setdefault('tips', {}).get(t['slug']) or {}
+                s['tips'][t['slug']] = dict(n=h.get('n', 0) + 1, date=today, why=why); save(STATE, s)
+            put(git, change, f'maker: tips {t["slug"]} not made')
+    return False
+
+
 def put(git, change, msg):
     """Saves small files into the repository; the newest version is fetched first, so nobody's change is lost."""
     for a in range(6):
@@ -286,7 +338,9 @@ def main():
         try: recheck(git)
         except Exception as e: print('fare check failed:', e)
     n = len(waiting(load(STOCK, []))); st = load(STATE, dict(turn=0, used=[], failed={})); print(f'stock {n} of {TARGET}, made so far {st["turn"]}')
+    if '--series' in sys.argv and sys.argv[sys.argv.index('--series') + 1] == 'tips': tips_run(git, keep, one or None); return
     if '--series' in sys.argv: series_run(git, keep, (one, sys.argv[sys.argv.index('--series') + 1])); return
+    if not one and os.environ.get('TIPS', 'off') == 'on' and tips_run(git, keep): return
     if n >= TARGET and not one: print('stock is full'); return
     if not one and os.environ.get('SERIES', 'off') == 'on' and series_run(git, keep): return
     used = {u['slug']: u['date'] for u in st['used']}; age = lambda s: (now.date() - datetime.date.fromisoformat(used[s])).days if s in used else 999
