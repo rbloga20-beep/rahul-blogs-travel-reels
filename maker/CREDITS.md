@@ -63,3 +63,14 @@ Music: Feel Alive.mp3 (Mixkit Stock Music Free License)
 | https://commons.wikimedia.org/wiki/File:Views_of_Jaipur_City.jpg | Iloveplantsforever | CC0 |
 | https://pixabay.com/videos/id-374534/ | sorabhjoshi0119 | Pixabay Content License |
 | https://commons.wikimedia.org/wiki/File:Street_in_Jaipur_3.jpg | Dudva | CC0 |
+
+## Manali, new pictures for its sight scenes, 2026-12-21
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/videos/id-359897/ | iandianreeltrip | Pixabay Content License |
+| https://commons.wikimedia.org/wiki/File:Entrance_Upperpart_-_Hidimba_Devi_Temple_Conplex_-_Manali_2014-05-11_2683.JPG | Biswarup Ganguly | CC BY 3.0 |
+| https://pixabay.com/videos/id-284233/ | Manmohan_Singh | Pixabay Content License |
+| https://commons.wikimedia.org/wiki/File:Vashisht_temple_(17308205339).jpg | Ashish Gupta from Noida, India | CC BY 2.0 |
+| https://commons.wikimedia.org/wiki/File:Jon_Evans,_Jogini_Waterfall_near_Manali.jpg | Jon Evans | CC BY 4.0 |
+| https://commons.wikimedia.org/wiki/File:Kullu_Valley,_Naggar_Castle,_India.jpg | Vyacheslav Argenberg | CC BY 4.0 |
