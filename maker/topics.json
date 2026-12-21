@@ -1,5 +1,89 @@
 [
  {
+  "name": "Dubai",
+  "hi": "दुबई",
+  "nights": 4,
+  "iata": "DXB",
+  "air_hi": "दुबई",
+  "trawell": "",
+  "byt": "united-arab-emirates/dubai",
+  "momondo": "dubai",
+  "mom": "dubai",
+  "voy": "Dubai",
+  "region": "dubai uae",
+  "slug": "dubai",
+  "country": "United Arab Emirates",
+  "visa": "the United Arab Emirates",
+  "air": [
+   55.364,
+   25.253
+  ],
+  "air_km": 15
+ },
+ {
+  "name": "Kuala Lumpur",
+  "hi": "क्वालालंपुर",
+  "nights": 3,
+  "iata": "KUL",
+  "air_hi": "क्वालालंपुर",
+  "trawell": "",
+  "byt": "malaysia/kuala-lumpur",
+  "momondo": "kuala-lumpur",
+  "mom": "kuala-lumpur",
+  "voy": "Kuala Lumpur",
+  "region": "kuala lumpur malaysia",
+  "slug": "kuala-lumpur",
+  "country": "Malaysia",
+  "visa": "Malaysia",
+  "air": [
+   101.71,
+   2.745
+  ],
+  "air_km": 55
+ },
+ {
+  "name": "Kathmandu",
+  "hi": "काठमांडू",
+  "nights": 4,
+  "iata": "KTM",
+  "air_hi": "काठमांडू",
+  "trawell": "",
+  "byt": "nepal/kathmandu",
+  "momondo": "kathmandu",
+  "mom": "kathmandu",
+  "voy": "Kathmandu",
+  "region": "kathmandu nepal",
+  "slug": "kathmandu",
+  "country": "Nepal",
+  "visa": "Nepal",
+  "air": [
+   85.359,
+   27.697
+  ],
+  "air_km": 6
+ },
+ {
+  "name": "Maldives",
+  "hi": "मालदीव",
+  "nights": 3,
+  "iata": "MLE",
+  "air_hi": "माले",
+  "trawell": "",
+  "byt": "maldives",
+  "momondo": "male",
+  "mom": "male",
+  "voy": "Maldives",
+  "region": "maldives",
+  "slug": "maldives",
+  "country": "Maldives",
+  "visa": "the Maldives",
+  "air": [
+   73.529,
+   4.192
+  ],
+  "air_km": 2
+ },
+ {
   "name": "Munnar",
   "hi": "मुन्नार",
   "nights": 3,

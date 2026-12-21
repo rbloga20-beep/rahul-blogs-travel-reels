@@ -26,7 +26,8 @@ def make(F, turn, media):
 
     def sec(i): S.append([i, []]); side[0] = 650 - side[0]
     def b(x):
-        S[-1][1].append(x.strip()); return [S[-1][0], len(S[-1][1]) - 1]
+        x = x.strip(); x = x if re.search(r'[,।?!]$', x) else x.rstrip('.') + '।'          # a beat must end where the voice pauses (an AI line without a full stop broke Dubai)
+        S[-1][1].append(x); return [S[-1][0], len(S[-1][1]) - 1]
     def scene(at, bg, title=None, cards=(), **k):
         s = dict(at=at, bg=bg, x=side[0], titles=[dict(at=at, **title)] if title else [], cards=list(cards), **k); side[0] = 650 - side[0]; SC.append(s); return s
     def card(at, h, st=0, size=76): return dict(at=at, h=h, st=st, size=size)
@@ -101,8 +102,8 @@ def make(F, turn, media):
         s = scene(a, dict(k=m['kind'], id=m['id']) if m else toon(4, 'thali'), T('खाना', ' + '.join(f['screen'] for f in fs) if len(' + '.join(f['screen'] for f in fs)) < 30 else fs[0]['screen'], badge()), [card(d, '1 दिन' + grn(inr(M['food']), 1.5), 0, 70), card(e, f'{D} दिन' + grn(inr(M['food_sum']), 1.3), 1, 60)], wipe=1)
 
     def move():
-        sec('move'); a = b(dict(quiz='घूमने का खर्चा?', wallet='अब घूमना।', bill='चौथा खर्चा, घूमना।', days='अब घूमना।')[con]); c = b('बस, ऑटो और शेयर टैक्सी से,' ); d = b(f'सब मिलाकर, करीब {say(M["move_sum"])} रुपये।'); pay(d, M['move_sum'])
-        scene(a, toon(0, 'bus'), T('घूमना', 'Bus + Auto + Shared Taxi', badge()), [card(d, f'पूरे {D} दिन' + grn(inr(M['move_sum']), 1.4), 1, 66)], wipe=1)
+        sec('move'); a = b(dict(quiz='घूमने का खर्चा?', wallet='अब घूमना।', bill='चौथा खर्चा, घूमना।', days='अब घूमना।')[con]); c = b('बस, ऑटो और शेयर टैक्सी से,' if t.get('country', 'India') == 'India' else 'मेट्रो, बस और टैक्सी से,'); d = b(f'सब मिलाकर, करीब {say(M["move_sum"])} रुपये।'); pay(d, M['move_sum'])
+        scene(a, toon(0, 'bus'), T('घूमना', 'Bus + Auto + Shared Taxi' if t.get('country', 'India') == 'India' else 'Metro + Bus + Taxi', badge()), [card(d, f'पूरे {D} दिन' + grn(inr(M['move_sum']), 1.4), 1, 66)], wipe=1)
 
     def days():
         sec('days'); intro = b(dict(quiz=f'{N[D]} दिन में क्या देखें?', wallet='अब रास्ता देखो!', bill='अब घूमना शुरू!', days='अब दिन के हिसाब से देखो!')[con]); first = True

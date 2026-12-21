@@ -341,7 +341,11 @@ def main():
     if '--series' in sys.argv and sys.argv[sys.argv.index('--series') + 1] == 'tips': tips_run(git, keep, one or None); return
     if '--series' in sys.argv: series_run(git, keep, (one, sys.argv[sys.argv.index('--series') + 1])); return
     if not one and os.environ.get('TIPS', 'off') == 'on' and tips_run(git, keep): return
-    if n >= TARGET and not one: print('stock is full'); return
+    # Rahul's rule 2026-12-21: at least one reel from abroad always waits in the stock; when none is left, the next run makes one, even when the stock is full
+    away = {t['name'] for t in T if t.get('country', 'India') != 'India'} | {'Thailand', 'Vietnam', 'Bali', 'Singapore', 'Sri Lanka'}
+    need_abroad = not one and not any(g['guide']['country'].split(' ')[0] in away or g['guide']['country'] in away for g in waiting(load(STOCK, [])) if not g.get('series') and not g.get('tips'))
+    if need_abroad: print('no reel from abroad in the stock: making one'); T = [t for t in T if t['name'] in away]
+    if n >= TARGET and not one and not need_abroad: print('stock is full'); return
     if not one and os.environ.get('SERIES', 'off') == 'on' and series_run(git, keep): return
     used = {u['slug']: u['date'] for u in st['used']}; age = lambda s: (now.date() - datetime.date.fromisoformat(used[s])).days if s in used else 999
     L = [t for t in T if t['slug'] == one] if one else [t for t in T if t['slug'] not in used] + sorted((t for t in T if t['slug'] in used and age(t['slug']) >= 60), key=lambda t: used[t['slug']])

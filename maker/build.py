@@ -41,7 +41,9 @@ def mixdown(W, P, C, T, D, music):
 
 def the_map(F):
     """India with the flight lines. The whole map sits right of the character."""
-    lon0, lon1, la1, X, Y, wd = 67.5, 97.6, 37.4, 215, 655, 855; S = wd / (lon1 - lon0); m = lambda la: math.degrees(math.log(math.tan(math.pi / 4 + math.radians(la) / 2)))
+    m = lambda la: math.degrees(math.log(math.tan(math.pi / 4 + math.radians(la) / 2))); A = AIR.setdefault(F['topic']['iata'], tuple(F['topic'].get('air') or (0, 0)))
+    lon0, lon1, la1, la0, X, Y, wd = min(67.5, A[0] - 5), max(97.6, A[0] + 5), max(37.4, A[1] + 5), min(6, A[1] - 5), 215, 655, 855      # India, and a place abroad too
+    S = min(wd / (lon1 - lon0), 1000 / (m(la1) - m(la0))); X += (wd - (lon1 - lon0) * S) / 2
     pr = lambda lo, la: (round(X + (lo - lon0) * S, 1), round(Y + (m(la1) - m(la)) * S, 1)); o = dict(land='', india='')
     for k, R in load(HERE + '/assets/region.json'):
         for r in R:
