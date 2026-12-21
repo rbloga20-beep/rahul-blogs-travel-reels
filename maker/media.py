@@ -43,18 +43,18 @@ def pix(q, video):
     return R[:6]
 
 
-ASK = """You choose pictures for a travel guide about {name} ({region}, India). Each image is a sheet of numbered pictures for one subject; their titles and tags are listed below.
+ASK = """You choose pictures for a travel guide about {name} ({region}, {country}). Each image is a sheet of numbered pictures for one subject; their titles and tags are listed below.
 Return JSON {{"picks":[{{"sheet":0,"best":[{{"n":3,"x":0.5,"y":0.5}}]}}]}} with every sheet once. "best": up to {top} numbers, best first; [] when nothing fits. x and y (0 to 1) = the point that must be in the middle of the cut: the main subject's centre, for an animal its head (a tall 9:16 cut is made around it).
 A picture fits only if it really shows the sheet's subject (check the title and tags, and what you see), is a real sharp photo or clip, bright and attractive, without watermark, text, borders, drawings, big faces, weapons, or anything unpleasant. For "scenery" sheets it must really be {name} or its region. For "sight" sheets that very sight must be visible (a temple sheet needs the temple itself, not hills near it). When unsure, leave it out.
 {sheets}"""
 
 
-def find(F, work):
-    t = F['topic']; name, region = t['name'], t['region']; J = []
-    keys = {w for w in norm(name + ' ' + region + ' ' + t['voy']).split() if len(w) > 2 and w not in ('west', 'south', 'north', 'east', 'pradesh', 'nadu', 'mount')}
-    J.append(('scenery: clips of ' + name, None, [('v', q) for q in F['clips'][:3] + [name, region + ' india']] + [('c', name), ('i', name)], 8))
+def find(F, work, need=6):
+    t = F['topic']; name, region = t['name'], t['region']; J = []; voy = t['voy'] if isinstance(t['voy'], str) else t['voy'][0]
+    keys = {w for w in norm(name + ' ' + region + ' ' + voy).split() if len(w) > 2 and w not in ('west', 'south', 'north', 'east', 'pradesh', 'nadu', 'mount')}
+    J.append(('scenery: clips of ' + name, None, [('v', q) for q in F['clips'][:3] + [name, region + (' india' if t.get('country', 'India') == 'India' else '')]] + [('c', name), ('i', name)], 8))
     for d in F['days']:
-        for s in d['spots']: J.append(('sight: ' + s['en'], s, [('c', s['en'] + ' ' + name), ('o', s['en'] + ' ' + name), ('v', s['en']), ('i', s['en'] + ' ' + name)] + [('c', q) for q in s.get('media', [])[:2]], 2))
+        for s in d['spots']: J.append(('sight: ' + s['en'], s, [('c', s['en'] + ' ' + name), ('o', s['en'] + ' ' + name), ('v', s['en'] + ' ' + name), ('i', s['en'] + ' ' + name)] + [('c', q) for q in s.get('media', [])[:2]], 2))
     for f in F['foods'][:2]: J.append(('food: ' + f['en'], f, [('i', f['en']), ('v', f['en']), ('c', f['en'] + ' food')], 2))
 
     def one(kq):
@@ -86,7 +86,7 @@ def find(F, work):
     P = []
     for a in range(0, len(info), 5):                              # a few sheets at a time, so the AI looks carefully
         part = list(range(a, min(a + 5, len(info))))
-        r = gemini(ASK.format(name=name, region=region, top=8, sheets='\n'.join(sheets[i] for i in part)), [imgs[i] for i in part], temp=.2, check=lambda j, part=part: '' if {p.get('sheet') for p in j.get('picks', [])} >= set(part) else f'sheets {part} once each')
+        r = gemini(ASK.format(name=name, region=region, country=t.get('country', 'India'), top=8, sheets='\n'.join(sheets[i] for i in part)), [imgs[i] for i in part], temp=.2, check=lambda j, part=part: '' if {p.get('sheet') for p in j.get('picks', [])} >= set(part) else f'sheets {part} once each')
         P += [p for p in r['picks'] if p['sheet'] in part]
     used, cred, clips = set(), [], []; by = {p['sheet']: p.get('best') or [] for p in P}
 
@@ -107,7 +107,7 @@ def find(F, work):
     spots = [s for d in F['days'] for s in d['spots']]; got = sum(1 for s in spots if s.get('pic'))
     if len(clips) < 5: clips += [s['pic'] for s in spots if s.get('pic')][:5 - len(clips)]
     print(f'   pictures: {got} of {len(spots)} sights, {len(clips)} scenery')
-    if len(clips) < 2 or len(used) < 6: raise RuntimeError(f'too few real pictures of {name}')
+    if len(clips) < min(2, need) or len(used) < need: raise RuntimeError(f'too few real pictures of {name}')
     return dict(clips=clips, credits=cred)
 
 

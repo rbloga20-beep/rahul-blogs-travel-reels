@@ -9,9 +9,10 @@ const mine = { stock: readJson('stock.json', []), guides: readJson('guides.json'
 for (let i = 1; i <= 8; i++) {
   git('fetch', '-q', 'origin', 'main'); git('reset', '-q', '--hard', 'origin/main');
   const stock = readJson('stock.json', []), guides = readJson('guides.json', []);
-  for (const m of mine.stock) if (m.tried) { const s = stock.find((x) => x.video === m.video && x.guide.country === m.guide.country); if (s) s.tried = m.tried; }
+  const key = (x) => x.id || x.country;
+  for (const m of mine.stock) if (m.tried) { const s = stock.find((x) => x.video === m.video && key(x.guide) === key(m.guide)); if (s) s.tried = m.tried; }
   for (const m of mine.guides) {
-    const g = guides.find((x) => x.country === m.country);
+    const g = guides.find((x) => key(x) === key(m));
     if (!g) guides.push(m); else { g.ig_media_id ||= m.ig_media_id; g.fb_post_id ||= m.fb_post_id; }
   }
   writeJson('stock.json', stock); writeJson('guides.json', guides); git('add', 'stock.json', 'guides.json');

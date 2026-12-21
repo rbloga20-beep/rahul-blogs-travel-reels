@@ -12,6 +12,9 @@ on:
       place:
         description: 'One place from maker/topics.json (slug), empty = the next one'
         default: ''
+      series:
+        description: 'Make one short series reel of that place: choose, pack or apps (empty = a main guide)'
+        default: ''
       keep:
         description: 'Only make it, put nothing into the stock'
         type: boolean
@@ -35,6 +38,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PLACE: ${{ inputs.place }}
       KEEP: ${{ inputs.keep && '--keep' || '' }}
+      SER: ${{ inputs.series && format('--series {0}', inputs.series) || '' }}
+      SERIES: ${{ vars.GUIDE_SERIES || 'off' }}
       HYPERFRAMES_NO_TELEMETRY: '1'
       DO_NOT_TRACK: '1'
     steps:
@@ -61,7 +66,7 @@ jobs:
           git config --global user.email "reels-bot@users.noreply.github.com"
       - name: Make the next guide
         working-directory: maker
-        run: python -X utf8 run.py $PLACE $KEEP
+        run: python -X utf8 run.py $PLACE $SER $KEEP
       - name: Keep the result for a look
         if: always()
         uses: actions/upload-artifact@v4
@@ -71,6 +76,8 @@ jobs:
             maker/work/*/out/final.mp4
             maker/work/*/out/itinerary.pdf
             maker/work/*/*.json
+            maker/work/*/out/*.pdf
+            maker/work/*-pdf/*.pdf
             maker/work/*/src/f*.jpg
           retention-days: 5
           if-no-files-found: ignore

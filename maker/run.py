@@ -35,7 +35,7 @@ def voice(W, P):
     raise RuntimeError(f'voice not clear enough: {q}')
 
 
-LOOK = """These are frames from a finished Hindi travel reel about {name}, India, in order (numbers in red). The style is a cartoon guide boy in front of real photos, clips and drawn scenes.
+LOOK = """These are frames from a finished Hindi travel reel about {name}, {country}, in order (numbers in red). The style is a cartoon guide boy in front of real photos, clips and drawn scenes.
 Report only real defects that a viewer would notice: text cut off at the edge, text covering other text, unreadable text, a broken or empty scene, a picture that is ugly, offensive or clearly not from {name}/{region} or not the thing named in the title (a title naming a temple, fort, museum or waterfall over a sharp photo that does not show it is serious).
 NOT defects: blurred backgrounds behind a map pin, the guide boy standing in front of a picture, animation poses, empty space, mixed Hindi and English, prices you cannot verify.
 Return JSON {{"problems":[{{"frame":3,"what":"short English","serious":true}}]}} - empty list when fine. serious = the reel must not be published like this."""
@@ -49,16 +49,16 @@ def look(W, F, shots):
             from PIL import ImageDraw
             G.paste(Image.open(s).convert('RGB').resize((400, 711)), (i % 4 * 400, i // 4 * 711)); ImageDraw.Draw(G).text((i % 4 * 400 + 8, i // 4 * 711 + 4), str(a + i), fill='red', font_size=40)
         o = io.BytesIO(); G.save(o, 'JPEG', quality=86); b.append(o.getvalue())
-    j = gemini(LOOK.format(name=F['topic']['name'], region=F['topic']['region']), b, temp=0, check=lambda j: '' if isinstance(j.get('problems'), list) else 'problems list'); print('  look', j['problems'])
+    j = gemini(LOOK.format(name=F['topic']['name'], region=F['topic']['region'], country=F['topic'].get('country', 'India')), b, temp=0, check=lambda j: '' if isinstance(j.get('problems'), list) else 'problems list'); print('  look', j['problems'])
     return [p for p in j['problems'] if p.get('serious')]
 
 
-def probe(f):
+def probe(f, lo=60):
     x = json.loads(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=codec_type,width,height', '-of', 'json', f)); v = next(s for s in x['streams'] if s['codec_type'] == 'video'); sec = float(x['format']['duration'])
     r = sh('ffmpeg', '-hide_banner', '-i', f, '-vf', 'blackdetect=d=0.4:pix_th=0.06', '-af', 'silencedetect=n=-50dB:d=1.6,ebur128', '-f', 'null', '-'); bad = re.findall(r'black_start:[\d.]+', r) + [s for s in re.findall(r'silence_start: ([\d.]+)', r) if float(s) < sec - 2]
     l = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1])
     if (v['width'], v['height']) != (1080, 1920) or not any(s['codec_type'] == 'audio' for s in x['streams']): bad.append('format')
-    if not 60 < sec < 178: bad.append(f'length {sec}')
+    if not lo < sec < 178: bad.append(f'length {sec}')
     if not -16 < l < -12: bad.append(f'loudness {l}')
     if bad: raise RuntimeError(f'finished video: {bad}')
     return sec
@@ -70,18 +70,138 @@ def make(t, turn):
     F = facts.collect(t); save(W + '/facts.json', F); m = media.find(F, W); save(W + '/facts.json', F); save(W + '/media.json', m)
     P = plan.make(F, turn, m); P['media'] = m; save(W + '/plan.json', P); save(W + '/script.json', P['script']); print('  plan', P['concept'], len(P['scenes']), 'scenes'); [print('   ', *x) for x in P['script']]
     th = load(HERE + '/themes.json')[turn * 3 % 8]; pdf.make(F, m, th, W, W + '/out/itinerary.pdf')          # cheap steps first, the voice quota is small
+    return finish(W, F, P, th, turn, m)
+
+
+def finish(W, F, P, th, turn, m, lo=60):
+    """voice -> page -> layout checks -> render -> watermark -> video checks -> frames looked at"""
     voice(W, P); songs = sorted(f for f in os.listdir(ROOT + '/music') if f.endswith('.mp3')); song = songs[turn * 5 % len(songs)]
     D = build.build(W, F, P, th, f'{ROOT}/music/{song}'); C = load(W + '/voice/cues.json'); ts = [C[s['at'][0]][P['at'][f"{s['at'][0]}.{s['at'][1]}"]][0] for s in P['scenes']] + [D]
     shots = [max(0, x - .45) for x in ts[1:]]; o = build.boxes(W); print('  overlaps', o)
     if [x for x in o if x[0] != 'character' or x[-1] - x[-2] > 2.5]: raise RuntimeError(f'texts overlap: {o}')
     l = sh('npx', '--yes', HF, 'lint', cwd=W); n = re.search(r'(\d+) error', l)
     if not n or int(n[1]): raise RuntimeError('lint: ' + l[-600:])
-    print('  rendering', datetime.datetime.now().strftime('%H:%M')); sh('npx', '--yes', HF, 'render', '--quality', 'high', '--fps', '30', '--output', 'out/raw.mp4', cwd=W, timeout=7200); print('  rendered ', datetime.datetime.now().strftime('%H:%M'))
-    f = W + '/out/final.mp4'; print('  ' + sh(sys.executable, '-X', 'utf8', HERE + '/watermark.py', W + '/out/raw.mp4', f, ROOT + '/brand', env=dict(os.environ, WORK=W)).strip()); sec = probe(f); L = []
+    print('  rendering', datetime.datetime.now().strftime('%H:%M')); sh('npx', '--yes', HF, 'render', '--quality', os.environ.get('QUALITY') or 'high', '--fps', '30', '--output', 'out/raw.mp4', cwd=W, timeout=7200); print('  rendered ', datetime.datetime.now().strftime('%H:%M'))
+    f = W + '/out/final.mp4'; print('  ' + sh(sys.executable, '-X', 'utf8', HERE + '/watermark.py', W + '/out/raw.mp4', f, ROOT + '/brand', env=dict(os.environ, WORK=W)).strip()); sec = probe(f, lo); L = []
     for i, s in enumerate(shots): L.append(f'{W}/src/f{i}.jpg'); sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{min(s, sec - .3):.2f}', '-i', f, '-frames:v', '1', '-q:v', '3', L[-1])
     bad = look(W, F, L)
     if bad: raise RuntimeError(f'frames: {bad}')
     return dict(W=W, F=F, video=f, pdf=W + '/out/itinerary.pdf', seconds=round(sec, 2), cover=int(shots[0] * 1000), song=song, media=m, concept=P['concept'])
+
+
+def make_series(p, kind, turn):
+    """One short reel of the series of a place (see series.py)."""
+    import series
+    W = f'{HERE}/work/{p["slug"]}-{kind}'; shutil.rmtree(W, ignore_errors=True)
+    for d in ('assets', 'voice', 'src', 'out'): os.makedirs(f'{W}/{d}')
+    j = series.research(p, kind); save(W + '/research.json', j)
+    t = dict(name=p['name'], region=p['region'], voy=p['voy'], country=p.get('country', 'India'), slug=p['slug'])
+    pts = j['a']['points'] + j['b']['points'] if kind == 'choose' else []
+    F = dict(topic=t, clips=(j.get('clips') or [])[:3] + [f'{p["name"]} travel', f'{p["name"]} landscape'], days=[dict(spots=pts)], foods=[])
+    m = media.find(F, W, need=3); save(W + '/media.json', m); save(W + '/research.json', j)
+    P = series.plan(p, kind, j, turn, m); P['media'] = m; save(W + '/plan.json', P); save(W + '/script.json', P['script']); [print('   ', *x) for x in P['script']]
+    th = load(HERE + '/themes.json')[(turn * 3 + series.KINDS.index(kind) * 2 + 1) % 8]
+    r = finish(W, F, P, th, turn + series.KINDS.index(kind), m, lo=30); r.update(p=p, kind=kind, research=j); return r
+
+
+def series_name(p, kind): return f'{p["name"]} ' + dict(choose='Where to go', pack='Packing', apps='Apps')[kind]
+
+
+def place_pdf(p, git):
+    """The place's itinerary PDF with the series pages at the end. The first PDF is kept as <name>-base.pdf, so the pages are never added twice."""
+    import series, pdf as pdfm, pymupdf
+    D = load(f'{HERE}/series/{p["slug"]}.json', {}); G = load(ROOT + '/guides.json', []) + [g['guide'] for g in load(STOCK, [])]
+    main = next((g for g in G if g['country'] == p['name'] and not g.get('id') and g.get('file')), None)
+    if not main: raise RuntimeError('no itinerary of ' + p['name'])
+    name = re.sub(r'[^a-z0-9]+', '-', p['name'].lower()).strip('-') + '.pdf'; base = name[:-4] + '-base.pdf'; W = f'{HERE}/work/{p["slug"]}-pdf'; os.makedirs(W, exist_ok=True)
+    u = f'https://github.com/{REPO}/releases/download/itinerary/{base}'; b = get(u, tries=2, timeout=300, binary=True)
+    if not b or b[:4] != b'%PDF':
+        b = get(main['file'], tries=3, timeout=300, binary=True)
+        if not b or b[:4] != b'%PDF': raise RuntimeError('itinerary PDF of ' + p['name'] + ' does not open')
+        open(f'{W}/{base}', 'wb').write(b)
+        if git: release('itinerary', f'{W}/{base}', base)
+    open(f'{W}/base.pdf', 'wb').write(b)
+    pages = series.pdf_pages(p, D); th = load(HERE + '/themes.json')[0]; T = W + '/x'; shutil.rmtree(T, ignore_errors=True); os.makedirs(T + '/fonts'); shutil.copy(HERE + '/assets/fonts/Baloo2-Variable.ttf', T + '/fonts/')
+    x = f'<!doctype html><html lang="hi"><head><meta charset="utf-8"><style>{pdfm.CSS.replace("AA", th["a"]).replace("BB", th["b"])}</style></head><body>' + ''.join(f'<section class="p">{q}<div class="f"><span>Rahul Blogs · @rahulblogsyt</span><span>{p["name"]}</span></div></section>' for q in pages) + '</body></html>'
+    open(T + '/i.html', 'w', encoding='utf-8').write(x)
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        br = pw.chromium.launch(channel='chrome'); g = br.new_page(); g.goto('file:///' + (T + '/i.html').replace('\\', '/').lstrip('/')); g.evaluate('document.fonts.ready.then(()=>1)')
+        bad = g.evaluate("[...document.querySelectorAll('.p')].map((s,i)=>{const f=s.querySelector('.f').getBoundingClientRect().top;return [i+1,Math.round(Math.max(...[...s.children].filter(e=>!e.matches('.f')).map(e=>e.getBoundingClientRect().bottom))-f)]}).filter(a=>a[1]>0)")
+        if bad: raise RuntimeError(f'series PDF page too full: {bad}')
+        g.pdf(path=T + '/x.pdf', prefer_css_page_size=True, print_background=True); br.close()
+    d = pymupdf.open(f'{W}/base.pdf'); d.insert_pdf(pymupdf.open(T + '/x.pdf')); out = f'{W}/{name}'; d.save(out, garbage=3, deflate=True, use_objstms=1); d.close()
+    if os.path.getsize(out) > 3_000_000: raise RuntimeError('PDF too big')
+    print(f'  PDF of {p["name"]}: base + {len(pages)} pages, {os.path.getsize(out) // 1024} KB')
+    return out, name
+
+
+def publish_series(r, git):
+    import series
+    p, kind, j = r['p'], r['kind'], r['research']; key = series_name(p, kind); slug = re.sub(r'[^a-z0-9]+', '-', key.lower()).strip('-')
+    v = release('stock', r['video'], slug + '.mp4')
+    def keepdata():
+        D = load(f'{HERE}/series/{p["slug"]}.json', {}); D[kind] = j; save(f'{HERE}/series/{p["slug"]}.json', D)
+    keepdata(); f, name = place_pdf(p, git); fu = release('itinerary', f, name) if git else f; link = f'{SELF}/itinerary/{name}'
+    G = load(ROOT + '/guides.json', []) + [g['guide'] for g in load(STOCK, [])]; main = next((g for g in G if g['country'] == p['name'] and not g.get('id')), {})
+    entry = dict(approved=True, auto=True, series=dict(place=p['slug'], kind=kind), not_before=(now + datetime.timedelta(days=1)).strftime('%Y-%m-%d'), video=v, bytes=os.path.getsize(r['video']),
+                 seconds=r['seconds'], cover_ms=r['cover'], guide=dict(country=p['name'], id=key, title=f'{p["name"]} ' + dict(choose='Kahan Jayein', pack='Packing List', apps='Travel Apps')[kind],
+                 words=main.get('words') or sorted({p['name'].lower(), p['hi']}), link=link, file=fu))
+
+    def change():
+        keepdata(); s = load(STOCK, []); s = [g for g in s if g['guide'].get('id') != key or g.get('tried')] + [entry]
+        for g in s:
+            if g['guide']['country'] == p['name']: g['guide']['file'], g['guide']['link'] = fu, link
+        save(STOCK, s); gl = load(ROOT + '/guides.json', [])
+        for g in gl:
+            if g['country'] == p['name']: g['file'], g['link'] = fu, link
+        save(ROOT + '/guides.json', gl)
+        open(f'{ROOT}/guides/{key.lower()}.txt', 'w', encoding='utf-8', newline='\n').write(series.caption(p, kind, j) + '\n')
+        st = load(STATE, dict(turn=0, used=[], failed={})); st['turn'] += 1; st.setdefault('series', {}).setdefault(p['slug'], {})[kind] = dict(date=today, done=True); save(STATE, st)
+        c = HERE + '/CREDITS.md'; old = open(c, encoding='utf-8').read() if os.path.exists(c) else '# Credits of the automatic guides\n'
+        if 'Noto Emoji' not in old: old += '\nIcons in the series reels: Noto Emoji by Google (Apache License 2.0), github.com/googlefonts/noto-emoji\n'
+        open(c, 'w', encoding='utf-8', newline='\n').write(old + f'\n## {key}, {today}\n\nMusic: {r["song"]} (Mixkit Stock Music Free License)\n\n| Page | By | Licence |\n|---|---|---|\n' + ''.join(f'| {u} | {str(b).replace("|", " ")} | {l} |\n' for _, u, b, l in r['media']['credits']))
+    put(git, change, f'stock: {key}'); print(f'IN STOCK: {key}, {r["seconds"]} s')
+
+
+def series_todo(st):
+    """(place, kind) still to make: places whose main guide went out come first (newest first), then the ones waiting in the stock."""
+    import series
+    s = load(STOCK, []); gl = load(ROOT + '/guides.json', []); T = load(HERE + '/topics.json'); names = {a['name']: a['slug'] for a in series.ABROAD} | {t['name']: t['slug'] for t in T}
+    order = [g['country'] for g in gl[::-1] if not g.get('id')] + [g['guide']['country'] for g in s if not g.get('series') and g.get('approved') and not g.get('tried')]
+    out, seen = [], set()
+    for c in order:
+        sl = names.get(re.sub(r' [A-Z][a-z]+ \d{4}$', '', c))
+        if not sl or sl in seen: continue
+        seen.add(sl); have = st.get('series', {}).get(sl, {})
+        for k in series.KINDS:
+            h = have.get(k) or {}
+            if h.get('done') or h.get('n', 0) >= 3: continue
+            if h.get('date') and (now.date() - datetime.date.fromisoformat(h['date'])).days < {1: 1, 2: 4}.get(h.get('n', 0), 20): continue
+            out.append((sl, k))
+    return out
+
+
+def series_run(git, keep, only=None):
+    """Makes up to three series reels in one run. True when something was made."""
+    import series
+    st = load(STATE, dict(turn=0, used=[], failed={})); todo = [only] if only else series_todo(st)[:3]; made = False
+    for sl, kind in todo:
+        p = series.place(sl); print(f'=== {series_name(p, kind)}', flush=True)
+        try:
+            r = make_series(p, kind, st['turn'] + len(todo))
+            if keep: print('KEPT', r['video'], r['seconds']); made = True; continue
+            publish_series(r, git); made = True
+        except Exception as e:
+            why = f'{type(e).__name__}: {e}'[:400]; print('FAILED', sl, kind, why); traceback.print_exc()
+            if keep: sys.exit(1)
+            def change():
+                s = load(STATE, dict(turn=0, used=[], failed={})); h = s.setdefault('series', {}).setdefault(sl, {}).get(kind) or {}
+                s['series'][sl][kind] = dict(n=h.get('n', 0) + 1, date=today, why=why); save(STATE, s)
+            put(git, change, f'maker: {sl} {kind} not made')
+            if why.startswith('RuntimeError: voice: 429'): print('voice quota is used up for today'); break
+    return made
+
 
 
 def put(git, change, msg):
@@ -90,7 +210,7 @@ def put(git, change, msg):
         if git: sh('git', 'fetch', '-q', 'origin', 'main', cwd=ROOT); sh('git', 'reset', '-q', '--hard', 'origin/main', cwd=ROOT)
         change()
         if not git: return
-        sh('git', 'add', 'stock.json', 'guides', 'maker/state.json', 'maker/CREDITS.md', cwd=ROOT)
+        sh('git', 'add', 'stock.json', 'guides.json', 'guides', 'maker/state.json', 'maker/CREDITS.md', 'maker/series', cwd=ROOT)
         if not sh('git', 'status', '--porcelain', '-uno', cwd=ROOT).strip(): return
         sh('git', 'commit', '-q', '-m', msg, cwd=ROOT)
         try: sh('git', 'push', '-q', 'origin', 'HEAD:main', cwd=ROOT); return
@@ -159,7 +279,9 @@ def main():
         try: recheck(git)
         except Exception as e: print('fare check failed:', e)
     n = len(waiting(load(STOCK, []))); st = load(STATE, dict(turn=0, used=[], failed={})); print(f'stock {n} of {TARGET}, made so far {st["turn"]}')
+    if '--series' in sys.argv: series_run(git, keep, (one, sys.argv[sys.argv.index('--series') + 1])); return
     if n >= TARGET and not one: print('stock is full'); return
+    if not one and os.environ.get('SERIES', 'off') == 'on' and series_run(git, keep): return
     used = {u['slug']: u['date'] for u in st['used']}; age = lambda s: (now.date() - datetime.date.fromisoformat(used[s])).days if s in used else 999
     L = [t for t in T if t['slug'] == one] if one else [t for t in T if t['slug'] not in used] + sorted((t for t in T if t['slug'] in used and age(t['slug']) >= 60), key=lambda t: used[t['slug']])
     wait = lambda f: {1: 1, 2: 4}.get(f['n'], 20)                # days until a failed place is tried again

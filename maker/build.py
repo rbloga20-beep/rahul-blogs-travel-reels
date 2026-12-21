@@ -74,6 +74,8 @@ def build(W, F, P, th, music):
     from playwright.sync_api import sync_playwright
     C = load(W + '/voice/cues.json'); end = C.pop('_end'); D = round(end + 1, 2); at = P['at']; T = lambda q: C[q[0]][at[f'{q[0]}.{q[1]}']][0]; P['days'] = len(F['days'])
     os.makedirs(W + '/fonts', exist_ok=True); shutil.copy(HERE + '/assets/fonts/Baloo2-Variable.ttf', W + '/fonts/'); shutil.copy(HERE + '/assets/gsap.min.js', W + '/assets/')
+    if os.path.isdir(W + '/assets/e'): shutil.rmtree(W + '/assets/e')
+    shutil.copytree(HERE + '/assets/e', W + '/assets/e')
     en = mixdown(W, P, C, T, D, music); M = {m['id']: m for m in P['media']['clips'] + [s['pic'] for d in F['days'] for s in d['spots'] if s.get('pic')] + [f['pic'] for f in F['foods'] if f.get('pic')]}
     ts = [T(s['at']) for s in P['scenes']]; assert ts == sorted(ts), 'scene order'; V = []; seen = {}
     for n, s in enumerate(P['scenes']):
@@ -82,12 +84,12 @@ def build(W, F, P, th, music):
         media.cut(M[i], f'{W}/assets/v{n}.mp4', b - a + .1, W, start=.5 + 4 * k); V.append((f'v{n}', a, b - a))
     x = open(HERE + '/template.html', encoding='utf-8').read(); js = lambda v: json.dumps(v, ensure_ascii=False)
     vids = '\n'.join(f'  <div class="sc" id="{v}"><div class="full" id="z_{v}"><video id="{v}_m" src="assets/{v}.mp4" muted playsinline data-start="{a:.2f}" data-duration="{d:.2f}" data-track-index="{2 + k % 2}"></video></div></div>' for k, (v, a, d) in enumerate(V))
-    for k, v in dict(CHARACTER=open(HERE + '/character.js', encoding='utf-8').read(), MAP=js(the_map(F)), ENV=js(en), CUES=js(C), PLAN=js({k: P[k] for k in ('concept', 'start', 'scenes', 'pay', 'at', 'days')}), THEME=js(th), VIDS=js([v[0] for v in V]),
-                     D=str(D), NAME=F['topic']['name'], A=th['a'], B=th['b'], C=th['c'], TX=th['tx'], VIDEOS=vids).items(): x = x.replace(f'__{k}__', v)
+    for k, v in dict(CHARACTER=open(HERE + '/character.js', encoding='utf-8').read(), MAP=js(the_map(F) if any(s['bg']['k'] == 'map' for s in P['scenes']) else {}), ENV=js(en), CUES=js(C), PLAN=js({k: P.get(k) for k in ('concept', 'start', 'scenes', 'pay', 'at', 'days', 'strip')}), THEME=js(th), VIDS=js([v[0] for v in V]),
+                     D=str(D), NAME=F['topic']['name'].replace('&', 'and'), A=th['a'], B=th['b'], C=th['c'], TX=th['tx'], VIDEOS=vids).items(): x = x.replace(f'__{k}__', v)
     page = W + '/index.html'
     with sync_playwright() as p:
         b = p.chromium.launch(channel='chrome'); g = b.new_page(viewport={'width': 1080, 'height': 1920}); err = []; g.on('pageerror', lambda e: err.append(str(e)[:300]))
-        open(page, 'w', encoding='utf-8').write(x.replace('__LAY__', '{}')); g.goto(uri(page)); g.evaluate("document.fonts.load('800 100px \"Baloo 2\"','अA').then(()=>document.fonts.ready).then(()=>1)")
+        open(page, 'w', encoding='utf-8').write(x.replace('__LAY__', '{}')); g.goto(uri(page)); g.evaluate("document.fonts.load('800 100px \"Baloo 2\"','अA').then(()=>document.fonts.ready).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))).then(()=>1)")
         if err: raise RuntimeError('page: ' + ' | '.join(err))
         lay = g.evaluate('window.__layout()'); b.close()
     open(page, 'w', encoding='utf-8').write(x.replace('__LAY__', js({k: [round(a, 3) for a in v] for k, v in lay.items()})))

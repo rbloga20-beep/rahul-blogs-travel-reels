@@ -1,0 +1,7 @@
+[
+ {"slug": "thailand", "name": "Thailand", "hi": "थाईलैंड", "country": "Thailand", "region": "thailand", "voy": ["Thailand"], "fcdo": "thailand"},
+ {"slug": "vietnam", "name": "Vietnam", "hi": "वियतनाम", "country": "Vietnam", "region": "vietnam", "voy": ["Vietnam"], "fcdo": "vietnam"},
+ {"slug": "bali", "name": "Bali", "hi": "बाली", "country": "Indonesia", "region": "bali indonesia", "voy": ["Bali", "Indonesia"], "fcdo": "indonesia"},
+ {"slug": "singapore", "name": "Singapore", "hi": "सिंगापुर", "country": "Singapore", "region": "singapore", "voy": ["Singapore"], "fcdo": "singapore"},
+ {"slug": "sri-lanka", "name": "Sri Lanka", "hi": "श्रीलंका", "country": "Sri Lanka", "region": "sri lanka", "voy": ["Sri Lanka"], "fcdo": "sri-lanka"}
+]

@@ -40,7 +40,7 @@ def gemini(prompt, images=(), check=None, temp=0.7, models=None):
     """Asks for one JSON object. A busy model, a full quota or an answer that fails `check` moves on to the next model."""
     errs = []
     parts = [{'text': prompt}] + [{'inlineData': {'mimeType': 'image/jpeg', 'data': base64.b64encode(i).decode()}} for i in images]
-    L = models or MODELS
+    L = [m for m in (models or MODELS) if m in MODELS] or MODELS
     for i, m in enumerate(L * 3):                                # a busy model is left at once and asked again in the next round
         if m in SPENT: continue
         if i and i % len(L) == 0: time.sleep(45)
