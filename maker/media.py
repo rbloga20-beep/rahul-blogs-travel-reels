@@ -14,10 +14,24 @@ def commons(q):
     x = get(u, UA)
     for p in sorted(json.loads(x).get('query', {}).get('pages', {}).values(), key=lambda p: p['index']) if x else []:
         i = p['imageinfo'][0]; lic = i['extmetadata'].get('LicenseShortName', {}).get('value', '')
-        if not re.search('CC0|Public domain|^PD', lic, re.I) or min(i['width'], i['height']) < 1100: continue
+        # free for commercial use: CC0 / public domain, or CC BY with the name in CREDITS; never share-alike (it would bind the whole reel)
+        if not re.search(r'CC0|Public domain|^PD|^CC BY [0-9.]+$', lic, re.I) or re.search('SA|NC|ND', lic) or min(i['width'], i['height']) < 1100: continue
         t = i.get('thumburl') or i['url']
         R.append(dict(kind='photo', small=re.sub(r'/\d+px-', '/500px-', t), url=t, page=i['descriptionurl'], name=p['title'][5:].rsplit('.', 1)[0], lic=lic, by=i['user']))
     return R[:8]
+
+
+def unsplash(q):
+    """Unsplash License: free for commercial use, no permission needed; the API asks to count each used photo (download_location) and to name the photographer."""
+    k = env('UNSPLASH_ACCESS_KEY')
+    if not k: return []
+    x = get('https://api.unsplash.com/search/photos?' + urllib.parse.urlencode(dict(query=q[:100], per_page=12, content_filter='high')), dict(UA, Authorization='Client-ID ' + k), tries=2); R = []
+    for i in json.loads(x).get('results', []) if x else []:
+        if min(i['width'], i['height']) < 1100 or i.get('premium') or i.get('plus'): continue
+        loc = ' '.join(filter(None, [(i.get('location') or {}).get('name'), (i.get('location') or {}).get('city')]))
+        R.append(dict(kind='photo', small=i['urls']['small'], url=i['urls']['raw'] + '&w=2000&q=85&fm=jpg', page=i['links']['html'], name=' '.join(filter(None, [i.get('description'), i.get('alt_description'), loc, ' '.join(t.get('title', '') for t in i.get('tags', [])[:10])])),
+                      lic='Unsplash License', by=(i.get('user') or {}).get('name', '?'), dl=i['links']['download_location']))
+    return R[:6]
 
 
 def openverse(q):
@@ -52,14 +66,14 @@ A picture fits only if it really shows the sheet's subject (check the title and 
 def find(F, work, need=6):
     t = F['topic']; name, region = t['name'], t['region']; J = []; voy = t['voy'] if isinstance(t['voy'], str) else t['voy'][0]
     keys = {w for w in norm(name + ' ' + region + ' ' + voy).split() if len(w) > 2 and w not in ('west', 'south', 'north', 'east', 'pradesh', 'nadu', 'mount')}
-    J.append(('scenery: clips of ' + name, None, [('v', q) for q in F['clips'][:3] + [name, region + (' india' if t.get('country', 'India') == 'India' else '')]] + [('c', name), ('i', name)], 8))
+    J.append(('scenery: clips of ' + name, None, [('v', q) for q in F['clips'][:3] + [name, region + (' india' if t.get('country', 'India') == 'India' else '')]] + [('c', name), ('i', name), ('u', name)], 8))
     for d in F['days']:
-        for s in d['spots']: J.append(('sight: ' + s['en'], s, [('c', s['en'] + ' ' + name), ('o', s['en'] + ' ' + name), ('v', s['en'] + ' ' + name), ('i', s['en'] + ' ' + name)] + [('c', q) for q in s.get('media', [])[:2]], 2))
+        for s in d['spots']: J.append(('sight: ' + s['en'], s, [('c', s['en'] + ' ' + name), ('o', s['en'] + ' ' + name), ('v', s['en'] + ' ' + name), ('i', s['en'] + ' ' + name), ('u', s['en'] + ' ' + name)] + [('c', q) for q in s.get('media', [])[:2]], 2))
     for f in F['foods'][:2]: J.append(('food: ' + f['en'], f, [('i', f['en']), ('v', f['en']), ('c', f['en'] + ' food')], 2))
 
     def one(kq):
         k, q = kq
-        try: return dict(c=commons, o=openverse).get(k, lambda q: pix(q, k == 'v'))(q)
+        try: return dict(c=commons, o=openverse, u=unsplash).get(k, lambda q: pix(q, k == 'v'))(q)
         except Exception as e: print('   search', k, q, type(e).__name__); return []
 
     def small(x):
@@ -94,6 +108,7 @@ def find(F, work, need=6):
         if x['url'] in used: return None
         try: m = prepare(x, float(c.get('x', .5)), float(c.get('y', .5)), n, work)
         except Exception as e: print('   media failed', x['page'], str(e)[:90]); return None
+        if x.get('dl'): get(x['dl'], dict(UA, Authorization='Client-ID ' + env('UNSPLASH_ACCESS_KEY')), tries=1)      # Unsplash: count the download
         used.add(x['url']); cred.append([n, x['page'], x['by'], x['lic']]); return m
     for i in sorted(range(len(info)), key=lambda i: info[i][1] is None):        # the sights choose first, the rest is scenery
         title, o, K = info[i]
