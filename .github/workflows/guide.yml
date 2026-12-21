@@ -13,6 +13,10 @@ on:
         description: 'Only check the next reel, post nothing'
         type: boolean
         default: true
+      timer:
+        description: 'Started by the Cloudflare timer (obeys GUIDE_POST like the schedule)'
+        type: boolean
+        default: false
 
 concurrency:
   group: guide
@@ -23,7 +27,7 @@ permissions:
 
 jobs:
   guide:
-    if: github.event_name != 'schedule' || vars.GUIDE_POST != 'off'
+    if: (github.event_name != 'schedule' && !inputs.timer) || vars.GUIDE_POST != 'off'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:

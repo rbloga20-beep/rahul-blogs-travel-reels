@@ -58,7 +58,7 @@ export default {
     if (env.MODE !== 'off') await bot(env).wake(1500);
     return plain('ok');
   },
-  async scheduled(_e, env) { if (env.MODE !== 'off') await bot(env).wake(0); },
+  async scheduled(e, env) { await timer(env, e.scheduledTime).catch(() => {}); if (env.MODE !== 'off') await bot(env).wake(0); },
 };
 
 export class Bot extends DurableObject {
@@ -99,4 +99,23 @@ export class Bot extends DurableObject {
     log(`run done (${env.MODE}): ${r.sent} sent, ${r.failed} failed`);
     if (r.more) await s.setAlarm(Date.now() + 5000);
   }
+}
+
+
+// GitHub's own schedule starts late or not at all (2026-12-21: none of the 4 timed runs of the daily reel started).
+// This 5-minute Cloudflare cron starts the posting job on time instead: 19:25 IST (the job posts at 19:30), with backups
+// at 19:55 and 20:55. The job itself posts at most one reel a day and still obeys the GUIDE_POST switch.
+const REPO = 'rbloga20-beep/rahul-blogs-travel-reels';
+async function dispatch(env, wf, inputs) {
+  if (!env.GH_DISPATCH_TOKEN) return;
+  await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${wf}/dispatches`, {
+    method: 'POST', body: JSON.stringify({ ref: 'main', inputs }),
+    headers: { authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'rahul-blogs-timer' } });
+}
+export function due(ms, slots = '19:25') {
+  const ist = new Date(ms + 330 * 60000), m = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  return slots.split(',').some(s => { const [h, mi] = s.split(':').map(Number), d = m - (h * 60 + mi); return [0, 30, 90].some(x => d >= x && d < x + 5); });
+}
+async function timer(env, ms) {
+  if (due(ms, env.POST_SLOTS || '19:25')) await dispatch(env, 'guide.yml', { dry_run: 'false', timer: 'true' });
 }
