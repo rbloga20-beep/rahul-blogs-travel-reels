@@ -73,7 +73,7 @@ def the_map(F):
 def build(W, F, P, th, music):
     from playwright.sync_api import sync_playwright
     C = load(W + '/voice/cues.json'); end = C.pop('_end'); D = round(end + 1, 2); at = P['at']; T = lambda q: C[q[0]][at[f'{q[0]}.{q[1]}']][0]; P['days'] = len(F['days'])
-    os.makedirs(W + '/fonts', exist_ok=True); shutil.copy(HERE + '/assets/fonts/Baloo2-Variable.ttf', W + '/fonts/'); shutil.copy(HERE + '/assets/gsap.min.js', W + '/assets/')
+    os.makedirs(W + '/fonts', exist_ok=True); shutil.copy(HERE + '/assets/fonts/Baloo2-Variable.ttf', W + '/fonts/'); shutil.copy(HERE + '/assets/gsap.min.js', W + '/assets/'); shutil.copy(HERE + '/assets/rb.png', W + '/assets/')
     if os.path.isdir(W + '/assets/e'): shutil.rmtree(W + '/assets/e')
     shutil.copytree(HERE + '/assets/e', W + '/assets/e')
     en = mixdown(W, P, C, T, D, music); M = {m['id']: m for m in P['media']['clips'] + [s['pic'] for d in F['days'] for s in d['spots'] if s.get('pic')] + [f['pic'] for f in F['foods'] if f.get('pic')]}
@@ -99,7 +99,8 @@ def build(W, F, P, th, music):
 BOX = '''(t)=>{const tl=window.__timelines.main; tl.seek(t,false); const out=[],ch=[];
 const vis=(e)=>{let o=1;for(let p=e;p&&p.id!=='root';p=p.parentElement){const s=getComputedStyle(p);if(s.display==='none'||s.visibility==='hidden')return 0;o*=+s.opacity;}return o;};
 const seen=new Set(); const w=document.createTreeWalker(document.getElementById('root'),NodeFilter.SHOW_TEXT);
-while(w.nextNode()){const n=w.currentNode;if(!n.data.trim())continue;let e=n.parentElement;if(/^(SCRIPT|STYLE)$/i.test(e.tagName))continue;
+while(w.nextNode()){const n=w.currentNode;if(!n.data.trim())continue;let e=n.parentElement;if(/^(SCRIPT|STYLE)$/i.test(e.tagName))continue;if(e.closest('#c1'))continue;   // the name on the character's shirt is part of the drawing
+
  const box=e.closest('.card,.stamp,.rw,.mon,.title')||e; if(seen.has(box))continue;seen.add(box); if(vis(box)<.03)continue;
  const r=box.getBoundingClientRect();if(r.width<2||r.height<2)continue;const pad=14;const b=[r.left-pad,r.top-pad,r.right+pad,r.bottom+pad].map(Math.round);if(b[2]<0||b[0]>1080||b[3]<0||b[1]>1920)continue;out.push([...b,n.data.trim().slice(0,18)]);}
 const c=document.getElementById('c1');if(vis(c)>.1){const r=c.getBoundingClientRect();ch.push(Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom));}

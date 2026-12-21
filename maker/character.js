@@ -22,7 +22,7 @@ function makeChar(id){ $(id).innerHTML = `<svg viewBox="0 0 500 1000" width="400
  <g transform="translate(212 650)">${limb(-8,270,74,TH.pants)}</g><g transform="translate(290 650)">${limb(8,270,74,TH.pants)}</g>
  <path d="M140 975q0-52 62-52h44v52zM360 975q0-52-62-52h-44v52z" fill="#fff" stroke="${O}" stroke-width="9" stroke-linejoin="round"/>
  <rect x="126" y="372" width="248" height="250" rx="60" fill="${TH.pack}" stroke="${O}" stroke-width="10"/>
- <path d="M165 382Q250 338 335 382L350 690H150Z" fill="${TH.shirt}" stroke="${O}" stroke-width="10" stroke-linejoin="round"/><path d="M161 470H339L344 560H156Z" fill="${TH.stripe}" stroke="${O}" stroke-width="8"/><path d="M205 372Q250 412 295 372" fill="none" stroke="${O}" stroke-width="9"/><path d="M186 378L176 690M314 378L324 690" stroke="${O}" stroke-width="30"/><path d="M186 378L176 690M314 378L324 690" stroke="${TH.pack}" stroke-width="16"/>
+ <path d="M165 382Q250 338 335 382L350 690H150Z" fill="${TH.shirt}" stroke="${O}" stroke-width="10" stroke-linejoin="round"/><path d="M161 470H339L344 560H156Z" fill="${TH.stripe}" stroke="${O}" stroke-width="8"/><path d="M205 372Q250 412 295 372" fill="none" stroke="${O}" stroke-width="9"/><path d="M186 378L176 690M314 378L324 690" stroke="${O}" stroke-width="30"/><path d="M186 378L176 690M314 378L324 690" stroke="${TH.pack}" stroke-width="16"/><image href="assets/rb.png" x="205" y="477" width="90" height="80" preserveAspectRatio="xMidYMid meet"/>
  <rect x="222" y="315" width="56" height="62" fill="${SK}" stroke="${O}" stroke-width="9"/>
  <g transform="translate(160 408)">${arm("L")}</g><g transform="translate(340 408)">${arm("R")}</g>
  <g transform="translate(250 330)"><g data-k="head">

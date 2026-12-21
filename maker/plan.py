@@ -39,7 +39,8 @@ def make(F, turn, media):
     q = [0]; sf = [0]
     def blur(art):
         if not clips: return toon(sf[0], art)
-        sf[0] += 1; return dict(k='photo', id=clips[sf[0] % len(clips)]['id'] + '_s', art=art)
+        # Rahul 2026-12-21: never a blurred photo behind a pin; a sight without its own picture gets a sharp scene of the place, a video when there is one
+        sf[0] += 1; v = [c for c in clips if c['kind'] != 'photo'] or clips; c = v[sf[0] % len(v)]; return dict(k=c['kind'], id=c['id'])
     def badge():
         q[0] += 1; return f'सवाल {q[0]}' if con == 'quiz' else ''
 

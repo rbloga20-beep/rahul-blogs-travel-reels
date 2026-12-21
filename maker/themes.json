@@ -1,10 +1,445 @@
 [
-{"a":"#b3261e","b":"#ffd35c","tx":"#4a0f0a","c":"#0f6b5c","ts":"s0","cs":"c0","pat":"rays","sea":"#a8d8e6","land":"#eef1e6","wipe":"wave","bg":[["#fdebc8","#f3c46b"],["#d9f0e4","#8fd0b4"],["#fbdcd2","#f0a592"],["#d9e9f7","#8fbfe4"],["#f0e2f6","#c9a5dd"]],"shirt":"#2fa3d8","stripe":"#e6f6ff","pack":"#b3261e","pants":"#34507e","hat":"straw","cap":"#b3261e"},
-{"a":"#14508c","b":"#ffb84d","tx":"#10284a","c":"#d1495b","ts":"s1","cs":"c1","pat":"hills","sea":"#bfe3ef","land":"#f1efe2","wipe":"zig","bg":[["#dcedfa","#8dbde0"],["#fdeacb","#efbd6c"],["#e0f2dc","#94c98b"],["#f9dde0","#e59aa4"],["#e6e2f7","#aaa0de"]],"shirt":"#ff8552","stripe":"#fff1e8","pack":"#14508c","pants":"#45506b","hat":"cap","cap":"#2d7dd2"},
-{"a":"#0e6655","b":"#ffd166","tx":"#073b30","c":"#c8553d","ts":"s2","cs":"c2","pat":"leaf","sea":"#b4dfe3","land":"#eef3e4","wipe":"slant","bg":[["#e2f3e4","#8cc79a"],["#fdf0cf","#e9c46a"],["#d8eef0","#82c0c6"],["#fbe3d4","#eeab83"],["#ece6f5","#b7a4d6"]],"shirt":"#f4a261","stripe":"#fff3e6","pack":"#0e6655","pants":"#5b4636","hat":"bucket","cap":"#2a9d8f"},
-{"a":"#7b2d8b","b":"#ffcb3d","tx":"#3d0f47","c":"#00796b","ts":"s0","cs":"c1","pat":"lotus","sea":"#b9dcf0","land":"#f2eee4","wipe":"zig","bg":[["#f1e0f5","#c48fd2"],["#fdecc4","#ecbb55"],["#d7f0ea","#78c3b2"],["#fcdfe6","#ea9cb1"],["#dee9fa","#90b4e6"]],"shirt":"#00a896","stripe":"#e3fffb","pack":"#7b2d8b","pants":"#3a3f5c","hat":"cap","cap":"#e4572e"},
-{"a":"#c2410c","b":"#fde047","tx":"#5c1d05","c":"#1d4ed8","ts":"s1","cs":"c2","pat":"tiles","sea":"#a9d6e5","land":"#f5f0e1","wipe":"wave","bg":[["#fff0d6","#f2bf7a"],["#dff1fb","#8dc6e8"],["#fde2dc","#f0a08e"],["#e5f4de","#9ccd87"],["#f4e6f7","#cda0da"]],"shirt":"#1d4ed8","stripe":"#e4ecff","pack":"#c2410c","pants":"#6b4f3a","hat":"straw","cap":"#1d4ed8"},
-{"a":"#0f4c5c","b":"#ffa62b","tx":"#06262f","c":"#9a031e","ts":"s2","cs":"c0","pat":"waves","sea":"#c0e4ea","land":"#eff2e6","wipe":"slant","bg":[["#d9f0f4","#7fc3cf"],["#ffeccf","#f4bb66"],["#f8dcdc","#e29a9a"],["#e3f3dd","#9acb8c"],["#e7e4f8","#a9a3df"]],"shirt":"#e36414","stripe":"#fff0e4","pack":"#9a031e","pants":"#33475b","hat":"bucket","cap":"#0f4c5c"},
-{"a":"#a4133c","b":"#ffe066","tx":"#560a20","c":"#2b59c3","ts":"s1","cs":"c0","pat":"lotus","sea":"#b7e0ea","land":"#f3f0e5","wipe":"zig","bg":[["#ffe3ea","#f09ab2"],["#fff0c9","#e9c24f"],["#daf1ea","#82c9b4"],["#dfe8fb","#93aee8"],["#f6e8d8","#d8ac7e"]],"shirt":"#2b59c3","stripe":"#ffe066","pack":"#a4133c","pants":"#2f3e46","hat":"cap","cap":"#ffb703"},
-{"a":"#3a5a1c","b":"#ffd23f","tx":"#1f3310","c":"#b23a48","ts":"s0","cs":"c2","pat":"hills","sea":"#b9e1e6","land":"#f1f3e2","wipe":"slant","bg":[["#eaf3d7","#a9c877"],["#fdebd0","#eebb74"],["#dbeef6","#8bc1da"],["#fbdfd9","#eba393"],["#ebe4f6","#b5a1da"]],"shirt":"#d62839","stripe":"#ffe5e8","pack":"#3a5a1c","pants":"#4a4e69","hat":"straw","cap":"#3a5a1c"}
+ {
+  "a": "#b3261e",
+  "b": "#ffd35c",
+  "tx": "#4a0f0a",
+  "c": "#0f6b5c",
+  "ts": "s0",
+  "cs": "c0",
+  "pat": "rays",
+  "sea": "#a8d8e6",
+  "land": "#eef1e6",
+  "wipe": "wave",
+  "bg": [
+   [
+    "#fdebc8",
+    "#f3c46b"
+   ],
+   [
+    "#d9f0e4",
+    "#8fd0b4"
+   ],
+   [
+    "#fbdcd2",
+    "#f0a592"
+   ],
+   [
+    "#d9e9f7",
+    "#8fbfe4"
+   ],
+   [
+    "#f0e2f6",
+    "#c9a5dd"
+   ]
+  ],
+  "shirt": "#2fa3d8",
+  "stripe": "#e6f6ff",
+  "pack": "#b3261e",
+  "pants": "#34507e",
+  "hat": "straw",
+  "cap": "#b3261e"
+ },
+ {
+  "a": "#14508c",
+  "b": "#ffb84d",
+  "tx": "#10284a",
+  "c": "#d1495b",
+  "ts": "s1",
+  "cs": "c1",
+  "pat": "hills",
+  "sea": "#bfe3ef",
+  "land": "#f1efe2",
+  "wipe": "zig",
+  "bg": [
+   [
+    "#dcedfa",
+    "#8dbde0"
+   ],
+   [
+    "#fdeacb",
+    "#efbd6c"
+   ],
+   [
+    "#e0f2dc",
+    "#94c98b"
+   ],
+   [
+    "#f9dde0",
+    "#e59aa4"
+   ],
+   [
+    "#e6e2f7",
+    "#aaa0de"
+   ]
+  ],
+  "shirt": "#ff8552",
+  "stripe": "#fff1e8",
+  "pack": "#14508c",
+  "pants": "#45506b",
+  "hat": "cap",
+  "cap": "#2d7dd2"
+ },
+ {
+  "a": "#0e6655",
+  "b": "#ffd166",
+  "tx": "#073b30",
+  "c": "#c8553d",
+  "ts": "s2",
+  "cs": "c2",
+  "pat": "leaf",
+  "sea": "#b4dfe3",
+  "land": "#eef3e4",
+  "wipe": "slant",
+  "bg": [
+   [
+    "#e2f3e4",
+    "#8cc79a"
+   ],
+   [
+    "#fdf0cf",
+    "#e9c46a"
+   ],
+   [
+    "#d8eef0",
+    "#82c0c6"
+   ],
+   [
+    "#fbe3d4",
+    "#eeab83"
+   ],
+   [
+    "#ece6f5",
+    "#b7a4d6"
+   ]
+  ],
+  "shirt": "#f4a261",
+  "stripe": "#fff3e6",
+  "pack": "#0e6655",
+  "pants": "#5b4636",
+  "hat": "bucket",
+  "cap": "#2a9d8f"
+ },
+ {
+  "a": "#7b2d8b",
+  "b": "#ffcb3d",
+  "tx": "#3d0f47",
+  "c": "#00796b",
+  "ts": "s0",
+  "cs": "c1",
+  "pat": "lotus",
+  "sea": "#b9dcf0",
+  "land": "#f2eee4",
+  "wipe": "zig",
+  "bg": [
+   [
+    "#f1e0f5",
+    "#c48fd2"
+   ],
+   [
+    "#fdecc4",
+    "#ecbb55"
+   ],
+   [
+    "#d7f0ea",
+    "#78c3b2"
+   ],
+   [
+    "#fcdfe6",
+    "#ea9cb1"
+   ],
+   [
+    "#dee9fa",
+    "#90b4e6"
+   ]
+  ],
+  "shirt": "#00a896",
+  "stripe": "#e3fffb",
+  "pack": "#7b2d8b",
+  "pants": "#3a3f5c",
+  "hat": "cap",
+  "cap": "#e4572e"
+ },
+ {
+  "a": "#c2410c",
+  "b": "#fde047",
+  "tx": "#5c1d05",
+  "c": "#1d4ed8",
+  "ts": "s1",
+  "cs": "c2",
+  "pat": "tiles",
+  "sea": "#a9d6e5",
+  "land": "#f5f0e1",
+  "wipe": "wave",
+  "bg": [
+   [
+    "#fff0d6",
+    "#f2bf7a"
+   ],
+   [
+    "#dff1fb",
+    "#8dc6e8"
+   ],
+   [
+    "#fde2dc",
+    "#f0a08e"
+   ],
+   [
+    "#e5f4de",
+    "#9ccd87"
+   ],
+   [
+    "#f4e6f7",
+    "#cda0da"
+   ]
+  ],
+  "shirt": "#1d4ed8",
+  "stripe": "#e4ecff",
+  "pack": "#c2410c",
+  "pants": "#6b4f3a",
+  "hat": "straw",
+  "cap": "#1d4ed8"
+ },
+ {
+  "a": "#0f4c5c",
+  "b": "#ffa62b",
+  "tx": "#06262f",
+  "c": "#9a031e",
+  "ts": "s2",
+  "cs": "c0",
+  "pat": "waves",
+  "sea": "#c0e4ea",
+  "land": "#eff2e6",
+  "wipe": "slant",
+  "bg": [
+   [
+    "#d9f0f4",
+    "#7fc3cf"
+   ],
+   [
+    "#ffeccf",
+    "#f4bb66"
+   ],
+   [
+    "#f8dcdc",
+    "#e29a9a"
+   ],
+   [
+    "#e3f3dd",
+    "#9acb8c"
+   ],
+   [
+    "#e7e4f8",
+    "#a9a3df"
+   ]
+  ],
+  "shirt": "#e36414",
+  "stripe": "#fff0e4",
+  "pack": "#9a031e",
+  "pants": "#33475b",
+  "hat": "bucket",
+  "cap": "#0f4c5c"
+ },
+ {
+  "a": "#a4133c",
+  "b": "#ffe066",
+  "tx": "#560a20",
+  "c": "#2b59c3",
+  "ts": "s1",
+  "cs": "c0",
+  "pat": "lotus",
+  "sea": "#b7e0ea",
+  "land": "#f3f0e5",
+  "wipe": "zig",
+  "bg": [
+   [
+    "#ffe3ea",
+    "#f09ab2"
+   ],
+   [
+    "#fff0c9",
+    "#e9c24f"
+   ],
+   [
+    "#daf1ea",
+    "#82c9b4"
+   ],
+   [
+    "#dfe8fb",
+    "#93aee8"
+   ],
+   [
+    "#f6e8d8",
+    "#d8ac7e"
+   ]
+  ],
+  "shirt": "#2b59c3",
+  "stripe": "#ffe066",
+  "pack": "#a4133c",
+  "pants": "#2f3e46",
+  "hat": "cap",
+  "cap": "#ffb703"
+ },
+ {
+  "a": "#3a5a1c",
+  "b": "#ffd23f",
+  "tx": "#1f3310",
+  "c": "#b23a48",
+  "ts": "s0",
+  "cs": "c2",
+  "pat": "hills",
+  "sea": "#b9e1e6",
+  "land": "#f1f3e2",
+  "wipe": "slant",
+  "bg": [
+   [
+    "#eaf3d7",
+    "#a9c877"
+   ],
+   [
+    "#fdebd0",
+    "#eebb74"
+   ],
+   [
+    "#dbeef6",
+    "#8bc1da"
+   ],
+   [
+    "#fbdfd9",
+    "#eba393"
+   ],
+   [
+    "#ebe4f6",
+    "#b5a1da"
+   ]
+  ],
+  "shirt": "#d62839",
+  "stripe": "#ffe5e8",
+  "pack": "#3a5a1c",
+  "pants": "#4a4e69",
+  "hat": "straw",
+  "cap": "#3a5a1c"
+ },
+ {
+  "tx": "#14204a",
+  "ts": "s3",
+  "cs": "c1",
+  "wipe": "wave",
+  "look": "thai",
+  "sea": "#bfe6f5",
+  "land": "#eef1e6",
+  "hat": "cap",
+  "pants": "#2b4f9e",
+  "a": "#1d5fd1",
+  "b": "#ffd23f",
+  "c": "#e2434b",
+  "pat": "clouds",
+  "bg": [
+   [
+    "#4aa3ee",
+    "#8fd0f7"
+   ],
+   [
+    "#e2434b",
+    "#b8262f"
+   ],
+   [
+    "#36b46a",
+    "#239050"
+   ],
+   [
+    "#7a5ae0",
+    "#5b3ec0"
+   ],
+   [
+    "#2a6fe0",
+    "#1a52b8"
+   ]
+  ],
+  "shirt": "#ffc83d",
+  "stripe": "#fff3c4",
+  "pack": "#c8202c",
+  "cap": "#1d5fd1"
+ },
+ {
+  "tx": "#14204a",
+  "ts": "s3",
+  "cs": "c1",
+  "wipe": "wave",
+  "look": "thai",
+  "sea": "#bfe6f5",
+  "land": "#eef1e6",
+  "hat": "cap",
+  "pants": "#2b4f9e",
+  "a": "#e2434b",
+  "b": "#ffd23f",
+  "c": "#1d5fd1",
+  "pat": "coins",
+  "bg": [
+   [
+    "#3dbb6a",
+    "#7fd99a"
+   ],
+   [
+    "#2f86e8",
+    "#1d63c0"
+   ],
+   [
+    "#f2b632",
+    "#d9961a"
+   ],
+   [
+    "#e2434b",
+    "#b8262f"
+   ],
+   [
+    "#20a7a0",
+    "#158580"
+   ]
+  ],
+  "shirt": "#2f86e8",
+  "stripe": "#ffe066",
+  "pack": "#c8202c",
+  "cap": "#ffd23f"
+ },
+ {
+  "tx": "#14204a",
+  "ts": "s3",
+  "cs": "c1",
+  "wipe": "wave",
+  "look": "thai",
+  "sea": "#bfe6f5",
+  "land": "#eef1e6",
+  "hat": "cap",
+  "pants": "#2b4f9e",
+  "a": "#7a3fd1",
+  "b": "#ffd23f",
+  "c": "#e2434b",
+  "pat": "clouds",
+  "bg": [
+   [
+    "#8a5ae8",
+    "#a989f0"
+   ],
+   [
+    "#f06a3a",
+    "#d04f22"
+   ],
+   [
+    "#2f9be8",
+    "#1d7ac6"
+   ],
+   [
+    "#33b06b",
+    "#1f8d50"
+   ],
+   [
+    "#e8445a",
+    "#c22a40"
+   ]
+  ],
+  "shirt": "#ff8c2a",
+  "stripe": "#fff1d6",
+  "pack": "#3a2a8c",
+  "cap": "#e2434b"
+ }
 ]

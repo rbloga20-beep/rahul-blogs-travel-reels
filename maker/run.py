@@ -64,12 +64,19 @@ def probe(f, lo=60):
     return sec
 
 
+def theme(n):
+    """Rahul's rule 2026-12-21: the Thailand reel's look (bold colours, white outlined titles) is the main one, two reels of three;
+    the third reel takes one of the older looks, so the feed stays mixed."""
+    T = load(HERE + '/themes.json'); thai = [t for t in T if t.get('look') == 'thai']; other = [t for t in T if t.get('look') != 'thai']
+    return other[(n // 3 * 3) % len(other)] if n % 3 == 2 else thai[(n - n // 3) % len(thai)]
+
+
 def make(t, turn):
     W = f'{HERE}/work/{t["slug"]}'; shutil.rmtree(W, ignore_errors=True)
     for d in ('assets', 'voice', 'src', 'out'): os.makedirs(f'{W}/{d}')
     F = facts.collect(t); save(W + '/facts.json', F); m = media.find(F, W); save(W + '/facts.json', F); save(W + '/media.json', m)
     P = plan.make(F, turn, m); P['media'] = m; save(W + '/plan.json', P); save(W + '/script.json', P['script']); print('  plan', P['concept'], len(P['scenes']), 'scenes'); [print('   ', *x) for x in P['script']]
-    th = load(HERE + '/themes.json')[turn * 3 % 8]; pdf.make(F, m, th, W, W + '/out/itinerary.pdf')          # cheap steps first, the voice quota is small
+    th = theme(turn); pdf.make(F, m, th, W, W + '/out/itinerary.pdf')          # cheap steps first, the voice quota is small
     return finish(W, F, P, th, turn, m)
 
 
@@ -100,7 +107,7 @@ def make_series(p, kind, turn):
     F = dict(topic=t, clips=(j.get('clips') or [])[:3] + [f'{p["name"]} travel', f'{p["name"]} landscape'], days=[dict(spots=pts)], foods=[])
     m = media.find(F, W, need=3); save(W + '/media.json', m); save(W + '/research.json', j)
     P = series.plan(p, kind, j, turn, m); P['media'] = m; save(W + '/plan.json', P); save(W + '/script.json', P['script']); [print('   ', *x) for x in P['script']]
-    th = load(HERE + '/themes.json')[(turn * 3 + series.KINDS.index(kind) * 2 + 1) % 8]
+    th = theme(turn * 3 + series.KINDS.index(kind) + 1)
     r = finish(W, F, P, th, turn + series.KINDS.index(kind), m, lo=30); r.update(p=p, kind=kind, research=j); return r
 
 
