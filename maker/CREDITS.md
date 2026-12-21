@@ -47,3 +47,19 @@ Music: Tears of Joy.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941787/ | thestorychef | Pixabay Content License |
 | https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941788/ | thestorychef | Pixabay Content License |
 | https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941810/ | thestorychef | Pixabay Content License |
+
+## Jaipur, 2026-12-21
+
+Music: Feel Alive.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://wordpress.org/photos/photo/761642d6b1/ | Kartik Shukla | CC0 |
+| https://www.rawpixel.com/image/5952462/free-public-domain-cc0-photo | ? | CC0 |
+| https://pixabay.com/photos/hawa-mahal-palace-architecture-6156123/ | dedishari | Pixabay Content License |
+| https://pixabay.com/photos/corridor-hallway-building-columns-5587351/ | ayushis1205 | Pixabay Content License |
+| https://pixabay.com/photos/hawa-mahal-palace-architecture-6156123/ | dedishari | Pixabay Content License |
+| https://pixabay.com/videos/id-201413/ | AbdulWahab_092 | Pixabay Content License |
+| https://commons.wikimedia.org/wiki/File:Views_of_Jaipur_City.jpg | Iloveplantsforever | CC0 |
+| https://pixabay.com/videos/id-374534/ | sorabhjoshi0119 | Pixabay Content License |
+| https://commons.wikimedia.org/wiki/File:Street_in_Jaipur_3.jpg | Dudva | CC0 |
