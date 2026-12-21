@@ -1,4 +1,4 @@
-﻿name: Comment replies
+name: Comment replies
 
 on:
   schedule:
@@ -16,6 +16,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   reply:
@@ -36,6 +37,18 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/comments.mjs
+      # backup (2026-12-21: GitHub started none of the 4 timed runs of the daily guide reel that day):
+      # 7:30 to 11 PM IST, when a reel is due, none went out today and no posting run is going, start the posting run now
+      - name: Daily reel backup
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          h=$(date -u +%H%M); [ "$h" -ge 1400 ] && [ "$h" -le 1730 ] || exit 0
+          d=$(TZ=Asia/Kolkata date +%F)
+          node -e "const s=require('./stock.json'),d='$d';const due=s.some(g=>g.approved&&!g.tried&&!g.tips&&(g.not_before||'')<=d&&g.guide.file);process.exit(due&&!s.some(g=>g.tried===d&&!g.tips)?0:1)" || exit 0
+          n=$(gh run list --workflow guide.yml --created ">=$(date -u +%F)" --json status -q '[.[]|select(.status!="completed")]|length')
+          [ "$n" = "0" ] && gh workflow run guide.yml -f dry_run=false && echo "started the daily reel" || true
       - name: Save state
         if: always()
         run: |
