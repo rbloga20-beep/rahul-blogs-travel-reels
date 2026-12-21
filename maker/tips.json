@@ -1,26 +1,101 @@
 [
- {"slug": "cash-abroad", "en": "How much cash you can carry when you fly abroad and back", "hi": "विदेश जाते-आते कितना cash ले जा सकते हो", "kind": "rules",
-  "sources": ["https://a2ztaxcorp.net/wp-content/uploads/2026/02/CBIC-International-Travel-Guide.pdf", "https://pib.gov.in/PressReleasePage.aspx?PRID=2222384"]},
- {"slug": "duty-free", "en": "Duty-free allowance when you return to India", "hi": "विदेश से लौटते समय कितना सामान duty-free", "kind": "rules",
-  "sources": ["https://pib.gov.in/PressReleasePage.aspx?PRID=2222384", "https://a2ztaxcorp.net/wp-content/uploads/2026/02/CBIC-International-Travel-Guide.pdf"]},
- {"slug": "gold-abroad", "en": "Rules for bringing gold and jewellery from abroad", "hi": "विदेश से सोना लाने के नियम", "kind": "rules",
-  "sources": ["https://a2ztaxcorp.net/wp-content/uploads/2026/02/CBIC-International-Travel-Guide.pdf", "https://pib.gov.in/PressReleasePage.aspx?PRID=2222384"]},
- {"slug": "fti-ttp", "en": "Skip the immigration queue for free with Fast Track Immigration (FTI-TTP)", "hi": "Airport पर immigration की line से बचने का मुफ़्त तरीका", "kind": "steps",
-  "sources": ["https://ftittp.mha.gov.in/fti/", "https://pib.gov.in/PressReleasePage.aspx?PRID=2165617"]},
- {"slug": "flight-rights", "en": "Your rights when a flight in India is cancelled, delayed or overbooked", "hi": "Flight cancel या late हो तो तुम्हारे हक़", "kind": "rules",
-  "sources": ["https://civilaviation.gov.in/sites/default/files/2025-01/Passenger%20Charter%20MoCA%20India%20Feb%202019%20%281%29.pdf", "https://pib.gov.in/PressReleasePage.aspx?PRID=1885978"]},
- {"slug": "free-cancel-24h", "en": "Free change or cancel of a flight ticket soon after booking, and refunds", "hi": "Flight ticket book करने के बाद free cancel का नियम", "kind": "rules",
-  "sources": ["https://civilaviation.gov.in/sites/default/files/2025-01/Passenger%20Charter%20MoCA%20India%20Feb%202019%20%281%29.pdf"]},
- {"slug": "tatkal", "en": "New Tatkal train ticket rules (Aadhaar) and how to book faster", "hi": "Tatkal ticket के नए नियम", "kind": "rules",
-  "sources": ["https://eparlib.sansad.in/bitstream/123456789/2994533/1/AU2787_Ak5anh.pdf", "https://www.newsonair.gov.in/railways-announces-new-rules-for-tatkal-tickets-aadhaar-based-otp-authentication-must-from-july-1"]},
- {"slug": "liquids-cabin", "en": "What you cannot carry in cabin baggage: liquids, gels and other items", "hi": "Cabin bag में ये चीज़ें मत रखना", "kind": "rules",
-  "sources": ["https://www.airindia.com/in/en/travel-information/baggage-guidelines/cabin-baggage.html", "https://www.airindia.com/in/en/travel-information/baggage-guidelines/restricted-baggage.html"]},
- {"slug": "lost-passport", "en": "Lost your passport abroad: what to do, step by step", "hi": "विदेश में passport खो जाए तो क्या करें", "kind": "steps",
-  "sources": ["https://passportindia.gov.in/AppOnlineProject/online/faqLostDamagedPassports", "https://www.indianembassynetherlands.gov.in/page/emergency-certificate-faqs/", "https://www.indembassyhanoi.gov.in/page/emergency-certificate-in-case-of-loss-of-passport/"]},
- {"slug": "digiyatra", "en": "DigiYatra: walk through airport gates with your face", "hi": "DigiYatra से airport पर बिना line", "kind": "steps",
-  "sources": ["https://civilaviation.gov.in/sites/default/files/2023-07/Digi%20Yatra%20Policy%20(DIGI%20YATRA).pdf", "https://www.civilaviation.gov.in/node/6041"]},
- {"slug": "visa-free", "en": "Countries Indians can visit without a visa or with visa on arrival", "hi": "बिना visa वाले देश, Indian passport पर", "kind": "list",
-  "sources": ["https://en.wikipedia.org/wiki/Visa_requirements_for_Indian_citizens"]},
- {"slug": "one-cabin-bag", "en": "Cabin bag weight and size rules on Indian flights", "hi": "Cabin bag का वज़न और size", "kind": "rules",
-  "sources": ["https://www.airindia.com/in/en/travel-information/baggage-guidelines/cabin-baggage.html"]}
+ {
+  "slug": "cash-abroad",
+  "en": "How much cash you can carry when you fly abroad and back",
+  "hi": "विदेश जाते-आते कितना cash ले जा सकते हो",
+  "kind": "rules",
+  "sources": [
+   "https://a2ztaxcorp.net/wp-content/uploads/2026/02/CBIC-International-Travel-Guide.pdf",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=2222384"
+  ]
+ },
+ {
+  "slug": "duty-free",
+  "en": "Duty-free allowance when you return to India",
+  "hi": "विदेश से लौटते समय कितना सामान duty-free",
+  "kind": "rules",
+  "sources": [
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=2222384",
+   "https://a2ztaxcorp.net/wp-content/uploads/2026/02/CBIC-International-Travel-Guide.pdf"
+  ]
+ },
+ {
+  "slug": "gold-abroad",
+  "en": "Rules for bringing gold and jewellery from abroad",
+  "hi": "विदेश से सोना लाने के नियम",
+  "kind": "rules",
+  "sources": [
+   "https://a2ztaxcorp.net/wp-content/uploads/2026/02/CBIC-International-Travel-Guide.pdf",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=2222384"
+  ]
+ },
+ {
+  "slug": "fti-ttp",
+  "en": "Skip the immigration queue for free with Fast Track Immigration (FTI-TTP)",
+  "hi": "Airport पर immigration की line से बचने का मुफ़्त तरीका",
+  "kind": "steps",
+  "sources": [
+   "https://ftittp.mha.gov.in/fti/",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=2165617"
+  ]
+ },
+ {
+  "slug": "flight-rights",
+  "en": "Your rights when a flight in India is cancelled, delayed or overbooked",
+  "hi": "Flight cancel या late हो तो तुम्हारे हक़",
+  "kind": "rules",
+  "sources": [
+   "https://civilaviation.gov.in/sites/default/files/2025-01/Passenger%20Charter%20MoCA%20India%20Feb%202019%20%281%29.pdf",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=1885978"
+  ]
+ },
+ {
+  "slug": "free-cancel-24h",
+  "en": "Free change or cancel of a flight ticket soon after booking, and refunds",
+  "hi": "Flight ticket book करने के बाद free cancel का नियम",
+  "kind": "rules",
+  "sources": [
+   "https://civilaviation.gov.in/sites/default/files/2025-01/Passenger%20Charter%20MoCA%20India%20Feb%202019%20%281%29.pdf"
+  ]
+ },
+ {
+  "slug": "tatkal",
+  "en": "New Tatkal train ticket rules (Aadhaar) and how to book faster",
+  "hi": "Tatkal ticket के नए नियम",
+  "kind": "rules",
+  "sources": [
+   "https://eparlib.sansad.in/bitstream/123456789/2994533/1/AU2787_Ak5anh.pdf",
+   "https://www.newsonair.gov.in/railways-announces-new-rules-for-tatkal-tickets-aadhaar-based-otp-authentication-must-from-july-1"
+  ]
+ },
+ {
+  "slug": "lost-passport",
+  "en": "Lost your passport abroad: what to do, step by step",
+  "hi": "विदेश में passport खो जाए तो क्या करें",
+  "kind": "steps",
+  "sources": [
+   "https://passportindia.gov.in/AppOnlineProject/online/faqLostDamagedPassports",
+   "https://www.indianembassynetherlands.gov.in/page/emergency-certificate-faqs/",
+   "https://www.indembassyhanoi.gov.in/page/emergency-certificate-in-case-of-loss-of-passport/"
+  ]
+ },
+ {
+  "slug": "digiyatra",
+  "en": "DigiYatra: walk through airport gates with your face",
+  "hi": "DigiYatra से airport पर बिना line",
+  "kind": "steps",
+  "sources": [
+   "https://civilaviation.gov.in/sites/default/files/2023-07/Digi%20Yatra%20Policy%20(DIGI%20YATRA).pdf",
+   "https://www.civilaviation.gov.in/node/6041"
+  ]
+ },
+ {
+  "slug": "visa-free",
+  "en": "Countries Indians can visit without a visa or with visa on arrival",
+  "hi": "बिना visa वाले देश, Indian passport पर",
+  "kind": "list",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Visa_requirements_for_Indian_citizens"
+  ]
+ }
 ]
