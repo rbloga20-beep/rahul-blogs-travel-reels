@@ -1,6 +1,8 @@
 """Text -> one single voice take (Gemini, voice Puck), then checked with Whisper."""
 import base64, difflib, os, subprocess, unicodedata, wave
 import numpy as np
+import re
+from hindi import say
 from net import *
 
 
@@ -24,6 +26,10 @@ def key(s):
     s = unicodedata.normalize('NFD', s); m = str.maketrans('खघछझठढथधफभशषणञङ', 'कगचजटडतदपबससननन'); return re.sub(r'[^क-ह]', '', s).translate(m)
 
 
+def spoken(n):
+    v = int(n.replace(',', '')); return say(v) if v < 10 ** 7 else n
+
+
 def heard(work):
     """How much of every section Whisper hears back: {section: 0..1}"""
     from faster_whisper import WhisperModel
@@ -33,6 +39,7 @@ def heard(work):
     for i, s in enumerate(L):
         a, e = C[s][0][0], C[L[i + 1]][0][0] if i + 1 < len(L) else end
         r, _ = m.transcribe(x[int(a * 16000):int(e * 16000)], language='hi', beam_size=1, condition_on_previous_text=False); h = ' '.join(z.text for z in r)
+        h = re.sub(r'\d[\d,]*', lambda n: ' ' + spoken(n.group()) + ' ', h)              # Whisper writes 6600, the script says छह हज़ार छह सौ: same thing
         R[s] = round(difflib.SequenceMatcher(None, key(S[s]), key(h), autojunk=False).ratio(), 2)
         if R[s] < .6: print('   unclear', s, R[s], h[:160])
     return R

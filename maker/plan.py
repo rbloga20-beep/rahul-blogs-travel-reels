@@ -19,8 +19,14 @@ def runs(m):
     return R
 
 
+def concept(turn):
+    """Rahul 2026-12-24: the reels built like the Thailand one (map opening, 'जा रहे हो? रुको!', the whole guide) got 376 and 510 likes, the ones
+    that open with a price 2 to 20. So four reels of five are 'guide'; every fifth takes one of the older concepts in turn."""
+    return CONCEPTS[turn // 5 % 4] if turn % 5 == 3 else 'guide'
+
+
 def make(F, turn, media):
-    t, M = F['topic'], F['money']; n, D, hi, en = t['nights'], t['nights'] + 1, t['hi'], t['name']; con = CONCEPTS[turn % 4]
+    t, M = F['topic'], F['money']; n, D, hi, en = t['nights'], t['nights'] + 1, t['hi'], t['name']; con = concept(turn)
     S, SC, PAY = [], [], []
     side = [620]
 
@@ -49,7 +55,11 @@ def make(F, turn, media):
     L = F.get('rail'); GO = 'ट्रेन' if L else 'फ़्लाइट'
     # ---- opening: always the low price
     sec('hook')
-    if con == 'wallet':
+    if con == 'guide':
+        visa = any(x.get('visa') for x in F['tips']); p0 = ('वीज़ा', 'Visa') if visa else (GO, M['go'])
+        a = b(f'{hi} जा रहे हो?'); c = b('रुको!'); d = b('पहले ये पूरा प्लान देख लो।'); e = b(f'{p0[0]} से लेकर पूरे खर्चे तक, सब बताता हूँ।')
+        s = scene(a, dict(k='go'), T(en, 'जा रहे हो?'), [card(c, 'रुको!', 'stamp', 130), card(d, f'{p0[1]} से Budget तक' + red('पूरा Plan', 1.3), 0, 58)], cover=1); s['cards'][0]['end'] = d; s['x'] = -10; side[0] = 620
+    elif con == 'wallet':
         a = b(f'जेब में {say(W)}।'); c = b(f'पूरा {hi} घूमेंगे,'); d = b('और पैसे बचेंगे भी!'); e = b(f'{N[D]} दिन, {N[n]} रातें।'); f = b('चलो, हर खर्चा जेब से काटते हैं।')
         scene(a, clip(0), T(inr(W), f'में पूरा {en}'), [card(d, 'पैसे बचेंगे भी!', 'stamp', 110)], cover=1)
         scene(e, clip(1), T(f'{D} दिन, {n} रातें'), [card(f, 'हर खर्चा' + red('जेब से कटेगा'), 1, 84)], open=1)
@@ -68,7 +78,7 @@ def make(F, turn, media):
 
     def train():
         sec('flight'); r, z = L['base'], L['far']; st = L['station_hi']; c2 = None
-        a = b(dict(quiz='पहुँचें कैसे?', wallet='सबसे पहले, पहुँचना।', bill='पहला खर्चा, पहुँचना।', days='पहले पहुँचना।')[con]); c = b('सबसे सस्ती है, ट्रेन!')
+        a = b(dict(guide='अब पहुँचना।', quiz='पहुँचें कैसे?', wallet='सबसे पहले, पहुँचना।', bill='पहला खर्चा, पहुँचना।', days='पहले पहुँचना।')[con]); c = b('सबसे सस्ती है, ट्रेन!')
         d = b(f'{r["hi"]} से {st}, स्लीपर करीब {say(r["sl"])} रुपये।'); cs = [card(d, f'{r["city"]} से' + grn(inr(r['sl']), 1.5), 0, 66)]
         if z: e = b(f'और {z["hi"]} से, करीब {say(z["sl"])}।'); cs.append(card(e, f'{z["city"]} से' + grn(inr(z['sl']), 1.5), 0, 66))
         g = b(f'आना जाना, {r["hi"]} से, {say(M["go_sum"])}।'); pay(g, M['go_sum']); b('एसी का किराया, पी डी एफ में मिलेगा।')
@@ -84,7 +94,7 @@ def make(F, turn, media):
     def flight():
         if L: return train()
         sec('flight'); lo, hh = M['flight']; c1, c2 = M['cities']; e1, e2 = M['cities_en']
-        a = b(dict(quiz='फ़्लाइट कितने की?', wallet='सबसे पहले, फ़्लाइट।', bill='पहला खर्चा, फ़्लाइट।', days='पहले पहुँचना।')[con]); c = b('दिल्ली या बेंगलुरु से फ़्लाइट ले सकते हो।'); d = b(f'और इंडिया में सबसे सस्ती मिलती है, {c1} और {c2} से।')
+        a = b(dict(guide='फ़्लाइट?', quiz='फ़्लाइट कितने की?', wallet='सबसे पहले, फ़्लाइट।', bill='पहला खर्चा, फ़्लाइट।', days='पहले पहुँचना।')[con]); c = b('दिल्ली या बेंगलुरु से फ़्लाइट ले सकते हो।'); d = b(f'और इंडिया में सबसे सस्ती मिलती है, {c1} और {c2} से।')
         e = b(f'आना जाना, लगभग {rng(lo, hh)} रुपये।'); g = b(f'{M["home_hi"]} से, हम {say(M["go_sum"])} मान लेते हैं।'); pay(g, M['go_sum'])
         s = scene(a, dict(k='map', hot=[d, e1, e2], first=c), T('Flight कहाँ से?', 'Delhi या Bengaluru', badge()), [card(e, 'आना-जाना' + grn(f'{inr(lo)}-{inr(hh)[1:]}', 1.1), 1, 62)], wipe=1); s['x'] = -10; side[0] = 620
         s['titles'].append(dict(at=d, a='सस्ती Flight यहाँ से', b=f'{e1} और {e2}', badge=''))
@@ -94,20 +104,20 @@ def make(F, turn, media):
             s = scene(a, toon(1, 'bus'), T(f'Airport से {en}', f'करीब {round(km, -1)} km'), [card(d, 'Bus या Taxi', 1)])
 
     def stay():
-        sec('stay'); a = b(dict(quiz='रुकने का खर्चा?', wallet='अब होटल।', bill='दूसरा खर्चा, होटल।', days='अब रुकना।')[con]); c = b(f'दो लोगों का सादा कमरा, करीब {say(M["room"])} रुपये रात।'); d = b(f'आधा हिस्सा, {N[n]} रात के {say(M["stay_sum"])}।'); pay(d, M['stay_sum'])
+        sec('stay'); a = b(dict(guide='होटल?', quiz='रुकने का खर्चा?', wallet='अब होटल।', bill='दूसरा खर्चा, होटल।', days='अब रुकना।')[con]); c = b(f'दो लोगों का सादा कमरा, करीब {say(M["room"])} रुपये रात।'); d = b(f'आधा हिस्सा, {N[n]} रात के {say(M["stay_sum"])}।'); pay(d, M['stay_sum'])
         scene(a, toon(3, 'bed'), T('Hotel', '2 लोग, 1 कमरा', badge()), [card(c, '1 रात' + grn(inr(M['room']), 1.5), 0, 70), card(d, f'{n} रात, आधा हिस्सा' + grn(inr(M['stay_sum']), 1.3), 1, 60)], wipe=1)
 
     def food():
-        fs = F['foods'][:2]; sec('food'); a = b(dict(quiz='खाने में क्या?', wallet='अब खाना।', bill='तीसरा खर्चा, खाना।', days='अब खाना।')[con]); c = b(' और '.join(f['hi'] for f in fs) + ', ज़रूर खाना!'); d = b(f'दिन का, करीब {say(M["food"])} रुपये।'); e = b(f'{N[D]} दिन के, {say(M["food_sum"])}।'); pay(e, M['food_sum'])
+        fs = F['foods'][:2]; sec('food'); a = b(dict(guide='खाना?', quiz='खाने में क्या?', wallet='अब खाना।', bill='तीसरा खर्चा, खाना।', days='अब खाना।')[con]); c = b(' और '.join(f['hi'] for f in fs) + ', ज़रूर खाना!'); d = b(f'दिन का, करीब {say(M["food"])} रुपये।'); e = b(f'{N[D]} दिन के, {say(M["food_sum"])}।'); pay(e, M['food_sum'])
         m = next((f['pic'] for f in fs if f.get('pic')), None)
         s = scene(a, dict(k=m['kind'], id=m['id']) if m else toon(4, 'thali'), T('खाना', ' + '.join(f['screen'] for f in fs) if len(' + '.join(f['screen'] for f in fs)) < 30 else fs[0]['screen'], badge()), [card(d, '1 दिन' + grn(inr(M['food']), 1.5), 0, 70), card(e, f'{D} दिन' + grn(inr(M['food_sum']), 1.3), 1, 60)], wipe=1)
 
     def move():
-        sec('move'); a = b(dict(quiz='घूमने का खर्चा?', wallet='अब घूमना।', bill='चौथा खर्चा, घूमना।', days='अब घूमना।')[con]); c = b('बस, ऑटो और शेयर टैक्सी से,' if t.get('country', 'India') == 'India' else 'मेट्रो, बस और टैक्सी से,'); d = b(f'सब मिलाकर, करीब {say(M["move_sum"])} रुपये।'); pay(d, M['move_sum'])
+        sec('move'); a = b(dict(guide='और घूमना।', quiz='घूमने का खर्चा?', wallet='अब घूमना।', bill='चौथा खर्चा, घूमना।', days='अब घूमना।')[con]); c = b('बस, ऑटो और शेयर टैक्सी से,' if t.get('country', 'India') == 'India' else 'मेट्रो, बस और टैक्सी से,'); d = b(f'सब मिलाकर, करीब {say(M["move_sum"])} रुपये।'); pay(d, M['move_sum'])
         scene(a, toon(0, 'bus'), T('घूमना', 'Bus + Auto + Shared Taxi' if t.get('country', 'India') == 'India' else 'Metro + Bus + Taxi', badge()), [card(d, f'पूरे {D} दिन' + grn(inr(M['move_sum']), 1.4), 1, 66)], wipe=1)
 
     def days():
-        sec('days'); intro = b(dict(quiz=f'{N[D]} दिन में क्या देखें?', wallet='अब रास्ता देखो!', bill='अब घूमना शुरू!', days='अब दिन के हिसाब से देखो!')[con]); first = True
+        sec('days'); intro = b(dict(guide='अब देखना क्या है?', quiz=f'{N[D]} दिन में क्या देखें?', wallet='अब रास्ता देखो!', bill='अब घूमना शुरू!', days='अब दिन के हिसाब से देखो!')[con]); first = True
         for i, d in enumerate(F['days'], 1):
             if i == 3 and D > 3: sec('days2')
             for k, s in enumerate(d['spots']):
@@ -122,28 +132,53 @@ def make(F, turn, media):
 
     def season():
         g, r = runs(F['good']), runs(F['rain']); f = lambda x: MHI[x[0]] if x[0] == x[1] else f'{MHI[x[0]]} से {MHI[x[1]]}'; h = lambda x: MON[x[0]] if x[0] == x[1] else f'{MON[x[0]]}-{MON[x[1]]}'
-        sec('season'); a = b('जाएँ कब?'); c = b(' और '.join(f(x) for x in g[:2]) + ', सबसे बढ़िया।'); cs = [card(c, ' + '.join(h(x) for x in g[:2]) + grn('सबसे बढ़िया', 1.1), 0, 70)]
+        sec('season'); a = b('अब टाइमिंग।' if con == 'guide' else 'जाएँ कब?'); c = b(' और '.join(f(x) for x in g[:2]) + ', सबसे बढ़िया।'); cs = [card(c, ' + '.join(h(x) for x in g[:2]) + grn('सबसे बढ़िया', 1.1), 0, 70)]
         if r: d = b(f'{f(r[0])}, बारिश से परेशानी हो सकती है।'); cs[0]['end'] = d; cs.append(card(d, h(r[0]) + '<div style="color:#1565c0">बारिश</div>', 0, 74))
         scene(a, dict(k='cal', n=2, good=[c, F['good']], bad=[d, F['rain']] if r else None), T('कब जाएँ?', '', badge()), cs, wipe=1)
 
+    isvisa = lambda x: bool(x.get('visa'))
+
+    def visa():
+        v = next((x for x in F['tips'] if isvisa(x)), None)
+        if not v: return
+        sec('visa'); a = b('सबसे पहले वीज़ा।'); c = b(v['say']); d = b(v['doc'])
+        scene(a, toon(0), T('Visa', 'Indian Passport'), [card(c, v['title'], 1, 84), card(d, v['doc_screen'], 0, 70)], wipe=1)
+
     def tips():
+        if con == 'guide':
+            L3 = [x for x in F['tips'] if not isvisa(x)]
+            if not L3: return
+            sec('rules'); a = b(f'{N[len(L3)]} बातें मत भूलना!' if len(L3) > 1 else 'एक बात मत भूलना!')
+            for i, x in enumerate(L3):
+                c = b((['एक, ', 'दो, ', 'तीन, '][i] if len(L3) > 1 else '') + x['say']); scene(a if i == 0 else c, toon(4) if i % 2 == 0 or not clips else clip(2 + i), T((f'{i + 1}. ' if len(L3) > 1 else '') + x['title'], x['sub']), [card(c, 'ध्यान रहे!', 'stamp', 96)], wipe=int(i == 0))
+            return
         if not F['tips']: return
         sec('rules'); a = b('दो बातें याद रखना।' if len(F['tips']) > 1 else 'और एक बात याद रखना।')
         for i, x in enumerate(F['tips']):
-            c = b(x['say']); scene(a if i == 0 else c, clip(2 + i), T(x['title'], x['sub']), [card(c, 'ध्यान रहे!', 'stamp', 96)] if i == 0 else [], wipe=int(i == 0))
+            c = b(x['say']); scene(a if i == 0 else c, toon(1, '') if con == 'guide' and not clips else clip(2 + i), T(x['title'], x['sub']), [card(c, 'ध्यान रहे!', 'stamp', 96)] if i == 0 else [], wipe=int(i == 0))
 
     def total():
+        if con == 'guide':                                            # spoken line by line, like the Thailand reel
+            sec('total'); a = b('अब पूरा हिसाब!'); b(f'{N[D]} दिन, एक इंसान, कमरा दो लोगों में।'); rows = []
+            for hh, en2, v in ((M['go_hi'] if 'go_hi' in M else ('ट्रेन' if L else 'फ़्लाइट'), M['go'], M['go_sum']), ('होटल', f'{n} रात Hotel', M['stay_sum']), ('खाना', 'खाना', M['food_sum']), ('घूमना', 'घूमना', M['move_sum']), ('टिकट', 'Tickets', M['tickets'])):
+                rows.append([en2, inr(v), b(f'{hh}, {say(v)}।')])
+            c = b(f'कुल, लगभग {say(R)} रुपये!')
+            if L: b(f'{M["home_hi"]} से फ़्लाइट लोगे, तो करीब {say(round((M["flight_used"] - M["go_sum"]) / 500) * 500 or 500)} रुपये ज़्यादा।')
+            scene(a, dict(k='table', n=5, rows=rows), T('पूरा हिसाब'), [card(c, 'कुल, लगभग' + red(inr(R), 1.6), 1, 66)], wipe=1); return
         sec('total'); rows = [[M['go'], M['go_sum']], ['Hotel', M['stay_sum']], ['खाना', M['food_sum']], ['घूमना', M['move_sum']], ['Tickets', M['tickets']]]
-        a = b(dict(quiz='तो कुल कितना?', wallet='अब जेब देखो!', bill='अब पूरा बिल!', days='अब कुल हिसाब!')[con]); c = b(f'खर्चा, करीब {say(R)} रुपये, एक इंसान का।'); cs = [card(c, 'कुल' + (red if con == 'wallet' else grn)(inr(R), 1.7), 1, 66)]
+        a = b(dict(guide='अब पूरा हिसाब!', quiz='तो कुल कितना?', wallet='अब जेब देखो!', bill='अब पूरा बिल!', days='अब कुल हिसाब!')[con]); c = b(f'खर्चा, करीब {say(R)} रुपये, एक इंसान का।'); cs = [card(c, 'कुल' + (red if con == 'wallet' else grn)(inr(R), 1.7), 1, 66)]
         if con == 'wallet': d = b(f'और बचे, {say(W - R)}!'); cs[0]['end'] = d; cs.append(card(d, 'बचे' + grn(inr(W - R), 1.7), 1, 66))
         else: b('हो गया ना बजट में?')
         if L: b(f'{M["home_hi"]} से फ़्लाइट लोगे, तो करीब {say(round((M["flight_used"] - M["go_sum"]) / 500) * 500 or 500)} रुपये ज़्यादा।')
-        scene(a, dict(k='table', n=0, rows=[[x, inr(v)] for x, v in rows]), T(dict(quiz='कुल कितना?', wallet='अब जेब देखो!', bill='पूरा बिल', days='कुल हिसाब')[con], '', badge()), cs, wipe=1)
+        scene(a, dict(k='table', n=0, rows=[[x, inr(v)] for x, v in rows]), T(dict(guide='पूरा हिसाब', quiz='कुल कितना?', wallet='अब जेब देखो!', bill='पूरा बिल', days='कुल हिसाब')[con], '', badge()), cs, wipe=1)
 
-    for f in (dict(days=[flight, days, stay, food, move], quiz=[flight, stay, food, days, move], wallet=[flight, stay, food, move, days], bill=[flight, stay, food, move, days])[con]) + [season, tips, total]: f()
+    for f in ([visa] if con == 'guide' else []) + (dict(guide=[season, flight, days, stay, food, move], days=[flight, days, stay, food, move], quiz=[flight, stay, food, days, move], wallet=[flight, stay, food, move, days], bill=[flight, stay, food, move, days])[con]) + ([tips, total] if con == 'guide' else [season, tips, total]): f()
     sec('end'); x = [('जो हर बार प्लान कैंसिल करता है!', 'जो प्लान Cancel करता है'), ('जो हमेशा कहता है, पैसे नहीं हैं!', 'जो कहता है पैसे नहीं हैं'), ('जिसके साथ जाना है!', 'जिसके साथ जाना है'), ('जो कब से चलने को बोल रहा है!', 'जो कब से बोल रहा है')][(turn // 2) % 4]
-    a = b('वीडियो सेव कर लो।'); c = b(f'और उसको भेजो, {x[0]}'); scene(a, clip(4), T('Video Save कर लो'), [card(c, 'उसको भेजो' + f'<div>{x[1]}</div>', 0, 64)], wipe=1, open=1)
-    a = b('पूरी आइटिनरेरी चाहिए?'); c = b('मुझे फ़ॉलो करो,'); d = b('और कुछ भी कमेंट कर दो,'); e = b('मैं तुमको पूरी आइटिनरेरी डीएम कर दूँगा!')
+    if con == 'guide':
+        v = any(isvisa(x) for x in F['tips']); v = v and 'नहीं' not in next(x for x in F['tips'] if isvisa(x))['title']; a = b(f'तो पहले {"वीज़ा" if v else "टिकट"}, फिर पैकिंग!'); c = b('वीडियो सेव कर लो, ट्रिप पर काम आएगा।')
+        scene(a, clip(4), T(f'पहले {"Visa" if v else "Ticket"}', 'फिर Packing!'), [card(c, 'Video Save कर लो', 1, 84)], wipe=1, open=1)
+    else: a = b('वीडियो सेव कर लो।'); c = b(f'और उसको भेजो, {x[0]}'); scene(a, clip(4), T('Video Save कर लो'), [card(c, 'उसको भेजो' + f'<div>{x[1]}</div>', 0, 64)], wipe=1, open=1)
+    a = b('और पूरी आइटिनरेरी चाहिए?' if con == 'guide' else 'पूरी आइटिनरेरी चाहिए?'); c = b('मुझे फ़ॉलो करो,'); d = b('और कुछ भी कमेंट कर दो,'); e = b('मैं तुमको पूरी आइटिनरेरी डीएम कर दूँगा!')
     scene(a, toon(1), T('पूरी Itinerary चाहिए?'), [card(c, '1. Follow करो', 1, 104), card(d, '2. कुछ भी Comment करो', 0, 76), card(e, 'PDF आपके DM में!', 'stamp', 92)], open=1)
     script = [[i, ' '.join(x)] for i, x in S]
     # beat -> phrase number (the voice step cuts the text at every comma and full stop)
@@ -152,4 +187,4 @@ def make(F, turn, media):
         k = 0
         for j, y in enumerate(x): at[f'{i}.{j}'] = k; k += len(split(y))
         assert k == len(split(' '.join(x))), i
-    return dict(concept=con, turn=turn, start=W if con == 'wallet' else 0, script=script, scenes=SC, pay=PAY, at=at)
+    return dict(concept=con, turn=turn, start=W if con == 'wallet' else 0, script=script, scenes=SC, pay=[] if con == 'guide' else PAY, at=at)

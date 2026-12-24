@@ -18,7 +18,15 @@
    55.364,
    25.253
   ],
-  "air_km": 15
+  "air_km": 15,
+  "entry": {
+   "say": "इंडियन पासपोर्ट पर, वीज़ा पहले से ऑनलाइन ले लो। ऑन अराइवल, सबको नहीं मिलता।",
+   "title": "पहले से Online लो",
+   "sub": "On arrival सबको नहीं",
+   "doc": "और पासपोर्ट, कम से कम छह महीने वैलिड रखो।",
+   "doc_screen": "Passport 6 महीने valid",
+   "src": "https://gdrfad.gov.ae/en/node/13973"
+  }
  },
  {
   "name": "Kuala Lumpur",
@@ -39,7 +47,8 @@
    101.71,
    2.745
   ],
-  "air_km": 55
+  "air_km": 55,
+  "hold": "visa-free entry for Indians ends 2026-12-31 (Business Standard 2026-11-19); fill \"entry\" with the new rule, then remove hold"
  },
  {
   "name": "Kathmandu",
@@ -60,7 +69,15 @@
    85.359,
    27.697
   ],
-  "air_km": 6
+  "air_km": 6,
+  "entry": {
+   "say": "इंडियन को, वीज़ा नहीं चाहिए। बस असली पासपोर्ट, या असली वोटर कार्ड साथ रखो।",
+   "title": "Visa नहीं चाहिए",
+   "sub": "Passport या Voter ID",
+   "doc": "आधार कार्ड, यहाँ नहीं चलता।",
+   "doc_screen": "Aadhaar नहीं चलता",
+   "src": "https://indembkathmandu.gov.in/valid-travel-documents"
+  }
  },
  {
   "name": "Maldives",
@@ -81,7 +98,189 @@
    73.529,
    4.192
   ],
-  "air_km": 2
+  "air_km": 2,
+  "entry": {
+   "say": "टूरिस्ट वीज़ा, वहीं पहुँचकर मिलता है। बिल्कुल फ़्री, तीस दिन का।",
+   "title": "पहुँचकर Free",
+   "sub": "30 दिन का Visa",
+   "doc": "वापसी का टिकट, और होटल की बुकिंग साथ रखो।",
+   "doc_screen": "Return Ticket + Hotel",
+   "src": "https://www.maldiveshighcommission.uk/index.php/maldives/maldives-visa-and-passport-information"
+  }
+ },
+ {
+  "name": "Krabi",
+  "hi": "क्राबी",
+  "nights": 4,
+  "iata": "KBV",
+  "air_hi": "क्राबी",
+  "trawell": "",
+  "byt": "thailand/krabi",
+  "momondo": "krabi",
+  "mom": "krabi",
+  "voy": "Krabi",
+  "region": "krabi thailand",
+  "slug": "krabi",
+  "country": "Thailand",
+  "visa": "Thailand",
+  "air": [
+   98.98,
+   8.1
+  ],
+  "air_km": 12,
+  "entry": {
+   "say": "इंडियन पासपोर्ट पर घूमने के लिए, वीज़ा नहीं चाहिए। तीस दिन तक रुक सकते हो।",
+   "title": "Visa नहीं चाहिए",
+   "sub": "30 दिन तक",
+   "doc": "पहुँचने से पहले के तीन दिनों में, ऑनलाइन अराइवल कार्ड भर देना, ये फ़्री है।",
+   "doc_screen": "Arrival Card FREE",
+   "src": "https://newdelhi.thaiembassy.org/en/content/latest-update-on-revision-to-thailand-s-visa-exemp"
+  }
+ },
+ {
+  "name": "Pattaya",
+  "hi": "पटाया",
+  "nights": 3,
+  "iata": "BKK",
+  "air_hi": "बैंकॉक",
+  "trawell": "",
+  "byt": "thailand/pattaya",
+  "momondo": "pattaya",
+  "mom": "bangkok",
+  "voy": "Pattaya",
+  "region": "pattaya thailand",
+  "slug": "pattaya",
+  "country": "Thailand",
+  "visa": "Thailand",
+  "air": [
+   100.75,
+   13.69
+  ],
+  "air_km": 120,
+  "entry": {
+   "say": "इंडियन पासपोर्ट पर घूमने के लिए, वीज़ा नहीं चाहिए। तीस दिन तक रुक सकते हो।",
+   "title": "Visa नहीं चाहिए",
+   "sub": "30 दिन तक",
+   "doc": "पहुँचने से पहले के तीन दिनों में, ऑनलाइन अराइवल कार्ड भर देना, ये फ़्री है।",
+   "doc_screen": "Arrival Card FREE",
+   "src": "https://newdelhi.thaiembassy.org/en/content/latest-update-on-revision-to-thailand-s-visa-exemp"
+  }
+ },
+ {
+  "name": "Manila",
+  "hi": "मनीला",
+  "nights": 4,
+  "iata": "MNL",
+  "air_hi": "मनीला",
+  "trawell": "",
+  "byt": "philippines/manila",
+  "momondo": "manila",
+  "mom": "manila",
+  "voy": "Manila",
+  "region": "manila philippines",
+  "slug": "manila",
+  "country": "Philippines",
+  "visa": "the Philippines",
+  "air": [
+   121.02,
+   14.51
+  ],
+  "air_km": 10,
+  "entry": {
+   "say": "घूमने के लिए, इंडियन को वीज़ा नहीं चाहिए। चौदह दिन तक रुक सकते हो।",
+   "title": "Visa नहीं चाहिए",
+   "sub": "14 दिन तक",
+   "doc": "वापसी का टिकट और होटल की बुकिंग, साथ रखो।",
+   "doc_screen": "Return Ticket + Hotel",
+   "src": "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines"
+  }
+ },
+ {
+  "name": "Hanoi",
+  "hi": "हनोई",
+  "nights": 4,
+  "iata": "HAN",
+  "air_hi": "हनोई",
+  "trawell": "",
+  "byt": "vietnam/hanoi",
+  "momondo": "hanoi",
+  "mom": "hanoi",
+  "voy": "Hanoi",
+  "region": "hanoi vietnam",
+  "slug": "hanoi",
+  "country": "Vietnam",
+  "visa": "Vietnam",
+  "air": [
+   105.8,
+   21.22
+  ],
+  "air_km": 27,
+  "entry": {
+   "say": "इंडियन पासपोर्ट पर, ई-वीज़ा लेना ज़रूरी है। सिर्फ़ सरकारी साइट पर भरना।",
+   "title": "e-Visa ज़रूरी है",
+   "sub": "evisa.gov.vn",
+   "doc": "पासपोर्ट छह महीने वैलिड हो, और ई-वीज़ा का प्रिंट साथ रखो।",
+   "doc_screen": "e-Visa का Print",
+   "src": "https://evisa.gov.vn"
+  }
+ },
+ {
+  "name": "Abu Dhabi",
+  "hi": "अबू धाबी",
+  "nights": 3,
+  "iata": "AUH",
+  "air_hi": "अबू धाबी",
+  "trawell": "",
+  "byt": "united-arab-emirates/abu-dhabi",
+  "momondo": "abu-dhabi",
+  "mom": "abu-dhabi",
+  "voy": "Abu Dhabi",
+  "region": "abu dhabi uae",
+  "slug": "abu-dhabi",
+  "country": "United Arab Emirates",
+  "visa": "the United Arab Emirates",
+  "air": [
+   54.65,
+   24.43
+  ],
+  "air_km": 31,
+  "entry": {
+   "say": "इंडियन पासपोर्ट पर, वीज़ा पहले से ऑनलाइन ले लो। ऑन अराइवल, सबको नहीं मिलता।",
+   "title": "पहले से Online लो",
+   "sub": "On arrival सबको नहीं",
+   "doc": "और पासपोर्ट, कम से कम छह महीने वैलिड रखो।",
+   "doc_screen": "Passport 6 महीने valid",
+   "src": "https://gdrfad.gov.ae/en/node/13973"
+  }
+ },
+ {
+  "name": "Tokyo",
+  "hi": "टोक्यो",
+  "nights": 5,
+  "iata": "TYO",
+  "air_hi": "टोक्यो",
+  "trawell": "",
+  "byt": "japan/tokyo",
+  "momondo": "tokyo",
+  "mom": "tokyo",
+  "voy": "Tokyo",
+  "region": "tokyo japan",
+  "slug": "tokyo",
+  "country": "Japan",
+  "visa": "Japan",
+  "air": [
+   140.39,
+   35.76
+  ],
+  "air_km": 65,
+  "entry": {
+   "say": "इंडियन पासपोर्ट पर, वीज़ा पहले से लेना ज़रूरी है। इसका फ़ॉर्म, वी एफ़ एस सेंटर पर जमा होता है।",
+   "title": "पहले से Visa लो",
+   "sub": "VFS Center पर",
+   "doc": "और पासपोर्ट, कम से कम छह महीने वैलिड रखो।",
+   "doc_screen": "Passport 6 महीने valid",
+   "src": "https://www.in.emb-japan.go.jp/itpr_en/Visa.html"
+  }
  },
  {
   "name": "Munnar",

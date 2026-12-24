@@ -68,7 +68,10 @@ jobs:
           git config --global user.email "reels-bot@users.noreply.github.com"
       - name: Make the next guide
         working-directory: maker
-        run: python -X utf8 run.py $PLACE $SER $KEEP
+        run: |
+          # several places in one run: "munnar,manali,jaipur"
+          if [[ "$PLACE" == *,* ]]; then bad=0; for p in ${PLACE//,/ }; do python -X utf8 run.py $p $SER $KEEP || bad=1; done; exit $bad; fi
+          python -X utf8 run.py $PLACE $SER $KEEP
       - name: Keep the result for a look
         if: always()
         uses: actions/upload-artifact@v4

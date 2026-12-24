@@ -26,7 +26,13 @@ for (const x of readJson('guides.json', [])) if (!x.id && !posted.has(x.country)
 const KIND = ['choose', 'pack', 'apps'];
 const next = ready.filter((x) => x.series && posted.has(x.guide.country))
   .sort((a, b) => posted.get(b.guide.country).localeCompare(posted.get(a.guide.country)) || KIND.indexOf(a.series.kind) - KIND.indexOf(b.series.kind));
-const g = tips ? ready[0] : next[0] || ready.find((x) => !x.series);
+// Rahul 2026-12-24: one day a place abroad, the next day a place in India;
+// inside each group the reels in the Thailand style ("guide") go before the older styles.
+const home = new Set(readJson('maker/topics.json', []).filter((t) => (t.country || 'India') === 'India').map((t) => t.name));
+const mains = ready.filter((x) => !x.series).sort((a, b) => (b.style === 'guide') - (a.style === 'guide'));
+const last = stock.filter((x) => x.tried && !x.series && !x.tips).sort((a, b) => b.tried.localeCompare(a.tried)).slice(0, 1);
+const wantHome = last.length === 1 && !home.has(last[0].guide.country);
+const g = tips ? ready[0] : next[0] || mains.find((x) => home.has(x.guide.country) === wantHome) || mains[0];
 if (!g) { log(stock.some((x) => x.approved && !x.tried) ? 'the next reel is for a later day' : 'STOCK IS EMPTY'); process.exit(0); }
 
 const caption = `guides/${key(g).toLowerCase()}.txt`;

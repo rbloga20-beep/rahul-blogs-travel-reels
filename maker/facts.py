@@ -50,12 +50,12 @@ def usd():
 def byt(slug, abroad=False):
     """Traveller averages per person per day: room share, local transport, food, tickets (budget and mid-range). Abroad: the dollar figures in rupees."""
     for s, w in ((slug, 'place'),) + ((('india', 'India average'),) if not abroad else ()):
-        x = text(get('https://www.budgetyourtrip.com/' + s, tries=2))
+        x = text(get('https://www.budgetyourtrip.com/' + s, tries=2) or next((h for h in (time.sleep(8 * i) or get('https://www.budgetyourtrip.com/' + s, tries=1) for i in range(1, 5)) if h), None))
         if not abroad and not re.search(r'\(₨|₨', x): continue
         o = {}; k_ = usd() if abroad else 1
         for k, n in (('room', 'Accommodation'), ('local', 'Local Transportation'), ('food', 'Food'), ('fun', 'Entertainment')):
             if abroad:
-                m = re.search(n + r' \d? ?(?:For 1 person in double occupancy )?\$ ([\d.,]+) \( [A-Z₨₫฿]{1,4}\.? ?[\d.,]+ \) \$ ([\d.,]+) \(', x)
+                m = re.search(n + r' \d? ?(?:For 1 person in double occupancy )?\$ ([\d.,]+) \( [^\d()]{0,8}[\d.,]+ \) \$ ([\d.,]+) \(', x)
                 if m: o[k] = [int(float(m[1].replace(',', '')) * k_), int(float(m[2].replace(',', '')) * k_)]
             else:
                 m = re.search(n + r' \d? ?(?:For 1 person in double occupancy )?\$ [\d.,]+ \( ₨ ([\d,]+) \) \$ [\d.,]+ \( ₨ ([\d,]+) \)', x)
@@ -126,7 +126,7 @@ Return JSON:
 Rules:
 - exactly {days} days. Day 1 is the arrival day: 1 easy spot close to town. Last day: 1 spot, then home. The other days: 2 spots each, close to each other, never 2 times the same spot. Choose the most famous sights that at least 2 different websites describe.
 - fee, fee2, free, closed: null when the pages do not say it. Never guess. fee2 must come from a different website than fee.
-- 2 foods that the pages link with {name} or its state. 2 tips about behaviour, safety, closures or clothes that really matter there.{visa} rain: months of heavy rain or snow trouble, or null.
+- 2 foods that the pages link with {name} or its state. 2 tips about behaviour, safety, closures or clothes that really matter there; every tip makes ONE claim only, and its own quote must say exactly that (no second claim added).{visa} rain: months of heavy rain or snow trouble, or null.
 - Hindi in Devanagari only: natural, like a friend talking (तुम form: देखो, जाओ), commas where one breathes. English words people use (ट्रेक, बोटिंग, व्यू पॉइंट) in Devanagari letters. NO digits, NO prices, NO number words, NO superlatives that the pages do not support. The lines must not repeat the spot's name.
 - "screen", "title", "sub": Latin letters for English words and names, Devanagari for Hindi words. No digits.
 
@@ -161,6 +161,8 @@ def research(t, P):
                 if not quoted(P, s): e.append(f'{n}: its quote is not in page {s.get("src")}, copy it exactly')
                 for k in ('hi', 'line'):
                     if DIG.search(s.get(k, '')) or LAT.search(s.get(k, '')) or not DEV.search(s.get(k, '')): e.append(f'{n}: "{k}" must be Devanagari without digits or Latin letters')
+                if len(s.get('hi', '').split()) > 5 or re.search(r'[,।!]|(^| )(देखो|जाओ|चलो|घूमो|है|हैं)( |$)', s.get('hi', '')): e.append(f'{n}: "hi" is only the name of the place, max 5 words, no sentence')
+                if s.get('hi') and s['hi'] in s.get('line', ''): e.append(f'{n}: line must not repeat the name')
                 if not 3 <= len(s.get('line', '').split()) <= 14: e.append(f'{n}: line length')
                 if not 2 <= len(s.get('screen', '')) <= 22: e.append(f'{n}: screen name max 22 characters')
         if len(j.get('tips', [])) < 2: e.append('2 tips')
@@ -175,7 +177,7 @@ def research(t, P):
         return '; '.join(e[:8])
 
     body = '\n\n'.join(f'=== PAGE {k} ({SITE[k]}) ===\n{p["text"][:45000]}' for k, p in P.items())
-    vis = ' Abroad: the FIRST tip says what an Indian passport holder needs to enter (visa free, visa on arrival or e-visa, and for how many days only in words), from page V.' if 'V' in P else ''
+    vis = ' No tip about visa or passport (that line is written by us).' if t.get('country', 'India') != 'India' else ''
     j = gemini(ASK.format(name=t['name'], country=t.get('country', 'India'), visa=vis, days=days, nights=t['nights'], pages=body), check=check, temp=.5)
     for d in j['days']:
         for s in d['spots']:
@@ -190,7 +192,7 @@ def research(t, P):
 
 
 REVIEW = """Check these Hindi lines of a travel guide about {name} against the pages. For each number say if a page supports it and if the Hindi is natural spoken Hindi (तुम form, correct grammar and spelling).
-Return JSON {{"lines":[{{"i":0,"ok":true,"why":"","better":"a corrected line in Devanagari, same length, only when ok is false"}}]}} with every number once. ok is false only for a real mistake: a claim no page supports, a wrong place, wrong grammar or spelling, an insult, or something unsafe.
+Return JSON {{"lines":[{{"i":0,"ok":true,"why":"","better":"a corrected line in Devanagari, same length, only when ok is false"}}]}} with every number once. ok is false only for a real mistake: a claim no page supports, a wrong place, wrong grammar or spelling, an insult, or something unsafe. Also false: 'the biggest' when the page says 'one of the biggest', and a wrong object (glass floor is not a glass roof).
 LINES:
 {lines}
 
@@ -245,6 +247,7 @@ def collect(t):
     F['good'] = months(P)
     if not F['good']: raise RuntimeError('best months not found')
     j = review(t, P, research(t, P)); F.update({k: j[k] for k in ('days', 'foods', 'tips', 'rain', 'clips', 'caption', 'words')})
+    if t.get('entry'): F['tips'] = [dict(t['entry'], visa=1)] + F['tips'][:2]          # entry rules abroad: checked by hand against official pages, never written by the AI
     F['rain'] = [m for m in F['rain'] if m not in F['good']]
     x = get('https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=' + urllib.parse.quote(t['voy']), BOT)
     try: c = next(iter(json.loads(x)['query']['pages'].values()))['coordinates'][0]; F['at'] = [c['lon'], c['lat']]

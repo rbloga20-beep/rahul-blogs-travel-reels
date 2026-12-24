@@ -69,7 +69,13 @@ def the_map(F):
     B += [(490, 1565, 1080, 1920), (0, 1130, 400, 1920)]            # the fare card and the guide boy
     B.append((d[0] - 34, d[1] - 92, d[0] + 34, d[1] + 6)); o['dl'] = label(d, F['topic']['name'], 52); o['dn'] = F['topic']['name']; o['dest'] = d
     for i, n in enumerate(L): p = pr(*names[n][2:]); fr.append(dict(n=n, p=p, l=label(p, n, 42), hot=n in hot, bend=round((1 if p[0] < d[0] else -1) * (.22 + .1 * (i % 2)) * math.dist(p, d))))
-    o['from'] = fr; return o
+    o['from'] = fr; far = [n for n in ('Delhi', 'Bengaluru', 'Mumbai') if n in names]; o['start'] = max((pr(*names[n][2:]) for n in far), key=lambda p: math.dist(p, d)) if math.dist(pr(*names[far[0]][2:]), d) < 150 else pr(*names[far[0]][2:])
+    if F['topic'].get('country', 'India') != 'India':                 # the country itself in green on the opening map
+        x, y = AIR[F['topic']['iata']]; inside = lambda r: sum((a[1] > y) != (b[1] > y) and x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0] for a, b in zip(r, r[1:] + r[:1])) % 2
+        near = lambda R: min(math.dist((x, y), c) for r in R for c in r)
+        k, R = min(((k, R) for k, R in load(HERE + '/assets/region.json') if k != 'IND'), key=lambda q: -1 if any(inside(r) for r in q[1]) else near(q[1]))
+        o['home'] = ''.join('M' + 'L'.join('%s,%s' % pr(*c) for c in r) + 'Z' for r in R)
+    return o
 
 
 def build(W, F, P, th, music):
@@ -86,7 +92,7 @@ def build(W, F, P, th, music):
         media.cut(M[i], f'{W}/assets/v{n}.mp4', b - a + .1, W, start=.5 + 4 * k); V.append((f'v{n}', a, b - a))
     x = open(HERE + '/template.html', encoding='utf-8').read(); js = lambda v: json.dumps(v, ensure_ascii=False)
     vids = '\n'.join(f'  <div class="sc" id="{v}"><div class="full" id="z_{v}"><video id="{v}_m" src="assets/{v}.mp4" muted playsinline data-start="{a:.2f}" data-duration="{d:.2f}" data-track-index="{2 + k % 2}"></video></div></div>' for k, (v, a, d) in enumerate(V))
-    for k, v in dict(CHARACTER=open(HERE + '/character.js', encoding='utf-8').read(), MAP=js(the_map(F) if any(s['bg']['k'] == 'map' for s in P['scenes']) else {}), ENV=js(en), CUES=js(C), PLAN=js({k: P.get(k) for k in ('concept', 'start', 'scenes', 'pay', 'at', 'days', 'strip')}), THEME=js(th), VIDS=js([v[0] for v in V]),
+    for k, v in dict(CHARACTER=open(HERE + '/character.js', encoding='utf-8').read(), MAP=js(the_map(F) if any(s['bg']['k'] in ('map', 'go') for s in P['scenes']) else {}), ENV=js(en), CUES=js(C), PLAN=js({k: P.get(k) for k in ('concept', 'start', 'scenes', 'pay', 'at', 'days', 'strip')}), THEME=js(th), VIDS=js([v[0] for v in V]),
                      D=str(D), NAME=F['topic']['name'].replace('&', 'and'), A=th['a'], B=th['b'], C=th['c'], TX=th['tx'], VIDEOS=vids).items(): x = x.replace(f'__{k}__', v)
     page = W + '/index.html'
     with sync_playwright() as p:

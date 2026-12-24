@@ -22,6 +22,8 @@ body { margin: 0; background: #1b1f2b; font-family: "Baloo 2"; font-weight: 800;
 .s0 .t1 { background: var(--a); color: #fff; border: 9px solid var(--b); border-radius: 34px; box-shadow: 0 0 0 9px var(--a), 0 18px 0 4px rgba(10,10,30,.4); }
 .s3 .t1 { color: #fff; -webkit-text-stroke: 16px #14204a; paint-order: stroke fill; text-shadow: 0 12px 0 rgba(10,20,40,.35); padding: 26px 30px 6px; }
 .s3 .t2 { background: #fff; color: #14204a; border: 7px solid #14204a; border-radius: 22px; box-shadow: 0 10px 0 rgba(10,20,40,.35); }
+.s4 .t1, .s4 .t2 { color: #fff; -webkit-text-stroke: 16px #14204a; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(10,20,40,.35); padding: 22px 30px 0; background: none; border: 0; }
+.s4 .t2 { color: #ffd92e; font-size: 92px; margin-top: -10px; padding-top: 14px; }
 .s1 .t1 { background: #fff; color: var(--a); border: 12px solid var(--a); border-radius: 20px; box-shadow: 16px 16px 0 var(--a); }
 .s1 .t2 { border-radius: 14px; border: 7px solid var(--a); }
 .s2 .t1 { color: #fff; background: linear-gradient(var(--a), var(--a)) center 58%/100% 78% no-repeat; padding: 30px 60px 4px; clip-path: polygon(0 12%, 100% 4%, 97% 50%, 100% 96%, 0 90%, 3% 50%); }
@@ -61,6 +63,7 @@ const PL="M62 0Q62-13 40-13H10L-18-62H-36L-20-13H-44L-58-32H-70L-62 0L-70 32H-58
 const full=(h="",id="")=>`<svg class="full" width="1080" height="1920" id="${id}">${h}</svg>`;
 /* ---------- backgrounds: six hand-drawn patterns ---------- */
 const PAT={
+ ring:c=>`<ellipse cx="540" cy="760" rx="760" ry="800" fill="#fff" opacity=".16"/>`,
  lotus:c=>[[930,1010,1.25],[90,820,.8],[500,1500,.9],[1000,330,.6]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="9">${Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M0-60Q44-130 0-210Q-44-130 0-60Z"/>`).join("")}<circle r="50"/><circle r="26"/><circle r="232" stroke-dasharray="4 26" stroke-width="16" stroke-linecap="round"/></g>`).join(""),
  rays:c=>Array.from({length:12},(_,i)=>`<path d="M540 1000L${540+2200*Math.cos(i*Math.PI/6)} ${1000+2200*Math.sin(i*Math.PI/6)}L${540+2200*Math.cos(i*Math.PI/6+.26)} ${1000+2200*Math.sin(i*Math.PI/6+.26)}Z" fill="${c}" opacity=".55"/>`).join(""),
  waves:c=>Array.from({length:13},(_,r)=>Array.from({length:7},(_,k)=>`<g transform="translate(${k*200+(r%2)*100-60} ${r*150+60})" fill="none" stroke="${c}" stroke-width="8"><path d="M-100 0a100 100 0 0 1 200 0M-66 0a66 66 0 0 1 132 0M-32 0a32 32 0 0 1 64 0"/></g>`).join("")).join(""),
@@ -84,19 +87,19 @@ const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","De
 const photo=n=>`<img class="full ph" src="assets/${n}.jpg" alt=""/><div class="full" style="background:linear-gradient(rgba(8,14,40,.34),transparent 30%,transparent 60%,rgba(8,14,40,.3))"></div>`;
 /* ---------- every scene comes from the plan; LAY holds the measured sizes and places ---------- */
 const box=(k,t,end,fx,r,html)=>{const l=LAY[k]||[1,60,960,345];return `<div class="row" data-k="${k}" style="left:${l[1]}px;width:${l[2]}px;top:${l[3]}px"><div class="el" data-t="${t}" data-o="${end}" data-fx="${fx}" data-r="${r}"><div class="z" style="zoom:${l[0]}">${html}</div></div></div>`;};
-const SH=P.scenes.map((s,n)=>{ const t0=T(s.at),g=s.bg; let h=g.k==="toon"||g.k==="cal"||g.k==="table"||g.k==="two"?toon(g.n||0):g.k==="photo"?photo(g.id):g.k==="map"?`<div class="full" style="background:${TH.sea}"></div>${full("","map")}`:"";
+const SH=P.scenes.map((s,n)=>{ const t0=T(s.at),g=s.bg; let h=g.k==="toon"||g.k==="cal"||g.k==="table"||g.k==="two"?toon(g.n||0):g.k==="photo"?photo(g.id):g.k==="map"||g.k==="go"?`<div class="full" style="background:${TH.sea}"></div>${full("",g.k)}`:"";
   s.titles.forEach((q,i)=>{ const nx=s.titles[i+1]; h+=box(`${n}t${i}`,T(q.at),nx?T(nx.at):999,"pop",0,`<div class="title ${TH.ts}">${q.badge?`<div class="bg">${q.badge}</div>`:""}<div class="t1">${q.a}</div>${q.b?`<div class="t2">${q.b}</div>`:""}</div>`); });
   if(g.art) h+=box(`${n}a`,t0+.2,999,"pop",0,artOf(g.art));
   if(g.k==="two") h+=box(`${n}a`,t0+.1,999,"pop",0,two(g));
-  if(g.k==="table") h+=box(`${n}a`,t0+.1,999,"left",0,g.rows.map(([a,b])=>`<div class="rw" style="margin-bottom:12px">${a}<b>${b}</b></div>`).join(""));
+  if(g.k==="table") h+=box(`${n}a`,t0+.1,999,"left",0,g.rows.map(([a,b,q])=>{const r=`<div class="rw" style="margin-bottom:12px">${a}<b>${b}</b></div>`;return q?`<div class="el" data-t="${T(q)}" data-o="999" data-fx="left" data-r="0">${r}</div>`:r;}).join(""));
   if(g.k==="cal") h+=box(`${n}a`,t0+.1,999,"pop",0,`<div style="display:grid;grid-template-columns:repeat(4,222px);gap:16px 22px">${MON.map((m,i)=>`<div class="mon" id="mo${i}">${m}</div>`).join("")}</div>`);
-  s.cards.forEach((c,i)=>{ const st=c.st==="stamp"; h+=box(`${n}c${i}`,T(c.at),c.end?T(c.end):999,st?"slam":"pop",st?-4:0,st?`<div class="stamp ${c.h==="ध्यान रहे!"||c.h==="ग़लत!"?"":"g"}" style="font-size:${c.size}px">${c.h}</div>`:`<div class="card ${c.st?"hi":""}" style="font-size:${c.size}px">${c.h}</div>`); });
+  s.cards.forEach((c,i)=>{ const st=c.st==="stamp"; h+=box(`${n}c${i}`,T(c.at),c.end?T(c.end):999,st?"slam":"pop",st?-4:0,st?`<div class="stamp ${c.h==="ध्यान रहे!"||c.h==="ग़लत!"||c.h==="रुको!"?"":"g"}" style="font-size:${c.size}px">${c.h}</div>`:`<div class="card ${c.st?"hi":""}" style="font-size:${c.size}px">${c.h}</div>`); });
   return {t:t0,x:s.x,h,wipe:s.wipe,v:g.k==="clip"?"v"+n:null,g,n}; });
 SH.forEach((s,n)=>{ const d=document.createElement("div"); d.className="sc "+TH.cs; d.innerHTML=s.h; $(s.v?"front":"stage").appendChild(d); s.d=d; s.ph=d.querySelector(".ph"); s.els=[...d.querySelectorAll(".el")].map(e=>({e,t:+e.dataset.t,o:+e.dataset.o,fx:e.dataset.fx,r:+e.dataset.r})); });
 /* run once by the build: measures every box, shrinks what is too wide and stacks the cards where nothing is in the way */
 window.__layout=()=>{ const L={},size=k=>{const e=[...document.querySelectorAll(".row")].find(q=>q.dataset.k===k).querySelector(".z"); e.style.zoom=1; const d=e.closest(".sc"),v=d.style.display; d.style.display="block"; const w=e.firstElementChild?Math.max(...[...e.children].map(q=>q.offsetWidth||q.getBoundingClientRect().width)):e.offsetWidth,h=e.offsetHeight; d.style.display=v; return [w,h];};
-  P.scenes.forEach((s,n)=>{ const top=s.open||s.cover?240:345; let y=top; s.titles.forEach((q,i)=>{ const [w,h]=size(`${n}t${i}`),z=Math.min(s.cover?1.5:1.12,950/w,(s.cover?430:330)/h); L[`${n}t${i}`]=[z,60,960,top]; y=Math.max(y,top+h*z); }); y+=60;
-    const side=s.x>300?[24,580]:[456,600]; let sy=1130; const map=s.bg.k==="map";
+  P.scenes.forEach((s,n)=>{ const top=s.open||s.cover||P.concept==="guide"?240:345; let y=top; s.titles.forEach((q,i)=>{ const [w,h]=size(`${n}t${i}`),z=Math.min(s.cover?1.5:1.12,950/w,(s.cover?430:330)/h); L[`${n}t${i}`]=[z,60,960,top]; y=Math.max(y,top+h*z); }); y+=60;
+    const side=s.x>300?[24,580]:[456,600]; let sy=1130; const map=s.bg.k==="map"||s.bg.k==="go";
     if(s.bg.art||s.bg.rows||s.bg.k==="cal"||s.bg.k==="two"){ const k=`${n}a`,[w,h]=size(k),lim=(s.bg.rows||s.bg.k==="cal"||s.bg.k==="two"||(s.bg.art&&!s.cards.length))?1075-y:Math.min(330,1075-y),z=Math.min(1,930/w,lim/h); L[k]=[z,60,960,y]; y+=h*z+46; }
     s.cards.forEach((c,i)=>{ const k=`${n}c${i}`,[w,h]=size(k); if(map){ const z=Math.min(1,540/w); L[k]=[z,500,560,1590]; return; } const prev=i&&s.cards[i-1].end; if(prev){ const p=L[`${n}c${i-1}`]; const z=Math.min(1,(p[2]===960?900:p[2]-20)/w); L[k]=[z,p[1],p[2],p[3]]; return; }
       let z=Math.min(1.15,900/w); if(y+h*z<=1085){ L[k]=[z,60,960,y]; y+=h*z+46; return; }
@@ -105,7 +108,12 @@ window.__layout=()=>{ const L={},size=k=>{const e=[...document.querySelectorAll(
 /* ---------- map ---------- */
 const curve=(a,b,k,u)=>{const c=[(a[0]+b[0])/2+k,(a[1]+b[1])/2-Math.abs(k)*.6];return [0,1].map(i=>(1-u)*(1-u)*a[i]+2*(1-u)*u*c[i]+u*u*b[i]);};
 const ms=SH.find(s=>s.g.k==="map");
-if(ms) $("map").innerHTML=`<path d="${MAP.land}" fill="${TH.land}" stroke="#b7bfa8" stroke-width="2"/><path d="${MAP.india}" fill="${TH.b}" stroke="${O}" stroke-width="4"/><g id="routes"></g>`;
+if(ms) $("map").innerHTML=`<path d="${MAP.land}" fill="${TH.land}" stroke="#b7bfa8" stroke-width="2"/><path d="${MAP.india}" fill="${TH.india||TH.b}" stroke="${O}" stroke-width="4"/><g id="routes"></g>`;
+/* the Thailand reel's opening: a plane flies from Delhi to the place again and again */
+const gs=SH.find(s=>s.g.k==="go");
+if(gs) $("go").innerHTML=`<path d="${MAP.land}" fill="${TH.land}" stroke="#b7bfa8" stroke-width="2"/><path d="${MAP.india}" fill="${TH.india||TH.b}" stroke="${O}" stroke-width="4"/>${MAP.home?`<path d="${MAP.home}" fill="${TH.dest||TH.c}" stroke="${O}" stroke-width="4"/>`:""}<g id="goes"></g>`;
+const goAnim=t=>{ const A=MAP.start,B=MAP.dest,k=(A[0]<B[0]?-1:1)*.2*Math.hypot(A[0]-B[0],A[1]-B[1]),u=io(p(t,.1,2.6)),a=curve(A,B,k,u),b=curve(A,B,k,u+.02); let d=`M${A}`; for(let q=1;q<=24;q++) d+="L"+curve(A,B,k,u*q/24).map(z=>z.toFixed(1));
+  $("goes").innerHTML=`<path d="${d}" fill="none" stroke="#d92332" stroke-width="10" stroke-dasharray="20 14" stroke-linecap="round"/>${[A,B].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${17+4*Math.sin(t*7)}" fill="#d92332" stroke="#fff" stroke-width="6"/>`).join("")}<g transform="translate(${a}) rotate(${Math.atan2(b[1]-a[1],b[0]-a[0])*57.3}) scale(1.15)"><path d="${PL}" fill="#fff" stroke="${O}" stroke-width="7"/></g>`; };
 const mapAnim=t=>{ const first=T(ms.g.first),hot=T(ms.g.hot[0]); let h="";
   MAP.from.forEach((f,j)=>{ const red=f.hot,t0=(red?hot:first)+(j%2)*.25; if(t<t0) return; const u=io(p(t,t0,1.2)),B=MAP.dest,k=f.bend,dim=!red&&t>hot?.4:1; let d=`M${f.p}`; for(let q=1;q<=20;q++) d+="L"+curve(f.p,B,k,u*q/20).map(z=>z.toFixed(1)); const a=curve(f.p,B,k,u),b=curve(f.p,B,k,Math.min(1,u)+.02),c=red?"#d92332":"#1565c0";
     h+=`<g opacity="${dim}"><path d="${d}" fill="none" stroke="${c}" stroke-width="${red?12:8}" stroke-dasharray="20 14" stroke-linecap="round"/><circle cx="${f.p[0]}" cy="${f.p[1]}" r="${red?16+4*Math.sin(t*9):13}" fill="${c}" stroke="#fff" stroke-width="6"/>${u<1?`<g transform="translate(${a}) rotate(${Math.atan2(b[1]-a[1],b[0]-a[0])*57.3}) scale(.8)"><path d="${PL}" fill="#fff" stroke="${O}" stroke-width="7"/></g>`:""}<text x="${f.l[0]}" y="${f.l[1]}" text-anchor="${f.l[2]}" font-size="42" font-weight="800" fill="${c}" stroke="#fff" stroke-width="11" paint-order="stroke">${f.n}</text></g>`; });
@@ -117,7 +125,7 @@ const spent=t=>PAY.reduce((a,x)=>a+x.v*io(p(t,x.t+.55,.6)),0);
 const WAL=(s=1)=>`<g transform="scale(${s})"><rect x="14" y="-62" width="124" height="60" rx="8" fill="#7fd6a4" stroke="#0e3b2c" stroke-width="7" transform="rotate(-7)"/><rect x="0" y="-38" width="160" height="104" rx="20" fill="#a5562a" stroke="#3b1a0a" stroke-width="9"/><path d="M12-18H148" stroke="#f0b27a" stroke-width="5" stroke-dasharray="11 8"/><rect x="104" y="-4" width="66" height="38" rx="19" fill="#7c3a18" stroke="#3b1a0a" stroke-width="8"/><circle cx="126" cy="15" r="8" fill="#ffc53d"/></g>`;
 const BILLI=`<g><path d="M10-58H130V62L110 46L90 62L70 46L50 62L30 46L10 62Z" fill="#fff" stroke="${O}" stroke-width="8" stroke-linejoin="round"/><path d="M34-28H106M34-4H106M34 20H80" stroke="${O}" stroke-width="8" stroke-linecap="round"/></g>`;
 const EA=T([P.scenes.find(s=>s.at[0]==="end").at[0],0])-.05, BA=(P.strip?(P.strip.marks.length?T(P.strip.marks[0][0]):D):T(["flight",0]))-.05, NQ=P.scenes.filter(s=>s.titles.some(q=>/^सवाल/.test(q.badge)||/सवाल/.test(q.badge))).length;
-const bill=t=>{ const e=$("bill"); if(t<BA||t>EA){e.style.display="none";return;} e.style.display="block"; tf(e,mix(900,0,back(p(t,BA,.45))),0);
+const bill=t=>{ const e=$("bill"); if(P.concept==="guide"||t<BA||t>EA){e.style.display="none";return;} e.style.display="block"; tf(e,mix(900,0,back(p(t,BA,.45))),0);
   if(P.strip){ let v="",k=-1; P.strip.marks.forEach(([q,x],i)=>{if(t>=T(q)){v=x;k=i;}}); const f=k>=0&&t-T(P.strip.marks[k][0])<.5;
     $("line").innerHTML=`<rect x="90" y="10" width="700" height="104" rx="${TH.ts==="s1"?24:52}" fill="${f?TH.c:TH.a}" stroke="${TH.b}" stroke-width="8"/><text x="130" y="80" font-size="${P.strip.label.length>18?40:46}" font-weight="700" fill="#fff">${P.strip.label}</text><text x="760" y="86" text-anchor="end" font-size="64" font-weight="800" fill="${TH.b}">${v}</text>`; return; }
   const hit=PAY.find(x=>t>=x.t&&t<x.t+1.15),k=hit?t-hit.t:9,w=P.start>0,v=w?P.start-spent(t):spent(t),show=hit&&k<.75,sh=show?7*Math.sin(t*60):0;
@@ -138,7 +146,7 @@ function draw(t){
     if(a.fx==="slam") tf(e,0,0,mix(2.2,1,out(p(u,0,.2)))+.025*Math.sin(t*3),a.r);
     else if(a.fx==="left") tf(e,mix(-1150,0,back(p(u,0,.42))),0,1,a.r);
     else tf(e,0,0,first?1+.02*Math.sin(t*6):Math.max(.001,back(p(u,0,.34))),a.r+w); });
-  if(S===ms) mapAnim(t);
+  if(S===ms) mapAnim(t); if(S===gs) goAnim(t);
   if(S.g.k==="cal"){ const g=S.g; for(let i=0;i<12;i++){ const G=t>T(g.good[0])&&g.good[1].includes(i),B=g.bad&&t>T(g.bad[0])&&g.bad[1].includes(i); $("mo"+i).style.background=G?"#7fdba0":B?"#8fc4ff":"#fff"; tf($("mo"+i),0,0,(G||B)?1.03+.03*Math.sin(t*9):1); } }
   let n=0; while(n<PH.length-1&&t>=PH[n+1]) n++;
   bill(t);

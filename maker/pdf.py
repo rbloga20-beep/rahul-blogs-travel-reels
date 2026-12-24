@@ -70,7 +70,12 @@ def make(F, media, th, W, out):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch(channel='chrome'); g = b.new_page(); g.goto('file:///' + (T + '/i.html').replace('\\', '/').lstrip('/')); g.evaluate('document.fonts.ready.then(()=>1)')
-        bad = g.evaluate("[...document.querySelectorAll('.p')].map((s,i)=>{const f=s.querySelector('.f').getBoundingClientRect().top;return [i+1,Math.round(Math.max(...[...s.children].filter(e=>!e.matches('.f')).map(e=>e.getBoundingClientRect().bottom))-f)]}).filter(a=>a[1]>0)")
+        full = lambda: g.evaluate("[...document.querySelectorAll('.p')].map((s,i)=>{const f=s.querySelector('.f').getBoundingClientRect().top;return [i+1,Math.round(Math.max(...[...s.children].filter(e=>!e.matches('.f')).map(e=>e.getBoundingClientRect().bottom))-f)]}).filter(a=>a[1]>0)")
+        bad = full()
+        for z in (.97, .94, .91, .88):                              # a page a little too full is set slightly smaller instead of losing the whole reel
+            if not bad: break
+            for a in bad: g.evaluate("([i,z])=>[...document.querySelectorAll('.p')[i-1].children].forEach(e=>{if(!e.matches('.f'))e.style.zoom=z})", [a[0], z])
+            bad = full()
         if bad: raise RuntimeError(f'PDF page too full: {bad}')
         g.pdf(path=out + '.tmp', prefer_css_page_size=True, print_background=True); b.close()
     import pymupdf

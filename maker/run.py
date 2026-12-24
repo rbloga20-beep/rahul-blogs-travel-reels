@@ -67,7 +67,9 @@ def probe(f, lo=60):
 def theme(n):
     """Rahul's rule 2026-12-21: the Thailand reel's look (bold colours, white outlined titles) is the main one, two reels of three;
     the third reel takes one of the older looks, so the feed stays mixed."""
-    T = load(HERE + '/themes.json'); thai = [t for t in T if t.get('look') == 'thai']; other = [t for t in T if t.get('look') != 'thai']
+    T = load(HERE + '/themes.json')
+    if n % 5 != 3: return next(t for t in T if t.get('main'))         # Rahul 2026-12-24: most reels exactly like the Thailand one (same rhythm as plan.concept)
+    n //= 5; T = [t for t in T if not t.get('main')]; thai = [t for t in T if t.get('look') == 'thai']; other = [t for t in T if t.get('look') != 'thai']
     return other[(n // 3 * 3) % len(other)] if n % 3 == 2 else thai[(n - n // 3) % len(thai)]
 
 
@@ -75,14 +77,15 @@ def make(t, turn):
     W = f'{HERE}/work/{t["slug"]}'; shutil.rmtree(W, ignore_errors=True)
     for d in ('assets', 'voice', 'src', 'out'): os.makedirs(f'{W}/{d}')
     F = facts.collect(t); save(W + '/facts.json', F); m = media.find(F, W); save(W + '/facts.json', F); save(W + '/media.json', m)
-    P = plan.make(F, turn, m); P['media'] = m; save(W + '/plan.json', P); save(W + '/script.json', P['script']); print('  plan', P['concept'], len(P['scenes']), 'scenes'); [print('   ', *x) for x in P['script']]
+    P = plan.make(F, turn, m); F['concept'] = P['concept']; save(W + '/facts.json', F); P['media'] = m; save(W + '/plan.json', P); save(W + '/script.json', P['script']); print('  plan', P['concept'], len(P['scenes']), 'scenes'); [print('   ', *x) for x in P['script']]
     th = theme(turn); pdf.make(F, m, th, W, W + '/out/itinerary.pdf')          # cheap steps first, the voice quota is small
     return finish(W, F, P, th, turn, m)
 
 
-def finish(W, F, P, th, turn, m, lo=60):
+def finish(W, F, P, th, turn, m, lo=60, again=False):
     """voice -> page -> layout checks -> render -> watermark -> video checks -> frames looked at"""
-    voice(W, P); songs = sorted(f for f in os.listdir(ROOT + '/music') if f.endswith('.mp3')); song = songs[turn * 5 % len(songs)]
+    if not again: voice(W, P)
+    songs = sorted(f for f in os.listdir(ROOT + '/music') if f.endswith('.mp3')); song = songs[turn * 5 % len(songs)]
     D = build.build(W, F, P, th, f'{ROOT}/music/{song}'); C = load(W + '/voice/cues.json'); ts = [C[s['at'][0]][P['at'][f"{s['at'][0]}.{s['at'][1]}"]][0] for s in P['scenes']] + [D]
     shots = [max(0, x - .45) for x in ts[1:]]; o = build.boxes(W); print('  overlaps', o)
     if [x for x in o if x[0] != 'character' or x[-1] - x[-2] > 2.5]: raise RuntimeError(f'texts overlap: {o}')
@@ -92,6 +95,11 @@ def finish(W, F, P, th, turn, m, lo=60):
     f = W + '/out/final.mp4'; print('  ' + sh(sys.executable, '-X', 'utf8', HERE + '/watermark.py', W + '/out/raw.mp4', f, ROOT + '/brand', env=dict(os.environ, WORK=W)).strip()); sec = probe(f, lo); L = []
     for i, s in enumerate(shots): L.append(f'{W}/src/f{i}.jpg'); sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{min(s, sec - .3):.2f}', '-i', f, '-frames:v', '1', '-q:v', '3', L[-1])
     bad = look(W, F, L)
+    # one wrong picture must not throw a whole reel away (Dubai, 5 times, 2026-12-22..24): that sight gets a drawn scene, same voice, one more render
+    S = P['scenes']; fix = [S[int(p['frame'])] for p in bad if str(p.get('frame', '')).isdigit() and int(p['frame']) < len(S)]
+    if bad and not again and len(fix) == len(bad) <= 3 and all(s.get('day') and s['bg']['k'] in ('photo', 'clip') for s in fix):
+        for i, s in enumerate(fix): print('  other scene for', s['titles'][0]['a']); s['bg'] = dict(k='toon', n=i + 1, art='pin')
+        save(W + '/plan.json', P); return finish(W, F, P, th, turn, m, lo, True)
     if bad: raise RuntimeError(f'frames: {bad}')
     return dict(W=W, F=F, video=f, pdf=W + '/out/itinerary.pdf', seconds=round(sec, 2), cover=int(shots[0] * 1000), song=song, media=m, concept=P['concept'])
 
@@ -269,7 +277,7 @@ def put(git, change, msg):
         if git: sh('git', 'fetch', '-q', 'origin', 'main', cwd=ROOT); sh('git', 'reset', '-q', '--hard', 'origin/main', cwd=ROOT)
         change()
         if not git: return
-        sh('git', 'add', 'stock.json', 'guides.json', 'guides', 'maker/state.json', 'maker/CREDITS.md', 'maker/series', cwd=ROOT)
+        sh('git', 'add', 'stock.json', 'guides.json', 'guides', 'maker/state.json', 'maker/CREDITS.md', *(['maker/series'] if os.path.isdir(HERE + '/series') else []), cwd=ROOT)
         if not sh('git', 'status', '--porcelain', '-uno', cwd=ROOT).strip(): return
         sh('git', 'commit', '-q', '-m', msg, cwd=ROOT)
         try: sh('git', 'push', '-q', 'origin', 'HEAD:main', cwd=ROOT); return
@@ -295,17 +303,21 @@ def caption(F):
     t, M, L = F['topic'], F['money'], F.get('rail'); tag = re.sub(r'[^A-Za-z]', '', t['name']); reg = ''.join(w.capitalize() for w in t['region'].split()[:2])
     how = f'{L["base"]["city"]} से train, hotel, खाना और घूमना मिलाकर। Flight कहाँ से सस्ती मिलेगी, वो भी बताया है।' if L else f'{M["home"]} से flight, hotel, खाना और घूमना मिलाकर।'
     tags = list(dict.fromkeys([tag, tag + 'Trip', reg, 'BudgetTravel', 'TravelGuide', 'RahulBlogs']))
+    if F.get('concept') == 'guide':                                   # the caption of the two reels that did best
+        sp = [s['screen'] for d in F['days'] for s in d['spots']][:3]; ab = t.get('country', 'India') != 'India'
+        return f'📍 {t["name"]} का पूरा {t["nights"] + 1} दिन का Guide: {" + ".join(sp)} ✈️\n{"Visa, flight" if ab else "Train, flight" if L else "Flight"}, hotel, घूमने की जगहें और पूरा खर्चा ({inr(M["round"])} से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n📩 पूरी Itinerary PDF चाहिए? Follow करके कुछ भी Comment कर दो, मैं तुमको DM कर दूँगा!\n\n' + ' '.join('#' + x for x in tags if x)
     return f'📍 {t["name"]}: {t["nights"] + 1} दिन का पूरा trip, लगभग {inr(M["round"])} से शुरू 😍\n{how}\n{F["caption"].strip()}\n\n🔖 Save कर लो, booking के time काम आएगा।\n📩 पूरी Itinerary PDF चाहिए? Follow करके कुछ भी Comment कर दो, मैं तुमको DM कर दूँगा!\n\n' + ' '.join('#' + x for x in tags if x)
 
 
 def publish(r, git, again):
     F = r['F']; t = F['topic']; name = t['name'] + (now.strftime(' %B %Y') if again else ''); slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
     v, p = release('stock', r['video'], slug + '.mp4'), release('itinerary', r['pdf'], slug + '.pdf')
-    entry = dict(approved=True, auto=True, not_before=(now + datetime.timedelta(days=1)).strftime('%Y-%m-%d'), video=v, bytes=os.path.getsize(r['video']), seconds=r['seconds'], cover_ms=r['cover'],
+    entry = dict(approved=True, auto=True, style=F.get('concept', ''), not_before=(now + datetime.timedelta(days=1)).strftime('%Y-%m-%d'), video=v, bytes=os.path.getsize(r['video']), seconds=r['seconds'], cover_ms=r['cover'],
                  fare=dict(iata=t['iata'], cities=F['money']['cities_en'], range=F['money']['flight'], date=today, slug=t['slug']), guide=dict(country=name, words=sorted({w.lower() for w in [t['name'], t['hi'], *F['words']]}), link=f'{SELF}/itinerary/{slug}.pdf', file=p))
 
     def change():
-        s = load(STOCK, []); s = [g for g in s if g['guide']['country'] != name or g.get('tried')] + [entry]; save(STOCK, s); open(f'{ROOT}/guides/{name.lower()}.txt', 'w', encoding='utf-8', newline='\n').write(caption(F) + '\n')
+        s = load(STOCK, []); old = [g['not_before'] for g in s if g['guide']['country'] == name and not g.get('tried') and not g.get('series') and g.get('not_before')]; entry['not_before'] = min(old + [entry['not_before']])          # a remade reel keeps its place, so no evening stays empty
+        s = [g for g in s if g['guide']['country'] != name or g.get('tried') or g.get('series')] + [entry]; save(STOCK, s); open(f'{ROOT}/guides/{name.lower()}.txt', 'w', encoding='utf-8', newline='\n').write(caption(F) + '\n')
         st = load(STATE, dict(turn=0, used=[], failed={})); st['turn'] += 1; st['used'] = [u for u in st['used'] if u['name'] != name] + [dict(slug=t['slug'], date=today, name=name)]; st['failed'].pop(t['slug'], None); save(STATE, st); c = HERE + '/CREDITS.md'
         old = open(c, encoding='utf-8').read() if os.path.exists(c) else '# Credits of the automatic guides\n\nEverything is free for commercial use. Fonts: Baloo 2 (SIL OFL 1.1). Map: Natural Earth (public domain).\n'
         open(c, 'w', encoding='utf-8', newline='\n').write(old + f'\n## {name}, {today}\n\nMusic: {r["song"]} (Mixkit Stock Music Free License)\n\n| Page | By | Licence |\n|---|---|---|\n' + ''.join(f'| {u} | {str(b).replace("|", " ")} | {l} |\n' for _, u, b, l in r['media']['credits']))
@@ -333,7 +345,7 @@ def recheck(git):
 
 
 def main():
-    keep = '--keep' in sys.argv; one = next((a for a in sys.argv[1:] if not a.startswith('-')), ''); git = bool(os.environ.get('GITHUB_ACTIONS')); T = load(HERE + '/topics.json')
+    keep = '--keep' in sys.argv; one = next((a for a in sys.argv[1:] if not a.startswith('-')), ''); git = bool(os.environ.get('GITHUB_ACTIONS')); T = [t for t in load(HERE + '/topics.json') if not t.get('hold')]
     if not keep:
         try: recheck(git)
         except Exception as e: print('fare check failed:', e)
@@ -351,10 +363,13 @@ def main():
     L = [t for t in T if t['slug'] == one] if one else [t for t in T if t['slug'] not in used] + sorted((t for t in T if t['slug'] in used and age(t['slug']) >= 60), key=lambda t: used[t['slug']])
     wait = lambda f: {1: 1, 2: 4}.get(f['n'], 20)                # days until a failed place is tried again
     if not one: L = [t for t in L if t['slug'] not in st['failed'] or (now.date() - datetime.date.fromisoformat(st['failed'][t['slug']]['date'])).days >= wait(st['failed'][t['slug']])]
+    if not one:                                                  # one day abroad, next day India (Rahul 2026-12-24): make the kind that is fewer in the stock
+        W8 = [g['guide']['country'] for g in waiting(load(STOCK, [])) if not g.get('series') and not g.get('tips')]; far = lambda name: any(name == a or name.startswith(a + ' ') for a in away)
+        a, h = sum(map(far, W8)), sum(not far(x) for x in W8); print(f'waiting: {a} abroad, {h} India'); L.sort(key=lambda t: far(t['name']) != (a <= h))
     for t in L[:3]:
         print(f'=== {t["name"]}', flush=True)
         try:
-            r = make(t, st['turn'])
+            r = make(t, st['turn'] + (1 if one and st['turn'] % 5 == 3 else 0))          # a place asked for by name always gets the Thailand style
             if keep: print('KEPT', r['video'], r['seconds']); return
             publish(r, git, any(g.get('tried') and g['guide']['country'] == t['name'] for g in load(STOCK, []))); return
         except Exception as e:
