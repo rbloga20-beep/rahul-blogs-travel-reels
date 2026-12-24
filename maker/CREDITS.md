@@ -162,3 +162,20 @@ Music: Slow Pop.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/osaka-castle-japan-ogu-osaka-1398125/ | SANGYEON | Pixabay Content License |
 | https://pixabay.com/photos/tokyo-skytree-cherry-blossoms-sakura-8645455/ | phgvu307 | Pixabay Content License |
 | https://pixabay.com/videos/id-181114/ | MagicTV | Pixabay Content License |
+
+## Jaipur, 2026-12-24
+
+Music: Traveling Along.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/albert-hall-museum-jaipur-india-6973940/ | Anilsharma26 | Pixabay Content License |
+| https://unsplash.com/photos/a-large-red-building-with-city-palace-jaipur-in-the-background-UIm5UdiKKKU | Danielle Barnes | Unsplash License |
+| https://pixabay.com/photos/amber-gone-jaipur-india-3238314/ | Glavo | Pixabay Content License |
+| https://pixabay.com/photos/jaigarh-fort-architecture-india-6688172/ | Roaming_Revolution | Pixabay Content License |
+| https://pixabay.com/photos/nahargarh-fort-architecture-landmark-4496292/ | sarangib | Pixabay Content License |
+| https://commons.wikimedia.org/wiki/File:JAIPUR_HAWA_MAHAL_IN_DECEMBER_2024.jpg | SPD2025 | CC0 |
+| https://pixabay.com/videos/id-35408/ | jay_chanderiya | Pixabay Content License |
+| https://pixabay.com/photos/hawa-mahal-palace-architecture-6156123/ | dedishari | Pixabay Content License |
+| https://pixabay.com/videos/id-201413/ | AbdulWahab_092 | Pixabay Content License |
+| https://pixabay.com/videos/id-236224/ | Mudit_verma | Pixabay Content License |

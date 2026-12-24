@@ -92,44 +92,6 @@
   "tried": "2026-12-23"
  },
  {
-  "approved": false,
-  "auto": true,
-  "not_before": "2026-12-22",
-  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/jaipur.mp4",
-  "bytes": 57525507,
-  "seconds": 91.8,
-  "cover_ms": 5470,
-  "fare": {
-   "iata": "JAI",
-   "cities": [
-    "Delhi",
-    "Pune"
-   ],
-   "range": [
-    5000,
-    10000
-   ],
-   "date": "2026-12-21",
-   "slug": "jaipur"
-  },
-  "guide": {
-   "country": "Jaipur",
-   "words": [
-    "amer fort",
-    "hawa mahal",
-    "jaipur",
-    "pink city",
-    "rajasthan",
-    "आमेर किला",
-    "जयपुर",
-    "हवा महल"
-   ],
-   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/jaipur.pdf",
-   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaipur.pdf"
-  },
-  "why": "fares changed to 5522-16970"
- },
- {
   "approved": true,
   "auto": true,
   "style": "guide",
@@ -282,6 +244,42 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/japan.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/japan.pdf"
+  }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-22",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/jaipur.mp4",
+  "bytes": 57138638,
+  "seconds": 103.47,
+  "cover_ms": 5670,
+  "fare": {
+   "iata": "JAI",
+   "cities": [
+    "Delhi",
+    "Pune"
+   ],
+   "range": [
+    5500,
+    11000
+   ],
+   "date": "2026-12-24",
+   "slug": "jaipur"
+  },
+  "guide": {
+   "country": "Jaipur",
+   "words": [
+    "amer fort",
+    "hawa mahal",
+    "jaipur",
+    "pink city",
+    "rajasthan tourism",
+    "जयपुर"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/jaipur.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaipur.pdf"
   }
  }
 ]

@@ -1,5 +1,5 @@
 {
- "turn": 8,
+ "turn": 9,
  "used": [
   {
    "slug": "munnar",
@@ -20,6 +20,11 @@
    "slug": "japan",
    "date": "2026-12-24",
    "name": "Japan"
+  },
+  {
+   "slug": "jaipur",
+   "date": "2026-12-24",
+   "name": "Jaipur"
   }
  ],
  "failed": {
