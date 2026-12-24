@@ -52,15 +52,17 @@ def gemini(prompt, images=(), check=None, temp=0.7, models=None):
                 r = json.load(urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=json.dumps(b).encode(),
                     headers={'Content-Type': 'application/json', 'x-goog-api-key': env('GEMINI_API_KEY')}), timeout=200))
                 j = json.loads(''.join(p.get('text', '') for p in r['candidates'][0]['content']['parts'] if not p.get('thought')))
+                if isinstance(j, list) and len(j) == 1 and isinstance(j[0], dict): j = j[0]
                 bad = check(j) if check else None
                 if not bad: print(f'   gemini {m} ok'); return j
                 errs.append(f'{m}: {bad}'); extra = f'\n\nYour last answer was rejected: {bad}. Fix exactly that and answer again.'; print('  ', m, 'rejected:', str(bad)[:260])
             except urllib.error.HTTPError as e:
                 errs.append(f'{m} {e.code}')
+                if e.code == 429 and 'PerDay' not in (w := e.read().decode('utf-8', 'ignore')) and 'PerMinute' in w: print('  ', m, 'minute limit, waiting'); time.sleep(40); continue      # only the minute is full, not the day
                 if e.code == 429 or e.code in (400, 404): SPENT.add(m); break
                 time.sleep(5); break
             except (TimeoutError, OSError) as e: errs.append(f'{m} {type(e).__name__}'); break
-            except Exception as e: errs.append(f'{m} {type(e).__name__}'); time.sleep(4)
+            except Exception as e: errs.append(f'{m} {type(e).__name__}'); print('  ', m, type(e).__name__, str(e)[:120]); extra = '\n\nYour last answer did not have the asked JSON shape (a field was missing or null). Answer again with every field.'; time.sleep(4)
     raise RuntimeError('Gemini gave no usable answer: ' + ' | '.join(errs)[-900:])
 
 

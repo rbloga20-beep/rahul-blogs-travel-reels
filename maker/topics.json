@@ -27,43 +27,198 @@
    "doc_screen": "Passport 6 महीने valid",
    "src": "https://gdrfad.gov.ae/en/node/13973"
   },
-  "hold": "whole-country reels first (Rahul 2026-12-24)"
+  "must": [
+   "Desert Safari",
+   "Burj Khalifa"
+  ]
  },
  {
-  "name": "Kuala Lumpur",
-  "hi": "क्वालालंपुर",
-  "nights": 3,
-  "iata": "KUL",
-  "air_hi": "क्वालालंपुर",
+  "name": "UAE",
+  "hi": "यूएई",
+  "nights": 5,
+  "iata": "DXB",
+  "air_hi": "दुबई",
   "trawell": "",
-  "byt": "malaysia/kuala-lumpur",
-  "momondo": "kuala-lumpur",
-  "mom": "kuala-lumpur",
-  "voy": "Kuala Lumpur",
-  "region": "kuala lumpur malaysia",
-  "slug": "kuala-lumpur",
-  "country": "Malaysia",
-  "visa": "Malaysia",
+  "byt": "united-arab-emirates/dubai",
+  "momondo": "dubai",
+  "mom": "dubai",
+  "voy": "United Arab Emirates",
+  "region": "dubai abu dhabi uae",
+  "slug": "uae",
+  "country": "United Arab Emirates",
+  "visa": "the United Arab Emirates",
   "air": [
-   101.71,
-   2.745
+   55.364,
+   25.253
   ],
-  "air_km": 55,
-  "hold": "visa-free entry for Indians ends 2026-12-31 (Business Standard 2026-11-19); fill \"entry\" with the new rule, then remove hold"
+  "air_km": 15,
+  "entry": {
+   "say": "इंडियन पासपोर्ट पर, वीज़ा पहले से ऑनलाइन ले लो। ऑन अराइवल, सबको नहीं मिलता।",
+   "title": "पहले से Online लो",
+   "sub": "On arrival सबको नहीं",
+   "doc": "और पासपोर्ट, कम से कम छह महीने वैलिड रखो।",
+   "doc_screen": "Passport 6 महीने valid",
+   "src": "https://gdrfad.gov.ae/en/node/13973"
+  },
+  "stops": [
+   {
+    "slug": "dubai",
+    "name": "Dubai",
+    "hi": "दुबई",
+    "nights": 3,
+    "byt": "united-arab-emirates/dubai",
+    "momondo": "dubai",
+    "voy": "Dubai",
+    "must": [
+     "Desert Safari",
+     "Burj Khalifa"
+    ]
+   },
+   {
+    "slug": "abu-dhabi",
+    "name": "Abu Dhabi",
+    "hi": "अबू धाबी",
+    "nights": 2,
+    "byt": "united-arab-emirates/abu-dhabi",
+    "momondo": "abu-dhabi",
+    "voy": "Abu Dhabi",
+    "leg": {
+     "say": "बस से, करीब दो घंटे",
+     "screen": "Bus, 2 घंटे",
+     "art": "bus",
+     "amt": 25,
+     "cur": "AED",
+     "src": "https://rtadubai.github.io/dubai-bus-e101"
+    },
+    "must": [
+     "Sheikh Zayed"
+    ]
+   }
+  ],
+  "back": {
+   "say": "बस से दुबई लौटकर",
+   "screen": "Dubai वापस, Bus",
+   "art": "bus",
+   "amt": 25,
+   "cur": "AED",
+   "src": "https://rtadubai.github.io/dubai-bus-e101"
+  },
+  "title": "Dubai + Abu Dhabi",
+  "title_hi": "दुबई और अबू धाबी"
  },
  {
-  "name": "Kathmandu",
-  "hi": "काठमांडू",
-  "nights": 4,
+  "name": "Japan",
+  "hi": "जापान",
+  "nights": 6,
+  "iata": "TYO",
+  "air_hi": "टोक्यो",
+  "trawell": "",
+  "byt": "japan/tokyo",
+  "momondo": "tokyo",
+  "mom": "tokyo",
+  "voy": "Japan",
+  "region": "tokyo kyoto osaka japan",
+  "slug": "japan",
+  "country": "Japan",
+  "visa": "Japan",
+  "air": [
+   140.39,
+   35.76
+  ],
+  "air_km": 65,
+  "entry": {
+   "say": "इंडियन पासपोर्ट पर, वीज़ा पहले से लेना ज़रूरी है। इसका फ़ॉर्म, वी एफ़ एस सेंटर पर जमा होता है।",
+   "title": "पहले से Visa लो",
+   "sub": "VFS Center पर",
+   "doc": "और पासपोर्ट, कम से कम छह महीने वैलिड रखो।",
+   "doc_screen": "Passport 6 महीने valid",
+   "src": "https://www.in.emb-japan.go.jp/itpr_en/Visa.html"
+  },
+  "stops": [
+   {
+    "slug": "tokyo",
+    "name": "Tokyo",
+    "hi": "टोक्यो",
+    "nights": 2,
+    "byt": "japan/tokyo",
+    "momondo": "tokyo",
+    "voy": "Tokyo",
+    "must": [
+     "Shibuya"
+    ]
+   },
+   {
+    "slug": "kyoto",
+    "name": "Kyoto",
+    "hi": "क्योटो",
+    "nights": 2,
+    "byt": "japan/kyoto",
+    "momondo": "kyoto",
+    "voy": "Kyoto",
+    "leg": {
+     "say": "शिंकानसेन बुलेट ट्रेन से, पौने तीन घंटे",
+     "screen": "Shinkansen, 2 घंटे 45 मिनट",
+     "art": "train",
+     "amt": 13650,
+     "cur": "JPY",
+     "src": "https://ekitan.com/en/article/tokyo-to-kyoto-shinkansen"
+    },
+    "must": [
+     "Fushimi Inari"
+    ]
+   },
+   {
+    "slug": "osaka",
+    "name": "Osaka",
+    "hi": "ओसाका",
+    "nights": 1,
+    "byt": "japan/osaka",
+    "momondo": "osaka",
+    "voy": "Osaka",
+    "leg": {
+     "say": "लोकल ट्रेन से, आधा घंटा",
+     "screen": "Train, 30 मिनट",
+     "art": "train",
+     "amt": 580,
+     "cur": "JPY",
+     "src": "https://www.jr-odekake.net"
+    },
+    "must": [
+     "Dotonbori"
+    ]
+   },
+   {
+    "slug": "tokyo",
+    "name": "Tokyo",
+    "hi": "टोक्यो",
+    "nights": 1,
+    "byt": "japan/tokyo",
+    "momondo": "tokyo",
+    "voy": "Tokyo",
+    "leg": {
+     "say": "वापस बुलेट ट्रेन से, करीब तीन घंटे",
+     "screen": "Shinkansen, 3 घंटे",
+     "art": "train",
+     "amt": 14400,
+     "cur": "JPY",
+     "src": "https://ekitan.com/en/article/tokyo-to-kyoto-shinkansen"
+    }
+   }
+  ]
+ },
+ {
+  "name": "Nepal",
+  "hi": "नेपाल",
+  "nights": 5,
   "iata": "KTM",
   "air_hi": "काठमांडू",
   "trawell": "",
   "byt": "nepal/kathmandu",
   "momondo": "kathmandu",
   "mom": "kathmandu",
-  "voy": "Kathmandu",
-  "region": "kathmandu nepal",
-  "slug": "kathmandu",
+  "voy": "Nepal",
+  "region": "kathmandu pokhara nepal",
+  "slug": "nepal",
   "country": "Nepal",
   "visa": "Nepal",
   "air": [
@@ -79,7 +234,138 @@
    "doc_screen": "Aadhaar नहीं चलता",
    "src": "https://indembkathmandu.gov.in/valid-travel-documents"
   },
-  "hold": "whole-country reels first (Rahul 2026-12-24)"
+  "stops": [
+   {
+    "slug": "kathmandu",
+    "name": "Kathmandu",
+    "hi": "काठमांडू",
+    "nights": 2,
+    "byt": "nepal/kathmandu",
+    "momondo": "kathmandu",
+    "voy": "Kathmandu",
+    "must": [
+     "Pashupatinath"
+    ]
+   },
+   {
+    "slug": "pokhara",
+    "name": "Pokhara",
+    "hi": "पोखरा",
+    "nights": 2,
+    "byt": "nepal/pokhara",
+    "momondo": "pokhara",
+    "voy": "Pokhara",
+    "leg": {
+     "say": "टूरिस्ट बस से, नौ दस घंटे",
+     "screen": "Bus, 9-10 घंटे",
+     "art": "bus",
+     "amt": 12,
+     "cur": "USD",
+     "src": "https://12go.asia/en/travel/kathmandu/pokhara"
+    },
+    "must": [
+     "Phewa",
+     "Sarangkot"
+    ]
+   },
+   {
+    "slug": "kathmandu",
+    "name": "Kathmandu",
+    "hi": "काठमांडू",
+    "nights": 1,
+    "byt": "nepal/kathmandu",
+    "momondo": "kathmandu",
+    "voy": "Kathmandu",
+    "leg": {
+     "say": "वापस टूरिस्ट बस से, नौ दस घंटे",
+     "screen": "Bus, 9-10 घंटे",
+     "art": "bus",
+     "amt": 12,
+     "cur": "USD",
+     "src": "https://12go.asia/en/travel/kathmandu/pokhara"
+    }
+   }
+  ]
+ },
+ {
+  "name": "Philippines",
+  "hi": "फिलीपींस",
+  "nights": 5,
+  "iata": "MNL",
+  "air_hi": "मनीला",
+  "trawell": "",
+  "byt": "philippines/manila",
+  "momondo": "manila",
+  "mom": "manila",
+  "voy": "Philippines",
+  "region": "manila cebu philippines",
+  "slug": "philippines",
+  "country": "Philippines",
+  "visa": "the Philippines",
+  "air": [
+   121.02,
+   14.51
+  ],
+  "air_km": 10,
+  "entry": {
+   "say": "घूमने के लिए, इंडियन को वीज़ा नहीं चाहिए। चौदह दिन तक रुक सकते हो।",
+   "title": "Visa नहीं चाहिए",
+   "sub": "14 दिन तक",
+   "doc": "वापसी का टिकट और होटल की बुकिंग, साथ रखो।",
+   "doc_screen": "Return Ticket + Hotel",
+   "src": "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines"
+  },
+  "stops": [
+   {
+    "slug": "manila",
+    "name": "Manila",
+    "hi": "मनीला",
+    "nights": 2,
+    "byt": "philippines/manila",
+    "momondo": "manila",
+    "voy": "Manila",
+    "must": [
+     "Intramuros"
+    ]
+   },
+   {
+    "slug": "cebu",
+    "name": "Cebu",
+    "hi": "सेबू",
+    "nights": 2,
+    "byt": "philippines/cebu-city",
+    "momondo": "cebu-city",
+    "voy": "Cebu City",
+    "leg": {
+     "say": "फ़्लाइट से, डेढ़ घंटा",
+     "screen": "Flight, 1.5 घंटे",
+     "art": "plane",
+     "amt": 60,
+     "cur": "USD",
+     "src": "https://www.ratepunk.com/flights-from-to/MNL/CEB/cheap-flights-from-manila-to-cebu"
+    },
+    "must": [
+     "Kawasan"
+    ]
+   },
+   {
+    "slug": "manila",
+    "name": "Manila",
+    "hi": "मनीला",
+    "nights": 1,
+    "byt": "philippines/manila",
+    "momondo": "manila",
+    "voy": "Manila",
+    "leg": {
+     "say": "वापस फ़्लाइट से, डेढ़ घंटा",
+     "screen": "Flight, 1.5 घंटे",
+     "art": "plane",
+     "amt": 60,
+     "cur": "USD",
+     "src": "https://www.ratepunk.com/flights-from-to/MNL/CEB/cheap-flights-from-manila-to-cebu"
+    }
+   }
+  ]
  },
  {
   "name": "Maldives",
@@ -137,8 +423,7 @@
    "doc": "पहुँचने से पहले के तीन दिनों में, ऑनलाइन अराइवल कार्ड भर देना, ये फ़्री है।",
    "doc_screen": "Arrival Card FREE",
    "src": "https://newdelhi.thaiembassy.org/en/content/latest-update-on-revision-to-thailand-s-visa-exemp"
-  },
-  "hold": "whole-country reels first (Rahul 2026-12-24)"
+  }
  },
  {
   "name": "Pattaya",
@@ -167,8 +452,91 @@
    "doc": "पहुँचने से पहले के तीन दिनों में, ऑनलाइन अराइवल कार्ड भर देना, ये फ़्री है।",
    "doc_screen": "Arrival Card FREE",
    "src": "https://newdelhi.thaiembassy.org/en/content/latest-update-on-revision-to-thailand-s-visa-exemp"
+  }
+ },
+ {
+  "name": "Hanoi",
+  "hi": "हनोई",
+  "nights": 4,
+  "iata": "HAN",
+  "air_hi": "हनोई",
+  "trawell": "",
+  "byt": "vietnam/hanoi",
+  "momondo": "hanoi",
+  "mom": "hanoi",
+  "voy": "Hanoi",
+  "region": "hanoi vietnam",
+  "slug": "hanoi",
+  "country": "Vietnam",
+  "visa": "Vietnam",
+  "air": [
+   105.8,
+   21.22
+  ],
+  "air_km": 27,
+  "entry": {
+   "say": "इंडियन पासपोर्ट पर, ई-वीज़ा लेना ज़रूरी है। सिर्फ़ सरकारी साइट पर भरना।",
+   "title": "e-Visa ज़रूरी है",
+   "sub": "evisa.gov.vn",
+   "doc": "पासपोर्ट छह महीने वैलिड हो, और ई-वीज़ा का प्रिंट साथ रखो।",
+   "doc_screen": "e-Visa का Print",
+   "src": "https://evisa.gov.vn"
+  }
+ },
+ {
+  "name": "Kuala Lumpur",
+  "hi": "क्वालालंपुर",
+  "nights": 3,
+  "iata": "KUL",
+  "air_hi": "क्वालालंपुर",
+  "trawell": "",
+  "byt": "malaysia/kuala-lumpur",
+  "momondo": "kuala-lumpur",
+  "mom": "kuala-lumpur",
+  "voy": "Kuala Lumpur",
+  "region": "kuala lumpur malaysia",
+  "slug": "kuala-lumpur",
+  "country": "Malaysia",
+  "visa": "Malaysia",
+  "air": [
+   101.71,
+   2.745
+  ],
+  "air_km": 55,
+  "hold": "visa-free entry for Indians ends 2026-12-31 (Business Standard 2026-11-19); fill \"entry\" with the new rule, then remove hold"
+ },
+ {
+  "name": "Kathmandu",
+  "hi": "काठमांडू",
+  "nights": 4,
+  "iata": "KTM",
+  "air_hi": "काठमांडू",
+  "trawell": "",
+  "byt": "nepal/kathmandu",
+  "momondo": "kathmandu",
+  "mom": "kathmandu",
+  "voy": "Kathmandu",
+  "region": "kathmandu nepal",
+  "slug": "kathmandu",
+  "country": "Nepal",
+  "visa": "Nepal",
+  "air": [
+   85.359,
+   27.697
+  ],
+  "air_km": 6,
+  "entry": {
+   "say": "इंडियन को, वीज़ा नहीं चाहिए। बस असली पासपोर्ट, या असली वोटर कार्ड साथ रखो।",
+   "title": "Visa नहीं चाहिए",
+   "sub": "Passport या Voter ID",
+   "doc": "आधार कार्ड, यहाँ नहीं चलता।",
+   "doc_screen": "Aadhaar नहीं चलता",
+   "src": "https://indembkathmandu.gov.in/valid-travel-documents"
   },
-  "hold": "whole-country reels first (Rahul 2026-12-24)"
+  "hold": "whole-country reels first (Rahul 2026-12-24)",
+  "must": [
+   "Pashupatinath"
+  ]
  },
  {
   "name": "Manila",
@@ -198,37 +566,10 @@
    "doc_screen": "Return Ticket + Hotel",
    "src": "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines"
   },
-  "hold": "whole-country reels first (Rahul 2026-12-24)"
- },
- {
-  "name": "Hanoi",
-  "hi": "हनोई",
-  "nights": 4,
-  "iata": "HAN",
-  "air_hi": "हनोई",
-  "trawell": "",
-  "byt": "vietnam/hanoi",
-  "momondo": "hanoi",
-  "mom": "hanoi",
-  "voy": "Hanoi",
-  "region": "hanoi vietnam",
-  "slug": "hanoi",
-  "country": "Vietnam",
-  "visa": "Vietnam",
-  "air": [
-   105.8,
-   21.22
-  ],
-  "air_km": 27,
-  "entry": {
-   "say": "इंडियन पासपोर्ट पर, ई-वीज़ा लेना ज़रूरी है। सिर्फ़ सरकारी साइट पर भरना।",
-   "title": "e-Visa ज़रूरी है",
-   "sub": "evisa.gov.vn",
-   "doc": "पासपोर्ट छह महीने वैलिड हो, और ई-वीज़ा का प्रिंट साथ रखो।",
-   "doc_screen": "e-Visa का Print",
-   "src": "https://evisa.gov.vn"
-  },
-  "hold": "whole-country reels first (Rahul 2026-12-24)"
+  "hold": "whole-country reels first (Rahul 2026-12-24)",
+  "must": [
+   "Intramuros"
+  ]
  },
  {
   "name": "Abu Dhabi",
@@ -258,7 +599,10 @@
    "doc_screen": "Passport 6 महीने valid",
    "src": "https://gdrfad.gov.ae/en/node/13973"
   },
-  "hold": "whole-country reels first (Rahul 2026-12-24)"
+  "hold": "whole-country reels first (Rahul 2026-12-24)",
+  "must": [
+   "Sheikh Zayed"
+  ]
  },
  {
   "name": "Tokyo",
@@ -288,7 +632,10 @@
    "doc_screen": "Passport 6 महीने valid",
    "src": "https://www.in.emb-japan.go.jp/itpr_en/Visa.html"
   },
-  "hold": "whole-country reels first (Rahul 2026-12-24)"
+  "hold": "whole-country reels first (Rahul 2026-12-24)",
+  "must": [
+   "Shibuya"
+  ]
  },
  {
   "name": "Munnar",

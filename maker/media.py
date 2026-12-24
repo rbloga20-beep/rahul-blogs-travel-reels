@@ -68,7 +68,9 @@ def find(F, work, need=6):
     keys = {w for w in norm(name + ' ' + region + ' ' + voy).split() if len(w) > 2 and w not in ('west', 'south', 'north', 'east', 'pradesh', 'nadu', 'mount')}
     J.append(('scenery: clips of ' + name, None, [('v', q) for q in F['clips'][:3] + [name, region + (' india' if t.get('country', 'India') == 'India' else '')]] + [('c', name), ('i', name), ('u', name)], 8))
     for d in F['days']:
-        for s in d['spots']: J.append(('sight: ' + s['en'], s, [('c', s['en'] + ' ' + name), ('o', s['en'] + ' ' + name), ('v', s['en'] + ' ' + name), ('i', s['en'] + ' ' + name), ('u', s['en'] + ' ' + name)] + [('c', q) for q in s.get('media', [])[:2]], 2))
+        for s in d['spots'] + d.get('extra', []):
+            e, c = s['en'], d.get('city') or name; q = [(k, f'{e} {c}') for k in 'coviu'] + [(k, e) for k in 'ou'] + [(k, m) for m in s.get('media', [])[:2] for k in 'cu']
+            J.append(('sight: ' + e, s, q, 2))
     for f in F['foods'][:2]: J.append(('food: ' + f['en'], f, [('i', f['en']), ('v', f['en']), ('c', f['en'] + ' food')], 2))
 
     def one(kq):
@@ -118,6 +120,13 @@ def find(F, work, need=6):
             m = take(K[c['n']], c, f'm{len(cred)}')
             if m and o is not None: o['pic'] = m; break
             if m: clips.append(m)
+    ab, fee = t.get('country', 'India') != 'India', lambda s: s.get('price') or s.get('single') or 0; must = [norm(m) for v in (t.get('famous') or {}).values() for m in v[1]]
+    for d in F['days']:                                            # Rahul 2026-12-24: no drawn scene where a sight belongs; a sight without a real picture gives its place to one that has one
+        for n, s in enumerate(d['spots']):
+            if s.get('pic') or any(all(w in norm(s['en']).split() for w in m.split()) for m in must): continue
+            x = next(((e, x) for e in F['days'] if e.get('city') == d.get('city') for x in e.get('extra', []) if x.get('pic') and x.get('line') and (ab or fee(x) <= fee(s))), None)
+            if x: x[0]['extra'].remove(x[1]); print('   no picture of', s['en'], '->', x[1]['en']); d['spots'][n] = x[1]
+    for d in F['days']: d.pop('extra', None)
     clips.sort(key=lambda m: m['kind'] != 'clip')                  # a moving opening when there is one
     spots = [s for d in F['days'] for s in d['spots']]; got = sum(1 for s in spots if s.get('pic'))
     if len(clips) < 5: clips += [s['pic'] for s in spots if s.get('pic')][:5 - len(clips)]

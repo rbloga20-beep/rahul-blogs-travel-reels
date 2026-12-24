@@ -303,10 +303,10 @@ def caption(F):
     """Price first, then the line of the AI, Save, the DM line and five hashtags."""
     t, M, L = F['topic'], F['money'], F.get('rail'); tag = re.sub(r'[^A-Za-z]', '', t['name']); reg = ''.join(w.capitalize() for w in t['region'].split()[:2])
     how = f'{L["base"]["city"]} से train, hotel, खाना और घूमना मिलाकर। Flight कहाँ से सस्ती मिलेगी, वो भी बताया है।' if L else f'{M["home"]} से flight, hotel, खाना और घूमना मिलाकर।'
-    tags = list(dict.fromkeys([tag, tag + 'Trip', reg, 'BudgetTravel', 'TravelGuide', 'RahulBlogs']))
+    tags = list(dict.fromkeys([tag, tag + 'Trip', *([x['name'].replace(' ', '') for x in t['stops']] if t.get('stops') else [reg]), 'BudgetTravel', 'TravelGuide', 'RahulBlogs']))
     if F.get('concept') == 'guide':                                   # the caption of the two reels that did best
-        sp = [s['screen'] for d in F['days'] for s in d['spots']][:3]; ab = t.get('country', 'India') != 'India'
-        return f'📍 {t["name"]} का पूरा {t["nights"] + 1} दिन का Guide: {" + ".join(sp)} ✈️\n{"Visa, flight" if ab else "Train, flight" if L else "Flight"}, hotel, घूमने की जगहें और पूरा खर्चा ({inr(M["round"])} से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n📩 पूरी Itinerary PDF चाहिए? Follow करके कुछ भी Comment कर दो, मैं तुमको DM कर दूँगा!\n\n' + ' '.join('#' + x for x in tags if x)
+        sp = list(dict.fromkeys(x['name'] for x in t['stops'])) if t.get('stops') and not t.get('title') else [s['screen'] for d in F['days'] for s in d['spots']][:3]; ab = t.get('country', 'India') != 'India'
+        return f'📍 {t.get("title", t["name"])} का पूरा {t["nights"] + 1} दिन का Guide: {" + ".join(sp)} ✈️\n{"Visa, flight" if ab else "Train, flight" if L else "Flight"}, hotel, घूमने की जगहें और पूरा खर्चा ({inr(M["round"])} से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n📩 पूरी Itinerary PDF चाहिए? Follow करके कुछ भी Comment कर दो, मैं तुमको DM कर दूँगा!\n\n' + ' '.join('#' + x for x in tags if x)
     return f'📍 {t["name"]}: {t["nights"] + 1} दिन का पूरा trip, लगभग {inr(M["round"])} से शुरू 😍\n{how}\n{F["caption"].strip()}\n\n🔖 Save कर लो, booking के time काम आएगा।\n📩 पूरी Itinerary PDF चाहिए? Follow करके कुछ भी Comment कर दो, मैं तुमको DM कर दूँगा!\n\n' + ' '.join('#' + x for x in tags if x)
 
 

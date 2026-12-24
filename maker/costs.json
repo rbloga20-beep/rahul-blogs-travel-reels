@@ -1,0 +1,393 @@
+{
+ "united-arab-emirates/dubai": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    6037,
+    15789
+   ],
+   "local": [
+    371,
+    1207
+   ],
+   "food": [
+    3622,
+    8916
+   ],
+   "fun": [
+    557,
+    1764
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/united-arab-emirates/dubai"
+  }
+ },
+ "united-arab-emirates/abu-dhabi": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    3715,
+    9102
+   ],
+   "local": [
+    743,
+    1857
+   ],
+   "food": [
+    3065,
+    7244
+   ],
+   "fun": [
+    1578,
+    3622
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/united-arab-emirates/abu-dhabi"
+  }
+ },
+ "japan/tokyo": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    2507,
+    6780
+   ],
+   "local": [
+    557,
+    1578
+   ],
+   "food": [
+    2136,
+    5665
+   ],
+   "fun": [
+    2043,
+    6037
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/japan/tokyo"
+  }
+ },
+ "philippines/manila": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    1764,
+    4458
+   ],
+   "local": [
+    464,
+    1207
+   ],
+   "food": [
+    1021,
+    2507
+   ],
+   "fun": [
+    650,
+    1578
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/philippines/manila"
+  }
+ },
+ "vietnam/hanoi": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    835,
+    2322
+   ],
+   "local": [
+    185,
+    650
+   ],
+   "food": [
+    835,
+    2136
+   ],
+   "fun": [
+    278,
+    743
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/vietnam/hanoi"
+  }
+ },
+ "thailand/pattaya": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    1021,
+    2414
+   ],
+   "local": [
+    557,
+    1207
+   ],
+   "food": [
+    1486,
+    3622
+   ],
+   "fun": [
+    835,
+    2043
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/thailand/pattaya"
+  }
+ },
+ "japan/kyoto": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    2322,
+    5572
+   ],
+   "local": [
+    278,
+    650
+   ],
+   "food": [
+    1486,
+    3622
+   ],
+   "fun": [
+    464,
+    1114
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/japan/kyoto"
+  }
+ },
+ "japan/osaka": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    1671,
+    4086
+   ],
+   "local": [
+    464,
+    1207
+   ],
+   "food": [
+    1671,
+    3808
+   ],
+   "fun": [
+    743,
+    1764
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/japan/osaka"
+  }
+ },
+ "nepal/kathmandu": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    928,
+    3343
+   ],
+   "local": [
+    185,
+    557
+   ],
+   "food": [
+    464,
+    1207
+   ],
+   "fun": [
+    278,
+    650
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/nepal/kathmandu"
+  }
+ },
+ "nepal/pokhara": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    92,
+    371
+   ],
+   "local": [
+    278,
+    650
+   ],
+   "food": [
+    557,
+    1207
+   ],
+   "fun": [
+    278,
+    650
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/nepal/pokhara"
+  }
+ },
+ "maldives": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    4458,
+    10867
+   ],
+   "local": [
+    5108,
+    12910
+   ],
+   "food": [
+    4644,
+    11981
+   ],
+   "fun": [
+    1486,
+    3436
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/maldives"
+  }
+ },
+ "malaysia/kuala-lumpur": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    1393,
+    3808
+   ],
+   "local": [
+    278,
+    650
+   ],
+   "food": [
+    1021,
+    2693
+   ],
+   "fun": [
+    557,
+    1393
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/malaysia/kuala-lumpur"
+  }
+ },
+ "india/goa": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    10147,
+    32707
+   ],
+   "local": [
+    7042,
+    22092
+   ],
+   "food": [
+    10263,
+    34546
+   ],
+   "fun": [
+    11108,
+    33101
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/goa"
+  }
+ },
+ "india/jaipur": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    440,
+    990
+   ],
+   "local": [
+    52,
+    122
+   ],
+   "food": [
+    303,
+    727
+   ],
+   "fun": [
+    134,
+    319
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/jaipur"
+  }
+ },
+ "india/darjiling": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    442,
+    1088
+   ],
+   "local": [
+    265,
+    626
+   ],
+   "food": [
+    860,
+    2021
+   ],
+   "fun": [
+    407,
+    1007
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/darjiling"
+  }
+ },
+ "india/varanasi": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    558,
+    1364
+   ],
+   "local": [
+    156,
+    413
+   ],
+   "food": [
+    401,
+    1032
+   ],
+   "fun": [
+    322,
+    877
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/varanasi"
+  }
+ },
+ "india/agra": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    507,
+    1305
+   ],
+   "local": [
+    344,
+    863
+   ],
+   "food": [
+    918,
+    2259
+   ],
+   "fun": [
+    649,
+    1644
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/agra"
+  }
+ }
+}

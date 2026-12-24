@@ -53,12 +53,14 @@ def make(F, media, th, W, out):
     for i, d in enumerate(F['days'], 1):
         sp = d['spots']; pic = next((s['pic']['id'] for s in sp if s.get('pic')), None)
         if not pic: pic = spare[k % len(spare)]; k += 1
-        li = []
+        li = []; g = d.get('leg')
+        if g: li.append(f'{E(g["start"])} से {E(d["city"])}: {E(g["screen"])}, करीब {inr(g["inr"])}')
         for s in sp: li += [f'<b>{E(s["en"])}</b>' + (f': {E(s["line"])}' if s['line'] else ''), tick(s)] + ([f'{DAYS[s["closed"]["day"]]} को बंद रहता है'] if s.get('closed') and s['closed']['day'] in DAYS else [])
+        if i == D and F.get('back'): li.append(f'{E(F["back"]["screen"])}, करीब {inr(F["back"]["inr"])}')
         if i == D: li.append('फिर घर वापसी')
-        cards.append(f'<div class="day"><div class="im" style="background-image:url({img(pic)})"></div><div><b class="n">दिन {i}</b><h3>{E(" + ".join(s["en"] for s in sp))}</h3>{ul(li)}</div></div>')
+        cards.append(f'<div class="day"><div class="im" style="background-image:url({img(pic)})"></div><div><b class="n">दिन {i}{", " + E(d["city"]) if d.get("city") else ""}</b><h3>{E(" + ".join(s["en"] for s in sp))}</h3>{ul(li)}</div></div>')
     for a in range(0, len(cards), 3): P.append(f'<h2>दिन {a + 1}' + (f' से {min(a + 3, D)}' if min(a + 3, D) > a + 1 else '') + '</h2>' + ''.join(cards[a:a + 3]))
-    P.append('<h2>पूरा budget, एक इंसान का</h2>' + tb([(f'खर्चा ({D} दिन, {n} रात)', 'लगभग'), ((f'{L["base"]["city"]} से train, Sleeper, आना-जाना', inr(M['go_sum'])) if L else (f'{M["home"]} से flight, आना-जाना', inr(M['go_sum']))), (f'{n} रात होटल ({inr(M["room"])} का कमरा, आधा हिस्सा)', inr(M['stay_sum'])), (f'खाना, {D} दिन', inr(M['food_sum'])), (f'बस, ऑटो, शेयर टैक्सी ({"station" if L else "airport"} समेत)', inr(M['move_sum'])), ('जगहों के ticket', inr(M['tickets'])), ('कुल', inr(M['round']))])
+    P.append('<h2>पूरा budget, एक इंसान का</h2>' + tb([(f'खर्चा ({D} दिन, {n} रात)', 'लगभग'), ((f'{L["base"]["city"]} से train, Sleeper, आना-जाना', inr(M['go_sum'])) if L else (f'{M["home"]} से flight, आना-जाना', inr(M['go_sum']))), (f'{n} रात होटल ({inr(M["room"])} का कमरा, आधा हिस्सा)', inr(M['stay_sum'])), (f'खाना, {D} दिन', inr(M['food_sum'])), (('शहर में घूमना और एक शहर से दूसरे शहर जाना' if t.get('stops') else f'बस, ऑटो, शेयर टैक्सी ({"station" if L else "airport"} समेत)'), inr(M['move_sum'])), ('जगहों के ticket', inr(M['tickets'])), ('कुल', inr(M['round']))])
              + f'<p class="s">यह {month} के दामों से निकाला अनुमान है। Shopping, अपनी निजी गाड़ी या taxi' + (' और train में खाने का खर्चा' if L else ', और आपके शहर से वहाँ तक का किराया') + (f' इसमें नहीं है। {M["home"]} से flight लोगे, तो कुल करीब {inr(M["by_air"])}।' if L else ' इसमें नहीं है।') + f'</p><div class="grid m">'
              + box('ध्यान रखना', ul([E(x['say']) for x in F['tips']] or ['जाने से पहले मौसम देख लेना']), 'r') + box('ज़रूर खाना', ul([E(f['en']) for f in F['foods'][:2]]), 'y') + '</div><div class="grid m">'
              + (box('Emergency number', ul(['सब के लिए एक number: <b>112</b>', 'Ambulance: <b>108</b>'])) + box('Tourist helpline', ul(['<b>1363</b> (24 घंटे, भारत सरकार)'])) if t.get('country', 'India') == 'India' else
