@@ -93,3 +93,28 @@ Music: Slow Pop.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/videos/id-144868/ | dhilsobh | Pixabay Content License |
 | https://pixabay.com/photos/landscape-nature-tree-agriculture-3080146/ | rabiaworks | Pixabay Content License |
 | https://unsplash.com/photos/a-lush-green-hillside-with-a-stream-running-through-it-qHj0sGMZJF0 | Gigin Krishnan | Unsplash License |
+
+## UAE, 2026-12-24
+
+Music: Slow Pop.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://wordpress.org/photos/photo/7866470b6f/ | Krupal Lakhia | CC0 |
+| https://pixabay.com/videos/id-279507/ | LolaMonty | Pixabay Content License |
+| https://pixabay.com/videos/id-74193/ | AndersonCampos | Pixabay Content License |
+| https://pixabay.com/videos/id-165072/ | Asif_khanAK | Pixabay Content License |
+| https://pixabay.com/photos/dubai-atlantis-hotel-emirates-4722074/ | schliff | Pixabay Content License |
+| https://pixabay.com/videos/id-204165/ | Engin_Akyurt | Pixabay Content License |
+| https://pixabay.com/photos/dubai-frame-dubai-uae-emirates-4922292/ | 8268513 | Pixabay Content License |
+| https://pixabay.com/photos/mosque-arabian-white-marble-1978985/ | maxos_dim | Pixabay Content License |
+| https://pixabay.com/photos/palace-emirates-palace-hotel-uae-4863835/ | batavia60510 | Pixabay Content License |
+| https://pixabay.com/photos/abu-dhabi-yas-marina-circuit-2707298/ | wendy1704 | Pixabay Content License |
+| https://pixabay.com/photos/shawarma-food-sandwich-nutrition-4029889/ | PaulIstoan | Pixabay Content License |
+| https://pixabay.com/videos/id-47052/ | masterbert0427 | Pixabay Content License |
+| https://pixabay.com/photos/mosque-abu-dhabi-to-travel-white-615415/ | jpeter2 | Pixabay Content License |
+| https://pixabay.com/videos/id-296958/ | engrahmad2653 | Pixabay Content License |
+| https://pixabay.com/photos/burj-khalifa-emirates-dubai-uae-2212978/ | JESHOOTS-com | Pixabay Content License |
+| https://pixabay.com/photos/panorama-dubai-skyscraper-coastline-10405062/ | Sunriseforever | Pixabay Content License |
+| https://unsplash.com/photos/white-concrete-building-beside-blue-beach-NzpUstrj0w0 | Valentin G | Unsplash License |
+| https://unsplash.com/photos/ferrari-logo-on-a-roller-coaster-structure-dFRKGChGjS8 | Po-Hsuan Huang | Unsplash License |
