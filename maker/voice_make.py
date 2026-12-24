@@ -41,5 +41,8 @@ def heard(work):
         r, _ = m.transcribe(x[int(a * 16000):int(e * 16000)], language='hi', beam_size=1, condition_on_previous_text=False); h = ' '.join(z.text for z in r)
         h = re.sub(r'\d[\d,]*', lambda n: ' ' + spoken(n.group()) + ' ', h)              # Whisper writes 6600, the script says छह हज़ार छह सौ: same thing
         R[s] = round(difflib.SequenceMatcher(None, key(S[s]), key(h), autojunk=False).ratio(), 2)
+        if R[s] < .75:                                                  # listened to once more, more carefully, before the voice is blamed
+            r, _ = m.transcribe(np.pad(x[int(a * 16000):int(e * 16000)], 8000), language='hi', beam_size=5, condition_on_previous_text=False, initial_prompt='होटल, फ़्लाइट, टिकट, रुपये'); h2 = re.sub(r'\d[\d,]*', lambda n: ' ' + spoken(n.group()) + ' ', ' '.join(z.text for z in r))
+            v = round(difflib.SequenceMatcher(None, key(S[s]), key(h2), autojunk=False).ratio(), 2); print('   heard again', s, R[s], '->', v); R[s] = max(R[s], v)
         if R[s] < .6: print('   unclear', s, R[s], h[:160])
     return R

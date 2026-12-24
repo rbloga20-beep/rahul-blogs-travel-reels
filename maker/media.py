@@ -69,7 +69,7 @@ def find(F, work, need=6):
     J.append(('scenery: clips of ' + name, None, [('v', q) for q in F['clips'][:3] + [name, region + (' india' if t.get('country', 'India') == 'India' else '')]] + [('c', name), ('i', name), ('u', name)], 8))
     for d in F['days']:
         for s in d['spots'] + d.get('extra', []):
-            e, c = s['en'], d.get('city') or name; q = [(k, f'{e} {c}') for k in 'coviu'] + [(k, e) for k in 'ou'] + [(k, m) for m in s.get('media', [])[:2] for k in 'cu']
+            e, c = s['en'], d.get('city') or name; q = [(k, f'{e} {c}') for k in 'coviu'] + [(k, m) for m in s.get('media', [])[:2] for k in 'ci'] + [('v', m) for m in s.get('media', [])[:1]]          # Unsplash once per sight: 50 questions an hour are free
             J.append(('sight: ' + e, s, q, 2))
     for f in F['foods'][:2]: J.append(('food: ' + f['en'], f, [('i', f['en']), ('v', f['en']), ('c', f['en'] + ' food')], 2))
 
@@ -105,6 +105,11 @@ def find(F, work, need=6):
         r = gemini(ASK.format(name=name, region=region, country=t.get('country', 'India'), top=8, sheets='\n'.join(sheets[i] for i in part)), [imgs[i] for i in part], temp=.2, check=lambda j, part=part: '' if {p.get('sheet') for p in j.get('picks', [])} >= set(part) else f'sheets {part} once each')
         P += [p for p in r['picks'] if p['sheet'] in part]
     used, cred, clips = set(), [], []; by = {p['sheet']: p.get('best') or [] for p in P}
+    for i, (title, o, K) in enumerate(info):                       # a sight whose sheet got no pick is looked at once more, alone
+        if not title.startswith('sight') or by.get(i): continue
+        try: by[i] = next(p for p in gemini(ASK.format(name=name, region=region, country=t.get('country', 'India'), top=3, sheets=sheets[i]), [imgs[i]], temp=.2, check=lambda j, i=i: '' if i in {p.get('sheet') for p in j.get('picks', [])} else f'sheet {i} is missing')['picks'] if p['sheet'] == i).get('best') or []
+        except Exception as e: print('   second look', title, str(e)[:80])
+        print('   second look:', title, len(by.get(i) or []), 'picks')
 
     def take(x, c, n):
         if x['url'] in used: return None

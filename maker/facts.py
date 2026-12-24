@@ -271,6 +271,7 @@ def research(t, P):
             a = a if a and quoted(P, a) and amount(a) else None; b = b if b and quoted(P, b) and amount(b) else None
             if a and b and SITE[a['src']] != SITE[b['src']] and .6 <= a['inr'] / b['inr'] <= 1.67: s['price'] = int(max(a['inr'], b['inr'])); s['ticket'] = 'two sources'   # the higher one: an old page shows the old, lower price
             elif quoted(P, s.get('free')) and re.search(r'free|no entry|entry fee:? (none|nil)', s['free']['quote'], re.I): s['ticket'] = 'ask' if a or b else 'free'
+            elif (a or b) and '-->' in (a or b)['quote']: pass                     # a sale list (75 --> 10): often a child's or an extra ticket
             elif a or b: s['ticket'] = 'one source'; s['single'] = int((a or b)['inr'])
             if not quoted(P, s.get('closed')) or (s.get('closed') or {}).get('day', '') not in s['closed']['quote']: s['closed'] = None
     r = j.get('rain'); j['rain'] = [MEN.index(m) for m in r['months'] if m in MEN] if r and quoted(P, r) else []
@@ -305,6 +306,28 @@ def review(t, P, j):
         if o.get('drop'): o[key(o)] = ''
     j['tips'] = [x for x in j['tips'][:2] if x['say']]
     return j
+
+
+def checked(t, F):
+    """Ticket prices checked by hand on official or seller pages (topics.json "fees", in the money of "fee_cur") go before what the AI read; 0 = no trustworthy price, nothing is said."""
+    if not t.get('fees'): return
+    Q = json.loads(get('https://open.er-api.com/v6/latest/INR', BOT, tries=3) or '{}').get('rates', {}); k = 1 / Q[t['fee_cur']]
+    for d in F['days']:
+        for s in d['spots'] + d.get('extra', []):
+            v = next((v for q, v in t['fees'].items() if all(w in norm(s['en']).split() for w in norm(q).split())), None)
+            if v is None: continue
+            s.pop('single', None); s['price'] = int(round(v * k / 50) * 50) or None; s['ticket'] = 'checked' if v else 'ask'
+
+
+def tally(F):
+    """All sums of one person's trip from the daily figures, the fares and the tickets of the chosen sights. Runs again when a sight changes."""
+    t = F['topic']; n, M = t['nights'], F['money']; fees = [s.get('price') or s.get('single') or 0 for d in F['days'] for s in d['spots']]
+    road = F['rail']['road'] if F['rail'] else F['air_km']; M['way'] = 0 if road <= 15 else int(round(road * 2 * 2.5 / 50) * 50)       # station or airport and back by bus / shared taxi, Rs 2.5 a km
+    M['stay_sum'] = int(round(M['room'] * n / 2 / 50) * 50); M['food_sum'] = int(round(M['food'] * (n + 1) / 100) * 100)
+    legs = sum(d['leg']['inr'] for d in F['days'] if d.get('leg')) + ((F.get('back') or {}).get('inr') or 0); M['legs'] = legs; M['move_sum'] = int(round((M['local'] * (n + 1) + M['way'] + legs) / 100) * 100); M['tickets'] = int(-(-max(sum(fees), M['fun_sum']) // 100) * 100)     # abroad: tickets every day (Dubai showed Rs 600 in all)
+    M['go'] = 'Train' if F['rail'] else 'Flight'; M['go_sum'] = 2 * F['rail']['base']['sl'] if F['rail'] else M['flight_used']; M['land'] = M['stay_sum'] + M['food_sum'] + M['move_sum'] + M['tickets']
+    more = r500(M['go_sum'] + M['land'], True) - M['go_sum'] - M['land']; M['move_sum'] += more; M['land'] += more; M['total'] = M['round'] = M['go_sum'] + M['land']          # the rows add up to a round total
+    M['by_air'] = M['land'] + M['flight_used']
 
 
 def collect(t):
@@ -369,13 +392,7 @@ def collect(t):
     F['sources'] = {k: p['url'] for k, p in P.items()}
     # money: one person, room shared by two; inside India the way there is counted by train (sleeper), flight is the second choice
     F['rail'] = None if ab else rail(t['slug']); print('  train', F['rail'] and (F['rail']['station'], [(r['city'], r['sl'], r['ac'], r['fast']) for r in F['rail']['table']]))
-    n, M = t['nights'], F['money']; fees = [s.get('price') or s.get('single') or 0 for d in F['days'] for s in d['spots']]
-    road = F['rail']['road'] if F['rail'] else F['air_km']; M['way'] = 0 if road <= 15 else int(round(road * 2 * 2.5 / 50) * 50)       # station or airport and back by bus / shared taxi, Rs 2.5 a km
-    M['stay_sum'] = int(round(M['room'] * n / 2 / 50) * 50); M['food_sum'] = int(round(M['food'] * (n + 1) / 100) * 100)
-    legs = sum(d['leg']['inr'] for d in F['days'] if d.get('leg')) + ((F.get('back') or {}).get('inr') or 0); M['legs'] = legs; M['move_sum'] = int(round((M['local'] * (n + 1) + M['way'] + legs) / 100) * 100); M['tickets'] = int(-(-max(sum(fees), (b['fun'][0] + b['fun'][1]) / 2 * (n + 1) if ab else b['fun'][0]) // 100) * 100)     # abroad: tickets every day (Dubai showed Rs 600 in all)
-    M['go'] = 'Train' if F['rail'] else 'Flight'; M['go_sum'] = 2 * F['rail']['base']['sl'] if F['rail'] else M['flight_used']; M['land'] = M['stay_sum'] + M['food_sum'] + M['move_sum'] + M['tickets']
-    more = r500(M['go_sum'] + M['land'], True) - M['go_sum'] - M['land']; M['move_sum'] += more; M['land'] += more; M['total'] = M['round'] = M['go_sum'] + M['land']          # the rows add up to a round total
-    M['by_air'] = M['land'] + M['flight_used']
+    F['money']['fun_sum'] = (b['fun'][0] + b['fun'][1]) / 2 * (t['nights'] + 1) if ab else b['fun'][0]; checked(t, F); tally(F)
     return F
 
 

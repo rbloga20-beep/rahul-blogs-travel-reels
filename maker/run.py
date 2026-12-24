@@ -76,7 +76,7 @@ def theme(n):
 def make(t, turn):
     W = f'{HERE}/work/{t["slug"]}'; shutil.rmtree(W, ignore_errors=True)
     for d in ('assets', 'voice', 'src', 'out'): os.makedirs(f'{W}/{d}')
-    F = facts.collect(t); save(W + '/facts.json', F); m = media.find(F, W); save(W + '/facts.json', F); save(W + '/media.json', m)
+    F = facts.collect(t); save(W + '/facts.json', F); m = media.find(F, W); facts.tally(F); save(W + '/facts.json', F); save(W + '/media.json', m)          # a sight may have changed, so the sums run again
     P = plan.make(F, turn, m); F['concept'] = P['concept']; save(W + '/facts.json', F); P['media'] = m; save(W + '/plan.json', P); save(W + '/script.json', P['script']); print('  plan', P['concept'], len(P['scenes']), 'scenes'); [print('   ', *x) for x in P['script']]
     th = theme(turn); pdf.make(F, m, th, W, W + '/out/itinerary.pdf')          # cheap steps first, the voice quota is small
     return finish(W, F, P, th, turn, m)

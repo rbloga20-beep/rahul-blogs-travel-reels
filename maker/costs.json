@@ -389,5 +389,28 @@
    "scope": "place",
    "url": "https://www.budgetyourtrip.com/india/agra"
   }
+ },
+ "india/hyderabad": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    758,
+    1732
+   ],
+   "local": [
+    471,
+    1087
+   ],
+   "food": [
+    1115,
+    2549
+   ],
+   "fun": [
+    591,
+    1350
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/hyderabad"
+  }
  }
 }

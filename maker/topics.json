@@ -30,7 +30,14 @@
   "must": [
    "Desert Safari",
    "Burj Khalifa"
-  ]
+  ],
+  "fees": {
+   "Desert Safari": 210,
+   "Burj Khalifa": 188,
+   "Dubai Aquarium": 169,
+   "Dubai Fountain": 0
+  },
+  "fee_cur": "AED"
  },
  {
   "name": "UAE",
@@ -104,7 +111,17 @@
    "src": "https://rtadubai.github.io/dubai-bus-e101"
   },
   "title": "Dubai + Abu Dhabi",
-  "title_hi": "दुबई और अबू धाबी"
+  "title_hi": "दुबई और अबू धाबी",
+  "fees": {
+   "Desert Safari": 210,
+   "Burj Khalifa": 188,
+   "Dubai Aquarium": 169,
+   "Dubai Fountain": 0,
+   "Louvre": 70,
+   "Ferrari World": 345,
+   "Emirates Palace": 0
+  },
+  "fee_cur": "AED"
  },
  {
   "name": "Japan",
@@ -333,7 +350,7 @@
     "name": "Cebu",
     "hi": "सेबू",
     "nights": 2,
-    "byt": "philippines/cebu-city",
+    "byt": "philippines/cebu",
     "momondo": "cebu-city",
     "voy": "Cebu City",
     "leg": {
