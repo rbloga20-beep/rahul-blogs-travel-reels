@@ -26,7 +26,8 @@
    "doc": "और पासपोर्ट, कम से कम छह महीने वैलिड रखो।",
    "doc_screen": "Passport 6 महीने valid",
    "src": "https://gdrfad.gov.ae/en/node/13973"
-  }
+  },
+  "hold": "whole-country reels first (Rahul 2026-12-24)"
  },
  {
   "name": "Kuala Lumpur",
@@ -77,7 +78,8 @@
    "doc": "आधार कार्ड, यहाँ नहीं चलता।",
    "doc_screen": "Aadhaar नहीं चलता",
    "src": "https://indembkathmandu.gov.in/valid-travel-documents"
-  }
+  },
+  "hold": "whole-country reels first (Rahul 2026-12-24)"
  },
  {
   "name": "Maldives",
@@ -135,7 +137,8 @@
    "doc": "पहुँचने से पहले के तीन दिनों में, ऑनलाइन अराइवल कार्ड भर देना, ये फ़्री है।",
    "doc_screen": "Arrival Card FREE",
    "src": "https://newdelhi.thaiembassy.org/en/content/latest-update-on-revision-to-thailand-s-visa-exemp"
-  }
+  },
+  "hold": "whole-country reels first (Rahul 2026-12-24)"
  },
  {
   "name": "Pattaya",
@@ -164,7 +167,8 @@
    "doc": "पहुँचने से पहले के तीन दिनों में, ऑनलाइन अराइवल कार्ड भर देना, ये फ़्री है।",
    "doc_screen": "Arrival Card FREE",
    "src": "https://newdelhi.thaiembassy.org/en/content/latest-update-on-revision-to-thailand-s-visa-exemp"
-  }
+  },
+  "hold": "whole-country reels first (Rahul 2026-12-24)"
  },
  {
   "name": "Manila",
@@ -193,7 +197,8 @@
    "doc": "वापसी का टिकट और होटल की बुकिंग, साथ रखो।",
    "doc_screen": "Return Ticket + Hotel",
    "src": "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines"
-  }
+  },
+  "hold": "whole-country reels first (Rahul 2026-12-24)"
  },
  {
   "name": "Hanoi",
@@ -222,7 +227,8 @@
    "doc": "पासपोर्ट छह महीने वैलिड हो, और ई-वीज़ा का प्रिंट साथ रखो।",
    "doc_screen": "e-Visa का Print",
    "src": "https://evisa.gov.vn"
-  }
+  },
+  "hold": "whole-country reels first (Rahul 2026-12-24)"
  },
  {
   "name": "Abu Dhabi",
@@ -251,7 +257,8 @@
    "doc": "और पासपोर्ट, कम से कम छह महीने वैलिड रखो।",
    "doc_screen": "Passport 6 महीने valid",
    "src": "https://gdrfad.gov.ae/en/node/13973"
-  }
+  },
+  "hold": "whole-country reels first (Rahul 2026-12-24)"
  },
  {
   "name": "Tokyo",
@@ -280,7 +287,8 @@
    "doc": "और पासपोर्ट, कम से कम छह महीने वैलिड रखो।",
    "doc_screen": "Passport 6 महीने valid",
    "src": "https://www.in.emb-japan.go.jp/itpr_en/Visa.html"
-  }
+  },
+  "hold": "whole-country reels first (Rahul 2026-12-24)"
  },
  {
   "name": "Munnar",

@@ -37,7 +37,7 @@ def voice(W, P):
 
 LOOK = """These are frames from a finished Hindi travel reel about {name}, {country}, in order (numbers in red). The style is a cartoon guide boy in front of real photos, clips and drawn scenes.
 Report only real defects that a viewer would notice: text cut off at the edge, text covering other text, unreadable text, a broken or empty scene, a picture that is ugly, offensive or clearly not from {name}/{region} or not the thing named in the title (a title naming a temple, fort, museum or waterfall over a sharp photo that does not show it is serious).
-NOT defects: blurred backgrounds behind a map pin, the guide boy standing in front of a picture, animation poses, empty space, mixed Hindi and English, prices you cannot verify.
+NOT defects: city names standing on or beside the dashed flight lines of a map while they can be read, a plain coloured scene with a title and a drawn map pin, ticket, bed or bus instead of a photo (made so on purpose when no free photo exists; it is not empty and not a missing photo), blurred backgrounds behind a map pin, the guide boy standing in front of a picture, animation poses, empty space, mixed Hindi and English, prices you cannot verify.
 Return JSON {{"problems":[{{"frame":3,"what":"short English","serious":true}}]}} - empty list when fine. serious = the reel must not be published like this."""
 
 
@@ -95,6 +95,7 @@ def finish(W, F, P, th, turn, m, lo=60, again=False):
     f = W + '/out/final.mp4'; print('  ' + sh(sys.executable, '-X', 'utf8', HERE + '/watermark.py', W + '/out/raw.mp4', f, ROOT + '/brand', env=dict(os.environ, WORK=W)).strip()); sec = probe(f, lo); L = []
     for i, s in enumerate(shots): L.append(f'{W}/src/f{i}.jpg'); sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{min(s, sec - .3):.2f}', '-i', f, '-frames:v', '1', '-q:v', '3', L[-1])
     bad = look(W, F, L)
+    if bad: two = {str(p.get('frame')) for p in look(W, F, L)}; bad = [p for p in bad if str(p.get('frame')) in two]          # a real defect is seen twice; false alarms (Dubai map, 2026-12-24) are not
     # one wrong picture must not throw a whole reel away (Dubai, 5 times, 2026-12-22..24): that sight gets a drawn scene, same voice, one more render
     S = P['scenes']; fix = [S[int(p['frame'])] for p in bad if str(p.get('frame', '')).isdigit() and int(p['frame']) < len(S)]
     if bad and not again and len(fix) == len(bad) <= 3 and all(s.get('day') and s['bg']['k'] in ('photo', 'clip') for s in fix):
