@@ -317,7 +317,7 @@ def publish(r, git, again):
                  fare=dict(iata=t['iata'], cities=F['money']['cities_en'], range=F['money']['flight'], date=today, slug=t['slug']), guide=dict(country=name, words=sorted({w.lower() for w in [t['name'], t['hi'], *F['words']]}), link=f'{SELF}/itinerary/{slug}.pdf', file=p))
 
     def change():
-        s = load(STOCK, []); old = [g['not_before'] for g in s if g['guide']['country'] == name and not g.get('tried') and not g.get('series') and g.get('not_before')]; entry['not_before'] = min(old + [entry['not_before']])          # a remade reel keeps its place, so no evening stays empty
+        s = load(STOCK, []); old = [g['not_before'] for g in s if g['guide']['country'] == name and not g.get('tried') and not g.get('series') and g.get('not_before')]; entry['not_before'] = max(min(old + [entry['not_before']]), F['topic'].get('not_before', ''))          # a remade reel keeps its place, so no evening stays empty
         s = [g for g in s if g['guide']['country'] != name or g.get('tried') or g.get('series')] + [entry]; save(STOCK, s); open(f'{ROOT}/guides/{name.lower()}.txt', 'w', encoding='utf-8', newline='\n').write(caption(F) + '\n')
         st = load(STATE, dict(turn=0, used=[], failed={})); st['turn'] += 1; st['used'] = [u for u in st['used'] if u['name'] != name] + [dict(slug=t['slug'], date=today, name=name)]; st['failed'].pop(t['slug'], None); save(STATE, st); c = HERE + '/CREDITS.md'
         old = open(c, encoding='utf-8').read() if os.path.exists(c) else '# Credits of the automatic guides\n\nEverything is free for commercial use. Fonts: Baloo 2 (SIL OFL 1.1). Map: Natural Earth (public domain).\n'
