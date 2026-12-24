@@ -118,3 +118,18 @@ Music: Slow Pop.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/panorama-dubai-skyscraper-coastline-10405062/ | Sunriseforever | Pixabay Content License |
 | https://unsplash.com/photos/white-concrete-building-beside-blue-beach-NzpUstrj0w0 | Valentin G | Unsplash License |
 | https://unsplash.com/photos/ferrari-logo-on-a-roller-coaster-structure-dFRKGChGjS8 | Po-Hsuan Huang | Unsplash License |
+
+## Manali, 2026-12-24
+
+Music: Easy Monday.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://unsplash.com/photos/a-group-of-people-outside-F4ybv3lThTs | Aditya Chache | Unsplash License |
+| https://unsplash.com/photos/a-group-of-people-standing-on-top-of-a-snow-covered-slope-Aherxmet82o | Aditya Chache | Unsplash License |
+| https://pixabay.com/photos/mountains-india-himalayas-rothang-2637517/ | louisredon | Pixabay Content License |
+| https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941788/ | thestorychef | Pixabay Content License |
+| https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941787/ | thestorychef | Pixabay Content License |
+| https://pixabay.com/photos/manali-himachal-pradesh-india-5104279/ | AnirMitra | Pixabay Content License |
+| https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941810/ | thestorychef | Pixabay Content License |
+| https://pixabay.com/photos/himalayas-manali-trekking-mountains-3572246/ | HiteshHtSharma | Pixabay Content License |

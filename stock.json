@@ -92,44 +92,6 @@
   "tried": "2026-12-23"
  },
  {
-  "approved": true,
-  "auto": true,
-  "not_before": "2026-12-21",
-  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/manali.mp4",
-  "bytes": 92166014,
-  "seconds": 137,
-  "cover_ms": 3260,
-  "fare": {
-   "iata": "IXC",
-   "cities": [
-    "Delhi",
-    "Ahmedabad"
-   ],
-   "range": [
-    5500,
-    11000
-   ],
-   "date": "2026-12-20",
-   "slug": "manali",
-   "checked": "2026-12-24"
-  },
-  "guide": {
-   "country": "Manali",
-   "words": [
-    "hidimba",
-    "kullu",
-    "manali",
-    "rohtang",
-    "solang valley",
-    "मनाली",
-    "रोहतांग",
-    "सोलांग"
-   ],
-   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/manali.pdf",
-   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/manali.pdf"
-  }
- },
- {
   "approved": false,
   "auto": true,
   "not_before": "2026-12-22",
@@ -243,6 +205,44 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/uae.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/uae.pdf"
+  }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-21",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/manali.mp4",
+  "bytes": 63685755,
+  "seconds": 129.83,
+  "cover_ms": 4979,
+  "fare": {
+   "iata": "IXC",
+   "cities": [
+    "Delhi",
+    "Ahmedabad"
+   ],
+   "range": [
+    5500,
+    11000
+   ],
+   "date": "2026-12-24",
+   "slug": "manali"
+  },
+  "guide": {
+   "country": "Manali",
+   "words": [
+    "himachal",
+    "manali",
+    "mountains",
+    "snow",
+    "trekking",
+    "पहाड़",
+    "मनाली",
+    "हिमाचल"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/manali.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/manali.pdf"
   }
  }
 ]
