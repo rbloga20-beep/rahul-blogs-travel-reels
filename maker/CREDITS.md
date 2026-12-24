@@ -74,3 +74,22 @@ Music: Feel Alive.mp3 (Mixkit Stock Music Free License)
 | https://commons.wikimedia.org/wiki/File:Vashisht_temple_(17308205339).jpg | Ashish Gupta from Noida, India | CC BY 2.0 |
 | https://commons.wikimedia.org/wiki/File:Jon_Evans,_Jogini_Waterfall_near_Manali.jpg | Jon Evans | CC BY 4.0 |
 | https://commons.wikimedia.org/wiki/File:Kullu_Valley,_Naggar_Castle,_India.jpg | Vyacheslav Argenberg | CC BY 4.0 |
+
+## Munnar, 2026-12-24
+
+Music: Slow Pop.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/nilgiri-kerala-munnar-eravikulam-4940690/ | adithyanr | Pixabay Content License |
+| https://wordpress.org/photos/photo/66764d84cd/ | mujuonly | CC0 |
+| https://commons.wikimedia.org/wiki/File:Munnar_Echo_Point.jpg | Vinay~commonswiki | Public domain |
+| https://unsplash.com/photos/a-green-valley-with-trees-tVvAQUZva9g | Manoj Baishya | Unsplash License |
+| https://pixabay.com/photos/fish-curry-red-gravy-fish-3688482/ | pratyksh | Pixabay Content License |
+| https://pixabay.com/photos/masala-tea-cookies-indian-tea-tea-8020912/ | RitazMaini | Pixabay Content License |
+| https://pixabay.com/photos/munnar-kerala-tea-plantation-green-4769654/ | saxanrappai | Pixabay Content License |
+| https://pixabay.com/photos/mountains-field-plantation-nature-8864812/ | Anshul_Tilondiya | Pixabay Content License |
+| https://unsplash.com/photos/green-grass-field-near-mountain-under-blue-sky-during-daytime-vAFqjkz0oPQ | gaurav kumar | Unsplash License |
+| https://pixabay.com/videos/id-144868/ | dhilsobh | Pixabay Content License |
+| https://pixabay.com/photos/landscape-nature-tree-agriculture-3080146/ | rabiaworks | Pixabay Content License |
+| https://unsplash.com/photos/a-lush-green-hillside-with-a-stream-running-through-it-qHj0sGMZJF0 | Gigin Krishnan | Unsplash License |

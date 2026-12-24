@@ -95,43 +95,6 @@
   "approved": true,
   "auto": true,
   "not_before": "2026-12-21",
-  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/munnar.mp4",
-  "bytes": 73099116,
-  "seconds": 116.57,
-  "cover_ms": 2690,
-  "fare": {
-   "iata": "COK",
-   "cities": [
-    "Bengaluru",
-    "Chennai"
-   ],
-   "range": [
-    7000,
-    13500
-   ],
-   "date": "2026-12-20",
-   "slug": "munnar",
-   "checked": "2026-12-24"
-  },
-  "guide": {
-   "country": "Munnar",
-   "words": [
-    "eravikulam",
-    "kerala",
-    "mattupetty",
-    "munnar",
-    "tea garden",
-    "केरल",
-    "मुन्नार"
-   ],
-   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/munnar.pdf",
-   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/munnar.pdf"
-  }
- },
- {
-  "approved": true,
-  "auto": true,
-  "not_before": "2026-12-21",
   "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/manali.mp4",
   "bytes": 92166014,
   "seconds": 137,
@@ -201,6 +164,44 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/jaipur.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaipur.pdf"
+  }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-21",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/munnar.mp4",
+  "bytes": 57662032,
+  "seconds": 110.37,
+  "cover_ms": 5399,
+  "fare": {
+   "iata": "COK",
+   "cities": [
+    "Bengaluru",
+    "Chennai"
+   ],
+   "range": [
+    7000,
+    13500
+   ],
+   "date": "2026-12-24",
+   "slug": "munnar"
+  },
+  "guide": {
+   "country": "Munnar",
+   "words": [
+    "hills",
+    "kerala",
+    "munnar",
+    "tea",
+    "केरल",
+    "चाय",
+    "पहाड़",
+    "मुन्नार"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/munnar.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/munnar.pdf"
   }
  }
 ]
