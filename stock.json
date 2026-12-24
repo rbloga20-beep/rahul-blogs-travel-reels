@@ -244,5 +244,44 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/manali.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/manali.pdf"
   }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-25",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/japan.mp4",
+  "bytes": 101146352,
+  "seconds": 165.1,
+  "cover_ms": 5050,
+  "fare": {
+   "iata": "TYO",
+   "cities": [
+    "Kolkata",
+    "Ahmedabad"
+   ],
+   "range": [
+    43500,
+    74000
+   ],
+   "date": "2026-12-24",
+   "slug": "japan"
+  },
+  "guide": {
+   "country": "Japan",
+   "words": [
+    "japan",
+    "kyoto",
+    "osaka",
+    "tokyo",
+    "travel",
+    "ओसाका",
+    "क्योतो",
+    "जापान",
+    "टोक्यो"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/japan.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/japan.pdf"
+  }
  }
 ]

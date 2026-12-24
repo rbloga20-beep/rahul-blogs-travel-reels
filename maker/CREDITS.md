@@ -133,3 +133,32 @@ Music: Easy Monday.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/manali-himachal-pradesh-india-5104279/ | AnirMitra | Pixabay Content License |
 | https://pixabay.com/photos/manali-himalayas-quiet-backdrop-1941810/ | thestorychef | Pixabay Content License |
 | https://pixabay.com/photos/himalayas-manali-trekking-mountains-3572246/ | HiteshHtSharma | Pixabay Content License |
+
+## Japan, 2026-12-24
+
+Music: Slow Pop.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/fushimi-inari-shrine-torii-temple-1886975/ | oadtz | Pixabay Content License |
+| https://pixabay.com/videos/id-336514/ | Kanenori | Pixabay Content License |
+| https://pixabay.com/photos/kyoto-japan-bamboo-bokeh-adventure-1860521/ | Walkerssk | Pixabay Content License |
+| https://pixabay.com/photos/japan-kyoto-kiyomizu-dera-japanese-1432858/ | Michelle-Maria | Pixabay Content License |
+| https://pixabay.com/photos/autumn-nature-foliage-leaves-trees-7589934/ | jwvein | Pixabay Content License |
+| https://pixabay.com/photos/japan-japanese-osaka-namba-3664500/ | oakdog | Pixabay Content License |
+| https://pixabay.com/photos/whale-shark-shark-aquarium-water-281498/ | JimmyDominico | Pixabay Content License |
+| https://pixabay.com/photos/pagoda-senso-ji-temple-asakusa-2405537/ | pen_ash | Pixabay Content License |
+| https://pixabay.com/photos/meiji-shrine-tokyo-shinto-shrine-9615712/ | ChiemSeherin | Pixabay Content License |
+| https://pixabay.com/photos/ramen-japanese-food-cooking-2199962/ | takedahrs | Pixabay Content License |
+| https://pixabay.com/photos/food-japanese-food-japan-delicious-4921368/ | jojomild | Pixabay Content License |
+| https://pixabay.com/videos/id-202982/ | Kanenori | Pixabay Content License |
+| https://pixabay.com/videos/id-214940/ | Kanenori | Pixabay Content License |
+| https://pixabay.com/photos/caldera-lake-mountain-water-6310371/ | DeltaWorks | Pixabay Content License |
+| https://pixabay.com/photos/japanese-umbrellas-parasols-636870/ | DeltaWorks | Pixabay Content License |
+| https://pixabay.com/videos/id-235285/ | Kanenori | Pixabay Content License |
+| https://pixabay.com/videos/id-275983/ | Kanenori | Pixabay Content License |
+| https://pixabay.com/videos/id-173522/ | Kanenori | Pixabay Content License |
+| https://pixabay.com/photos/mountain-volcano-peak-summit-477832/ | kimura2 | Pixabay Content License |
+| https://pixabay.com/photos/osaka-castle-japan-ogu-osaka-1398125/ | SANGYEON | Pixabay Content License |
+| https://pixabay.com/photos/tokyo-skytree-cherry-blossoms-sakura-8645455/ | phgvu307 | Pixabay Content License |
+| https://pixabay.com/videos/id-181114/ | MagicTV | Pixabay Content License |
