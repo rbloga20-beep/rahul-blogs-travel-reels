@@ -359,5 +359,43 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/krabi.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/krabi.pdf"
   }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-25",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/coorg.mp4",
+  "bytes": 56983975,
+  "seconds": 108.37,
+  "cover_ms": 4960,
+  "fare": {
+   "iata": "IXE",
+   "cities": [
+    "Bengaluru",
+    "Pune"
+   ],
+   "range": [
+    6000,
+    12000
+   ],
+   "date": "2026-12-24",
+   "slug": "coorg"
+  },
+  "guide": {
+   "country": "Coorg",
+   "words": [
+    "coorg",
+    "kodagu",
+    "kurg",
+    "madikeri",
+    "कुर्ग",
+    "कूर्ग",
+    "कोडागु",
+    "मडिकेरी"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/coorg.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/coorg.pdf"
+  }
  }
 ]

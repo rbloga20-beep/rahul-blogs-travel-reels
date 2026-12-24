@@ -223,3 +223,17 @@ Music: Electro Dreams.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/thailand-water-sea-beach-bay-1126103/ | HelmutHohenstein | Pixabay Content License |
 | https://unsplash.com/photos/man-wearing-brown-shirt-mountain-climbing-at-daytime-etYvgxNEKlM | Hu Chen | Unsplash License |
 | https://unsplash.com/photos/monkey-sitting-on-white-concrete-wall-during-daytime-5n6dpJAoq2Q | Ioana Mohanu | Unsplash License |
+
+## Coorg, 2026-12-24
+
+Music: Serene View.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://unsplash.com/photos/an-elephant-is-walking-down-a-dirt-road-IHwt8DQk6gM | Udara Karunarathna | Unsplash License |
+| https://pixabay.com/videos/id-211247/ | jeftymatricio1 | Pixabay Content License |
+| https://pixabay.com/photos/waterfall-coorg-india-karnataka-2103104/ | nehaparti95 | Pixabay Content License |
+| https://pixabay.com/photos/coorg-fog-forests-greenery-hills-543854/ | rajeeshtk | Pixabay Content License |
+| https://pixabay.com/photos/coffee-plantation-coffea-robusta-345367/ | sarangib | Pixabay Content License |
+| https://pixabay.com/photos/coffee-plantation-coffea-robusta-345371/ | sarangib | Pixabay Content License |
+| https://unsplash.com/photos/a-man-walking-down-a-set-of-stairs-in-the-middle-of-a-forest-KB-Df85SnG4 | Praswin Prakashan | Unsplash License |
