@@ -168,7 +168,7 @@ def cut(t, k, p, n):
 
 
 FAMOUS = """Below are web pages about {city}, {country}. List the {n} things {city} is really famous for among tourists: the sights and the experiences people travel there for (a famous tower, temple, beach, viewpoint, desert safari, boat ride, toy train...).
-Most important first: number 1 is what every visitor would be shocked to miss. Judge by how prominently the pages present it and by what is commonly known.
+Most important first: number 1 is what every visitor would be shocked to miss. When the one signature sight of the whole country or region is a usual day trip from {city} and the pages name it (Mount Fuji from Tokyo, the Taj Mahal from Delhi), it belongs in the list, near the top. Judge by how prominently the pages present it and by what is commonly known.
 Never list: hotels, shops, restaurants, ordinary malls or parks, offices, minor museums, festivals of one week, things that can be seen only in some years (a flower that blooms once in twelve years) or are closed now, things far outside a day trip, or anything only to fill the list. A shorter list is better than a weak one.
 Return JSON {{"famous":[{{"en":"short usual English name exactly as in the pages, 1 to 4 words, no brackets","why":"max 8 words"}}]}}
 
@@ -312,6 +312,7 @@ def checked(t, F):
     """Ticket prices checked by hand on official or seller pages (topics.json "fees", in the money of "fee_cur") go before what the AI read; 0 = no trustworthy price, nothing is said."""
     if not t.get('fees'): return
     Q = json.loads(get('https://open.er-api.com/v6/latest/INR', BOT, tries=3) or '{}').get('rates', {}); k = 1 / Q[t['fee_cur']]
+    for x in F['topic'].get('trips', []): x['inr'] = int(round(x['amt'] * k / 50) * 50)          # the bus of a day trip (Tokyo - Mount Fuji and back)
     for d in F['days']:
         for s in d['spots'] + d.get('extra', []):
             v = next((v for q, v in t['fees'].items() if all(w in norm(s['en']).split() for w in norm(q).split())), None)
@@ -324,7 +325,7 @@ def tally(F):
     t = F['topic']; n, M = t['nights'], F['money']; fees = [s.get('price') or s.get('single') or 0 for d in F['days'] for s in d['spots']]
     road = F['rail']['road'] if F['rail'] else F['air_km']; M['way'] = 0 if road <= 15 else int(round(road * 2 * 2.5 / 50) * 50)       # station or airport and back by bus / shared taxi, Rs 2.5 a km
     M['stay_sum'] = int(round(M['room'] * n / 2 / 50) * 50); M['food_sum'] = int(round(M['food'] * (n + 1) / 100) * 100)
-    legs = sum(d['leg']['inr'] for d in F['days'] if d.get('leg')) + ((F.get('back') or {}).get('inr') or 0); M['legs'] = legs; M['move_sum'] = int(round((M['local'] * (n + 1) + M['way'] + legs) / 100) * 100); M['tickets'] = int(-(-max(sum(fees), M['fun_sum']) // 100) * 100)     # abroad: tickets every day (Dubai showed Rs 600 in all)
+    legs = sum(x.get('inr', 0) for x in t.get('trips', [])) + sum(d['leg']['inr'] for d in F['days'] if d.get('leg')) + ((F.get('back') or {}).get('inr') or 0); M['legs'] = legs; M['move_sum'] = int(round((M['local'] * (n + 1) + M['way'] + legs) / 100) * 100); M['tickets'] = int(-(-(sum(fees) if t.get('fees') and all(s['ticket'] in ('free', 'checked', 'two sources') for d in F['days'] for s in d['spots']) else max(sum(fees), M['fun_sum'])) // 100) * 100)     # abroad: tickets every day (Dubai showed Rs 600 in all)
     M['go'] = 'Train' if F['rail'] else 'Flight'; M['go_sum'] = 2 * F['rail']['base']['sl'] if F['rail'] else M['flight_used']; M['land'] = M['stay_sum'] + M['food_sum'] + M['move_sum'] + M['tickets']
     more = r500(M['go_sum'] + M['land'], True) - M['go_sum'] - M['land']; M['move_sum'] += more; M['land'] += more; M['total'] = M['round'] = M['go_sum'] + M['land']          # the rows add up to a round total
     M['by_air'] = M['land'] + M['flight_used']

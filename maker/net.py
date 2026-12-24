@@ -23,8 +23,8 @@ def get(u, h=BROWSER, tries=3, timeout=45, binary=False):
             return r if binary else r.decode('utf-8', 'ignore')
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503, 504): return None
-            time.sleep(min(60, int(e.headers.get('retry-after') or 0) or 6 * (a + 1)))
-        except Exception: time.sleep(3 * (a + 1))
+            if a + 1 < tries: time.sleep(min(60, int(e.headers.get('retry-after') or 0) or 6 * (a + 1)))          # no waiting after the last try
+        except Exception: time.sleep(3 * (a + 1) if a + 1 < tries else 0)
     return None
 
 
@@ -54,6 +54,8 @@ def gemini(prompt, images=(), check=None, temp=0.7, models=None):
                 j = json.loads(''.join(p.get('text', '') for p in r['candidates'][0]['content']['parts'] if not p.get('thought')))
                 if isinstance(j, list) and len(j) == 1 and isinstance(j[0], dict): j = j[0]
                 bad = check(j) if check else None
+                broken = re.search(r'(?:^|[\s"(])([\u0900-\u0903\u093a-\u094f\u0962\u0963][\u0900-\u097f]*)', json.dumps(j, ensure_ascii=False))          # a word cannot start with a vowel sign (ुएनो, ्रामेन)
+                if not bad and broken and a < 2: bad = f'the Hindi word {broken[1]} is broken: it starts with a vowel sign'
                 if not bad: print(f'   gemini {m} ok'); return j
                 errs.append(f'{m}: {bad}'); extra = f'\n\nYour last answer was rejected: {bad}. Fix exactly that and answer again.'; print('  ', m, 'rejected:', str(bad)[:260])
             except urllib.error.HTTPError as e:

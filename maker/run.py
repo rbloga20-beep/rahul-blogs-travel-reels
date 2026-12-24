@@ -374,7 +374,12 @@ def main():
         land = {t['name']: t.get('country', '') for t in T}; near = [land.get(u['name'], '') for u in sorted(st['used'], key=lambda u: u['date']) if land.get(u['name'], 'India') not in ('', 'India')][-2:] + [land.get(x, x) for x in W8]
         L.sort(key=lambda t: (far(t['name']) != (a <= h), t.get('country', '') in near and far(t['name']), t['slug'] in used, -sc.get(t['slug'], 0))); print('next places:', [(t['slug'], sc.get(t['slug'], 0)) for t in L[:6]])
         if '--pick' in sys.argv: return
+    import visa
     for t in L[:3]:
+        if not visa.still(t):                                       # the entry rule for Indians changed since it was written: a new one is taken when it is certain, else no reel
+            e = visa.entry(t['country']); print('  visa rule changed for', t['name'], '->', e and e['title'])
+            if not e: continue
+            t['entry'] = e
         print(f'=== {t["name"]}', flush=True)
         try:
             r = make(t, st['turn'] + (1 if one and st['turn'] % 5 == 3 else 0))          # a place asked for by name always gets the Thailand style

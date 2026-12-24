@@ -62,6 +62,73 @@ Return JSON {{"places":[{{"name":"English name","india":true,"lines":[numbers of
 {lines}"""
 
 
+LAND = """Plan a first trip of one Indian to {c} (country). People in India are asking for it now.
+Return JSON {{"name":"{c} as Indians call it, max 14 characters","hi":"the same in Devanagari","cities":[{{"name":"city or island, English","hi":"in Devanagari","nights":3,"voy":"title of its English Wikivoyage page"}}],"iata":"airport of the FIRST city with flights from India","airport":"title of that airport's English Wikipedia article","air_hi":"the first city in Devanagari"}}
+2 to 4 cities, the ones Indian first-time visitors really go to, the arrival city first, then the most visited next; each 2 or 3 nights."""
+SHORT = {'United Kingdom': 'UK', 'United States': 'USA', 'Czech Republic': 'Czechia'}
+MODE = dict(train=('ट्रेन', 'Train', 'train'), bus=('बस', 'Bus', 'bus'), ferry=('फ़ेरी', 'Ferry', 'bus'), flight=('फ़्लाइट', 'Flight', 'plane'))
+
+
+def way(a, b):
+    """Usual way between two cities: mode, hours and the one-way fare in rupees, from Rome2Rio."""
+    u = 'https://www.rome2rio.com/s/' + '/'.join(urllib.parse.quote(x.replace(' ', '-')) for x in (a, b)); x = text(get(u, tries=2, timeout=25) or ''); R = []
+    for m in re.finditer(r'"> (train|bus|plane|ferry|car ferry)\b([^₹]{0,90}?)(?:(\d+)h)? ?(?:(\d+)m)? ₹([\d,]+)–([\d,]+)', x):
+        h = int(m[3] or 0) + int(m[4] or 0) / 60; lo, hi = (int(v.replace(',', '')) for v in m.group(5, 6))
+        if .3 <= h <= 14 and 50 <= lo <= hi <= 25000 and hi <= 5 * lo: R.append(dict(mode={'plane': 'flight', 'car ferry': 'ferry'}.get(m[1], m[1]), h=max(1, round(h)), amt=int(round((lo + hi) / 2 / 50) * 50), src=u, t=h))
+    land = sorted((q for q in R if q['mode'] != 'flight'), key=lambda q: q['t']); air = [q for q in R if q['mode'] == 'flight']
+    return land[0] if land and (land[0]['t'] <= 8 or not air) else air[0] if air else None          # by land up to eight hours, else by air
+
+
+def wiki(site, title, props='extracts'):
+    x = get(f'https://en.{site}.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', prop=props, explaintext=1, format='json', redirects=1, titles=title)), UA_BOT, tries=2)
+    return next(iter(json.loads(x or '{}').get('query', {}).get('pages', {}).values()), {})
+
+
+def hindi_name(title, guess):
+    """The Hindi name Wikipedia uses; the AI's only when there is none (it once wrote "Swarg" for Switzerland)."""
+    x = get('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', prop='langlinks', lllang='hi', redirects=1, format='json', titles=title)), UA_BOT, tries=2)
+    n = (next(iter(json.loads(x or '{}').get('query', {}).get('pages', {}).values()), {}).get('langlinks') or [{}])[0].get('*', ''); n = re.sub(r'\s*[(,].*', '', n).strip()
+    return n if n and not re.search('[a-zA-Z]', n) else guess
+
+
+def country(c, lines):
+    """A whole new country, ready for the maker, or None. The AI only proposes; the code confirms the visa rule (two lists), the pages, the airport, the flights, the daily costs and the fare between the cities."""
+    import facts, math, visa
+    from hindi import say
+    from media import norm as nm
+    e = visa.entry(c); C = load(HERE + '/assets/countries.json', {})
+    if not e or c not in C: print('  trend:', c, 'visa rule not confirmed' if not e else 'not on the map'); return None
+    j = gemini(LAND.format(c=c), temp=.2, check=lambda j: '' if 2 <= len(j.get('cities') or []) <= 4 and all(isinstance(x.get('nights'), int) and 2 <= x['nights'] <= 4 and re.search(r'[\u0900-\u097f]', x.get('hi') or '') for x in j['cities']) and re.fullmatch('[A-Z]{3}', j.get('iata') or '') and re.search(r'[\u0900-\u097f]', j.get('hi') or '') and len(j['name']) <= 16 else 'cities, nights, iata or Devanagari names')
+    cs = nm(c).replace(' ', '-'); air = (wiki('wikipedia', j['airport'], 'coordinates').get('coordinates') or [None])[0]; L = []
+    if not air: print('  trend:', c, 'airport not found'); return None
+    j.update(name=SHORT.get(c, c), hi=hindi_name(c, j['hi'])); fl = facts.flights(j['iata'], nm(j['cities'][0]['name']).replace(' ', '-'))
+    if len(fl) < 3 or not all(q.get('second') for q in fl[:2]): print('  trend:', c, 'flight prices not confirmed by two pages'); return None
+    A0 = j['cities'][0]['name']
+
+    def look(x):                                                   # everything the maker will need about this city, or None
+        s = nm(x['name']).replace(' ', '-'); tx = re.sub(r'\s+', ' ', wiki('wikivoyage', x['voy']).get('extract', '')); b = facts.byt(f'{cs}/{s}', True) if len(tx) >= 4000 else None; h = facts.hotels(s) if b and b['scope'] == 'place' else {}
+        w = way(A0, x['name']) if x['name'] != A0 and (h.get('cheap') or h.get('quart')) else None
+        if not (h.get('cheap') or h.get('quart')) or (x['name'] != A0 and not w): print('  trend:', c, x['name'], 'left out: page', len(tx), 'costs', b and b['scope'], 'hotel', h.get('cheap') or h.get('quart'), 'way', w and w['mode']); return None
+        return dict(slug=s, name=x['name'], hi=hindi_name(x['voy'], x['hi']), nights=x['nights'], byt=f'{cs}/{s}', momondo=s, voy=x['voy']), w
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(3) as ex: G = list(ex.map(look, j['cities']))
+    if not G[0]: return None                                       # the city of arrival must be there
+    L = [g for g in G if g][:2]
+    if len(L) < 2: return None                                     # abroad = the whole country, never one city
+    st = [L[0][0]]; back = None
+    if len(L) == 2:
+        w = L[1][1]
+        if w:
+            m = MODE[w['mode']]; h = w['h']; leg = dict(say=f'{m[0]} से, करीब {say(h)} घंटे' if h > 1 else f'{m[0]} से, करीब एक घंटा', screen=f'{m[1]}, {h} घंटे' if h > 1 else f'{m[1]}, 1 घंटा', art=m[2], amt=w['amt'], cur='INR', src=w['src'])
+            st.append(dict(L[1][0], leg=leg)); back = dict(leg, say=f'{m[0]} से {st[0]["hi"]} लौटकर', screen=f'{st[0]["name"]} वापस, {m[1]}')
+        else: print('  trend:', c, 'way between the cities not confirmed'); return None          # Rahul: abroad the whole country, not one city
+    a = (air['lon'], air['lat']); ct = (wiki('wikipedia', st[0]['voy'], 'coordinates').get('coordinates') or [air])[0]; km = 111.2 * math.hypot((a[0] - ct['lon']) * math.cos(math.radians(a[1])), a[1] - ct['lat']) * 1.25; f = st[0]
+    t = dict(name=j['name'] if len(st) == 2 else f['name'], hi=j['hi'] if len(st) == 2 else f['hi'], nights=sum(x['nights'] for x in st), iata=j['iata'], air_hi=j['air_hi'], trawell='', byt=f['byt'], momondo=f['momondo'], mom=f['momondo'], voy=c if len(st) == 2 else f['voy'], region=nm(' '.join([x['name'] for x in st] + [c])), slug=cs if len(st) == 2 else f['slug'],
+             country=c, visa=c, air=[round(a[0], 3), round(a[1], 3)], air_km=max(3, round(km)), entry=e, found=str(datetime.date.today()), why=lines[:3])
+    if len(st) == 2: t.update(stops=st, back=back)
+    print('  trend: NEW country', t['name'], [x['name'] for x in st], e['title']); return t
+
+
 def fresh(T, A, H):
     """Trending Indian places that the list does not have: added when the code can confirm the page, the airport and the trains. Abroad: only noted, because the entry rule must be checked by hand first."""
     import rail
@@ -83,7 +150,17 @@ def fresh(T, A, H):
             if not tr: print('  trend: trains not confirmed for', n); continue          # Rahul: inside India the train comes first
             add.append(dict(name=n, hi=p['hi'].strip(), nights=int(p['nights']), iata=p['iata'], air_hi=p['air_hi'], trawell=f'{st}/{slug}', byt=f'india/{slug}', momondo=slug, voy=p['voy'], region=norm(p['state']), slug=slug, rail=tr, found=str(datetime.date.today()), why=real[:3])); print('  trend: NEW place', n, real[:2])
         except Exception as e: print('  trend: skipped', str(p)[:60], type(e).__name__, str(e)[:60])
-    return add, far
+    tried = load(FILE, {}).get('tried', {}); today = datetime.date.today()
+    for f in far:                                                  # one new country a time; one that could not be confirmed is asked again after six days
+        if tried.get(f['name']) and (today - datetime.date.fromisoformat(tried[f['name']])).days < 6: continue
+        tried[f['name']] = str(today)
+        try: t = country(NAME.get(f['name'], f['name']), f['lines'])
+        except Exception as e: print('  trend:', f['name'], 'failed', type(e).__name__, str(e)[:90]); t = None
+        if t and t['slug'] not in {x['slug'] for x in T}: add.append(t); break
+    fresh.tried = tried; return add, far
+
+
+NAME = {'London': 'United Kingdom', 'UK': 'United Kingdom', 'England': 'United Kingdom', 'Paris': 'France', 'Zurich': 'Switzerland', 'Istanbul': 'Turkey', 'Rome': 'Italy', 'Cairo': 'Egypt', 'Seoul': 'South Korea', 'Korea': 'South Korea', 'Almaty': 'Kazakhstan', 'Baku': 'Azerbaijan', 'Tbilisi': 'Georgia', 'Colombo': 'Sri Lanka', 'Amsterdam': 'Netherlands'}
 
 
 UA_BOT = {'User-Agent': 'travel-guide-maker/1.0'}
@@ -97,7 +174,7 @@ def refresh(T, save_by, days=3):
         sc, why, A, H, G = study(T)
         if sum(map(len, A)) < 60 and len(H) < 20: raise RuntimeError('too little to read')
         add, far = fresh(T, A, H); s2, w2, *_ = (dict(), dict()) if not add else ({t['slug']: 12 for t in add}, {t['slug']: t['why'] for t in add})
-        new = dict(date=str(datetime.date.today()), score=dict(sorted({**sc, **s2}.items(), key=lambda x: -x[1])), why={k: v for k, v in {**why, **w2}.items() if v}, abroad_wanted=far)
+        new = dict(date=str(datetime.date.today()), score=dict(sorted({**sc, **s2}.items(), key=lambda x: -x[1])), why={k: v for k, v in {**why, **w2}.items() if v}, abroad_wanted=far, tried=getattr(fresh, 'tried', old.get('tried', {})))
     except Exception as e:
         print('  trend: failed,', str(e)[:120]); return old if age <= 45 else {}
 

@@ -9,9 +9,14 @@ UA = {'User-Agent': 'TravelGuideMediaFinder/1.0'}
 norm = lambda s: re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
 
 
+BUSY = []                                                           # Wikimedia said "too many questions" twice: the other sites do the rest of this run
+
+
 def commons(q):
+    if len(BUSY) >= 2: return []
     u = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', generator='search', gsrsearch=q + ' haslicense:unrestricted filetype:bitmap', gsrnamespace=6, gsrlimit=20, prop='imageinfo', iiprop='url|size|extmetadata|user', iiurlwidth=2560)); R = []
-    x = get(u, UA)
+    x = get(u, UA, tries=1, timeout=15)
+    if not x: BUSY.append(q)
     for p in sorted(json.loads(x).get('query', {}).get('pages', {}).values(), key=lambda p: p['index']) if x else []:
         i = p['imageinfo'][0]; lic = i['extmetadata'].get('LicenseShortName', {}).get('value', '')
         # free for commercial use: CC0 / public domain, or CC BY with the name in CREDITS; never share-alike (it would bind the whole reel)
@@ -34,8 +39,13 @@ def unsplash(q):
     return R[:6]
 
 
+SLOW = []                                                           # Openverse hung for 90 s a question on 2026-12-24: after two silent answers it is left out for this run
+
+
 def openverse(q):
-    x = get('https://api.openverse.org/v1/images/?' + urllib.parse.urlencode(dict(q=q, license='cc0,pdm', page_size=12)), UA, tries=2); R = []
+    if len(SLOW) >= 2: return []
+    x = get('https://api.openverse.org/v1/images/?' + urllib.parse.urlencode(dict(q=q, license='cc0,pdm', page_size=12)), UA, tries=1, timeout=8); R = []
+    if not x: SLOW.append(q)
     for i in json.loads(x).get('results', []) if x else []:
         if min(i.get('width') or 0, i.get('height') or 0) < 1100: continue
         R.append(dict(kind='photo', small=i['thumbnail'], url=i['url'], page=i['foreign_landing_url'], name=(i.get('title') or '') + ' ' + ' '.join(t['name'] for t in (i.get('tags') or [])[:12]), lic='CC0' if i['license'] == 'cc0' else 'Public domain', by=i.get('creator') or '?'))
@@ -69,7 +79,7 @@ def find(F, work, need=6):
     J.append(('scenery: clips of ' + name, None, [('v', q) for q in F['clips'][:3] + [name, region + (' india' if t.get('country', 'India') == 'India' else '')]] + [('c', name), ('i', name), ('u', name)], 8))
     for d in F['days']:
         for s in d['spots'] + d.get('extra', []):
-            e, c = s['en'], d.get('city') or name; q = [(k, f'{e} {c}') for k in 'coviu'] + [(k, m) for m in s.get('media', [])[:2] for k in 'ci'] + [('v', m) for m in s.get('media', [])[:1]]          # Unsplash once per sight: 50 questions an hour are free
+            e, c = s['en'], d.get('city') or name; q = [(k, f'{e} {c}') for k in 'coviu'] + [('i', m) for m in s.get('media', [])[:2]] + [('c', m) for m in s.get('media', [])[:1]] + [('v', m) for m in s.get('media', [])[:1]]          # Unsplash once per sight: 50 questions an hour are free
             J.append(('sight: ' + e, s, q, 2))
     for f in F['foods'][:2]: J.append(('food: ' + f['en'], f, [('i', f['en']), ('v', f['en']), ('c', f['en'] + ' food')], 2))
 
@@ -79,20 +89,21 @@ def find(F, work, need=6):
         except Exception as e: print('   search', k, q, type(e).__name__); return []
 
     def small(x):
-        try: im = Image.open(io.BytesIO(get(x['small'], UA, tries=2, binary=True))).convert('RGB'); im.thumbnail((320, 225)); return im
+        try: im = Image.open(io.BytesIO(get(x['small'], UA, tries=1, timeout=12, binary=True))).convert('RGB'); im.thumbnail((320, 225)); return im
         except Exception: return None
     plain = set('mall road bazaar street lane town village bridge tower house temple park valley lake national point view viewpoint museum water waterfall waterfalls falls fall pass dam fort palace beach garden gardens hill hills hot springs spring church monastery island river cave caves market station castle city old great folk culture museum'.split()) | keys
     sheets, imgs, info = [], [], []
-    for title, o, qs, top in J:
+    import time; t0 = time.time()
+    with cf.ThreadPoolExecutor(3) as ex: ALL = list(ex.map(lambda j: sum(map(one, j[2]), []), J)); print(f'   searched in {time.time() - t0:.0f} s')          # three subjects at a time
+    for (title, o, qs, top), found in zip(J, ALL):
         R, seen = [], set(); food = title.startswith('food'); sp = [w for w in norm(o['en']).split() if len(w) > 2] if o else []; own = [w for w in sp if w not in plain and len(w) > 3]        # a sight's picture must carry the sight's own name
-        with cf.ThreadPoolExecutor(3) as ex: found = sum(ex.map(one, qs), [])
         for x in found:
             n = norm(x['name']).split()
             named = any(w in n for w in norm(o['en']).split() if len(w) > 2) if food else (all(w in n for w in sp) and any(w in n for w in keys) if o and not own else any(any(q.startswith(w[:6]) for q in n) for w in own) if o else any(w in n for w in keys))
             if x['url'] in seen or not named: continue
             seen.add(x['url']); R.append(x)
         R = R[:16]
-        with cf.ThreadPoolExecutor(3) as ex: T = [(x, i) for x, i in zip(R, ex.map(small, R)) if i]
+        with cf.ThreadPoolExecutor(5) as ex: T = [(x, i) for x, i in zip(R, ex.map(small, R)) if i]
         print(f'   {title}: {len(T)} candidates')
         if not T: continue
         W = Image.new('RGB', (4 * 330, -(-len(T) // 4) * 260), 'white'); d = ImageDraw.Draw(W)
@@ -122,9 +133,26 @@ def find(F, work, need=6):
         for c in by.get(i, []):
             if not isinstance(c.get('n'), int) or not 0 <= c['n'] < len(K): continue
             if o is None and len(clips) >= 8: break
-            m = take(K[c['n']], c, f'm{len(cred)}')
+            m = take(K[c['n']], c, f'm{len(used)}')
             if m and o is not None: o['pic'] = m; break
             if m: clips.append(m)
+    for turn in range(2):                                          # the picture as it will stand on the screen: is the sight really in it? (Japan 2026-12-24: Fuji and the castle were cut away)
+        S = [(o, K, by.get(i, [])) for i, (title, o, K) in enumerate(info) if o is not None and o.get('pic') and title.startswith('sight')]
+        if not S: break
+        W = Image.new('RGB', (min(5, len(S)) * 290, -(-len(S) // 5) * 540), 'white'); d = ImageDraw.Draw(W)
+        for n, (o, _, _) in enumerate(S):
+            i = o['pic']['id']; f = f'{work}/assets/{i}.jpg' if o['pic']['kind'] == 'photo' else f'{work}/src/{i}_still.jpg'; W.paste(Image.open(f).convert('RGB').resize((280, 498)), (n % 5 * 290, n // 5 * 540)); d.text((n % 5 * 290 + 4, n // 5 * 540 + 502), f'#{n}', fill='red', font_size=30)
+        b = io.BytesIO(); W.save(b, 'JPEG', quality=85)
+        try: r = gemini(f'Each numbered picture is the background of one scene of a travel reel about {name}. The subjects: ' + '; '.join(f'#{n} {o["en"]}' for n, (o, _, _) in enumerate(S)) + '. For each number: does the picture clearly show that subject, whole enough to be recognised, bright and not mostly empty sky, dark, or cut away? Return JSON {"pictures":[{"n":0,"ok":true,"other":false,"why":"max 8 words"}]} with every number once; "other" is true only when it shows a different place or thing.', [b.getvalue()], temp=.1, check=lambda j: '' if {p.get('n') for p in j.get('pictures', [])} >= set(range(len(S))) else 'every number once')
+        except Exception as e: print('   crop check left out', str(e)[:80]); break
+        bad = [p for p in r['pictures'] if not p.get('ok') and 0 <= p['n'] < len(S)]; print('   crop check:', len(S) - len(bad), 'of', len(S), 'fine', [(S[p['n']][0]['en'], p.get('why')) for p in bad])
+        for p in bad:
+            o, K, B = S[p['n']]; new = None
+            for c in B:
+                if isinstance(c.get('n'), int) and 0 <= c['n'] < len(K) and not new: new = take(K[c['n']], c, f'm{len(used)}')
+            if new: cred[:] = [q for q in cred if q[0] != o['pic']['id']]; o['pic'] = new
+            elif turn and p.get('other'): o.pop('pic')             # a wrong place and nothing better: the sight counts as one without a picture; a weak picture of the right place stays
+        if not bad: break
     ab, fee = t.get('country', 'India') != 'India', lambda s: s.get('price') or s.get('single') or 0; must = [norm(m) for v in (t.get('famous') or {}).values() for m in v[1]]
     for d in F['days']:                                            # Rahul 2026-12-24: no drawn scene where a sight belongs; a sight without a real picture gives its place to one that has one
         for n, s in enumerate(d['spots']):

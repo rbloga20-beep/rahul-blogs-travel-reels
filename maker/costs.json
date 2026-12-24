@@ -412,5 +412,189 @@
    "scope": "place",
    "url": "https://www.budgetyourtrip.com/india/hyderabad"
   }
+ },
+ "south-korea/seoul": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    2136,
+    5294
+   ],
+   "local": [
+    557,
+    1486
+   ],
+   "food": [
+    1950,
+    5015
+   ],
+   "fun": [
+    928,
+    2600
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/south-korea/seoul"
+  }
+ },
+ "switzerland/zurich": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    6966,
+    16904
+   ],
+   "local": [
+    1486,
+    3529
+   ],
+   "food": [
+    4365,
+    10588
+   ],
+   "fun": [
+    1486,
+    3529
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/switzerland/zurich"
+  }
+ },
+ "switzerland/interlaken": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    5851,
+    13282
+   ],
+   "local": [
+    464,
+    1300
+   ],
+   "food": [
+    4736,
+    11052
+   ],
+   "fun": [
+    4551,
+    10402
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/switzerland/interlaken"
+  }
+ },
+ "turkey/istanbul": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    2507,
+    6223
+   ],
+   "local": [
+    1207,
+    2879
+   ],
+   "food": [
+    2043,
+    5015
+   ],
+   "fun": [
+    1300,
+    3250
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/turkey/istanbul"
+  }
+ },
+ "switzerland/lucerne": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    5480,
+    13653
+   ],
+   "local": [
+    557,
+    1207
+   ],
+   "food": [
+    4644,
+    10681
+   ],
+   "fun": [
+    1486,
+    3343
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/switzerland/lucerne"
+  }
+ },
+ "turkey/antalya": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    1486,
+    3250
+   ],
+   "local": [
+    2229,
+    6501
+   ],
+   "food": [
+    1021,
+    2600
+   ],
+   "fun": [
+    1021,
+    2693
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/turkey/antalya"
+  }
+ },
+ "turkey/cappadocia": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    1393,
+    3065
+   ],
+   "local": [
+    1300,
+    2972
+   ],
+   "food": [
+    1950,
+    5015
+   ],
+   "fun": [
+    2229,
+    5665
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/turkey/cappadocia"
+  }
+ },
+ "switzerland/geneva": {
+  "date": "2026-12-24",
+  "v": {
+   "room": [
+    6315,
+    14396
+   ],
+   "local": [
+    371,
+    928
+   ],
+   "food": [
+    3529,
+    9009
+   ],
+   "fun": [
+    1300,
+    2972
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/switzerland/geneva"
+  }
  }
 }

@@ -201,6 +201,7 @@
      "src": "https://www.jr-odekake.net"
     },
     "must": [
+     "Osaka Castle",
      "Dotonbori"
     ]
    },
@@ -220,6 +221,19 @@
      "cur": "JPY",
      "src": "https://ekitan.com/en/article/tokyo-to-kyoto-shinkansen"
     }
+   }
+  ],
+  "fees": {
+   "Tokyo Sky Tree": 2400,
+   "Osaka Castle": 1200,
+   "Kinkaku": 500
+  },
+  "fee_cur": "JPY",
+  "trips": [
+   {
+    "name": "Mount Fuji",
+    "amt": 4400,
+    "src": "https://www.trvlogue.com/en/kawaguchiko-shinjuku-bus-booking"
    }
   ]
  },
