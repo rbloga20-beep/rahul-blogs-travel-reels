@@ -237,3 +237,23 @@ Music: Serene View.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/coffee-plantation-coffea-robusta-345367/ | sarangib | Pixabay Content License |
 | https://pixabay.com/photos/coffee-plantation-coffea-robusta-345371/ | sarangib | Pixabay Content License |
 | https://unsplash.com/photos/a-man-walking-down-a-set-of-stairs-in-the-middle-of-a-forest-KB-Df85SnG4 | Praswin Prakashan | Unsplash License |
+
+## Pondicherry, 2026-12-25
+
+Music: A Special Feeling.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://unsplash.com/photos/a-blue-bicycle-parked-on-the-side-of-a-building-54CZoEs7lZ8 | Nermal kumar | Unsplash License |
+| https://pixabay.com/photos/ashram-matri-mandir-gold-51982/ | LoggaWiggler | Pixabay Content License |
+| https://pixabay.com/photos/french-colony-india-colonial-909691/ | antriksh | Pixabay Content License |
+| https://pixabay.com/photos/bread-baguettes-crust-food-bakery-1761197/ | jackmac34 | Pixabay Content License |
+| https://pixabay.com/photos/bread-croissants-food-bakery-roast-4077812/ | Photowill | Pixabay Content License |
+| https://pixabay.com/photos/ashram-matri-mandir-gold-51982/ | LoggaWiggler | Pixabay Content License |
+| https://pixabay.com/photos/matrimandir-meditation-auroville-3647243/ | varunnambiar | Pixabay Content License |
+| https://pixabay.com/photos/pondicherry-religion-spiritual-914449/ | DoctorAramis | Pixabay Content License |
+| https://pixabay.com/photos/french-colony-india-colonial-909691/ | antriksh | Pixabay Content License |
+| https://unsplash.com/photos/aerial-view-of-city-buildings-near-body-of-water-during-daytime-mJ9jvm9OkYA | maniraj | Unsplash License |
+| https://pixabay.com/photos/pondicherry-puducherry-india-9837245/ | Envin | Pixabay Content License |
+| https://pixabay.com/photos/matrimandir-meditation-auroville-3647243/ | varunnambiar | Pixabay Content License |
+| https://pixabay.com/photos/ashram-matri-mandir-gold-51982/ | LoggaWiggler | Pixabay Content License |
