@@ -201,3 +201,25 @@ Music: Summer Fun.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/videos/id-31956/ | RicardoVallejos | Pixabay Content License |
 | https://pixabay.com/videos/id-163160/ | livesmart | Pixabay Content License |
 | https://unsplash.com/photos/a-large-group-of-water-fountains-in-the-middle-of-a-body-of-water-LoX-L8g_d4E | Raimond Klavins | Unsplash License |
+
+## Krabi, 2026-12-24
+
+Music: Electro Dreams.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/thailand-railay-beach-tropical-2262894/ | ledoc | Pixabay Content License |
+| https://pixabay.com/photos/poda-island-krabi-thailand-489425/ | frenchy54 | Pixabay Content License |
+| https://pixabay.com/photos/thailand-phuket-koh-phi-phi-1451382/ | Michelle-Maria | Pixabay Content License |
+| https://pixabay.com/photos/phi-phi-islands-phi-phi-lay-maya-bay-2538394/ | pen_ash | Pixabay Content License |
+| https://pixabay.com/photos/island-boat-sea-ocean-water-6081943/ | HuyNgô | Pixabay Content License |
+| https://pixabay.com/photos/railay-bay-krabi-thailand-thai-2281883/ | mkitina4 | Pixabay Content License |
+| https://pixabay.com/videos/id-15533/ | Wowa84 | Pixabay Content License |
+| https://pixabay.com/photos/thailand-mountains-landscape-nature-5004146/ | nextvoyage | Pixabay Content License |
+| https://pixabay.com/videos/id-241940/ | its_zeeshan | Pixabay Content License |
+| https://pixabay.com/videos/id-218841/ | mrandreich | Pixabay Content License |
+| https://pixabay.com/photos/nature-sea-travel-exploration-6911350/ | Erik_Karits | Pixabay Content License |
+| https://pixabay.com/photos/buddha-tiger-cave-temple-krabi-2689269/ | svb2016 | Pixabay Content License |
+| https://pixabay.com/photos/thailand-water-sea-beach-bay-1126103/ | HelmutHohenstein | Pixabay Content License |
+| https://unsplash.com/photos/man-wearing-brown-shirt-mountain-climbing-at-daytime-etYvgxNEKlM | Hu Chen | Unsplash License |
+| https://unsplash.com/photos/monkey-sitting-on-white-concrete-wall-during-daytime-5n6dpJAoq2Q | Ioana Mohanu | Unsplash License |

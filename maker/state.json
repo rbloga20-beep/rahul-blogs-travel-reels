@@ -1,5 +1,5 @@
 {
- "turn": 10,
+ "turn": 11,
  "used": [
   {
    "slug": "munnar",
@@ -30,6 +30,11 @@
    "slug": "dubai",
    "date": "2026-12-24",
    "name": "Dubai"
+  },
+  {
+   "slug": "krabi",
+   "date": "2026-12-24",
+   "name": "Krabi"
   }
  ],
  "failed": {
