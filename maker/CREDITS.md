@@ -179,3 +179,25 @@ Music: Traveling Along.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/hawa-mahal-palace-architecture-6156123/ | dedishari | Pixabay Content License |
 | https://pixabay.com/videos/id-201413/ | AbdulWahab_092 | Pixabay Content License |
 | https://pixabay.com/videos/id-236224/ | Mudit_verma | Pixabay Content License |
+
+## Dubai, 2026-12-24
+
+Music: Summer Fun.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://wordpress.org/photos/photo/7866470b6f/ | Krupal Lakhia | CC0 |
+| https://unsplash.com/photos/a-view-of-a-city-from-the-water-WclE5MHgFTU | Kate Trysh | Unsplash License |
+| https://unsplash.com/photos/a-building-with-colorful-lights--tVYo5hB3rw | yasara hansani | Unsplash License |
+| https://pixabay.com/photos/dubai-atlantis-hotel-emirates-4722074/ | schliff | Pixabay Content License |
+| https://pixabay.com/photos/burj-al-arab-largest-hotel-in-dubai-2624317/ | keerthichn | Pixabay Content License |
+| https://unsplash.com/photos/people-walking-on-pathway-surrounded-by-green-and-pink-flower-garden-during-daytime-vJrkBtL7HLo | Datingjungle | Unsplash License |
+| https://pixabay.com/photos/sunset-dawn-desert-camel-ride-ride-3313307/ | sharonang | Pixabay Content License |
+| https://pixabay.com/photos/boat-river-tour-city-travel-islam-7767575/ | SalvadorNavarroMaldonad | Pixabay Content License |
+| https://pixabay.com/photos/dubai-frame-dubai-uae-emirates-4922292/ | 8268513 | Pixabay Content License |
+| https://pixabay.com/photos/kebab-sandwich-pork-food-fast-2052498/ | angelorosa | Pixabay Content License |
+| https://pixabay.com/videos/id-339596/ | Mahi8 | Pixabay Content License |
+| https://pixabay.com/videos/id-213422/ | TungArt7 | Pixabay Content License |
+| https://pixabay.com/videos/id-31956/ | RicardoVallejos | Pixabay Content License |
+| https://pixabay.com/videos/id-163160/ | livesmart | Pixabay Content License |
+| https://unsplash.com/photos/a-large-group-of-water-fountains-in-the-middle-of-a-body-of-water-LoX-L8g_d4E | Raimond Klavins | Unsplash License |

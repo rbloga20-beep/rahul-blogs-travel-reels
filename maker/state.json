@@ -1,5 +1,5 @@
 {
- "turn": 9,
+ "turn": 10,
  "used": [
   {
    "slug": "munnar",
@@ -25,6 +25,11 @@
    "slug": "jaipur",
    "date": "2026-12-24",
    "name": "Jaipur"
+  },
+  {
+   "slug": "dubai",
+   "date": "2026-12-24",
+   "name": "Dubai"
   }
  ],
  "failed": {
@@ -32,11 +37,6 @@
    "n": 1,
    "date": "2026-12-21",
    "why": "RuntimeError: best months not found"
-  },
-  "dubai": {
-   "n": 1,
-   "date": "2026-12-24",
-   "why": "RuntimeError: voice not clear enough: {'hook': 0.89, 'visa': 0.89, 'season': 0.78, 'flight': 0.89, 'days': 0.92, 'days2': 0.93, 'stay': 0.43, 'food': 0.82, 'move': 0.88, 'rules': 0.94, 'total': 0.81, 'end': 0.89}"
   },
   "munnar": {
    "n": 2,

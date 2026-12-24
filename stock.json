@@ -281,5 +281,44 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/jaipur.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaipur.pdf"
   }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-31",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/dubai.mp4",
+  "bytes": 76001325,
+  "seconds": 117.03,
+  "cover_ms": 4530,
+  "fare": {
+   "iata": "DXB",
+   "cities": [
+    "Kochi",
+    "Bengaluru"
+   ],
+   "range": [
+    21500,
+    43000
+   ],
+   "date": "2026-12-24",
+   "slug": "dubai"
+  },
+  "guide": {
+   "country": "Dubai",
+   "words": [
+    "desert",
+    "dubai",
+    "shopping",
+    "skyline",
+    "travel",
+    "दुबई",
+    "यात्रा",
+    "रेगिस्तान",
+    "शॉपिंग"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/dubai.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/dubai.pdf"
+  }
  }
 ]
