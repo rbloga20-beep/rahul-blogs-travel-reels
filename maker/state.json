@@ -22,6 +22,11 @@
    "n": 1,
    "date": "2026-12-24",
    "why": "RuntimeError: voice not clear enough: {'hook': 0.89, 'visa': 0.89, 'season': 0.78, 'flight': 0.89, 'days': 0.92, 'days2': 0.93, 'stay': 0.43, 'food': 0.82, 'move': 0.88, 'rules': 0.94, 'total': 0.81, 'end': 0.89}"
+  },
+  "munnar": {
+   "n": 1,
+   "date": "2026-12-24",
+   "why": "RuntimeError: voice not clear enough: {'hook': 0.89, 'season': 0.87, 'flight': 0.84, 'days': 0.83, 'days2': 0.91, 'stay': 0.38, 'food': 0.67, 'move': 0.91, 'rules': 0.85, 'total': 0.82, 'end': 0.6}"
   }
  }
 }
