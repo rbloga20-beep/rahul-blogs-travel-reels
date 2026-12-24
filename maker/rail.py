@@ -29,7 +29,10 @@ def one(o, d):
 
 def rail(slug):
     """None when the place has no useful train; else the station and the fares, the nearer one of Delhi and Bengaluru as `base`."""
-    if slug not in TO: return None
+    if slug not in TO:                                             # a place the trend agent added carries its own station
+        t = next((t for t in load(HERE + '/trend_topics.json', []) if t['slug'] == slug and t.get('rail')), None)
+        if not t: return None
+        TO[slug] = t['rail'].split('|')
     code, en, hi, road = TO[slug]
     with cf.ThreadPoolExecutor(2) as ex: R = [r for r in ex.map(lambda o: one(o, code), [o for o in FROM if o[0] != code]) if r]
     main = sorted((r for r in R if r['city'] in ('Delhi', 'Bengaluru')), key=lambda r: r['sl'])

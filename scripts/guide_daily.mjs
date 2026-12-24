@@ -28,7 +28,7 @@ const next = ready.filter((x) => x.series && posted.has(x.guide.country))
   .sort((a, b) => posted.get(b.guide.country).localeCompare(posted.get(a.guide.country)) || KIND.indexOf(a.series.kind) - KIND.indexOf(b.series.kind));
 // Rahul 2026-12-24: one day a place abroad, the next day a place in India;
 // inside each group the reels in the Thailand style ("guide") go before the older styles.
-const home = new Set(readJson('maker/topics.json', []).filter((t) => (t.country || 'India') === 'India').map((t) => t.name));
+const home = new Set([...readJson('maker/topics.json', []), ...readJson('maker/trend_topics.json', [])].filter((t) => (t.country || 'India') === 'India').map((t) => t.name));
 const mains = ready.filter((x) => !x.series).sort((a, b) => (b.style === 'guide') - (a.style === 'guide'));
 const last = stock.filter((x) => x.tried && !x.series && !x.tips).sort((a, b) => b.tried.localeCompare(a.tried)).slice(0, 1);
 const wantHome = last.length === 1 && !home.has(last[0].guide.country);

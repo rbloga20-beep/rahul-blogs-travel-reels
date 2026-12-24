@@ -278,7 +278,7 @@ def put(git, change, msg):
         if git: sh('git', 'fetch', '-q', 'origin', 'main', cwd=ROOT); sh('git', 'reset', '-q', '--hard', 'origin/main', cwd=ROOT)
         change()
         if not git: return
-        sh('git', 'add', 'stock.json', 'guides.json', 'guides', 'maker/state.json', 'maker/CREDITS.md', *(['maker/series'] if os.path.isdir(HERE + '/series') else []), cwd=ROOT)
+        sh('git', 'add', 'stock.json', 'guides.json', 'guides', 'maker/state.json', 'maker/CREDITS.md', *(['maker/series'] if os.path.isdir(HERE + '/series') else []), *(f for f in ('maker/trend.json', 'maker/trend_topics.json') if os.path.exists(f'{ROOT}/{f}')), cwd=ROOT)
         if not sh('git', 'status', '--porcelain', '-uno', cwd=ROOT).strip(): return
         sh('git', 'commit', '-q', '-m', msg, cwd=ROOT)
         try: sh('git', 'push', '-q', 'origin', 'HEAD:main', cwd=ROOT); return
@@ -346,7 +346,7 @@ def recheck(git):
 
 
 def main():
-    keep = '--keep' in sys.argv; one = next((a for a in sys.argv[1:] if not a.startswith('-')), ''); git = bool(os.environ.get('GITHUB_ACTIONS')); T = [t for t in load(HERE + '/topics.json') if not t.get('hold')]
+    keep = '--keep' in sys.argv; one = next((a for a in sys.argv[1:] if not a.startswith('-')), ''); git = bool(os.environ.get('GITHUB_ACTIONS')); T = [t for t in load(HERE + '/topics.json') + load(HERE + '/trend_topics.json', []) if not t.get('hold')]
     if not keep:
         try: recheck(git)
         except Exception as e: print('fare check failed:', e)
@@ -367,6 +367,13 @@ def main():
     if not one:                                                  # one day abroad, next day India (Rahul 2026-12-24): make the kind that is fewer in the stock
         W8 = [g['guide']['country'] for g in waiting(load(STOCK, [])) if not g.get('series') and not g.get('tips')]; far = lambda name: any(name == a or name.startswith(a + ' ') for a in away)
         a, h = sum(map(far, W8)), sum(not far(x) for x in W8); print(f'waiting: {a} abroad, {h} India'); L.sort(key=lambda t: far(t['name']) != (a <= h))
+        # the place Indians want most comes first (Rahul 2026-12-24, trend.py); the country of the last reels waits, so two Thailand or Dubai reels never follow each other
+        try: import trend; sc = trend.refresh(T, lambda c: put(git, c, 'trend: where Indians want to go now')).get('score', {})
+        except Exception as e: print('  trend: not used,', str(e)[:120]); sc = {}
+        L += [t for t in load(HERE + '/trend_topics.json', []) if t['slug'] not in used and t['slug'] not in st['failed'] and t['slug'] not in {x['slug'] for x in L}]
+        land = {t['name']: t.get('country', '') for t in T}; near = [land.get(u['name'], '') for u in sorted(st['used'], key=lambda u: u['date']) if land.get(u['name'], 'India') not in ('', 'India')][-2:] + [land.get(x, x) for x in W8]
+        L.sort(key=lambda t: (far(t['name']) != (a <= h), t.get('country', '') in near and far(t['name']), t['slug'] in used, -sc.get(t['slug'], 0))); print('next places:', [(t['slug'], sc.get(t['slug'], 0)) for t in L[:6]])
+        if '--pick' in sys.argv: return
     for t in L[:3]:
         print(f'=== {t["name"]}', flush=True)
         try:
