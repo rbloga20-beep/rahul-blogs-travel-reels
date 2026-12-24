@@ -39,9 +39,9 @@
  ],
  "failed": {
   "goa": {
-   "n": 1,
-   "date": "2026-12-21",
-   "why": "RuntimeError: best months not found"
+   "n": 2,
+   "date": "2026-12-24",
+   "why": "RuntimeError: frames: [{'frame': 10, 'what': 'empty scene with placeholder icon', 'serious': True}]"
   },
   "munnar": {
    "n": 2,
