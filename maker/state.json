@@ -72,6 +72,11 @@
    "n": 1,
    "date": "2026-12-25",
    "why": "RuntimeError: too few real pictures of Ooty"
+  },
+  "leh": {
+   "n": 1,
+   "date": "2026-12-25",
+   "why": "RuntimeError: frames: [{'frame': 18, 'what': 'overlapping text in title', 'serious': True}]"
   }
  }
 }
