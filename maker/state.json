@@ -79,9 +79,9 @@
    "why": "RuntimeError: no daily cost page"
   },
   "leh": {
-   "n": 1,
-   "date": "2026-12-25",
-   "why": "RuntimeError: frames: [{'frame': 18, 'what': 'overlapping text in title', 'serious': True}]"
+   "n": 2,
+   "date": "2026-12-26",
+   "why": "RuntimeError: no daily cost page"
   },
   "shimla": {
    "n": 1,
