@@ -69,9 +69,9 @@
    "why": "RuntimeError: voice: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
   },
   "srinagar": {
-   "n": 1,
-   "date": "2026-12-25",
-   "why": "RuntimeError: frames: [{'frame': 8, 'what': 'missing photo for Nishat Bagh Garden', 'serious': True}, {'frame': 9, 'what': 'missing photo for Shalimar Bagh Garden', 'serious': True}, {'frame': 11, 'what': 'missing photo for Pari Mahal Garden', 'serious': True}, {'frame': 12, 'what': 'missing photo for Shankaracharya Hill', 'serious': True}]"
+   "n": 2,
+   "date": "2026-12-26",
+   "why": "RuntimeError: no daily cost page"
   },
   "ooty": {
    "n": 1,
