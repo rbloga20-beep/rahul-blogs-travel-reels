@@ -74,9 +74,9 @@
    "why": "RuntimeError: no daily cost page"
   },
   "ooty": {
-   "n": 1,
-   "date": "2026-12-25",
-   "why": "RuntimeError: too few real pictures of Ooty"
+   "n": 2,
+   "date": "2026-12-26",
+   "why": "RuntimeError: no daily cost page"
   },
   "leh": {
    "n": 1,
