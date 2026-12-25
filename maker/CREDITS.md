@@ -276,3 +276,22 @@ Music: Harp Relax.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/videos/id-204352/ | chuduyen215 | Pixabay Content License |
 | https://pixabay.com/photos/talk-vietnam-ho-guom-6520941/ | CUONG_ART | Pixabay Content License |
 | https://pixabay.com/photos/hoan-kiem-lake-ha-noi-viet-nam-4792884/ | mylns65hoasphn | Pixabay Content License |
+
+## Philippines, 2026-12-25
+
+Music: Tears of Joy.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/republic-of-the-philippines-manila-2077194/ | radiobj5 | Pixabay Content License |
+| https://pixabay.com/photos/manila-city-manila-bay-night-sea-1709394/ | TheDigitalWay | Pixabay Content License |
+| https://unsplash.com/photos/a-city-street-filled-with-lots-of-traffic-aGZj0HfAYFA | Josh | Unsplash License |
+| https://unsplash.com/photos/a-tall-white-tower-with-a-green-roof-GtS9Hb_nhlk | XT7 Core | Unsplash License |
+| https://unsplash.com/photos/gray-whale-underwater-_nHhpqGZOrE | Olga ga | Unsplash License |
+| https://unsplash.com/photos/people-walking-on-street-near-white-concrete-building-during-daytime-oxtsGV3Ht5g | Hitoshi Namura | Unsplash License |
+| https://unsplash.com/photos/monument-with-ship-and-cross-under-blue-sky-WoHYlWl3pUo | Sergio Guardiola Herrador | Unsplash License |
+| https://pixabay.com/videos/id-288045/ | DaniloAcosta | Pixabay Content License |
+| https://pixabay.com/videos/id-288053/ | DaniloAcosta | Pixabay Content License |
+| https://unsplash.com/photos/aerial-view-of-blue-lake-surrounded-by-mountains-during-daytime-R8UzGIwk4TQ | Jake Irish | Unsplash License |
+| https://unsplash.com/photos/el-nido-coastal-town-aerial-view-3T9dDY0WqDI | Eibner Saliba | Unsplash License |
+| https://pixabay.com/photos/tarsier-eyes-nocturnal-bohol-10327055/ | thewildprimate | Pixabay Content License |

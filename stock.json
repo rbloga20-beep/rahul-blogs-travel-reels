@@ -473,5 +473,44 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/hanoi.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/hanoi.pdf"
   }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-26",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/philippines.mp4",
+  "bytes": 64550047,
+  "seconds": 126.73,
+  "cover_ms": 4439,
+  "fare": {
+   "iata": "MNL",
+   "cities": [
+    "Hyderabad",
+    "Bengaluru"
+   ],
+   "range": [
+    30500,
+    51500
+   ],
+   "date": "2026-12-25",
+   "slug": "philippines"
+  },
+  "guide": {
+   "country": "Philippines",
+   "words": [
+    "boracay",
+    "cebu",
+    "intramuros",
+    "manila",
+    "philippines",
+    "इन्ट्रामुरोस",
+    "फिलीपींस",
+    "मनिला",
+    "सेबू"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/philippines.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/philippines.pdf"
+  }
  }
 ]
