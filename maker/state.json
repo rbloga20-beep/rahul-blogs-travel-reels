@@ -82,6 +82,11 @@
    "n": 1,
    "date": "2026-12-25",
    "why": "RuntimeError: frames: [{'frame': 15, 'what': 'overlapping text', 'serious': True}]"
+  },
+  "maldives": {
+   "n": 1,
+   "date": "2026-12-25",
+   "why": "RuntimeError: frames: [{'frame': 13, 'what': 'metro bus transport in maldives', 'serious': True}, {'frame': 15, 'what': 'rice paddy field instead of beach', 'serious': True}]"
   }
  }
 }
