@@ -436,5 +436,41 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/pondicherry.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/pondicherry.pdf"
   }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "wallet",
+  "not_before": "2026-12-26",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/hanoi.mp4",
+  "bytes": 72656169,
+  "seconds": 107.63,
+  "cover_ms": 3400,
+  "fare": {
+   "iata": "HAN",
+   "cities": [
+    "Kolkata",
+    "Ahmedabad"
+   ],
+   "range": [
+    21000,
+    35500
+   ],
+   "date": "2026-12-25",
+   "slug": "hanoi"
+  },
+  "guide": {
+   "country": "Hanoi",
+   "words": [
+    "hanoi",
+    "hoan kiem",
+    "old quarter",
+    "vietnam",
+    "वियतनाम",
+    "हनोई"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/hanoi.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/hanoi.pdf"
+  }
  }
 ]

@@ -257,3 +257,22 @@ Music: A Special Feeling.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/pondicherry-puducherry-india-9837245/ | Envin | Pixabay Content License |
 | https://pixabay.com/photos/matrimandir-meditation-auroville-3647243/ | varunnambiar | Pixabay Content License |
 | https://pixabay.com/photos/ashram-matri-mandir-gold-51982/ | LoggaWiggler | Pixabay Content License |
+
+## Hanoi, 2026-12-25
+
+Music: Harp Relax.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/turtle-tower-hoan-kiem-lake-vietnam-6562995/ | xuanduongvan87 | Pixabay Content License |
+| https://pixabay.com/photos/long-bien-bridge-hanoi-vietnam-long-3371615/ | Quangpraha | Pixabay Content License |
+| https://pixabay.com/photos/ho-chi-minh-mausoleum-ba-dinh-square-6599988/ | anhbk2020 | Pixabay Content License |
+| https://unsplash.com/photos/doan-mon-gate-in-hanoi-vietnam-kyyCtfAGwKg | Filipe Freitas | Unsplash License |
+| https://unsplash.com/photos/a-pagoda-in-a-park-surrounded-by-trees-x4B5WznLZYY | D.K Ta | Unsplash License |
+| https://pixabay.com/photos/water-puppets-vietnam-hanoi-4417/ | LoggaWiggler | Pixabay Content License |
+| https://pixabay.com/photos/vienna-state-opera-night-4403839/ | Mike_68 | Pixabay Content License |
+| https://pixabay.com/videos/id-183315/ | Anewlifetraveling | Pixabay Content License |
+| https://pixabay.com/videos/id-231906/ | nguyenhoang0604 | Pixabay Content License |
+| https://pixabay.com/videos/id-204352/ | chuduyen215 | Pixabay Content License |
+| https://pixabay.com/photos/talk-vietnam-ho-guom-6520941/ | CUONG_ART | Pixabay Content License |
+| https://pixabay.com/photos/hoan-kiem-lake-ha-noi-viet-nam-4792884/ | mylns65hoasphn | Pixabay Content License |

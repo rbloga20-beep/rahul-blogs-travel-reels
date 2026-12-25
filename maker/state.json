@@ -1,5 +1,5 @@
 {
- "turn": 13,
+ "turn": 14,
  "used": [
   {
    "slug": "munnar",
@@ -45,6 +45,11 @@
    "slug": "pondicherry",
    "date": "2026-12-25",
    "name": "Pondicherry"
+  },
+  {
+   "slug": "hanoi",
+   "date": "2026-12-25",
+   "name": "Hanoi"
   }
  ],
  "failed": {
