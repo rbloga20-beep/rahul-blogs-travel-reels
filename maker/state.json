@@ -67,6 +67,11 @@
    "n": 1,
    "date": "2026-12-25",
    "why": "RuntimeError: frames: [{'frame': 8, 'what': 'missing photo for Nishat Bagh Garden', 'serious': True}, {'frame': 9, 'what': 'missing photo for Shalimar Bagh Garden', 'serious': True}, {'frame': 11, 'what': 'missing photo for Pari Mahal Garden', 'serious': True}, {'frame': 12, 'what': 'missing photo for Shankaracharya Hill', 'serious': True}]"
+  },
+  "ooty": {
+   "n": 1,
+   "date": "2026-12-25",
+   "why": "RuntimeError: too few real pictures of Ooty"
   }
  }
 }
