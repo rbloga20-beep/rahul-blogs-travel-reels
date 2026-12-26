@@ -548,5 +548,41 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/darjeeling.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/darjeeling.pdf"
   }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-27",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/maldives.mp4",
+  "bytes": 58801175,
+  "seconds": 109.37,
+  "cover_ms": 5120,
+  "fare": {
+   "iata": "MLE",
+   "cities": [
+    "Ahmedabad",
+    "Mumbai"
+   ],
+   "range": [
+    20500,
+    41000
+   ],
+   "date": "2026-12-26",
+   "slug": "maldives"
+  },
+  "guide": {
+   "country": "Maldives",
+   "words": [
+    "maldives",
+    "male",
+    "scuba diving",
+    "snorkelling",
+    "water sports",
+    "मालदीव"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/maldives.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/maldives.pdf"
+  }
  }
 ]

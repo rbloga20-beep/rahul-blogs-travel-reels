@@ -313,3 +313,25 @@ Music: Feel Alive.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/toy-train-darjeeling-train-smoke-2725148/ | suketdedhia | Pixabay Content License |
 | https://pixabay.com/photos/himalayas-nature-mountain-landscape-778418/ | NGHOSH | Pixabay Content License |
 | https://pixabay.com/photos/beverage-black-tea-darjeeling-india-909515/ | tiotio | Pixabay Content License |
+
+## Maldives, 2026-12-26
+
+Music: Slow Pop.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/videos/id-130239/ | RizqiPandu | Pixabay Content License |
+| https://www.rawpixel.com/image/3304392/free-photo-image-snorkeling-adventure-cc0 | ? | CC0 |
+| https://pixabay.com/photos/extreme-kite-wind-sport-5497194/ | Anestiev | Pixabay Content License |
+| https://pixabay.com/videos/id-253907/ | LisaOlivia | Pixabay Content License |
+| https://pixabay.com/videos/id-143868/ | RobertoMyLife | Pixabay Content License |
+| https://pixabay.com/videos/id-306068/ | MODIkasmi | Pixabay Content License |
+| https://pixabay.com/photos/maldives-tropics-tropical-1993704/ | 12019 | Pixabay Content License |
+| https://unsplash.com/photos/overwater-bungalows-in-noonu-atoll-DtWyp_4YEes | Ishan @seefromthesky | Unsplash License |
+| https://unsplash.com/photos/plane-parked-beside-the-trees-on-seashore-qtbV_8P_Ksk | Shifaaz shamoon | Unsplash License |
+| https://pixabay.com/photos/maldives-coconut-tree-sea-resort-262516/ | FonthipWard | Pixabay Content License |
+| https://pixabay.com/photos/the-pier-paradise-maldives-3536874/ | pasja1000 | Pixabay Content License |
+| https://unsplash.com/photos/a-large-body-of-water-with-a-city-in-the-background-zWArmO0uA6Q | Shahaaim | Unsplash License |
+| https://unsplash.com/photos/an-aerial-view-of-a-beach-and-trees-xMzSTeC61X0 | hampu | Unsplash License |
+| https://pixabay.com/photos/lemon-butterflyfish-fishes-exotic-380037/ | joakant | Pixabay Content License |
+| https://unsplash.com/photos/person-diving-underwater-with-shark-C_mPwt5mMyc | Sebastian Pena Lambarri | Unsplash License |

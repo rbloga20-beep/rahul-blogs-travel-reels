@@ -1,5 +1,5 @@
 {
- "turn": 16,
+ "turn": 17,
  "used": [
   {
    "slug": "munnar",
@@ -60,6 +60,11 @@
    "slug": "darjeeling",
    "date": "2026-12-26",
    "name": "Darjeeling"
+  },
+  {
+   "slug": "maldives",
+   "date": "2026-12-26",
+   "name": "Maldives"
   }
  ],
  "failed": {
@@ -92,11 +97,6 @@
    "n": 2,
    "date": "2026-12-26",
    "why": "RuntimeError: no daily cost page"
-  },
-  "maldives": {
-   "n": 1,
-   "date": "2026-12-25",
-   "why": "RuntimeError: frames: [{'frame': 13, 'what': 'metro bus transport in maldives', 'serious': True}, {'frame': 15, 'what': 'rice paddy field instead of beach', 'serious': True}]"
   },
   "nepal": {
    "n": 1,
