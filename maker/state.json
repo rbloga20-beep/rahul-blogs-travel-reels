@@ -1,5 +1,5 @@
 {
- "turn": 18,
+ "turn": 19,
  "used": [
   {
    "slug": "munnar",
@@ -65,6 +65,11 @@
    "slug": "jaisalmer",
    "date": "2026-12-26",
    "name": "Jaisalmer"
+  },
+  {
+   "slug": "chikmagalur",
+   "date": "2026-12-27",
+   "name": "Chikmagalur"
   }
  ],
  "failed": {
@@ -102,11 +107,6 @@
    "n": 1,
    "date": "2026-12-25",
    "why": "RuntimeError: frames: [{'frame': 17, 'what': 'Metro mentioned for Nepal', 'serious': True}]"
-  },
-  "chikmagalur": {
-   "n": 1,
-   "date": "2026-12-26",
-   "why": "RuntimeError: no daily cost page"
   },
   "hampi": {
    "n": 1,

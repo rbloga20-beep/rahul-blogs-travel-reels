@@ -625,5 +625,42 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/jaisalmer.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaisalmer.pdf"
   }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "days",
+  "not_before": "2026-12-28",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/chikmagalur.mp4",
+  "bytes": 50942146,
+  "seconds": 97.13,
+  "cover_ms": 5330,
+  "fare": {
+   "iata": "IXE",
+   "cities": [
+    "Bengaluru",
+    "Pune"
+   ],
+   "range": [
+    6000,
+    12000
+   ],
+   "date": "2026-12-27",
+   "slug": "chikmagalur"
+  },
+  "guide": {
+   "country": "Chikmagalur",
+   "words": [
+    "baba budangiri",
+    "chikmagalur",
+    "coffee land",
+    "mullayanagiri",
+    "कन्नड़",
+    "चिकमगलूर",
+    "मुल्लायनगिरि"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/chikmagalur.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/chikmagalur.pdf"
+  }
  }
 ]
