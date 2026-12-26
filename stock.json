@@ -512,5 +512,41 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/philippines.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/philippines.pdf"
   }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-27",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/darjeeling.mp4",
+  "bytes": 58014652,
+  "seconds": 106.3,
+  "cover_ms": 5310,
+  "fare": {
+   "iata": "IXB",
+   "cities": [
+    "Kolkata",
+    "Delhi"
+   ],
+   "range": [
+    8000,
+    15500
+   ],
+   "date": "2026-12-26",
+   "slug": "darjeeling"
+  },
+  "guide": {
+   "country": "Darjeeling",
+   "words": [
+    "darjeeling",
+    "kanchenjunga",
+    "tea garden",
+    "tiger hill",
+    "toy train",
+    "दार्जिलिंग"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/darjeeling.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/darjeeling.pdf"
+  }
  }
 ]

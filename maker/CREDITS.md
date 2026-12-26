@@ -295,3 +295,21 @@ Music: Tears of Joy.mp3 (Mixkit Stock Music Free License)
 | https://unsplash.com/photos/aerial-view-of-blue-lake-surrounded-by-mountains-during-daytime-R8UzGIwk4TQ | Jake Irish | Unsplash License |
 | https://unsplash.com/photos/el-nido-coastal-town-aerial-view-3T9dDY0WqDI | Eibner Saliba | Unsplash License |
 | https://pixabay.com/photos/tarsier-eyes-nocturnal-bohol-10327055/ | thewildprimate | Pixabay Content License |
+
+## Darjeeling, 2026-12-26
+
+Music: Feel Alive.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/darjeeling-himalayan-railway-toy-197611/ | donvikro | Pixabay Content License |
+| https://unsplash.com/photos/snowy-mountain-peaks-in-golden-light-yCxZlLqb1yk | Arvind Telkar | Unsplash License |
+| https://unsplash.com/photos/a-tall-obelisk-monument-with-a-statue-and-indian-flag-DDMEZqzhiBA | Abhijit Biswas | Unsplash License |
+| https://www.rawpixel.com/image/5955149/free-public-domain-cc0-photo | ? | CC0 |
+| https://wordpress.org/photos/photo/51264b2eed/ | Razon Komar Pal | CC0 |
+| https://unsplash.com/photos/japanese-peace-pagoda-in-darjeeling-N1Hck30fdE4 | KUSHAGRA DHALL | Unsplash License |
+| https://pixabay.com/photos/momos-food-resturant-travel-4935232/ | nextpraveen | Pixabay Content License |
+| https://pixabay.com/photos/darjeeling-himalayan-railway-toy-197611/ | donvikro | Pixabay Content License |
+| https://pixabay.com/photos/toy-train-darjeeling-train-smoke-2725148/ | suketdedhia | Pixabay Content License |
+| https://pixabay.com/photos/himalayas-nature-mountain-landscape-778418/ | NGHOSH | Pixabay Content License |
+| https://pixabay.com/photos/beverage-black-tea-darjeeling-india-909515/ | tiotio | Pixabay Content License |
