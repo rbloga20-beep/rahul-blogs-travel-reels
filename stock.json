@@ -251,7 +251,7 @@
   "tried": "2026-12-25"
  },
  {
-  "approved": true,
+  "approved": false,
   "auto": true,
   "style": "guide",
   "not_before": "2026-12-22",
@@ -284,7 +284,8 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/jaipur.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaipur.pdf"
-  }
+  },
+  "why": "fares changed to 5523-16973"
  },
  {
   "approved": true,
