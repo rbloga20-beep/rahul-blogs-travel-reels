@@ -335,3 +335,20 @@ Music: Slow Pop.mp3 (Mixkit Stock Music Free License)
 | https://unsplash.com/photos/an-aerial-view-of-a-beach-and-trees-xMzSTeC61X0 | hampu | Unsplash License |
 | https://pixabay.com/photos/lemon-butterflyfish-fishes-exotic-380037/ | joakant | Pixabay Content License |
 | https://unsplash.com/photos/person-diving-underwater-with-shark-C_mPwt5mMyc | Sebastian Pena Lambarri | Unsplash License |
+
+## Jaisalmer, 2026-12-26
+
+Music: Easy Monday.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/architecture-travel-palace-ancient-3188539/ | Glavo | Pixabay Content License |
+| https://pixabay.com/photos/gadisar-lake-building-landmark-8179327/ | jcrcab | Pixabay Content License |
+| https://pixabay.com/photos/temple-building-golden-hour-dome-3181803/ | Glavo | Pixabay Content License |
+| https://pixabay.com/photos/desert-sand-dunes-dunes-dry-1270345/ | jpeter2 | Pixabay Content License |
+| https://pixabay.com/photos/dessert-menu-vegetables-meal-cafe-2508848/ | Rierosa222 | Pixabay Content License |
+| https://pixabay.com/photos/temple-building-golden-hour-dome-3181803/ | Glavo | Pixabay Content License |
+| https://pixabay.com/photos/sunset-sun-dusk-eve-landscape-3191579/ | Glavo | Pixabay Content License |
+| https://pixabay.com/videos/id-344540/ | InOldNews | Pixabay Content License |
+| https://pixabay.com/videos/id-344539/ | InOldNews | Pixabay Content License |
+| https://pixabay.com/photos/rajasthan-jaisalmer-fort-tourism-7861018/ | mahigkworld | Pixabay Content License |

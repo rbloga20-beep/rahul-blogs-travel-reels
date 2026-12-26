@@ -585,5 +585,43 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/maldives.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/maldives.pdf"
   }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-27",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/jaisalmer.mp4",
+  "bytes": 56468470,
+  "seconds": 101.17,
+  "cover_ms": 5840,
+  "fare": {
+   "iata": "JDH",
+   "cities": [
+    "Delhi",
+    "Ahmedabad"
+   ],
+   "range": [
+    7500,
+    15000
+   ],
+   "date": "2026-12-26",
+   "slug": "jaisalmer"
+  },
+  "guide": {
+   "country": "Jaisalmer",
+   "words": [
+    "camel safari",
+    "jaisalmer",
+    "jaisalmer fort",
+    "thar desert",
+    "ऊंट सफारी",
+    "जैसलमेर",
+    "जैसलमेर किला",
+    "थार रेगिस्तान"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/jaisalmer.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaisalmer.pdf"
+  }
  }
 ]
