@@ -97,6 +97,11 @@
    "n": 1,
    "date": "2026-12-25",
    "why": "RuntimeError: frames: [{'frame': 17, 'what': 'Metro mentioned for Nepal', 'serious': True}]"
+  },
+  "chikmagalur": {
+   "n": 1,
+   "date": "2026-12-26",
+   "why": "RuntimeError: no daily cost page"
   }
  }
 }
