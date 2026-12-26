@@ -107,6 +107,11 @@
    "n": 1,
    "date": "2026-12-26",
    "why": "RuntimeError: no daily cost page"
+  },
+  "hampi": {
+   "n": 1,
+   "date": "2026-12-26",
+   "why": "RuntimeError: flight prices could not be confirmed by two pages"
   }
  }
 }
