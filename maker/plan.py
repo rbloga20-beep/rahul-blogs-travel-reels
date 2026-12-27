@@ -178,7 +178,7 @@ def make(F, turn, media):
         scene(a, dict(k='table', n=0, rows=[[x, inr(v)] for x, v in rows]), T(dict(guide='पूरा हिसाब', quiz='कुल कितना?', wallet='अब जेब देखो!', bill='पूरा बिल', days='कुल हिसाब')[con], '', badge()), cs, wipe=1)
 
     for f in ([visa] if con == 'guide' else []) + (dict(guide=[season, flight, days, stay, food, move], days=[flight, days, stay, food, move], quiz=[flight, stay, food, days, move], wallet=[flight, stay, food, move, days], bill=[flight, stay, food, move, days])[con]) + ([tips, total] if con == 'guide' else [season, tips, total]): f()
-    sec('end'); x = [('जो हर बार प्लान कैंसिल करता है!', 'जो प्लान Cancel करता है'), ('जो हमेशा कहता है, पैसे नहीं हैं!', 'जो कहता है पैसे नहीं हैं'), ('जिसके साथ जाना है!', 'जिसके साथ जाना है'), ('जो कब से चलने को बोल रहा है!', 'जो कब से बोल रहा है')][(turn // 2) % 4]
+    sec('end'); x = [('जो हर बार प्लान कैंसिल करता है!', 'जो प्लान Cancel करता है'), ('जो हमेशा कहता है, पैसे नहीं हैं!', 'जो कहता है पैसे नहीं हैं'), ('जिसके साथ जाना है!', 'जिसके साथ जाना है'), ('जिसे घूमना सबसे ज़्यादा पसंद है!', 'जिसे घूमना पसंद है')][(turn // 2) % 4]
     if con == 'guide':
         v = any(isvisa(x) for x in F['tips']); v = v and 'नहीं' not in next(x for x in F['tips'] if isvisa(x))['title']; a = b(f'तो पहले {"वीज़ा" if v else "टिकट"}, फिर पैकिंग!'); c = b('वीडियो सेव कर लो, ट्रिप पर काम आएगा।')
         scene(a, clip(4), T(f'पहले {"Visa" if v else "Ticket"}', 'फिर Packing!'), [card(c, 'Video Save कर लो', 1, 84)], wipe=1, open=1)

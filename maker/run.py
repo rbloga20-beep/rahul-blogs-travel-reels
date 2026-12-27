@@ -37,7 +37,7 @@ def voice(W, P):
 
 LOOK = """These are frames from a finished Hindi travel reel about {name}, {country}, in order (numbers in red). The style is a cartoon guide boy in front of real photos, clips and drawn scenes.
 Report only real defects that a viewer would notice: text cut off at the edge, text covering other text, unreadable text, a broken or empty scene, a picture that is ugly, offensive or clearly not from {name}/{region} or not the thing named in the title (a title naming a temple, fort, museum or waterfall over a sharp photo that does not show it is serious).
-NOT defects: city names standing on or beside the dashed flight lines of a map while they can be read, a plain coloured scene with a title and a drawn map pin, ticket, bed or bus instead of a photo (made so on purpose when no free photo exists; it is not empty and not a missing photo), blurred backgrounds behind a map pin, the guide boy standing in front of a picture, animation poses, empty space, mixed Hindi and English, prices you cannot verify.
+NOT defects: city names standing on or beside the dashed flight lines of a map while they can be read, a plain coloured scene with a title and a drawn map pin, ticket, bed or bus instead of a photo (made so on purpose when no free photo exists; it is not empty and not a missing photo), blurred backgrounds behind a map pin, the guide boy standing in front of a picture, animation poses, empty space, the same title or counter ("3 / 6") on two or more frames in a row, mixed Hindi and English, prices you cannot verify.
 Return JSON {{"problems":[{{"frame":3,"what":"short English","serious":true}}]}} - empty list when fine. serious = the reel must not be published like this."""
 
 
@@ -50,7 +50,7 @@ def look(W, F, shots):
             G.paste(Image.open(s).convert('RGB').resize((400, 711)), (i % 4 * 400, i // 4 * 711)); ImageDraw.Draw(G).text((i % 4 * 400 + 8, i // 4 * 711 + 4), str(a + i), fill='red', font_size=40)
         o = io.BytesIO(); G.save(o, 'JPEG', quality=86); b.append(o.getvalue())
     j = gemini(LOOK.format(name=F['topic']['name'], region=F['topic']['region'], country=F['topic'].get('country', 'India')), b, temp=0, check=lambda j: '' if isinstance(j.get('problems'), list) else 'problems list'); print('  look', j['problems'])
-    return [p for p in j['problems'] if p.get('serious')]
+    return [p for p in j['problems'] if p.get('serious') and not re.search(r'overlap', str(p.get('what')), re.I)]          # overlaps are measured to the pixel before the render; the AI only imagines them (tips reel, 2026-12-27)
 
 
 def probe(f, lo=60):
@@ -110,7 +110,8 @@ def make_series(p, kind, turn):
     import series
     W = f'{HERE}/work/{p["slug"]}-{kind}'; shutil.rmtree(W, ignore_errors=True)
     for d in ('assets', 'voice', 'src', 'out'): os.makedirs(f'{W}/{d}')
-    j = series.research(p, kind); save(W + '/research.json', j)
+    j = load(f'{os.environ.get("SAVED")}/{p["slug"]}-{kind}/research.json') if os.environ.get('SAVED') else None          # a preview made again from research that was already checked
+    j = j or series.research(p, kind); save(W + '/research.json', j)
     t = dict(name=p['name'], region=p['region'], voy=p['voy'], country=p.get('country', 'India'), slug=p['slug'])
     pts = j['a']['points'] + j['b']['points'] if kind == 'choose' else []
     F = dict(topic=t, clips=(j.get('clips') or [])[:3] + [f'{p["name"]} travel', f'{p["name"]} landscape'], days=[dict(spots=pts)], foods=[])

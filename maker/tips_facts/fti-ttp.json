@@ -1,0 +1,80 @@
+{
+ "read": "2026-12-27",
+ "hook": "एयरपोर्ट पर इमिग्रेशन की लंबी लाइन से बचना है?",
+ "screen": "Immigration Line? Skip!",
+ "clips": [
+  "airport queue people",
+  "airplane window view"
+ ],
+ "items": [
+  {
+   "key": "clock",
+   "screen": "Free e-Gate: 30 seconds",
+   "hi": "सिर्फ़ तीस सेकंड में",
+   "say": "बोर्डिंग पास और पासपोर्ट स्कैन करो, और तीस सेकंड में इमिग्रेशन पूरा।",
+   "warn": false,
+   "pic": "airport automatic gate",
+   "quote": "receiving immigration clearance in just 30 seconds without delays",
+   "src": "B",
+   "use": "https://pixabay.com/photos/airport-walking-waiting-gate-walk-4120835/"
+  },
+  {
+   "key": "moneybag",
+   "screen": "No fee at all",
+   "hi": "बिल्कुल मुफ़्त",
+   "say": "इसकी कोई फ़ीस नहीं है, इसलिए किसी एजेंट को पैसे मत देना।",
+   "warn": false,
+   "pic": "happy traveler airport",
+   "quote": "no application fee is levied for enrolment under this programme",
+   "src": "A",
+   "use": "https://pixabay.com/photos/airport-woman-flight-boarding-2373727/"
+  },
+  {
+   "key": "departure",
+   "screen": "At 14 Indian airports",
+   "hi": "चौदह एयरपोर्ट पर",
+   "say": "दिल्ली, मुंबई, बेंगलुरु, कोलकाता, चेन्नई समेत, चौदह एयरपोर्ट पर ये गेट लगे हैं।",
+   "warn": false,
+   "pic": "bangalore airport",
+   "quote": "now available at 14 Airports i.e. Delhi, Mumbai, Ahmedabad, Kolkata, Chennai, Bengaluru, Hyderabad",
+   "src": "A",
+   "use": "https://pixabay.com/photos/kempegowda-international-airport-245023/"
+  },
+  {
+   "key": "passport",
+   "screen": "ftittp.mha.gov.in",
+   "hi": "ऑनलाइन फ़ॉर्म भरो",
+   "say": "इस सरकारी वेबसाइट पर फ़ॉर्म भरो, पासपोर्ट कम से कम छह महीने वैध होना चाहिए।",
+   "warn": false,
+   "pic": "typing on laptop",
+   "quote": "Applicant may ensure that the Passport is valid for at least 6 months at the time of applying for FTI-TTP",
+   "src": "A"
+  },
+  {
+   "key": "idcard",
+   "screen": "Give fingerprints once",
+   "hi": "उँगलियों के निशान",
+   "say": "फिर विदेश जाते समय एयरपोर्ट पर, या एफ़आरआरओ ऑफ़िस में, उँगलियों के निशान दे दो।",
+   "warn": false,
+   "pic": "fingerprint scanner",
+   "quote": "you need to enroll biometrics at any of the designated International Airport in India",
+   "src": "A",
+   "use": "https://pixabay.com/videos/id-50326/"
+  },
+  {
+   "key": "warning",
+   "screen": "Apply a month early",
+   "hi": "पहले से अप्लाई करो",
+   "say": "रजिस्ट्रेशन में एक महीना तक लग सकता है, इसलिए ट्रिप से काफ़ी पहले कर लो।",
+   "warn": true,
+   "pic": "calendar planning travel",
+   "quote": "Registration process for FTI-TTP may take up to one month",
+   "src": "A",
+   "use": "https://pixabay.com/videos/id-197974/"
+  }
+ ],
+ "cover": [
+  "Immigration की लाइन?",
+  "अब सिर्फ़ 30 Seconds!"
+ ]
+}

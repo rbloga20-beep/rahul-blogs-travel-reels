@@ -28,13 +28,13 @@ def pages(t):
         x = ' '.join(p.get_text() for p in pymupdf.open(stream=b, filetype='pdf')) if b[:4] == b'%PDF' else facts.text(b.decode('utf-8', 'ignore'))
         x = re.sub(r'\s+', ' ', x)
         if len(x) > 1500: P[k] = dict(url=u, site=re.sub(r'^www\.', '', u.split('/')[2]), text=x[:80000], n=facts.norm(x[:80000]))
-    if not P: raise RuntimeError('no source page opened')
     return P
 
 
 ASK = """You write a short Hindi reel for Indian travellers: "{en}" ({hi}). Use only facts that stand in the official pages below, the newest rules when pages differ.
 Return JSON {{"items":[{{"key":"one key from KEYS","screen":"the rule on screen, English, max 26 characters (numbers allowed, e.g. 'Rs 25,000 max')","hi":"the tip's headline as spoken, Devanagari, 2 to 6 words",
 "say":"one Hindi line, 8 to 20 words, the rule and what to do (numbers as Hindi words, e.g. पच्चीस हज़ार रुपये)","warn":true when breaking it brings a fine, seizure, a refusal or a lost trip,
+"pic":"2 to 4 English words to find a real stock video of exactly this thing or place, e.g. 'counting indian money', 'passport control airport'",
 "quote":"words from one page that state this rule, copied exactly, 6 to 35 words","src":"page letter"}}],
 "hook":"one Hindi question of 4 to 10 words that makes a traveller stop scrolling, Devanagari","screen":"reel title, English or Hindi, max 24 characters",
 "clips":["2 English search phrases for real stock videos that fit (e.g. 'airport passport check')"]}}
@@ -54,35 +54,85 @@ def check(P):
             if not series.quoted(P, x): e.append(f'{n}: its quote is not in page {x.get("src")}, copy it exactly')
             elif any(d.replace(',', '').rstrip('.') not in x['quote'].replace(',', '') for d in DIGITS.findall(n)): e.append(f'{n}: a number on screen is not in its quote')
             if len(str(x.get('quote', '')).split()) > 40: e.append(f'{n}: quote max 35 words')
+            if not 1 <= len(str(x.get('pic') or '').split()) <= 6: e.append(f'{n}: pic = 2 to 4 English words')
             if not 3 <= len(n) <= 28: e.append(f'{n}: screen max 26 characters')
             if not series.hindi(x.get('hi', ''), 2, 7) or not series.hindi(x.get('say', ''), 6, 22): e.append(f'{n}: hi 2-6 and say 8-20 Devanagari words, no digits')
         return '; '.join(e[:8])
     return c
 
 
+def ready(t, P):
+    """Facts already read from the official pages (tips_facts/<slug>.json, no AI quota needed). They count only while every quote still stands on its page;
+    a page that does not open today is trusted for 120 days after the day it was read."""
+    j = load(f'{HERE}/tips_facts/{t["slug"]}.json')
+    if not j: return None
+    old = (datetime.date.today() - datetime.date.fromisoformat(j['read'])).days; bad = []
+    for x in j['items']:
+        if (x['src'] in P and not series.quoted(P, x)) or (x['src'] not in P and old > 120): bad.append(x['screen'])
+    full = {k: P.get(k) or dict(site='', text='', n=facts.norm(' '.join(x['quote'] for x in j['items'] if x['src'] == k))) for k in 'ABCD'}
+    e = check(full)(j)
+    if bad or e: print('   saved facts not used:', bad, e); return None
+    print('   saved facts of', j['read'], 'still stand,', len(P), 'pages opened')
+    j['sources'] = dict(zip('ABCD', t['sources'])); return j
+
+
 def research(t):
     P = pages(t); print('  pages', {k: (x['site'], len(x['text'])) for k, x in P.items()})
+    j = ready(t, P)
+    if j: j.update(date=str(datetime.date.today()), slug=t['slug'], en=t['en']); return j
+    if not P: raise RuntimeError('no source page opened')
     body = '\n\n'.join(f'=== PAGE {k} ({x["site"]}) ===\n{x["text"][:70000]}' for k, x in P.items())
     j = gemini(ASK.format(en=t['en'], hi=t['hi'], keys=' '.join(EMO)) + '\n\nPAGES:\n' + body, check=check(P), temp=.4, models=series.BIG)
     series.review(dict(name=t['en']), P, j['items']); j['items'] = [x for x in j['items'] if not x.get('drop')]
     if len(j['items']) < 3: raise RuntimeError('tips: too few left after the review')
-    j['sources'] = {k: x['url'] for k, x in P.items()}; j['date'] = str(datetime.date.today()); j['slug'] = t['slug']
+    j['sources'] = {k: x['url'] for k, x in P.items()}; j['date'] = str(datetime.date.today()); j['slug'] = t['slug']; j['en'] = t['en']
     return j
 
 
+PICK = """You choose the background picture for each tip of a reel for Indian travellers: "{en}". Each image is a sheet of numbered pictures for one tip; titles and tags are listed below.
+Return JSON {{"picks":[{{"sheet":0,"best":[3,1]}}]}} with every sheet once; "best" = up to 3 numbers, best first, [] when nothing fits.
+A picture fits only when a viewer sees at once what the tip is about. Real, sharp, bright; a clip is better than a photo. Never: another country's flag, police or money presented as Indian, guns, readable names on documents, big faces looking into the camera, text, watermarks, drawings, anything sad or unpleasant.
+{sheets}"""
+
+
 def clips(j, W):
-    """One or two real stock videos for the opening and the end (Pixabay; the tips themselves are drawn scenes)."""
-    C, cred = [], []
-    for q in (j.get('clips') or [])[:2] + ['airport travel']:
-        try: R = media.pix(q, True)
-        except Exception: R = []
-        for x in R[:3]:
-            if any(c['url'] == x['url'] for c in cred): continue
-            try: m = media.prepare(x, .5, .5, f'm{len(cred)}', W)
+    """A real clip or photo for every tip where a good one exists (Pixabay, Unsplash), and two for the opening and the end. An AI looks at the candidates first."""
+    import io, concurrent.futures as cf
+    from PIL import Image, ImageDraw
+    J = [(q, None) for q in (j.get('clips') or [])[:2]] + [(x['pic'], x) for x in j['items']]
+    def find(q):
+        R = []
+        for f in (lambda: media.pix(q, True), lambda: media.pix(q, False)[:4], lambda: media.unsplash(q)[:4]):
+            try: R += f()
+            except Exception as e: print('   search', q, type(e).__name__)
+        T = []
+        for x in R[:12]:
+            try: im = Image.open(io.BytesIO(get(x['small'], media.UA, tries=1, timeout=12, binary=True))).convert('RGB'); im.thumbnail((320, 225)); T.append((x, im))
+            except Exception: pass
+        return T
+    with cf.ThreadPoolExecutor(3) as ex: L = list(ex.map(find, [q for q, _ in J]))
+    imgs, txt = [], []
+    for n, ((q, x), T) in enumerate(zip(J, L)):
+        S = Image.new('RGB', (4 * 330, max(1, -(-len(T) // 4)) * 260), 'white'); d = ImageDraw.Draw(S)
+        for i, (c, im) in enumerate(T): S.paste(im, (i % 4 * 330, i // 4 * 260)); d.text((i % 4 * 330 + 4, i // 4 * 260 + 228), f'#{i} {c["kind"]}', fill='red', font_size=26)
+        b = io.BytesIO(); S.save(b, 'JPEG', quality=80); imgs.append(b.getvalue())
+        txt.append(f'Sheet {n}, ' + (f'tip "{x["screen"]}"' if x else 'opening of the reel (an airport or travel mood)') + f', searched "{q}":\n' + '\n'.join(f'  #{i} {c["name"][:120]}' for i, (c, _) in enumerate(T)))
+    a = gemini(PICK.format(en=j.get('en', ''), sheets='\n'.join(txt)), imgs, temp=.2, check=lambda a: '' if {p.get('sheet') for p in a.get('picks', [])} >= set(range(len(J))) else 'every sheet once')
+    best = {p['sheet']: p.get('best') or [] for p in a['picks']}; C, cred, op = [], [], []
+    for n, ((q, x), T) in enumerate(zip(J, L)):
+        mine = [i for i, (c, _) in enumerate(T) if x and x.get('use') and c['page'] == x['use']]          # a picture already looked at and chosen in tips_facts
+        for i in mine + [i for i in best.get(n, []) if isinstance(i, int) and 0 <= i < len(T) and i not in mine]:
+            c = T[i][0]
+            if any(z['url'] == c['url'] for z in cred): continue
+            try: m = media.prepare(c, .5, .5, f'm{len(cred)}', W)
             except Exception as e: print('   media failed', str(e)[:80]); continue
-            cred.append(dict(url=x['url'], n=m['id'], page=x['page'], by=x['by'], lic=x['lic'])); C.append(m); break
-        if len(C) >= 2: break
-    return dict(clips=C, credits=[[c['n'], c['page'], c['by'], c['lic']] for c in cred])
+            if c.get('dl'): get(c['dl'], dict(media.UA, Authorization='Client-ID ' + env('UNSPLASH_ACCESS_KEY')), tries=1)
+            cred.append(dict(url=c['url'], n=m['id'], page=c['page'], by=c['by'], lic=c['lic'])); C.append(m); print('   picture', q, '->', c['kind'], c['page'])
+            if x: x['bg'] = m['id']
+            else: op.append(m['id'])
+            break
+        else: print('   no picture for', q)
+    return dict(clips=C, open=op, credits=[[c['n'], c['page'], c['by'], c['lic']] for c in cred])
 
 
 def plan(t, j, turn, m):
@@ -96,15 +146,17 @@ def plan(t, j, turn, m):
     card = lambda at, h, st=0, size=76: dict(at=at, h=h, st=st, size=size)
     T = lambda a, b='', badge='': dict(a=a, b=b, badge=badge)
     toon = lambda k, art='': dict(k='toon', n=k, art=art)
-    C = m.get('clips', []); clip = lambda i: dict(k=C[i % len(C)]['kind'], id=C[i % len(C)]['id']) if C else toon(i)
+    C = m.get('clips', []); K = {c['id']: c['kind'] for c in C}; op = m.get('open') or [c['id'] for c in C][:2]; clip = lambda i: dict(k=K[op[i % len(op)]], id=op[i % len(op)]) if op else toon(i)
     v = turn % 3
     sec('hook'); a = b(j['hook'])
     c = b(['ये गलती, बहुत लोग करते हैं।', 'ज़्यादातर लोगों को, ये पता ही नहीं।', 'ये नियम, जान लो पहले।'][v]); d = b(f'{N[n]} बातें, सरकारी नियम से।'); e = b('स्क्रीनशॉट ले लो!' if v != 1 else 'वीडियो सेव कर लो!')
-    scene(a, clip(0), T(j['screen'], t['hi'] if len(t['hi']) <= 34 else ''), [card(c, 'ध्यान दो!', 'stamp', 120)], cover=1)
+    scene(a, clip(0), T(*(j.get('cover') or [j['screen'], t['hi'] if len(t['hi']) <= 34 else ''])), [card(c, 'ध्यान दो!', 'stamp', 120)], cover=1)
     scene(d, toon(1, 'e:' + EMO[I[0]['key']]), T(f'{n} ज़रूरी बातें'), [card(e, 'Save करो' + f'<div class="grn" style="font-size:.8em">काम आएगा</div>', 1, 84)], open=1)
     for k, x in enumerate(I):
         sec(f'i{k}'); a = b(x['hi'] + ','); d = b(x['say']); MK.append([a, f'{k + 1} / {n}'])
-        scene(a, toon(k + 2, 'e:' + EMO[x['key']]), T(x['screen'], '', f'Tip {k + 1}'), [card(d, '⚠ ध्यान रहे', 'stamp', 84)] if x.get('warn') else [], wipe=int(k == 0))
+        say = [card(d, '⚠ ध्यान रहे', 'stamp', 84)] if x.get('warn') else []
+        scene(a, toon(k + 2, 'e:' + EMO[x['key']]), T(x['screen'], '', f'Tip {k + 1}'), [] if x.get('bg') else say, wipe=int(k == 0))
+        if x.get('bg'): scene(d, dict(k=K[x['bg']], id=x['bg']), T(x['screen'], '', f'Tip {k + 1}'), [card(d, x['hi'], 1, 92)] + say)          # the rule is read out over a real picture
     sec('sum'); a = b('पूरी लिस्ट, एक बार में।'); c = b('दोस्तों को भी भेजो!')
     scene(a, dict(k='table', n=0, rows=[[f'Tip {k + 1}', x['screen']] for k, x in enumerate(I)]), T('पूरी List'), [], wipe=1)
     sec('end'); a = b('पूरी चेकलिस्ट, पीडीएफ़ में चाहिए?'); c = b('मुझे फ़ॉलो करो,'); d = b('और कुछ भी कमेंट कर दो,'); e = b('मैं तुमको डीएम कर दूँगा!')

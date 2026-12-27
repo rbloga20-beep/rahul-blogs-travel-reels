@@ -93,6 +93,7 @@ Return JSON {{"items":[{{"key":"one key from KEYS","screen":"thing in English, m
 "surprise":index of the item that will surprise Indian viewers most (a law, a fine, a rule)}}
 Rules: 8 to 10 items, at least 3 "skip" and at least 4 "pack". Every item needs its own quote that itself names the thing or the exact reason (rain for an umbrella, a law for a vape, a dress rule for shorts); at most 2 items may have "quote":null, and only for plain common sense that says nothing about {name}. Items must fit {name} (its weather, rules and laws), not a generic list. Never two items with the same key.
 KEYS: {keys}
+"skip" only when the thing is illegal, banned or useless for the WHOLE trip. A thing that is only wrong in one place (shorts in a temple) is never "skip": give what to take for that place instead (full clothes, pack).
 """ + COMMON,
  apps="""You write a reel "apps to install before going to {name}" for Indian travellers{where}. Use only apps that the pages below name.
 Return JSON {{"items":[{{"key":"one key from KEYS","use":"what it is for, English, max 14 characters","use_hi":"the same in Devanagari, 1 to 3 words","names":["app names exactly as written in the page"],"names_hi":"the names as spoken, Devanagari","say":"one Hindi line, 7 to 15 words, why it helps there","quote":"words from a page that name the app(s) and what they do, copied exactly, 5 to 30 words","src":"letter"}}]}}
@@ -251,7 +252,7 @@ def plan(p, kind, j, turn, media):
                 d = b(q['say']); m = q.get('pic'); scene(d, dict(k=m['kind'], id=m['id']) if m else dict(k='photo', id=clips[len(SC) % len(clips)]['id'] + '_s', art='pin') if clips else toon(len(SC), 'pin'), T(q['screen'], O['screen']), [])
         sec('sum'); a = b('तो फ़ैसला तुम्हारा।'); c = b('टाइम है, तो दोनों करो!')
         scene(a, dict(k='two', n=3, heads=[A['screen'], B['screen']], cols=[[A['for_screen']] + [q['screen'] for q in A['points']], [B['for_screen']] + [q['screen'] for q in B['points']]]), T('तुम कौन से हो?'), [], wipe=1)
-    sec('end'); x = [('जिसके साथ जाना है!', 'जिसके साथ जाना है'), ('जो हर बार प्लान कैंसिल करता है!', 'जो प्लान Cancel करता है'), ('जो कब से चलने को बोल रहा है!', 'जो कब से बोल रहा है')][v]
+    sec('end'); x = [('जिसके साथ जाना है!', 'जिसके साथ जाना है'), ('जो हर बार प्लान कैंसिल करता है!', 'जो प्लान Cancel करता है'), ('जिसे घूमना सबसे ज़्यादा पसंद है!', 'जिसे घूमना पसंद है')][v]
     a = b('वीडियो सेव कर लो,'); c = b(f'और उसको भेजो, {x[0]}'); scene(a, clip(1), T('Video Save कर लो'), [card(c, 'उसको भेजो' + f'<div>{x[1]}</div>', 0, 64)], wipe=1, open=1)
     a = b(f'{hi} की पूरी आइटिनरेरी चाहिए?'); c = b('मुझे फ़ॉलो करो,'); d = b('और कुछ भी कमेंट कर दो,'); e = b('मैं तुमको डीएम कर दूँगा!')
     scene(a, toon(1), T('पूरी Itinerary चाहिए?'), [card(c, '1. Follow करो', 1, 104), card(d, '2. कुछ भी Comment करो', 0, 76), card(e, 'PDF आपके DM में!', 'stamp', 92)], open=1)
