@@ -471,3 +471,9 @@ Music: Electro Dreams.mp3 (Mixkit Stock Music Free License)
 | https://unsplash.com/photos/a-small-building-with-a-lot-of-trees-around-it-XH0aXEzRiPU | Sam Clickx | Unsplash License |
 | https://commons.wikimedia.org/wiki/File:Aru_Valley_Kashmir.jpg | Andy king50 | CC0 |
 | https://commons.wikimedia.org/wiki/File:Lidder_river_kashmir.jpg | Amolmore8999 | CC0 |
+
+## Cover of Kashmir, 2026-12-28
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/dal-lake-srinagar-landscape-3396109/ | mohdrashidsmc | Pixabay Content License |
