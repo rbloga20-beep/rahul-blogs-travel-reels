@@ -122,6 +122,11 @@
    "n": 1,
    "date": "2026-12-27",
    "why": "RuntimeError: flight prices could not be confirmed by two pages"
+  },
+  "udupi": {
+   "n": 1,
+   "date": "2026-12-27",
+   "why": "RuntimeError: no second hotel price source"
   }
  }
 }
