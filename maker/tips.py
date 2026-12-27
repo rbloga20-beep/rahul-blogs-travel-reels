@@ -177,6 +177,9 @@ def caption(t, j):
             '📩 पूरी Checklist PDF चाहिए? Follow करके कुछ भी Comment कर दो, मैं तुमको DM कर दूँगा!\n\n#TravelTips #IndianTravellers #TravelRules #TravelHacks #RahulBlogs')
 
 
+COPY = ' (सरकार की CBIC Guide for International Travellers की copy)'          # the government's own guide, kept on a private site
+
+
 def pdf(t, j, out):
     """One page: every tip with its line, and the official pages it comes from."""
     import pdf as pdfm
@@ -184,7 +187,7 @@ def pdf(t, j, out):
     th = load(HERE + '/themes.json')[0]; W = os.path.dirname(out) + '/tp'; shutil.rmtree(W, ignore_errors=True); os.makedirs(W + '/fonts')
     shutil.copy(HERE + '/assets/fonts/Baloo2-Variable.ttf', W + '/fonts/')
     body = (f'<h2>{E(t["hi"])}</h2><p class="s">{E(t["en"])}</p><ol>' + ''.join(f'<li><b>{E(x["screen"])}</b><br>{E(x["say"])}</li>' for x in j['items']) + '</ol>'
-            '<h3 class="m">Official Pages (नियम बदल सकते हैं, जाने से पहले एक बार check कर लेना)</h3><ul class="s">' + ''.join(f'<li>{E(u)}</li>' for u in j['sources'].values()) + '</ul>')
+            '<h3 class="m">Official Pages (नियम बदल सकते हैं, जाने से पहले एक बार check कर लेना)</h3><ul class="s">' + ''.join(f'<li>{E(u)}{COPY if "a2ztaxcorp" in u else ""}</li>' for u in j['sources'].values()) + '</ul>')
     x = f'<!doctype html><html lang="hi"><head><meta charset="utf-8"><style>{pdfm.CSS.replace("AA", th["a"]).replace("BB", th["b"])} ol li{{margin:0 0 10px}}</style></head><body><section class="p">{body}<div class="f"><span>Rahul Blogs · @rahulblogsyt</span></div></section></body></html>'
     open(W + '/i.html', 'w', encoding='utf-8').write(x)
     from playwright.sync_api import sync_playwright
