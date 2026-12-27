@@ -1,1 +1,42 @@
-[]
+[
+ {
+  "name": "Mysore",
+  "hi": "मैसूर",
+  "nights": 2,
+  "iata": "MYQ",
+  "air_hi": "मैसूर",
+  "trawell": "karnataka/mysore",
+  "byt": "india/mysore",
+  "momondo": "mysore",
+  "voy": "Mysore",
+  "region": "karnataka",
+  "slug": "mysore",
+  "rail": "MYS|Mysuru Junction|मैसूरु जंक्शन|2",
+  "found": "2026-12-27",
+  "why": [
+   "tour package from bangalore to mysore ooty",
+   "tour package from bangalore to mysore",
+   "hotels in mysore"
+  ]
+ },
+ {
+  "name": "Udupi",
+  "hi": "उडुपी",
+  "nights": 2,
+  "iata": "IXE",
+  "air_hi": "मंगलुरु",
+  "trawell": "karnataka/udupi",
+  "byt": "india/udupi",
+  "momondo": "udupi",
+  "voy": "Udupi",
+  "region": "karnataka",
+  "slug": "udupi",
+  "rail": "UD|Udupi|उडुपी|3",
+  "found": "2026-12-27",
+  "why": [
+   "trip from bangalore to udupi",
+   "hotels in udupi",
+   "road trip from bangalore to udupi"
+  ]
+ }
+]

@@ -1,43 +1,46 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-27",
  "score": {
-  "goa": 36.3,
-  "coorg": 26.9,
-  "japan": 23.8,
-  "srinagar": 20.6,
-  "dubai": 17.3,
-  "uae": 17.3,
-  "manali": 16.7,
-  "krabi": 14.64,
-  "pattaya": 14.64,
-  "pondicherry": 12.8,
-  "hanoi": 12.08,
-  "maldives": 9.9,
-  "ooty": 9.3,
-  "leh": 9.1,
-  "shimla": 8.92,
-  "chikmagalur": 8.9,
-  "darjeeling": 8.8,
-  "munnar": 7.22,
+  "goa": 37.5,
+  "japan": 25.0,
+  "coorg": 25.0,
+  "srinagar": 23.9,
+  "dubai": 16.2,
+  "uae": 16.2,
+  "manali": 13.52,
+  "krabi": 12.8,
+  "pattaya": 12.8,
+  "hanoi": 12.8,
+  "mysore": 12,
+  "udupi": 12,
+  "shimla": 10.62,
+  "maldives": 9.3,
+  "darjeeling": 9.1,
+  "jaisalmer": 8.9,
+  "pondicherry": 8.9,
+  "leh": 8.5,
+  "udaipur": 8.3,
+  "jaipur": 8.1,
+  "varanasi": 7.9,
+  "puri": 7.8,
+  "munnar": 6.58,
   "nepal": 6.1,
-  "hampi": 5.1,
-  "puri": 4.5,
-  "jaisalmer": 4.2,
-  "philippines": 4.1,
-  "varanasi": 4.0,
+  "ooty": 6.0,
+  "chikmagalur": 5.9,
   "gokarna": 3.6,
-  "alleppey": 2.76,
-  "jaipur": 2.7,
-  "wayanad": 2.7,
-  "nainital": 2.4,
-  "rishikesh": 2.1,
-  "udaipur": 2.0,
+  "alleppey": 3.2,
+  "philippines": 3.0,
+  "wayanad": 3.0,
+  "rishikesh": 2.7,
+  "tawang": 2.1,
+  "hyderabad": 2.1,
   "mussoorie": 1.8,
-  "tawang": 1.5,
+  "hampi": 1.5,
+  "amritsar": 1.2,
   "kanyakumari": 1.2,
   "shillong": 1.1,
-  "amritsar": 0.9,
-  "madurai": 0.9,
+  "nainital": 0.9,
+  "madurai": 0.3,
   "gangtok": 0,
   "kodaikanal": 0,
   "agra": 0,
@@ -51,20 +54,19 @@
   "pachmarhi": 0,
   "aurangabad": 0,
   "visakhapatnam": 0,
-  "hyderabad": 0,
   "bhubaneswar": 0,
   "ajmer-pushkar": 0
  },
  "why": {
   "dubai": [
    "trip packages from india to dubai",
-   "visa for indians to dubai",
+   "visa for indians in dubai",
    "honeymoon packages from india to dubai",
    "trip cost from india to dubai"
   ],
   "uae": [
    "trip packages from india to dubai",
-   "visa for indians to dubai",
+   "visa for indians in dubai",
    "honeymoon packages from india to dubai",
    "trip cost from india to dubai"
   ],
@@ -80,15 +82,15 @@
    "Nepal Is World's Cheapest Country To Visit: What Indians Should Know About Visa And Where Explore - News18"
   ],
   "philippines": [
-   "visa for indians to philippines",
+   "visa for indians in philippines",
    "is visa free for indians for philippines",
-   "Christmas travel rush: Cebu Pacific sees strong bookings as November passenger traffic rises 6.8% - Bilyonaryo Business"
+   "budget trip to philippines from india"
   ],
   "maldives": [
    "travel package from india to maldives",
-   "visa for indians in maldives",
    "honeymoon packages from india to maldives",
-   "Indians Spent ₹3.6 Lakh On Maldives Trips, Reveals Swiggy CREW 2026 Travel Trends - Curly Tales"
+   "Indians Spent ₹3.6 Lakh On Maldives Trips, Reveals Swiggy CREW 2026 Travel Trends - Curly Tales",
+   "Maldives at Rs 3.61 lakh, Italy at Rs 2.22 lakh? Forget sightseeing, Indians are travelling abroad to watc - The Economic Times"
   ],
   "krabi": [
    "travel packages from india to thailand",
@@ -104,7 +106,7 @@
   ],
   "hanoi": [
    "travel packages from india to vietnam",
-   "visa for indians to vietnam",
+   "visa for indians in vietnam",
    "honeymoon packages from india to vietnam",
    "trip cost from india to vietnam"
   ],
@@ -112,37 +114,42 @@
    "tour package from bangalore to kerala",
    "trip from bangalore to munnar",
    "trip from delhi to kerala",
-   "trip to kerala"
+   "best time to visit kerala"
   ],
   "manali": [
    "tour package from delhi to shimla & manali",
    "trip from delhi to manali",
-   "road trip from delhi to manali",
-   "3 days trip to manali from bangalore"
+   "places to visit in himachal pradesh",
+   "road trip from delhi to manali"
   ],
   "goa": [
    "trip from delhi to goa",
-   "train to goa from bangalore",
-   "hotels in goa",
-   "trip to goa"
+   "train to goa",
+   "places to visit in south goa",
+   "hotels in goa"
   ],
   "jaipur": [
    "tour package from delhi to jaipur",
+   "places to visit in jaipur",
+   "hotels in jaipur",
    "road trip from delhi to jaipur"
   ],
   "srinagar": [
    "tour package from delhi to kashmir",
-   "snowfall in kashmir",
-   "Forget Kashmir or Manali, Coorg tops Google's list of India's most searched travel destinations in 2026 - The Economic Times",
-   "Google's Year In Search 2026: This 'Coffee Country' Hill Station Beat Goa, Kashmir And Sri Lanka To Top In - News18"
+   "train to srinagar",
+   "best time to visit kashmir",
+   "snowfall in kashmir"
   ],
   "darjeeling": [
    "is it good to visit darjeeling in december",
+   "homestay in darjeeling",
    "Coorg Beats Darjeeling & Sri Lanka To Become India’s Most Googled Travel Destination In 2026 - Curly Tales",
-   "Coorg, Darjeeling, Kashmir, Varanasi: 7 of Google's top 10 trending travel destinations for 2026 are in India - CNBC TV18",
-   "Coorg beats Goa, Kashmir in Google's 2026 trending travel destinations list; Darjeeling, Sri Lanka... - Moneycontrol.com"
+   "Coorg, Darjeeling, Kashmir, Varanasi: 7 of Google's top 10 trending travel destinations for 2026 are in India - CNBC TV18"
   ],
   "udaipur": [
+   "trip from delhi to udaipur",
+   "hotels in udaipur",
+   "itinerary for udaipur",
    "Puducherry, Varanasi, Udaipur and more: Top 10 domestic destinations Indians are searching for this year-end - CNBC TV18"
   ],
   "rishikesh": [
@@ -151,15 +158,16 @@
   "ooty": [
    "tour package from bangalore to mysore ooty",
    "trip from bangalore to ooty",
-   "hotels in ooty",
    "road trip from bangalore to ooty"
   ],
   "varanasi": [
-   "Puducherry, Varanasi, Udaipur and more: Top 10 domestic destinations Indians are searching for this year-end - CNBC TV18",
-   "Coorg, Darjeeling, Kashmir, Varanasi: 7 of Google's top 10 trending travel destinations for 2026 are in India - CNBC TV18"
+   "hotels in varanasi",
+   "homestay in varanasi",
+   "itinerary for varanasi",
+   "Puducherry, Varanasi, Udaipur and more: Top 10 domestic destinations Indians are searching for this year-end - CNBC TV18"
   ],
   "shillong": [
-   "homestay in shillong"
+   "best time to visit meghalaya"
   ],
   "leh": [
    "best time to visit leh ladakh",
@@ -169,25 +177,24 @@
   ],
   "coorg": [
    "tour package from bangalore to coorg",
-   "places to visit in coorg",
    "homestay in coorg",
-   "itinerary for coorg for 3 days"
+   "From Coorg to Japan: These were the destinations Indians searched for most on Google in 2026 - Business Today",
+   "Coorg Beats Darjeeling & Sri Lanka To Become India’s Most Googled Travel Destination In 2026 - Curly Tales"
   ],
   "hampi": [
-   "hotels in hampi",
-   "road trip from bangalore to hampi",
-   "homestay in hampi",
-   "itinerary for hampi for 2 days"
+   "road trip from bangalore to hampi"
   ],
   "shimla": [
    "tour package from delhi to shimla",
-   "trip from delhi to himachal pradesh",
-   "snowfall in shimla",
-   "Himachal Gears Up for Christmas and New Year Rush as Tourists Flock to Shimla, Manali - HIMACHAL HEADLINES"
+   "places to visit in himachal pradesh",
+   "3 days trip to himachal pradesh",
+   "snowfall in shimla"
   ],
   "jaisalmer": [
    "tour package from delhi to jaisalmer",
-   "trip from delhi to jaisalmer"
+   "trip from delhi to jaisalmer",
+   "road trip from delhi to jaisalmer",
+   "Record Christmas rush hits Jaisalmer; hotels sold out till New Year - The Times of India"
   ],
   "wayanad": [
    "trip from bangalore to wayanad",
@@ -197,14 +204,13 @@
    "tour package from bangalore to kerala",
    "trip from bangalore to kerala",
    "trip from delhi to kerala",
-   "trip to kerala"
+   "best time to visit kerala"
   ],
   "amritsar": [
    "road trip from delhi to amritsar"
   ],
   "nainital": [
-   "trip from delhi to nainital",
-   "snowfall in nainital"
+   "trip from delhi to nainital"
   ],
   "pondicherry": [
    "trip from bangalore to pondicherry",
@@ -213,6 +219,8 @@
    "homestay in pondicherry"
   ],
   "puri": [
+   "hotels in puri",
+   "homestay in puri",
    "Festive travel 2026: Puri, Sri Lanka see biggest jump in searches by Indian travellers - CNBC TV18",
    "Puri Joins Nine Global Destinations Set To Become The Hottest Travel Picks Of 2027 - Curly Tales"
   ],
@@ -221,9 +229,8 @@
   ],
   "chikmagalur": [
    "trip from bangalore to chikmagalur",
-   "places to visit in chikmagalur",
    "3 days trip to chikmagalur from bangalore",
-   "homestay in chikmagalur"
+   "Traveller books a hotel stay in Chikkamagaluru 361 days in advance, while four others book Goa stays nearl - The Economic Times"
   ],
   "madurai": [
    "hotels in madurai"
@@ -237,16 +244,23 @@
   ],
   "kanyakumari": [
    "trip from bangalore to kanyakumari"
+  ],
+  "hyderabad": [
+   "places to visit in hyderabad",
+   "3 days trip to kerala from hyderabad"
+  ],
+  "mysore": [
+   "tour package from bangalore to mysore ooty",
+   "tour package from bangalore to mysore",
+   "hotels in mysore"
+  ],
+  "udupi": [
+   "trip from bangalore to udupi",
+   "hotels in udupi",
+   "road trip from bangalore to udupi"
   ]
  },
  "abroad_wanted": [
-  {
-   "name": "London",
-   "lines": [
-    "Most Searched Destination In 2026 On Google: Coorg Beats London to Become Top Trending Travel Destination - Jagran Josh",
-    "Forget Goa and London! This Karnataka hill destination topped India's Google travel searches - Business Today"
-   ]
-  },
   {
    "name": "Switzerland",
    "lines": [
@@ -256,45 +270,15 @@
    ]
   },
   {
-   "name": "Paris",
+   "name": "Phuket",
    "lines": [
-    "trip cost from india to paris",
-    "Paris Charm Diminishing For Indian Gen Z, Millennials But Northern Lights In Vogue - NDTV Profit"
-   ]
-  },
-  {
-   "name": "Malaysia",
-   "lines": [
-    "visa for indians to malaysia",
-    "is visa free for indians for malaysia",
-    "trip to malaysia from india cost"
-   ]
-  },
-  {
-   "name": "South Korea",
-   "lines": [
-    "visa for indians to south korea",
-    "trip cost from india to south korea",
-    "South Korea Travel Rules 2027: Online Visa Applications, Faster Airport Checks & More Updates - Curly Tales"
-   ]
-  },
-  {
-   "name": "Hong Kong",
-   "lines": [
-    "visa for indians to hong kong"
-   ]
-  },
-  {
-   "name": "Egypt",
-   "lines": [
-    "trip cost from india to egypt"
-   ]
-  },
-  {
-   "name": "Kazakhstan",
-   "lines": [
-    "how to plan trip to kazakhstan from india"
+    "Diwali travel 2026: Bangkok, Phuket and Tokyo top Indian searches for overseas holidays: Agoda data - The Economic Times",
+    "Travel Watch: Festive travel 2026 trends show Bangkok, Phuket, Tokyo and Goa top Indian travellers’ holiday searches | Travel - Hindustan Times"
    ]
   }
- ]
+ ],
+ "tried": {
+  "Switzerland": "2026-12-27",
+  "Phuket": "2026-12-27"
+ }
 }
