@@ -55,9 +55,10 @@ def draw(jobs):
 PICK = """You choose the background photo of the cover (thumbnail) of a vertical travel reel about "{what}". The numbered pictures and their titles:
 {names}
 The cover has a very big title across the top third, a cartoon boy at the bottom left and a price sign at the bottom right; the photo must still say "{what}" at one glance on a small phone screen.
-Return JSON {{"best":[{{"n":3,"x":0.5,"y":0.5}}]}}: up to 4 numbers, best first. Best = the most famous, instantly recognised sight or scenery of the place (for a travel tip: the thing the tip is about), one clear big subject, bright, colourful, sharp by day or strongly lit at night.
-Never: food, animals as the only subject, blurred or dark pictures, crowds without a sight, statues or pictures of gods cut in half, drawings, pictures with writing or a watermark, a wrong place, or an empty sky. x and y (0 to 1) = the centre of the main subject (a tall 9:16 cut is made around it)."""
-LOOK = """This is the finished cover of a travel reel about "{what}". Is the photo behind the text attractive, sharp and clearly about "{what}" (its main subject visible, not cut away or hidden)? The cartoon boy, the title and the sign are wanted. Return JSON {{"ok":true,"why":"max 8 words"}}"""
+Return JSON {{"best":[{{"n":3}}]}}: up to 4 numbers, best first. Best = the most famous, instantly recognised sight or scenery of the place (for a travel tip: the thing the tip is about), one clear big subject, very bright and colourful: a sunny daytime picture always goes before a night picture.
+Never: food, animals as the only subject, blurred or dark pictures, crowds without a sight, statues or pictures of gods cut in half, drawings, pictures with writing or a watermark, a wrong place, or an empty sky. The photo is cut to a tall 9:16 shape, so a subject that is only recognisable in its full width is a bad choice."""
+WHERE = """Find the main subject ({what}: {name}) in this photo. Return JSON {{"box":[ymin,xmin,ymax,xmax]}} with numbers from 0 to 1000 relative to this photo."""
+LOOK = """This is the finished cover of a travel reel about "{what}". The cartoon boy, the title and the sign are wanted. Judge only the photo behind them: is it bright (not a dark night picture), sharp, attractive, clearly about "{what}", and does its main subject stand near the middle or the right, not cut at the edge and not mostly hidden behind the boy? Be strict. Return JSON {{"ok":true,"why":"max 8 words"}}"""
 
 
 def words(g, caption, tip=None):
@@ -110,7 +111,13 @@ def cover(g, caption, turn, W, tip=None):
     B = gemini(PICK.format(what=what, names='\n'.join(f'#{n} {x["name"][:110]}' for n, (x, _) in enumerate(T))), [b.getvalue()], temp=.1, check=fine)['best']; first = None
     for n, p in enumerate(B[:3]):
         x = T[p['n']][0]; out = f'{W}/{re.sub("[^a-z0-9]+", "-", key.lower()).strip("-")}-cover{n}.jpg'
-        try: media.prepare(x, float(p.get('x', .5)), float(p.get('y', .5)), f'c{n}', W)
+        cx = cy = .5
+        try:
+            i = Image.open(io.BytesIO(get(x['small'], media.UA, tries=2, timeout=15, binary=True))).convert('RGB'); o = io.BytesIO(); i.save(o, 'JPEG', quality=90)
+            q = gemini(WHERE.format(what=what, name=x['name'][:90]), [o.getvalue()], temp=0, check=lambda j: '' if isinstance(j.get('box'), list) and len(j['box']) == 4 and all(isinstance(v, (int, float)) and 0 <= v <= 1000 for v in j['box']) else 'box of 4 numbers')['box']
+            cw = min(1, i.height * 9 / 16 / i.width); cx, cy = (q[1] + q[3]) / 2000 - .1 * cw, (q[0] + q[2]) / 2000          # a little right of the middle: the boy stands on the left
+        except Exception as e: print('   cover: middle of the photo', type(e).__name__)
+        try: media.prepare(x, cx, cy, f'c{n}', W)
         except Exception as e: print('   cover photo failed', x['page'], str(e)[:80]); continue
         draw([(dict(d, img=f'{W}/assets/c{n}.jpg', pose=['both', 'point', 'wow'][turn % 3]), turn, out)]); first = first or (out, x)
         try: j = gemini(LOOK.format(what=what), [open(out, 'rb').read()], temp=0, models=MODELS[::-1], check=lambda j: '' if isinstance(j.get('ok'), bool) else 'ok true or false')
