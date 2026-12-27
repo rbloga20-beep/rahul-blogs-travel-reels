@@ -71,5 +71,17 @@
    "quote": "in case of purchase of a ticket through a travel agent or portal, the onus of refund shall lie with the airlines",
    "src": "A"
   }
- ]
+ ],
+ "thumb": {
+  "lines": [
+   "TICKET",
+   "CANCEL?"
+  ],
+  "sub": "Extra Charge नहीं!",
+  "tag": [
+   "सिर्फ़",
+   "48 घंटे",
+   "के अंदर"
+  ]
+ }
 }

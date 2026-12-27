@@ -39,6 +39,14 @@ const sh = (c, a) => { const x = spawnSync(c, a, { encoding: 'utf8' }); if (x.st
 const sec = +sh('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]);
 if (bytes.length !== g.bytes || Math.abs(sec - g.seconds) > 0.5) throw new Error(`wrong file: ${bytes.length} bytes, ${sec} s`);
 sh('ffmpeg', ['-v', 'error', '-y', '-ss', String(g.cover_ms / 1000), '-i', file, '-frames:v', '1', '-q:v', '2', cover]);
+// the designed cover (maker/thumb.py, Rahul 2026-12-27); when it does not open, the frame of the video is used as before
+let link = '';
+if (g.cover) try {
+  const c = await fetch(g.cover), b = Buffer.from(await c.arrayBuffer());
+  if (!c.ok || b.length < 50000 || b.readUInt16BE(0) !== 0xffd8) throw new Error(`HTTP ${c.status}, ${b.length} bytes`);
+  fs.writeFileSync(cover, b); link = g.cover;
+} catch (e) { log('designed cover left out: ' + e.message); }
+log(link ? 'cover: ' + link : 'cover: a frame of the video');
 const pdf = await fetch(g.guide.file); const head = Buffer.from(await pdf.arrayBuffer()).subarray(0, 4).toString();
 if (head !== '%PDF') throw new Error('itinerary PDF does not open');
 log(`${key(g)}: video ${sec} s, cover and PDF are fine`);
@@ -51,5 +59,5 @@ if (!now) while (Date.now() < target) await sleep(Math.min(60000, target - Date.
 g.tried = today; writeJson('stock.json', stock);
 const all = readJson('guides.json', []);
 if (!all.some((x) => (x.id || x.country) === key(g))) { all.push({ ...g.guide, ig_media_id: '', fb_post_id: '' }); writeJson('guides.json', all); }
-const p = spawnSync('node', ['scripts/guide_post.mjs', key(g), file, cover, String(g.cover_ms), g.video], { stdio: 'inherit' });
+const p = spawnSync('node', ['scripts/guide_post.mjs', key(g), file, cover, String(g.cover_ms), g.video, link], { stdio: 'inherit' });
 process.exitCode = p.status ?? 1;

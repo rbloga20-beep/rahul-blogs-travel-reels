@@ -61,5 +61,15 @@
    "quote": "Creation and use of the Digi Yatra ID Travel Credential by a passenger will be completely voluntary",
    "src": "B"
   }
- ]
+ ],
+ "thumb": {
+  "lines": [
+   "DIGIYATRA"
+  ],
+  "sub": "Airport पर लंबी लाइन?",
+  "tag": [
+   "चेहरा दिखाओ,",
+   "अंदर जाओ!"
+  ]
+ }
 }

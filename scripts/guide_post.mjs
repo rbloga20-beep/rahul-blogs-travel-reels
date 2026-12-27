@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { ENV, GRAPH, log, sleep, http, short, readJson, writeJson, pageToken, graph } from './lib.mjs';
 import { ready, upload as youtube } from './youtube.mjs';
 
-const [country, file, cover, coverMs, link] = process.argv.slice(2);
+const [country, file, cover, coverMs, link, coverLink] = process.argv.slice(2);   // coverLink = public link of the designed cover, may be empty
 const entry = () => { const all = readJson('guides.json', []); return [all, all.find((g) => (g.id || g.country) === country)]; };   // country = the reel's key: a series reel has its own id
 const save = (k, id) => { const [all, g] = entry(); g[k] = id; writeJson('guides.json', all); };
 if (!entry()[1]) throw new Error('no such guide: ' + country);
@@ -19,14 +19,17 @@ async function upload(url) {
     file_size: String(bytes.length), 'Content-Type': 'application/octet-stream' } }, 900000, { retry: true });
   if (!r.ok || !r.body.success) throw new Error('upload failed: ' + short(r.body));
 }
-async function instagram() {
+async function instagram(coverUrl = coverLink) {
   const c = await graph(`${ENV.IG_USER_ID}/media`, { media_type: 'REELS', video_url: link, caption, share_to_feed: true,
-    thumb_offset: +coverMs, is_ai_generated: true }, 'POST');
+    ...(coverUrl ? { cover_url: coverUrl } : { thumb_offset: +coverMs }), is_ai_generated: true }, 'POST');
+  // nothing is published yet at this point, so a second try without the designed cover is safe
+  if (!c.body.id && coverUrl) { log('ig did not take the cover: ' + short(c.body)); return instagram(''); }
   if (!c.body.id) throw new Error('container: ' + short(c.body));
   log('ig is fetching the video');
   let st = {};
   for (let k = 0; k < 90 && st.status_code !== 'FINISHED'; k++) {
     await sleep(8000); st = (await graph(c.body.id, { fields: 'status_code,status' })).body;
+    if (/ERROR|EXPIRED/.test(st.status_code) && coverUrl) { log('ig with the cover: ' + short(st)); return instagram(''); }
     if (/ERROR|EXPIRED/.test(st.status_code)) throw new Error('processing: ' + short(st));
   }
   if (st.status_code !== 'FINISHED') throw new Error('processing not finished');
@@ -59,4 +62,4 @@ if (!entry()[1].ig_media_id) jobs.push(instagram().catch((e) => { log('INSTAGRAM
 if (!entry()[1].fb_post_id) jobs.push(facebook().catch((e) => { log('FACEBOOK FAILED ' + e.message); process.exitCode = 1; }));
 await Promise.all(jobs);
 // YouTube comes last and never fails the run: what is missing here is brought by youtube.yml the next morning
-if (ENV.YT_POST === 'on' && ready() && !entry()[1].yt_video_id) await youtube(entry()[1], bytes).then((id) => save('yt_video_id', id)).catch((e) => log('YOUTUBE FAILED ' + e.message));
+if (ENV.YT_POST === 'on' && ready() && !entry()[1].yt_video_id) await youtube(entry()[1], bytes, 'public', coverLink ? fs.readFileSync(cover) : null).then((id) => save('yt_video_id', id)).catch((e) => log('YOUTUBE FAILED ' + e.message));

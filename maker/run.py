@@ -1,7 +1,7 @@
 """The whole factory: picks the next place, collects and checks facts, voice, pictures, video and PDF, checks the result and puts it into the stock.
 usage: run.py [slug] [--keep]     --keep = make everything but publish nothing
 Nothing reaches the stock unless every check passes. A place that fails is skipped and tried again on another day."""
-import datetime, io, os, re, shutil, subprocess, sys, traceback
+import hashlib, datetime, io, os, re, shutil, subprocess, sys, traceback
 from PIL import Image
 from net import *
 import build, facts, media, pdf, plan, voice_make
@@ -350,6 +350,30 @@ def recheck(git):
         put(git, change, f'fares checked: {g["guide"]["country"]}')
 
 
+def covers(git, only=None, most=6):
+    """Every waiting reel gets its own cover (thumb.py, Rahul 2026-12-27). A reel without one still goes out, with a frame of the video as before."""
+    import thumb
+    for g in sorted([g for g in load(STOCK, []) if g.get('approved') and not g.get('tried') and not g.get('cover')], key=lambda g: g.get('not_before') or '')[:most]:
+        key = g['guide'].get('id') or g['guide']['country']; slug = re.sub(r'[^a-z0-9]+', '-', key.lower()).strip('-')
+        if only and slug not in only: continue
+        W = f'{HERE}/work/cover-{slug}'; shutil.rmtree(W, ignore_errors=True)
+        for d in ('assets', 'src'): os.makedirs(f'{W}/{d}')
+        try:
+            tip = None
+            if g.get('tips'): tip = dict(load(f'{HERE}/tips_facts/{g["tips"]["slug"]}.json', {}), en=next((t.get('en', '') for t in load(HERE + '/tips.json') if t['slug'] == g['tips']['slug']), ''))
+            f, x = thumb.cover(g, open(f'{ROOT}/guides/{key.lower()}.txt', encoding='utf-8').read(), sum(map(ord, slug)), W, tip)
+            u = release('stock', f, f'{slug}-cover-{hashlib.md5(open(f, "rb").read()).hexdigest()[:6]}.jpg')
+
+            def change():
+                s = load(STOCK, [])
+                for q in s:
+                    if q['video'] == g['video'] and not q.get('tried') and q['bytes'] == g['bytes']: q['cover'] = u
+                save(STOCK, s); c = HERE + '/CREDITS.md'; old = open(c, encoding='utf-8').read()
+                if x['page'] not in old: open(c, 'w', encoding='utf-8', newline='\n').write(old + f'\n## Cover of {key}, {today}\n\n| Page | By | Licence |\n|---|---|---|\n| {x["page"]} | {str(x["by"]).replace("|", " ")} | {x["lic"]} |\n')
+            put(git, change, f'cover: {key}'); print('COVER', key, u)
+        except Exception as e: print('cover not made:', key, type(e).__name__, str(e)[:300])
+
+
 def main():
     keep = '--keep' in sys.argv; one = next((a for a in sys.argv[1:] if not a.startswith('-')), ''); git = bool(os.environ.get('GITHUB_ACTIONS')); T = [t for t in load(HERE + '/topics.json') + load(HERE + '/trend_topics.json', []) if not t.get('hold')]
     if not keep:
@@ -400,4 +424,9 @@ def main():
     print('nothing new this time'); sys.exit(1 if n < 4 else 0)     # GitHub sends an email only when the stock gets low
 
 
-if __name__ == '__main__': sys.stdout.reconfigure(line_buffering=True); main()
+if __name__ == '__main__':
+    sys.stdout.reconfigure(line_buffering=True)
+    if '--covers' in sys.argv: covers(bool(os.environ.get('GITHUB_ACTIONS')), [a for a in sys.argv[1:] if not a.startswith('-')], 99); sys.exit()
+    try: main()
+    finally:
+        if not {'--keep', '--pick'} & set(sys.argv): covers(bool(os.environ.get('GITHUB_ACTIONS')))

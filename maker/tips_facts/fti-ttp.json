@@ -76,5 +76,15 @@
  "cover": [
   "Immigration की लाइन?",
   "अब सिर्फ़ 30 Seconds!"
- ]
+ ],
+ "thumb": {
+  "lines": [
+   "IMMIGRATION"
+  ],
+  "sub": "सिर्फ़ 30 Second में!",
+  "tag": [
+   "लंबी लाइन से",
+   "छुट्टी!"
+  ]
+ }
 }

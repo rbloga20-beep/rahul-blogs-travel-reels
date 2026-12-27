@@ -41,7 +41,7 @@ export async function channel() {
   return c;
 }
 
-export async function upload(g, bytes, privacy = 'public') {
+export async function upload(g, bytes, privacy = 'public', cover = null) {
   const c = await channel(), t = text(g);
   // a run that broke after the upload must not send the same reel again: look at the newest videos of the channel first
   const last = (await get('playlistItems', { part: 'snippet', playlistId: c.contentDetails.relatedPlaylists.uploads, maxResults: '50' })).items || [];
@@ -57,6 +57,10 @@ export async function upload(g, bytes, privacy = 'public') {
   for (let k = 0; k < 40; k++) { await sleep(8000); st = (await get('videos', { part: 'status', id: r.body.id })).items?.[0]?.status || {}; if (/processed|rejected|failed/.test(st.uploadStatus)) break; }
   log(`youtube ${st.privacyStatus} https://youtube.com/shorts/${r.body.id} (${st.uploadStatus}${st.rejectionReason ? ' ' + st.rejectionReason : ''})`);
   if (/rejected|failed/.test(st.uploadStatus)) throw new Error('not accepted: ' + short(st));
+  if (cover) {                                                             // best effort: the reel is already up
+    const h = await http(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${r.body.id}&uploadType=media`, { method: 'POST', headers: { Authorization: 'Bearer ' + await token(), 'Content-Type': 'image/jpeg' }, body: cover }, 120000);
+    log(h.ok ? 'youtube cover set' : 'youtube cover failed: ' + short(h.body));
+  }
   return r.body.id;
 }
 
@@ -71,6 +75,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!g) process.exit(0);
   const url = stock.find((x) => keyOf(x.guide) === keyOf(g))?.video || RELEASE + keyOf(g).toLowerCase().replace(/ /g, '') + '.mp4';
   const r = await fetch(url); if (!r.ok) throw new Error(`${keyOf(g)}: video HTTP ${r.status}`);
-  const id = await upload(g, Buffer.from(await r.arrayBuffer()), priv ? 'private' : 'public');
+  const cl = stock.find((x) => keyOf(x.guide) === keyOf(g))?.cover, cr = cl ? await fetch(cl).catch(() => null) : null;
+  const id = await upload(g, Buffer.from(await r.arrayBuffer()), priv ? 'private' : 'public', cr?.ok ? Buffer.from(await cr.arrayBuffer()) : null);
   g.yt_video_id = id; writeJson('guides.json', all);
 }

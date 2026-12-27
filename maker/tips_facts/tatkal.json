@@ -61,5 +61,16 @@
    "quote": "will require OTP authentication sent to the mobile number provided by the user at the time of booking",
    "src": "A"
   }
- ]
+ ],
+ "thumb": {
+  "lines": [
+   "TATKAL",
+   "TICKET"
+  ],
+  "sub": "हर बार छूट जाता है?",
+  "tag": [
+   "ये नए नियम",
+   "जान लो!"
+  ]
+ }
 }
