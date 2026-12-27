@@ -684,5 +684,26 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/tips-cash-abroad.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/tips-cash-abroad.pdf"
   }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "tips": {
+   "slug": "fti-ttp"
+  },
+  "not_before": "2026-12-28",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/tips-fti-ttp.mp4",
+  "bytes": 39246732,
+  "seconds": 48.67,
+  "cover_ms": 4130,
+  "guide": {
+   "country": "Travel Tips",
+   "id": "Tips fti-ttp",
+   "title": "Immigration Line? Skip!",
+   "what": "\"Immigration Line? Skip!\" की पूरी Checklist",
+   "words": [],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/tips-fti-ttp.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/tips-fti-ttp.pdf"
+  }
  }
 ]

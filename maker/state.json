@@ -1,5 +1,5 @@
 {
- "turn": 20,
+ "turn": 21,
  "used": [
   {
    "slug": "munnar",
@@ -146,6 +146,10 @@
  },
  "tips": {
   "cash-abroad": {
+   "date": "2026-12-27",
+   "done": true
+  },
+  "fti-ttp": {
    "date": "2026-12-27",
    "done": true
   }

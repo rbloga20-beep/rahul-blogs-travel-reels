@@ -383,3 +383,19 @@ Facts: https://a2ztaxcorp.net/wp-content/uploads/2026/02/CBIC-International-Trav
 | https://unsplash.com/photos/a-person-holding-a-credit-card-in-front-of-a-machine-3YSDTzqnVtQ | Nathana Rebouças | Unsplash License |
 | https://pixabay.com/photos/luggage-band-conveyor-belt-treadmill-64390/ | Hans | Pixabay Content License |
 | https://pixabay.com/photos/money-cash-dollars-finance-7881948/ | Barta4 | Pixabay Content License |
+
+## Tips fti-ttp, 2026-12-27
+
+Music: Traveling Along.mp3 (Mixkit Stock Music Free License)
+Facts: https://ftittp.mha.gov.in/fti/, https://pib.gov.in/PressReleasePage.aspx?PRID=2165617
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/airport-tourism-flying-air-traffic-1515434/ | 652234 | Pixabay Content License |
+| https://pixabay.com/videos/id-995/ | Coverr-Free-Footage | Pixabay Content License |
+| https://pixabay.com/photos/airport-walking-waiting-gate-walk-4120835/ | ClickerHappy | Pixabay Content License |
+| https://pixabay.com/photos/airport-woman-flight-boarding-2373727/ | JESHOOTS-com | Pixabay Content License |
+| https://pixabay.com/photos/kempegowda-international-airport-245023/ | sarangib | Pixabay Content License |
+| https://pixabay.com/videos/id-232538/ | Darioguzben | Pixabay Content License |
+| https://pixabay.com/videos/id-50326/ | Exceptional_3D | Pixabay Content License |
+| https://pixabay.com/videos/id-197974/ | EnchantedStudios | Pixabay Content License |
