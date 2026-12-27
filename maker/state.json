@@ -142,6 +142,11 @@
    "n": 1,
    "date": "2026-12-27",
    "why": "RuntimeError: frames: [{'frame': 5, 'what': 'missing photo for Haveli', 'serious': True}]"
+  },
+  "gokarna": {
+   "n": 1,
+   "date": "2026-12-27",
+   "why": "RuntimeError: frames: [{'frame': 4, 'what': 'missing temple photo', 'serious': True}]"
   }
  },
  "tips": {
