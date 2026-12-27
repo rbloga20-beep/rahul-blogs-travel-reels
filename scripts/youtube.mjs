@@ -5,6 +5,7 @@
 //        node scripts/youtube.mjs --private  the same upload, but private (test)
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { seo } from './seo.mjs';
 import { ENV, log, sleep, http, short, readJson, writeJson } from './lib.mjs';
 
 const CHANNEL = 'UCGvzSG4Sej15xUbbmEQCxtw', API = 'https://www.googleapis.com/youtube/v3', RELEASE = 'https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/';
@@ -13,7 +14,15 @@ export const today = (ms = Date.now()) => new Date(ms + 330 * 60000).toISOString
 export const sentToday = (all, ms) => all.some((g) => g.yt_late === today(ms));
 export const ready = () => ['YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN'].every((k) => ENV[k]);
 
+// what the research agent found (title, tags, three hashtags) on top of the usual text; without it the usual text
 export function text(g) {
+  const u = usual(g), s = seo(keyOf(g), fs.readFileSync(`guides/${keyOf(g).toLowerCase()}.txt`, 'utf8'));
+  if (!s) return u;
+  const lines = u.description.split('\n\n').slice(0, -1), extra = s.description.split('\n\n').find((l) => l.startsWith('यह video उनके लिए'));
+  if (extra && !/[<>]/.test(extra)) lines.splice(-2, 0, extra);
+  return { title: s.title || u.title, description: [...lines, s.hashtags.join(' ')].join('\n\n'), tags: s.tags.length >= 5 ? s.tags : [...new Set([...s.tags, ...u.tags])].slice(0, 15) };
+}
+function usual(g) {
   const cap = fs.readFileSync(`guides/${keyOf(g).toLowerCase()}.txt`, 'utf8').replace(/\r/g, '').trim(), L = cap.split('\n');
   const clean = (s) => s.replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D<>]/gu, '').replace(/\s+/g, ' ').trim();
   const m = clean(L[0]).match(/^(.+?) का पूरा (\d+) दिन का Guide/), cost = cap.match(/₹([\d,]+) से शुरू/);
@@ -47,7 +56,9 @@ export async function upload(g, bytes, privacy = 'public', cover = null) {
   const c = await channel(), t = text(g);
   // a run that broke after the upload must not send the same reel again: look at the newest videos of the channel first
   const last = (await get('playlistItems', { part: 'snippet', playlistId: c.contentDetails.relatedPlaylists.uploads, maxResults: '50' })).items || [];
-  const same = last.find((v) => v.snippet.title === t.title); if (same) { log('youtube: already there'); return same.snippet.resourceId.videoId; }
+  // the researched title may have changed since the broken run, so "X जा रहे हो? 7 दिन" of the last two weeks counts as the same reel
+  const start = (s) => s.match(/^.+? जा रहे हो\? \d+ दिन/)?.[0], mine = start(t.title) || start(usual(g).title);
+  const same = last.find((v) => [t.title, usual(g).title].includes(v.snippet.title) || (mine && start(v.snippet.title) === mine && Date.now() - Date.parse(v.snippet.publishedAt) < 14 * 864e5)); if (same) { log('youtube: already there'); return same.snippet.resourceId.videoId; }
   const s = await http('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', { method: 'POST',
     headers: { Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(bytes.length) },
     body: JSON.stringify({ snippet: { ...t, categoryId: '19', defaultLanguage: 'hi', defaultAudioLanguage: 'hi' },

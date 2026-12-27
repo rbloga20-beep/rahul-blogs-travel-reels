@@ -1,0 +1,57 @@
+name: Viral research and SEO
+
+# What is trending in travel right now (YouTube, Shorts, Google Trends, X, Instagram, Facebook), and the title, tags and hashtags of the
+# waiting reels. The Cloudflare timer starts it at 5:40 and 17:40 IST, before the posting times; GitHub's own times are the backup
+# (a run does nothing when the last research is younger than five hours). It writes only the folder research/.
+on:
+  schedule:
+    - cron: '50 0 * * *'
+    - cron: '40 6 * * *'
+    - cron: '30 12 * * *'
+    - cron: '20 18 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Research again even when the last one is fresh'
+        type: string
+        default: 'false'
+
+concurrency:
+  group: research
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  research:
+    if: vars.RESEARCH != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FORCE: ${{ inputs.force == 'true' && '--force' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Research
+        working-directory: maker
+        run: python -X utf8 viral.py $FORCE
+      - name: Save the research
+        run: |
+          git config user.name "reels-bot"
+          git config user.email "reels-bot@users.noreply.github.com"
+          git add research
+          git diff --cached --quiet && exit 0
+          git commit -q -m "research $(date -u +%F' '%H:%M)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 4)); done
+          exit 1

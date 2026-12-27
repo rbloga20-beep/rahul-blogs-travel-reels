@@ -6,12 +6,13 @@
 import fs from 'node:fs';
 import { ENV, GRAPH, log, sleep, http, short, readJson, writeJson, pageToken, graph } from './lib.mjs';
 import { ready, upload as youtube } from './youtube.mjs';
+import { seo, withTags } from './seo.mjs';
 
 const [country, file, cover, coverMs, link, coverLink] = process.argv.slice(2);   // coverLink = public link of the designed cover, may be empty
 const entry = () => { const all = readJson('guides.json', []); return [all, all.find((g) => (g.id || g.country) === country)]; };   // country = the reel's key: a series reel has its own id
 const save = (k, id) => { const [all, g] = entry(); g[k] = id; writeJson('guides.json', all); };
 if (!entry()[1]) throw new Error('no such guide: ' + country);
-const caption = fs.readFileSync(`guides/${country.toLowerCase()}.txt`, 'utf8').replace(/\r/g, '').trim();
+const written = fs.readFileSync(`guides/${country.toLowerCase()}.txt`, 'utf8').replace(/\r/g, '').trim(), caption = withTags(written, seo(country, written));
 const tok = await pageToken(), bytes = fs.readFileSync(file);
 
 async function upload(url) {

@@ -399,6 +399,8 @@ def main():
         # the place Indians want most comes first (Rahul 2026-12-24, trend.py); the country of the last reels waits, so two Thailand or Dubai reels never follow each other
         try: import trend; sc = trend.refresh(T, lambda c: put(git, c, 'trend: where Indians want to go now')).get('score', {})
         except Exception as e: print('  trend: not used,', str(e)[:120]); sc = {}
+        try: import viral; sc = viral.boost(sc)                        # what goes viral this week counts too (viral.py, Rahul 2026-12-27)
+        except Exception as e: print('  research: not used,', str(e)[:120])
         L += [t for t in load(HERE + '/trend_topics.json', []) if t['slug'] not in used and t['slug'] not in st['failed'] and t['slug'] not in {x['slug'] for x in L}]
         land = {t['name']: t.get('country', '') for t in T}; near = [land.get(u['name'], '') for u in sorted(st['used'], key=lambda u: u['date']) if land.get(u['name'], 'India') not in ('', 'India')][-2:] + [land.get(x, x) for x in W8]
         L.sort(key=lambda t: (far(t['name']) != (a <= h), t.get('country', '') in near and far(t['name']), t['slug'] in used, -sc.get(t['slug'], 0))); print('next places:', [(t['slug'], sc.get(t['slug'], 0)) for t in L[:6]])

@@ -34,6 +34,7 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      SEO_AUTO: ${{ vars.SEO_AUTO }}
       MODE: ${{ inputs.mode || 'post' }}
     steps:
       - uses: actions/checkout@v4

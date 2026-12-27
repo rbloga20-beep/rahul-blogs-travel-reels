@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { log, sleep, readJson, writeJson } from './lib.mjs';
+import { seo, withTags } from './seo.mjs';
 
 const dry = process.env.DRY_RUN === 'true', now = process.env.NOW === 'true';
 // TIPS=true: the short reels at 1 PM IST, apart from the daily guide (Rahul 2026-12-27: tips and packing reels go out at 1 PM only, 7:30 PM belongs to the guides).
@@ -22,7 +23,10 @@ const key = (x) => x.guide.id || x.guide.country;
 // Rahul 2026-12-24: one day a place abroad, the next day a place in India;
 // inside each group the reels in the Thailand style ("guide") go before the older styles.
 const home = new Set([...readJson('maker/topics.json', []), ...readJson('maker/trend_topics.json', [])].filter((t) => (t.country || 'India') === 'India').map((t) => t.name));
-const mains = [...ready].sort((a, b) => (b.style === 'guide') - (a.style === 'guide'));
+// inside the same kind the place that trends most this week goes first (research/latest.json, Rahul 2026-12-27); without fresh research the order of the stock stays
+const R = readJson('research/latest.json', {}), fresh = Date.now() - Date.parse(R.at) < 3 * 864e5;
+const hot = (x) => (fresh && R.places?.find((p) => p.name === x.guide.country)?.score) || 0;
+const mains = [...ready].sort((a, b) => (b.style === 'guide') - (a.style === 'guide') || hot(b) - hot(a));
 const last = stock.filter((x) => x.tried && !x.series && !x.tips).sort((a, b) => b.tried.localeCompare(a.tried)).slice(0, 1);
 const wantHome = last.length === 1 && !home.has(last[0].guide.country);
 const g = tips ? ready.find((x) => (day === 5 ? x.series : x.tips)) : mains.find((x) => home.has(x.guide.country) === wantHome) || mains[0];
@@ -50,6 +54,7 @@ log(link ? 'cover: ' + link : 'cover: a frame of the video');
 const pdf = await fetch(g.guide.file); const head = Buffer.from(await pdf.arrayBuffer()).subarray(0, 4).toString();
 if (head !== '%PDF') throw new Error('itinerary PDF does not open');
 log(`${key(g)}: video ${sec} s, cover and PDF are fine`);
+log('hashtags: ' + withTags(fs.readFileSync(caption, 'utf8').trim(), seo(key(g), fs.readFileSync(caption, 'utf8'))).split('\n').pop());
 if (dry) { log('dry run, nothing posted'); process.exit(0); }
 
 const target = Date.parse(`${today}T${HOUR}:00Z`);                       // 7:30 PM IST, tips 1 PM IST
