@@ -181,6 +181,9 @@ def publish_series(r, git):
     put(git, change, f'stock: {key}'); print(f'IN STOCK: {key}, {r["seconds"]} s')
 
 
+AUTO_KINDS = (os.environ.get("SERIES_KINDS") or "pack").split(",")          # Rahul approved the packing reels on 2026-12-27; choose and apps wait until he has seen them
+
+
 def series_todo(st):
     """(place, kind) still to make: places whose main guide went out come first (newest first), then the ones waiting in the stock."""
     import series
@@ -191,7 +194,7 @@ def series_todo(st):
         sl = names.get(re.sub(r' [A-Z][a-z]+ \d{4}$', '', c))
         if not sl or sl in seen: continue
         seen.add(sl); have = st.get('series', {}).get(sl, {})
-        for k in series.KINDS:
+        for k in AUTO_KINDS:
             h = have.get(k) or {}
             if h.get('done') or h.get('n', 0) >= 3: continue
             if h.get('date') and (now.date() - datetime.date.fromisoformat(h['date'])).days < {1: 1, 2: 4}.get(h.get('n', 0), 20): continue
@@ -200,9 +203,10 @@ def series_todo(st):
 
 
 def series_run(git, keep, only=None):
-    """Makes up to three series reels in one run. True when something was made."""
+    """Keeps one series reel ready in the stock (the guides stay the main reels). True when something was made."""
     import series
-    st = load(STATE, dict(turn=0, used=[], failed={})); todo = [only] if only else series_todo(st)[:3]; made = False
+    if not only and any(g.get('series') for g in waiting(load(STOCK, []))): return False
+    st = load(STATE, dict(turn=0, used=[], failed={})); todo = [only] if only else series_todo(st)[:1]; made = False
     for sl, kind in todo:
         p = series.place(sl); print(f'=== {series_name(p, kind)}', flush=True)
         try:
@@ -351,7 +355,7 @@ def main():
     if not keep:
         try: recheck(git)
         except Exception as e: print('fare check failed:', e)
-    n = len(waiting(load(STOCK, []))); st = load(STATE, dict(turn=0, used=[], failed={})); print(f'stock {n} of {TARGET}, made so far {st["turn"]}')
+    n = len([g for g in waiting(load(STOCK, [])) if not g.get('series') and not g.get('tips')]); st = load(STATE, dict(turn=0, used=[], failed={})); print(f'stock {n} of {TARGET}, made so far {st["turn"]}')
     if '--series' in sys.argv and sys.argv[sys.argv.index('--series') + 1] == 'tips': tips_run(git, keep, one or None); return
     if '--series' in sys.argv: series_run(git, keep, (one, sys.argv[sys.argv.index('--series') + 1])); return
     if not one and os.environ.get('TIPS', 'off') == 'on' and tips_run(git, keep): return

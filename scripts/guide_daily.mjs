@@ -24,7 +24,9 @@ const posted = new Map();
 for (const x of stock) if (x.tried && !x.series) posted.set(x.guide.country, x.tried);
 for (const x of readJson('guides.json', [])) if (!x.id && !posted.has(x.country)) posted.set(x.country, '0');
 const KIND = ['choose', 'pack', 'apps'];
-const next = ready.filter((x) => x.series && posted.has(x.guide.country))
+// Rahul 2026-12-24: most reels are full guides, so a series reel goes out at most every fourth day
+const before = new Date(Date.parse(today) - 3 * 86400000).toISOString().slice(0, 10), rest = stock.some((x) => x.series && x.tried && x.tried >= before);
+const next = ready.filter((x) => !rest && x.series && posted.has(x.guide.country))
   .sort((a, b) => posted.get(b.guide.country).localeCompare(posted.get(a.guide.country)) || KIND.indexOf(a.series.kind) - KIND.indexOf(b.series.kind));
 // Rahul 2026-12-24: one day a place abroad, the next day a place in India;
 // inside each group the reels in the Thailand style ("guide") go before the older styles.
