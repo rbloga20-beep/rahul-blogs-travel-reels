@@ -5,6 +5,7 @@
 // usage: node scripts/guide_post.mjs Thailand video.mp4 cover.jpg coverMs https://link/to/video.mp4
 import fs from 'node:fs';
 import { ENV, GRAPH, log, sleep, http, short, readJson, writeJson, pageToken, graph } from './lib.mjs';
+import { ready, upload as youtube } from './youtube.mjs';
 
 const [country, file, cover, coverMs, link] = process.argv.slice(2);
 const entry = () => { const all = readJson('guides.json', []); return [all, all.find((g) => (g.id || g.country) === country)]; };   // country = the reel's key: a series reel has its own id
@@ -57,3 +58,5 @@ const jobs = [];
 if (!entry()[1].ig_media_id) jobs.push(instagram().catch((e) => { log('INSTAGRAM FAILED ' + e.message); process.exitCode = 1; }));
 if (!entry()[1].fb_post_id) jobs.push(facebook().catch((e) => { log('FACEBOOK FAILED ' + e.message); process.exitCode = 1; }));
 await Promise.all(jobs);
+// YouTube comes last and never fails the run: what is missing here is brought by youtube.yml the next morning
+if (ENV.YT_POST === 'on' && ready() && !entry()[1].yt_video_id) await youtube(entry()[1], bytes).then((id) => save('yt_video_id', id)).catch((e) => log('YOUTUBE FAILED ' + e.message));

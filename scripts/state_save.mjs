@@ -13,7 +13,7 @@ for (let i = 1; i <= 8; i++) {
   for (const m of mine.stock) if (m.tried) { const s = stock.find((x) => x.video === m.video && key(x.guide) === key(m.guide)); if (s) s.tried = m.tried; }
   for (const m of mine.guides) {
     const g = guides.find((x) => key(x) === key(m));
-    if (!g) guides.push(m); else { g.ig_media_id ||= m.ig_media_id; g.fb_post_id ||= m.fb_post_id; }
+    if (!g) guides.push(m); else { g.ig_media_id ||= m.ig_media_id; g.fb_post_id ||= m.fb_post_id; if (m.yt_video_id) g.yt_video_id ||= m.yt_video_id; }
   }
   writeJson('stock.json', stock); writeJson('guides.json', guides); git('add', 'stock.json', 'guides.json');
   if (!git('diff', '--cached', '--name-only').trim()) { console.log('state: nothing new'); process.exit(0); }
