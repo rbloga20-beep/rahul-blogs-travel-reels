@@ -132,6 +132,11 @@
    "n": 1,
    "date": "2026-12-27",
    "why": "RuntimeError: frames: [{'frame': 7, 'what': 'missing photo placeholder shown instead of Saheliyon Ki Bari', 'serious': True}]"
+  },
+  "jaipur": {
+   "n": 1,
+   "date": "2026-12-27",
+   "why": "RuntimeError: frames: [{'frame': 4, 'what': 'Taj Mahal is located in Agra, not Jaipur', 'serious': True}]"
   }
  }
 }
