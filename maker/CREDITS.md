@@ -454,3 +454,20 @@ Music: Summer Fun.mp3 (Mixkit Stock Music Free License)
 | Page | By | Licence |
 |---|---|---|
 | https://pixabay.com/photos/sigiriya-sri-lanka-dambulla-459197/ | Poswiecie | Pixabay Content License |
+
+## Kashmir, 2026-12-28
+
+Music: Electro Dreams.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/videos/id-231291/ | HaziqFarooqi | Pixabay Content License |
+| https://wordpress.org/photos/photo/417634e5d1/ | Hemant Tejwani | CC0 |
+| https://unsplash.com/photos/red-cable-car-on-focus-photography-Vkkg9XoUcZI | Digjot Singh | Unsplash License |
+| https://pixabay.com/photos/mountains-snow-nature-kashmir-tour-9297805/ | u_fealp810k5 | Pixabay Content License |
+| https://pixabay.com/videos/id-232090/ | filmakershally | Pixabay Content License |
+| https://pixabay.com/photos/landscape-view-himalayas-kashmir-2176348/ | thestorychef | Pixabay Content License |
+| https://pixabay.com/photos/shikara-kashmir-srinagar-dallake-7390155/ | AbhinavRaj | Pixabay Content License |
+| https://unsplash.com/photos/a-small-building-with-a-lot-of-trees-around-it-XH0aXEzRiPU | Sam Clickx | Unsplash License |
+| https://commons.wikimedia.org/wiki/File:Aru_Valley_Kashmir.jpg | Andy king50 | CC0 |
+| https://commons.wikimedia.org/wiki/File:Lidder_river_kashmir.jpg | Amolmore8999 | CC0 |

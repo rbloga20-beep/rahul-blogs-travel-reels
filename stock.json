@@ -755,5 +755,46 @@
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/thailand.pdf"
   },
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/thailand-packing-cover-af1365.jpg"
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-29",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/kashmir.mp4",
+  "bytes": 78100467,
+  "seconds": 139.6,
+  "cover_ms": 5750,
+  "fare": {
+   "iata": "SXR",
+   "cities": [
+    "Delhi",
+    "Kolkata"
+   ],
+   "range": [
+    10500,
+    21000
+   ],
+   "date": "2026-12-28",
+   "slug": "srinagar"
+  },
+  "guide": {
+   "country": "Kashmir",
+   "words": [
+    "dal lake",
+    "gondola",
+    "gulmarg",
+    "kashmir",
+    "pahalgam",
+    "shikara",
+    "srinagar",
+    "कश्मीर",
+    "गुलमर्ग",
+    "पहलगाम",
+    "श्रीनगर"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/kashmir.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/kashmir.pdf"
+  }
  }
 ]
