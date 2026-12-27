@@ -716,7 +716,12 @@
   "india/kullu": "2026-12-27",
   "india/pahalgam": "2026-12-27",
   "india/gulmarg": "2026-12-27",
-  "india/rishikesh": "2026-12-27"
+  "india/rishikesh": "2026-12-27",
+  "india/gangtok": "2026-12-28",
+  "india/ooty": "2026-12-28",
+  "india/shillong": "2026-12-28",
+  "india/madikeri": "2026-12-28",
+  "india/hampi": "2026-12-28"
  },
  "india/udaipur": {
   "date": "2026-12-27",
@@ -739,6 +744,29 @@
    ],
    "scope": "place",
    "url": "https://www.budgetyourtrip.com/india/udaipur"
+  }
+ },
+ "india/leh": {
+  "date": "2026-12-28",
+  "v": {
+   "room": [
+    620,
+    1410
+   ],
+   "local": [
+    288,
+    657
+   ],
+   "food": [
+    828,
+    1984
+   ],
+   "fun": [
+    525,
+    1200
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/leh"
   }
  }
 }
