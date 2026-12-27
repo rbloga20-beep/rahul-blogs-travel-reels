@@ -1,5 +1,5 @@
 {
- "turn": 19,
+ "turn": 20,
  "used": [
   {
    "slug": "munnar",
@@ -142,6 +142,12 @@
    "n": 1,
    "date": "2026-12-27",
    "why": "RuntimeError: frames: [{'frame': 5, 'what': 'Vishwanath Temple text over blank map pin scene', 'serious': True}]"
+  }
+ },
+ "tips": {
+  "cash-abroad": {
+   "date": "2026-12-27",
+   "done": true
   }
  }
 }

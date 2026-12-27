@@ -366,3 +366,20 @@ Music: Just Keep Walking.mp3 (Mixkit Stock Music Free License)
 | https://unsplash.com/photos/long-haired-woman-statue-at-garden-AetH9kKA8MI | Abdullah Ahmad | Unsplash License |
 | https://pixabay.com/photos/plantation-areca-nut-areca-palm-343921/ | sarangib | Pixabay Content License |
 | https://pixabay.com/photos/plantation-areca-nut-areca-palm-343916/ | sarangib | Pixabay Content License |
+
+Icons in the series and tips reels: Noto Emoji by Google (Apache License 2.0), github.com/googlefonts/noto-emoji
+
+## Tips cash-abroad, 2026-12-27
+
+Music: Traveling Along.mp3 (Mixkit Stock Music Free License)
+Facts: https://a2ztaxcorp.net/wp-content/uploads/2026/02/CBIC-International-Travel-Guide.pdf, https://www.rbi.org.in/scripts/FAQView.aspx?Id=66, https://pib.gov.in/PressReleasePage.aspx?PRID=2222384
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/videos/id-164900/ | ADG7 | Pixabay Content License |
+| https://pixabay.com/photos/airplane-adventure-travel-221526/ | Fuzz | Pixabay Content License |
+| https://unsplash.com/photos/a-person-holding-a-bunch-of-money-in-their-hand-dBpPQnKhC7U | Dileesh Kumar | Unsplash License |
+| https://pixabay.com/videos/id-20857/ | RoyBuri | Pixabay Content License |
+| https://unsplash.com/photos/a-person-holding-a-credit-card-in-front-of-a-machine-3YSDTzqnVtQ | Nathana Rebouças | Unsplash License |
+| https://pixabay.com/photos/luggage-band-conveyor-belt-treadmill-64390/ | Hans | Pixabay Content License |
+| https://pixabay.com/photos/money-cash-dollars-finance-7881948/ | Barta4 | Pixabay Content License |

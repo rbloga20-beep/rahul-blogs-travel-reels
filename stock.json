@@ -663,5 +663,26 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/chikmagalur.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/chikmagalur.pdf"
   }
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "tips": {
+   "slug": "cash-abroad"
+  },
+  "not_before": "2026-12-28",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/tips-cash-abroad.mp4",
+  "bytes": 33951125,
+  "seconds": 42.57,
+  "cover_ms": 4170,
+  "guide": {
+   "country": "Travel Tips",
+   "id": "Tips cash-abroad",
+   "title": "Cash Limit Abroad",
+   "what": "\"Cash Limit Abroad\" की पूरी Checklist",
+   "words": [],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/tips-cash-abroad.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/tips-cash-abroad.pdf"
+  }
  }
 ]
