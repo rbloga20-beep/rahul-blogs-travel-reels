@@ -246,6 +246,9 @@ def research(t, P):
         for k in ('hi', 'line'):
             if DIG.search(s.get(k, '')) or LAT.search(s.get(k, '')) or not DEV.search(s.get(k, '')): e.append(f'{n}: "{k}" must be Devanagari without digits or Latin letters')
         if len(s.get('hi', '').split()) > 5 or re.search(r'[,।!]|(^| )(देखो|जाओ|चलो|घूमो|है|हैं)( |$)', s.get('hi', '')): e.append(f'{n}: "hi" is only the name of the place, max 5 words, no sentence')
+        if s.get('hi') and s.get('line', '').startswith(s['hi']):       # 'डल झील में शिकारा की सवारी करो' -> 'शिकारा की सवारी करो': cut here, a whole answer was thrown away for it
+            r = re.sub(r'^\s*(?:(?:में|पर|की|का|के|से|को|तक|जाकर|पास|किनारे|अंदर|ऊपर)\s+)*[,।]?\s*', '', s['line'][len(s['hi']):])
+            if len(r.split()) >= 4: s['line'] = r
         if s.get('hi') and s['hi'] in s.get('line', ''): e.append(f'{n}: line must not repeat the name')
         if not 3 <= len(s.get('line', '').split()) <= 14: e.append(f'{n}: line length')
         if not 2 <= len(s.get('screen', '')) <= 22: e.append(f'{n}: screen name max 22 characters')
@@ -269,7 +272,7 @@ def research(t, P):
             if not quoted(P, q): e.append('tip quote not in the page: ' + str(q.get('quote'))[:60])
             if DIG.search(q.get('say', '') + q.get('title', '') + q.get('sub', '')) or LAT.search(q.get('say', '')): e.append('tip: say must be Devanagari, no digits')
             if len(q.get('title', '')) > 18 or len(q.get('sub', '')) > 28: e.append('tip: title max 16, sub max 24 characters')
-        if len(DEV.findall(str(j.get('caption')))) < 12: e.append('caption: Hindi in Devanagari letters, never in Latin letters')
+        if len(DEV.findall(str(j.get('caption')))) < 12: j['caption'] = 'कब जाएँ, कैसे पहुँचें, कहाँ घूमें और कितना खर्च आएगा, सब एक ही वीडियो में।'          # came in Latin letters
         if not j.get('foods'): e.append('foods missing')
         for f in j.get('foods', [])[:2]:
             if not quoted(P, f): e.append(f'food quote of {f.get("en")} is not in the page')

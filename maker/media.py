@@ -16,11 +16,11 @@ ONE = threading.Lock()
 
 
 def commons(q):
-    if len(BUSY) >= 2: return []
+    if len(BUSY) >= 2 and not q.startswith('File:'): return []
     u = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', **(dict(titles=q) if q.startswith('File:') else dict(generator='search', gsrsearch=q + ' haslicense:unrestricted filetype:bitmap', gsrnamespace=6, gsrlimit=20)), prop='imageinfo', iiprop='url|size|extmetadata|user', iiurlwidth=2560)); R = []
     with ONE:                                                      # Wikimedia wants one question at a time (four at once were refused, Aru Valley and Nishat Bagh stayed empty, 2026-12-28)
         ask = lambda: (lambda r: None if not r or '"error"' in r[:300] else r)(get(u, UA, tries=1, timeout=15)); x = ask()          # "Search is currently too busy" comes as a normal page
-        if not x and len(BUSY) < 2: time.sleep(32); x = ask()
+        if not x and (not BUSY or q.startswith('File:')): time.sleep(32); x = ask()
         if not x: BUSY.append(q)
         time.sleep(.4)
     for p in sorted(json.loads(x).get('query', {}).get('pages', {}).values(), key=lambda p: p.get('index', 0)) if x else []:
@@ -200,7 +200,6 @@ def other(F, work, cred, s, city):
     def ask(x):
         try: return x[0](x[1])
         except Exception: return []
-    BUSY.clear()
     with cf.ThreadPoolExecutor(4) as ex: found = sum(ex.map(ask, Q), [])
     for x in found:
         n = norm(x['name']).split()
