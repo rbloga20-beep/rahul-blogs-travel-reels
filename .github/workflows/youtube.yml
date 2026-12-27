@@ -1,7 +1,8 @@
 name: YouTube catch-up
 
 # The daily reel goes to YouTube together with Instagram and Facebook. This job brings the older reels one by one,
-# and any reel whose YouTube upload failed on its day. The Cloudflare timer starts it every 40 minutes from 7:00 to 11:40 IST.
+# and any reel whose YouTube upload failed on its day. The Cloudflare timer starts it at 7:00 IST (backups 7:40, 8:20);
+# one older reel a day, never two (Rahul 2026-12-27).
 on:
   schedule:
     - cron: '35 4 * * *'

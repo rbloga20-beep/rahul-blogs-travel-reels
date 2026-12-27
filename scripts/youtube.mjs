@@ -9,6 +9,8 @@ import { ENV, log, sleep, http, short, readJson, writeJson } from './lib.mjs';
 
 const CHANNEL = 'UCGvzSG4Sej15xUbbmEQCxtw', API = 'https://www.googleapis.com/youtube/v3', RELEASE = 'https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/';
 const keyOf = (g) => g.id || g.country;
+export const today = (ms = Date.now()) => new Date(ms + 330 * 60000).toISOString().slice(0, 10);          // the date in India
+export const sentToday = (all, ms) => all.some((g) => g.yt_late === today(ms));
 export const ready = () => ['YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN'].every((k) => ENV[k]);
 
 export function text(g) {
@@ -73,14 +75,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!ready()) { log('YouTube is not connected yet'); process.exit(0); }
   if (check) { log('channel ' + (await channel()).snippet.title); process.exit(0); }
   if (!g) process.exit(0);
-  // one reel a run; a reel that fails must not hold up the ones behind it
+  // one older reel a day (Rahul 2026-12-27); a reel that fails must not hold up the ones behind it
+  if (!priv && sentToday(all)) { log('an older reel already went to YouTube today'); process.exit(0); }
   let sent = 0;
   for (const g of L) {
     try {
       const st = stock.find((x) => keyOf(x.guide) === keyOf(g)), r = await fetch(st?.video || RELEASE + keyOf(g).toLowerCase().replace(/ /g, '') + '.mp4'); if (!r.ok) throw new Error(`video HTTP ${r.status}`);
       const cr = st?.cover ? await fetch(st.cover).catch(() => null) : null;
       g.yt_video_id = await upload(g, Buffer.from(await r.arrayBuffer()), priv ? 'private' : 'public', cr?.ok ? Buffer.from(await cr.arrayBuffer()) : null);
-      writeJson('guides.json', all); sent = 1; break;
+      if (!priv) g.yt_late = today(); writeJson('guides.json', all); sent = 1; break;
     } catch (e) { log(`${keyOf(g)} FAILED: ${short(e.message)}`); }
   }
   if (!sent) process.exit(1);
