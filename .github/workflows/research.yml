@@ -2,7 +2,7 @@ name: Viral research and SEO
 
 # What is trending in travel right now (YouTube, Shorts, Google Trends, X, Instagram, Facebook), and the title, tags and hashtags of the
 # waiting reels. The Cloudflare timer starts it at 5:40 and 17:40 IST, before the posting times; GitHub's own times are the backup
-# (a run does nothing when the last research is younger than five hours). It writes only the folder research/.
+# (a run does nothing when the last research is younger than ten hours; YouTube allows 100 searches a day, a run needs 18). It writes only the folder research/.
 on:
   schedule:
     - cron: '50 0 * * *'
@@ -32,7 +32,6 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
       FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
       FORCE: ${{ inputs.force == 'true' && '--force' || '' }}

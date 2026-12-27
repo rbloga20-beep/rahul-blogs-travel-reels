@@ -4,14 +4,13 @@
   research/history.json  the place scores of the last 14 days (to see what is rising)
 Every number comes from a source of that hour, nothing is guessed: YouTube Data API (views, Shorts, channels), YouTube search suggestions,
 Google Trends' own RSS feed (India and its states), Trends24 (X in India), public Instagram/Facebook/X posts that Google News lists,
-our own reels. The AI (small free models only) writes suggestions out of these numbers; each must name its evidence. SEO texts need no AI.
+our own reels. Suggestions and SEO texts are written by code out of these numbers; no AI is asked, so nothing can be made up and no AI quota is used.
 usage: python -X utf8 viral.py [--force] [--check]      --check = print, save nothing"""
 import collections, concurrent.futures as cf, datetime, email.utils, math, statistics as stat, sys, unicodedata, xml.etree.ElementTree as ET
 from net import *
 import trend
 
 OUT = ROOT + '/research'; NOW = datetime.datetime.now(datetime.timezone.utc); IST = datetime.timedelta(minutes=330)
-LITE = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']         # never the big models: their 20 answers a day belong to the reel maker
 STATES = ['IN', 'IN-DL', 'IN-MH', 'IN-KA', 'IN-UP', 'IN-GJ', 'IN-WB', 'IN-TN', 'IN-RJ', 'IN-PB', 'IN-HR', 'IN-MP', 'IN-BR', 'IN-TG', 'IN-KL', 'IN-JK', 'IN-HP', 'IN-UT', 'IN-GA', 'IN-AS']
 FAR = {'Thailand': ('थाईलैंड', ['bangkok', 'phuket', 'krabi', 'pattaya']), 'Vietnam': ('वियतनाम', ['hanoi', 'da nang', 'danang', 'ha long']), 'Bali': ('बाली', ['ubud', 'indonesia']), 'Singapore': ('सिंगापुर', []), 'Sri Lanka': ('श्रीलंका', ['srilanka', 'colombo'])}
 # more countries that Indian travellers ask about; only counted when the text is about travel
@@ -56,7 +55,7 @@ def yt(path, **q):
     if not _T:
         r = urllib.request.urlopen('https://oauth2.googleapis.com/token', urllib.parse.urlencode(dict(client_id=env('YT_CLIENT_ID'), client_secret=env('YT_CLIENT_SECRET'), refresh_token=env('YT_REFRESH_TOKEN'), grant_type='refresh_token')).encode(), timeout=30); _T['t'] = json.load(r)['access_token']
     x = get(f'https://www.googleapis.com/youtube/v3/{path}?' + urllib.parse.urlencode(q), {'Authorization': 'Bearer ' + _T['t']}, tries=2, timeout=30)
-    if x is None: raise RuntimeError(f'youtube {path}: no answer')
+    if x is None: raise RuntimeError(f'youtube {path}: no answer (quota or a busy moment)')
     return json.loads(x).get('items', [])
 
 
@@ -97,7 +96,7 @@ def youtube(P, want):
     for i in range(0, len(c), 50):
         for x in yt('channels', part='statistics,snippet', id=','.join(c[i:i + 50]), maxResults=50): C[x['id']] = dict(name=x['snippet']['title'], subs=int(x['statistics'].get('subscriberCount', 0)), country=x['snippet'].get('country', ''))
     for v in V: v['subs'] = C.get(v['cid'], {}).get('subs', 0)
-    SRC['YouTube'] = dict(ok=len(V) >= 20, n=len(V), what=f'{len(Q)} searches, {len(ids)} videos of the last 30 days read, {len(V)} fit our subject')
+    SRC['YouTube'] = dict(ok=len(V) >= 20, n=len(V), what=f'{len(Q)} searches से पिछले 30 दिन की {len(ids)} videos पढ़ीं, {len(V)} हमारे काम की')
     return V, C
 
 
@@ -156,14 +155,14 @@ def gtrends(P, old):
             else: o['traffic'] = max(o['traffic'], n); o['where'] += [g] if g not in o['where'] else []
     for o in old: 
         if o['q'] not in R and NOW - datetime.datetime.fromisoformat(o['at']) < datetime.timedelta(days=3): R[o['q']] = o
-    SRC['Google Trends'] = dict(ok=read >= 50, n=len(R), what=f'{read} trending searches of India and {len(STATES) - 1} states read, {len(R)} about travel (last 3 days)')
+    SRC['Google Trends'] = dict(ok=read >= 50, n=len(R), what=f'भारत और {len(STATES) - 1} राज्यों की {read} trending searches पढ़ीं, {len(R)} travel की (पिछले 3 दिन)')
     return sorted(R.values(), key=lambda o: -o['traffic'])
 
 
 def xtrends(P):
     h = get('https://trends24.in/india/', BOT, tries=2, timeout=25) or ''; L = list(dict.fromkeys(html.unescape(x).strip() for x in re.findall(r'<a[^>]*trend-link[^>]*>([^<]+)', h)))
     fit = [x for x in L if (about(P, x) and TRAVEL.search(x)) or re.search(r'travel|tourism|snowfall|incredibleindia|पर्यट|बर्फबारी', x, re.I)]
-    SRC['X (Twitter)'] = dict(ok=len(L) >= 20, n=len(L), what=f'{len(L)} trends of the last 24 hours in India read, {len(fit)} about travel')
+    SRC['X (Twitter)'] = dict(ok=len(L) >= 20, n=len(L), what=f'भारत के पिछले 24 घंटे के {len(L)} trends पढ़े, {len(fit)} travel के')
     return fit
 
 
@@ -183,8 +182,8 @@ def posts(P):
         for t in L: c.update(about(P, t, 3)); h.update(set(tags_in(t)))
         R[k] = dict(n=len(L), places=dict(c.most_common(25)), tags=dict(h.most_common(80)))
         name = 'X (Twitter)' if k == 'X' else k
-        if k == 'X' and name in SRC: SRC[name]['what'] += f', {len(L)} public travel posts'
-        else: SRC[name] = dict(ok=len(L) >= 15, n=len(L), what=f'{len(L)} public travel posts of the last 7 days (mentions and hashtags, no view numbers)')
+        if k == 'X' and name in SRC: SRC[name]['what'] += f', और {len(L)} public travel posts'
+        else: SRC[name] = dict(ok=len(L) >= 15, n=len(L), what=f'पिछले 7 दिन की {len(L)} public travel posts (जगहों का ज़िक्र और hashtags; views यहाँ नहीं मिलते)')
     return R
 
 
@@ -268,7 +267,7 @@ def keywords(P, name, days, V):
     for v in V:                                                     # the same words in strong videos of the place count too
         if name in v['places']:
             for k in {plain(k) for k in v['kw']} & set(C): C[k] += math.log10(v['day'] + 1) / 4
-    SRC.setdefault('YouTube search', dict(ok=False, n=0, what='')); s = SRC['YouTube search']; s['n'] += sum(map(len, A)); s['ok'] = s['n'] >= 30; s['what'] = f'{s["n"]} suggestions of YouTube search in India read'
+    SRC.setdefault('YouTube search', dict(ok=False, n=0, what='')); s = SRC['YouTube search']; s['n'] += sum(map(len, A)); s['ok'] = s['n'] >= 30; s['what'] = f'भारत में YouTube पर लोग जो लिखते हैं, ऐसे {s["n"]} सुझाव पढ़े'
     return [dict(q=k, w=round(v, 2)) for k, v in C.most_common(14)]
 
 
@@ -305,44 +304,27 @@ def seo(P, g, V, H, cap):
     r['tags'] = tags; return r
 
 
-ADVICE = """You advise the Hindi travel channel Rahul Blogs (cartoon + real footage guide reels of 2 to 3 minutes for Indian travellers, on YouTube Shorts, Instagram and Facebook; small channel).
-Below are real numbers measured today, one per line, each with an id. Write 5 suggestions to get more clicks (title, cover, first 3 seconds), more reach and more comments.
-Rules: each suggestion must follow from lines you name in "ids" (1 to 3 ids). Use no number that is not in those lines. Do not promise results. At least three suggestions must come from v, c, p or o lines (hook, cover, subject, comments), at most one from w lines; do not suggest what our reels already have. Never suggest copying a video, fake claims, buying views, or several reels of the same place in a row.
-Fixed by the owner, do not suggest changing: guides at 7:30 PM, titles start with "X जा रहे हो?", the full guide stays in the reel, Follow + Comment gives the PDF.
-Say only what was seen ("ऐसे videos को ... मिले"), never that one thing causes the views; when a line says something works worse, say so honestly. Our reels already have: Devanagari + English titles, a price in the title, 2 to 3 minutes, a designed cover with the place, real photos.
-Language: natural everyday Hindi in Devanagari as a friend speaks, common English words (title, views, hook, cover) in Latin letters. "do" is one concrete action for the next reel, one or two short sentences; "why" is one short sentence with the number.
-Return JSON {"tips":[{"head":"3 to 6 words","do":"...","why":"...","ids":["..."]}]}
-"""
+def lakh(n): return f'{n / 1e7:.1f} करोड़' if n >= 1e7 else f'{n / 1e5:.1f} लाख' if n >= 1e5 else f'{n:,}'
 
 
-WORDS = {'शॉर्ट्स': 'Shorts', 'टाइटल्स': 'titles', 'टाइटल': 'title', 'थंबनेल': 'thumbnail', 'व्यूज़': 'views', 'व्यूज': 'views', 'वीडियोज़': 'videos', 'वीडियोज': 'videos', 'वीडियो': 'video', 'चैनल': 'channel', 'कमेंट्स': 'comments', 'कमेंट': 'comment', 'बजट': 'budget', 'हुक': 'hook', 'कवर': 'cover', 'ट्रेंडिंग': 'trending', 'ट्रेंड': 'trend', 'रील': 'reel', 'गाइड': 'guide'}
-
-
-def latin(s):
-    for a, b in WORDS.items(): s = re.sub(a + r'(?![\u0900-\u097f])', b, s)
-    return s
-
-
-def advice(R):
-    F = {}
-    for i, w in enumerate(R['works'][:7]): F[f'w{i}'] = f"Shorts with \"{w['hi']}\": they get {w['with_']} times the usual views of their channel ({w['n']} videos); Shorts without it: {w['without']} times ({w['m']} videos)"
-    for i, p in enumerate(R['places'][:8]): F[f'p{i}'] = f"{p['name']}: trend score {p['score']}, {p['yt_day']} YouTube views a day from {p['channels']} channels, Google trending searches {p['google']}, {p['posts']} public posts" + (', our reel is ready and waiting' if p['name'] in R['waiting'] else ', our reel is already posted (do not suggest another one)' if p['name'] in {o['name'] for o in R['own']} else ', we have no reel of it')
-    for i, v in enumerate(R['videos'][:10]): F[f'v{i}'] = f"viral: \"{v['title'][:110]}\" {v['views']} views, {v['day']} a day, channel has {v['subs']} subscribers, {v['sec']} seconds"
-    for i, c in enumerate(R['rivals'][:6]): F[f'c{i}'] = f"channel {c['name']}: {c['subs']} subscribers, median {c['median']} views, {c['week']} videos a week, {c['shorts']}% up to 3 minutes, best: \"{c['best']['title'][:90]}\" {c['best']['views']} views"
-    for i, o in enumerate([o for o in R['own'] if o.get('yt_views') is not None or o.get('fb_views') is not None][-8:]): F[f'o{i}'] = f"our reel {o['name']}: YouTube {o.get('yt_views', 'not there')} views, Facebook {o.get('fb_views', '?')} views, Instagram {o.get('ig_likes', '?')} likes"
-
-    def bad(j):
-        L = j.get('tips')
-        if not isinstance(L, list) or not 3 <= len(L) <= 6: return 'tips: 5 wanted'
-        if sum(any(i[0] == 'w' for i in t.get('ids') or ['w']) for t in L) > 1: return 'more than one tip uses w lines; use v, c, p and o lines'
-        for t in L:
-            if not all(isinstance(t.get(k), str) and t[k].strip() for k in ('head', 'do', 'why')) or not t.get('ids') or any(i not in F for i in t['ids']): return 'every tip needs head, do, why and existing ids'
-            if not re.search(r'[\u0900-\u097f]', t['do']) or not re.search(r'[\u0900-\u097f]', t['why']): return 'do and why must be Hindi in Devanagari'
-            have = set(re.findall(r'\d+', re.sub(r'(?<=\d),(?=\d)', '', ' '.join(F[i] for i in t['ids'])))); used = [x for x in re.findall(r'\d+', re.sub(r'(?<=\d),(?=\d)', '', t['do'] + ' ' + t['why'])) if int(x) > 10 and x not in have]
-            if used: return f'the number {used[0]} is not in the lines {t["ids"]}'
-    try: j = gemini(ADVICE + '\n'.join(f'{k}: {v}' for k, v in F.items()), temp=.4, check=bad, models=[m for m in LITE if m in MODELS])
-    except Exception as e: print('  suggestions: none this time,', str(e)[:120]); return None
-    return [dict(head=latin(t['head']), do=latin(t['do']), why=latin(t['why']), proof=[F[i] for i in t['ids']]) for t in j['tips']]
+def advice(R, stuck):
+    """Suggestions written by code straight out of the numbers, so none can be made up."""
+    T = []; add = lambda head, do, why: T.append(dict(head=head, do=do, why=why)); shown = lambda p: p.get('label') or p['name']; done = {o['name'] for o in R['own']} | ({'Dubai'} if 'UAE' in {o['name'] for o in R['own']} else set()); wait = set(R['waiting'])
+    num = lambda p: f"YouTube पर रोज़ {lakh(p['yt_day'])} views, {p['channels']} channels" + (f", Google पर {lakh(p['google'])}+ searches" if p['google'] else '') + (f", {p['posts']} public posts" if p['posts'] else '')
+    new = next((p for p in R['places'] if p['name'] not in done | wait), None)
+    if new: add(f'{shown(new)} की reel सबसे पहले', 'इस वक़्त सबसे ज़्यादा यही चल रही है और हमारी reel अभी नहीं है।' + (' Maker इसे बनाने में अटका है, इसलिए पहले वो रुकावट हटानी होगी।' if new['slug'] in stuck else ' Maker इसे आगे रखेगा।'), num(new))
+    nxt = [next((p for p in R['places'] if p['name'] in wait and p['home'] == h), None) for h in (True, False)]
+    if any(nxt): add('Stock में से पहले ये', ' और '.join(('भारत में ' if p['home'] else 'विदेश में ') + shown(p) for p in nxt if p) + '। शाम 7:30 की posting यही क्रम अपने आप लेती है।', ' | '.join(f'{shown(p)}: {num(p)}' for p in nxt if p))
+    good = [w for w in R['works'] if w['times'] >= 1.1]
+    for w in good[:1]: add(f"सबसे ज़्यादा फ़र्क: {w['hi']}", 'अगली reels में इसे बनाए रखो।', f"ऐसी {w['n']} videos को अपने channel की आम video से {w['with_']} गुना views मिले, बाकी {w['m']} को {w['without']} गुना")
+    if len(good) > 1: add('Title में ये भी रखो', ', '.join(w['hi'].replace('title में ', '') for w in good[1:4]) + '। हमारे title में ये पहले से हैं, इन्हें हटाना मत।', ' | '.join(f"{w['hi']}: {w['with_']} गुना ({w['n']} videos)" for w in good[1:4]))
+    low = next((v for v in R['small'] if v['sec'] <= 185), None)
+    if low: add('छोटे channel से सीखो', f"\"{re.sub(r' *#.*', '', low['title'])[:80]}\" देखो: पहले 3 सेकंड में क्या दिखाया है, वही तरीका अपनी जगह और अपने footage के साथ आज़माओ।", f"सिर्फ़ {lakh(low['subs'])} subscribers, फिर भी {lakh(low['views'])} views")
+    o = [x for x in R['own'] if x.get('ig_likes')]
+    if len(o) >= 4:
+        m = max(o, key=lambda x: x['ig_likes']); rest = stat.median(x['ig_likes'] for x in o if x is not m)
+        if m['ig_likes'] >= 3 * max(1, rest): add(f"हमारी सबसे बड़ी reel: {m['name']}", 'अगली reel की शुरुआत और रफ़्तार इसी जैसी रखो।', f"Instagram पर {m['ig_likes']:,} likes और {m['ig_comments']} comments, बाकी reels में बीच वाली को {rest:g} likes")
+    return T
 
 
 def boost(sc, days=3):
@@ -358,7 +340,7 @@ OWN = 'UCGvzSG4Sej15xUbbmEQCxtw'
 
 def main():
     old = load(OUT + '/latest.json', {}); check = '--check' in sys.argv
-    if old.get('at') and '--force' not in sys.argv and not check and NOW - datetime.datetime.fromisoformat(old['at']) < datetime.timedelta(hours=5): print('research is still fresh'); return
+    if old.get('at') and '--force' not in sys.argv and not check and NOW - datetime.datetime.fromisoformat(old['at']) < datetime.timedelta(hours=10): print('research is still fresh'); return
     P = places(); stock = load(ROOT + '/stock.json', []); G = load(ROOT + '/guides.json', []); k = lambda g: g.get('id') or g['country']; done = {k(g) for g in G if g.get('yt_video_id')}
     late = [g for g in stock if g.get('approved') and g.get('tried') and k(g['guide']) not in done]; wait = [g for g in stock if g.get('approved') and not g.get('tried')]; todo = late + wait
     # YouTube is asked about the places themselves: those whose SEO is oldest first, six a run
@@ -368,10 +350,11 @@ def main():
 
         def safe(f, d, name):
             try: return f.result()
-            except Exception as e: print('  FAILED', name, type(e).__name__, str(e)[:120]); SRC[name] = dict(ok=False, n=0, what='gave no answer this time'); return d
+            except Exception as e: print('  FAILED', name, type(e).__name__, str(e)[:120]); SRC[name] = dict(ok=False, n=0, what='इस बार जवाब नहीं मिला'); return d
         V, C = safe(a, ([], {}), 'YouTube'); T = safe(b, old.get('google', []), 'Google Trends'); X = safe(x, [], 'X (Twitter)')
     S = posts(P); H = hashtags(P, V, S)
-    if len(V) < 20: print('too few YouTube videos read: the last research stays'); sys.exit(1)
+    if len(V) < 20:                                                # YouTube allows 100 searches a day (18 a run); a mail from GitHub only when nothing new came for two days
+        print('too few YouTube videos read (daily search limit?): the last research stays'); sys.exit(0 if old.get('at') and NOW - datetime.datetime.fromisoformat(old['at']) < datetime.timedelta(days=2) else 1)
     keep = ('id', 'title', 'channel', 'subs', 'views', 'likes', 'comments', 'day', 'sec', 'at', 'places'); A, S1 = rivals(V, C); W, hours = works(S1); seen = collections.Counter(); top = []
     for v in sorted(V, key=lambda v: -v['day']):
         seen[v['cid']] += 1
@@ -385,7 +368,7 @@ def main():
         except Exception as e: print('  seo', k(g['guide']), type(e).__name__, str(e)[:100]); r = None
         r = r or S0.get(k(g['guide']))
         if r: N[r['key']] = r
-    R['late'] = [k(g['guide']) for g in late]; R['tips'] = advice(R) or old.get('tips') or []; R['sources'] = SRC
+    R['late'] = [k(g['guide']) for g in late]; stuck = load(HERE + '/state.json', {}).get('failed', {}); R['tips'] = advice(R, stuck); R['sources'] = SRC
     D = load(OUT + '/history.json', {}); day = str((NOW + IST).date()); D[day] = {p['name']: p['score'] for p in R['places']}; D = {d: D[d] for d in sorted(D)[-14:]}; prev = [d for d in D if d < day]
     for p in R['places']: p['was'] = D[prev[-1]].get(p['name'], 0) if prev else None
     for n, s in SRC.items(): print(f'  {"ok " if s["ok"] else "NO "} {n}: {s["what"]}')
