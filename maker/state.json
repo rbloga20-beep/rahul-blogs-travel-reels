@@ -114,9 +114,9 @@
    "why": "RuntimeError: flight prices could not be confirmed by two pages"
   },
   "puri": {
-   "n": 1,
-   "date": "2026-12-26",
-   "why": "RuntimeError: frames: [{'frame': 5, 'what': 'missing photo for Jagannath Temple, only map pin used', 'serious': True}]"
+   "n": 2,
+   "date": "2026-12-27",
+   "why": "RuntimeError: frames: [{'frame': 13, 'what': 'temple photo used for night safety tip', 'serious': True}]"
   },
   "mysore": {
    "n": 1,
