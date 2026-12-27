@@ -49,29 +49,42 @@ def usd():
 
 def byt(slug, abroad=False):
     """byt_live, or (the site often gives no answer) the last figures it gave, at most 45 days old. maker/costs.json is filled by costs.py."""
-    C = load(HERE + '/costs.json', {}); c = C.get(slug); old = (datetime.date.today() - datetime.date.fromisoformat(c['date'])).days if c else 999
+    C = load(HERE + '/costs.json', {})
+    if not abroad and slug in C.get('_none', {}) and slug not in C: slug = 'india'          # that place has no cost page: no waiting for it
+    c = C.get(slug); old = (datetime.date.today() - datetime.date.fromisoformat(c['date'])).days if c else 999
     if old <= 7: return c['v']
     try: v = byt_live(slug, abroad)
     except Exception as e: print('  cost page:', str(e)[:80]); v = None
-    if v and v['scope'] == 'place': C[slug] = dict(date=str(datetime.date.today()), v=v); save(HERE + '/costs.json', C); return v
+    if v: C[slug if v['scope'] == 'place' else 'india'] = dict(date=str(datetime.date.today()), v=v); save(HERE + '/costs.json', C)
+    if v and (v['scope'] == 'place' or slug == 'india'): return v
     if old <= 45: print('  cost page gave no answer, figures of', c['date']); return c['v']
+    a = C.get('india')                                             # the site was silent for a whole night (Srinagar, Leh, Shimla, Ooty lost, 2026-12-25): the stored average of India steps in
+    if not v and not abroad and a and (datetime.date.today() - datetime.date.fromisoformat(a['date'])).days <= 45: print('  cost page gave no answer, India average of', a['date']); return a['v']
     return v
+
+
+def byt_read(s, x, abroad=False, w=None):
+    """The four daily figures out of the text of one cost page, or None."""
+    w = w or ('India average' if s == 'india' else 'place')
+    if not abroad and not re.search(r'₨', x): return None
+    o = {}; k_ = usd() if abroad else 1
+    for k, n in (('room', 'Accommodation'), ('local', 'Local Transportation'), ('food', 'Food'), ('fun', 'Entertainment')):
+        if abroad:
+            m = re.search(n + r' \d? ?(?:For 1 person in double occupancy )?\$ ([\d.,]+) \( [^\d()]{0,8}[\d.,]+ \) \$ ([\d.,]+) \(', x)
+            if m: o[k] = [int(float(m[1].replace(',', '')) * k_), int(float(m[2].replace(',', '')) * k_)]
+        else:
+            m = re.search(n + r' \d? ?(?:For 1 person in double occupancy )?\$ [\d.,]+ \( ₨ ([\d,]+) \) \$ [\d.,]+ \( ₨ ([\d,]+) \)', x)
+            if m: o[k] = [num(m[1]), num(m[2])]
+    if len(o) == 4: return dict(o, scope=w, url='https://www.budgetyourtrip.com/' + s)
+    return None
 
 
 def byt_live(slug, abroad=False):
     """Traveller averages per person per day: room share, local transport, food, tickets (budget and mid-range). Abroad: the dollar figures in rupees."""
-    for s, w in ((slug, 'place'),) + ((('india', 'India average'),) if not abroad else ()):
+    for s, w in ((slug, 'place'),) + ((('india', 'India average'),) if not abroad and slug != 'india' else ()):
         x = text(get('https://www.budgetyourtrip.com/' + s, tries=2) or next((h for h in (time.sleep(8 * i) or get('https://www.budgetyourtrip.com/' + s, tries=1) for i in range(1, 5)) if h), None))
-        if not abroad and not re.search(r'\(₨|₨', x): continue
-        o = {}; k_ = usd() if abroad else 1
-        for k, n in (('room', 'Accommodation'), ('local', 'Local Transportation'), ('food', 'Food'), ('fun', 'Entertainment')):
-            if abroad:
-                m = re.search(n + r' \d? ?(?:For 1 person in double occupancy )?\$ ([\d.,]+) \( [^\d()]{0,8}[\d.,]+ \) \$ ([\d.,]+) \(', x)
-                if m: o[k] = [int(float(m[1].replace(',', '')) * k_), int(float(m[2].replace(',', '')) * k_)]
-            else:
-                m = re.search(n + r' \d? ?(?:For 1 person in double occupancy )?\$ [\d.,]+ \( ₨ ([\d,]+) \) \$ [\d.,]+ \( ₨ ([\d,]+) \)', x)
-                if m: o[k] = [num(m[1]), num(m[2])]
-        if len(o) == 4: return dict(o, scope=w, url='https://www.budgetyourtrip.com/' + s)
+        v = byt_read(s, x, abroad, w)
+        if v: return v
     return None
 
 
@@ -88,8 +101,8 @@ def pages(t):
     w = lambda site, title: 'https://en.' + site + '.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', prop='extracts', explaintext=1, format='json', redirects=1, titles=title))
     for k, u, h in (('A', 'https://www.trawell.in/' + t['trawell'], BROWSER), ('B', f"https://www.trawell.in/{t['trawell']}/places-to-visit-things-to-do", BROWSER),
                     ('C', f'https://www.holidify.com/places/{sl}/sightseeing-and-things-to-do.html', BROWSER), ('D', w('wikivoyage', t['voy']), BOT), ('E', w('wikipedia', t['voy']), BOT),
-                    ('F', f'https://www.thrillophilia.com/places-to-visit-in-{sl}', BROWSER), ('G', f'https://www.holidify.com/places/{sl}/', BROWSER)):
-        if ab and k in 'AB': continue                                # trawell.in has Indian places only
+                    ('F', f'https://www.thrillophilia.com/places-to-visit-in-{t.get("thrill", sl)}', BROWSER), ('G', f'https://www.holidify.com/places/{sl}/', BROWSER)):
+        if (ab or not t['trawell']) and k in 'AB': continue                                # trawell.in has Indian places only
         x = get(u, h, tries=3)
         if not x: continue
         if h is BOT:
@@ -97,6 +110,7 @@ def pages(t):
             except Exception: continue
             x = re.sub(r'\s+', ' ', x)
         else: x = text(x)
+        if k == 'F' and norm(x).count(norm(t.get('thrill', sl))) < 5: continue          # a page about anything else, sent for an unknown place
         if len(x) > 3000: P[k] = dict(url=u if h is BROWSER else f"https://en.wiki{'voyage' if k == 'D' else 'pedia'}.org/wiki/{t['voy'].replace(' ', '_')}", text=x[:60000])
     if ab:                                                         # what Indian citizens need to get in
         x = get(w('wikipedia', 'Visa policy of ' + t['visa']), BOT, tries=3)
@@ -169,6 +183,7 @@ def cut(t, k, p, n):
 
 FAMOUS = """Below are web pages about {city}, {country}. List the {n} things {city} is really famous for among tourists: the sights and the experiences people travel there for (a famous tower, temple, beach, viewpoint, desert safari, boat ride, toy train...).
 Most important first: number 1 is what every visitor would be shocked to miss. When the one signature sight of the whole country or region is a usual day trip from {city} and the pages name it (Mount Fuji from Tokyo, the Taj Mahal from Delhi), it belongs in the list, near the top. Judge by how prominently the pages present it and by what is commonly known.
+A sight of another famous city that has its own trips is not listed (the Taj Mahal belongs to Agra and Delhi, never to Jaipur).
 Never list: hotels, shops, restaurants, ordinary malls or parks, offices, minor museums, festivals of one week, things that can be seen only in some years (a flower that blooms once in twelve years) or are closed now, things far outside a day trip, or anything only to fill the list. A shorter list is better than a weak one.
 Return JSON {{"famous":[{{"en":"short usual English name exactly as in the pages, 1 to 4 words, no brackets","why":"max 8 words"}}]}}
 
@@ -188,10 +203,15 @@ def famous(t, P):
         a = gemini(FAMOUS.format(city=x['name'], country=t.get('country', 'India'), n=max(8, spots + 5), pages='\n\n'.join(f'=== {SITE[k]} ===\n{P[k]["text"][:30000]}' for k in own)), temp=.2, check=lambda j: '' if len([f for f in j.get('famous', []) if f.get('en') and sites(f['en']) >= 2]) >= min(6, spots + 1) else 'too few of them are named on two websites: use the usual names exactly as in the pages')
         L = []
         for e in x.get('must', []) + [f['en'].strip() for f in a['famous'] if f.get('en')]:
-            if sites(e) >= 2 and near(e) and not any(set(ok(e)) <= set(ok(o)) or set(ok(o)) <= set(ok(e)) for o in L): L.append(e)
+            if sites(e) >= 2 and near(e) and not shut(t, e) and e not in L and (e in x.get('must', []) or not any(set(ok(e)) <= set(ok(o)) or set(ok(o)) <= set(ok(e)) for o in L)): L.append(e)          # 'Aru Valley' fell out as a double of 'Betaab Valley'
         top = [e for e in L if sites(e) >= 3 or e in x.get('must', [])]; must = top[:max(len(x.get('must', [])), 1, round(spots * .6))]
         R[sl] = (x['name'], must, L); print(f'  famous in {x["name"]}:', [(e, sites(e)) for e in L], '| must:', must)
     t['famous'] = {str(k): v for k, v in R.items()}
+
+
+def shut(t, s):
+    """Places closed to visitors now, or open only a few weeks (topics.json "avoid"): never shown, never named."""
+    return next((a for a in t.get('avoid', []) if a.lower() in str(s).lower()), None)
 
 
 def musts(t):
@@ -218,6 +238,7 @@ def research(t, P):
     def wrong(i, s, seen):
         e = []; L = sorted(own(i)); [find(q, L) for q in (s, s.get('fee'), s.get('free'), s.get('closed')) if isinstance(q, dict)]
         n = s.get('en', ''); key = [w for w in norm(n).split() if len(w) > 3] or norm(n).split()
+        if any(shut(t, s.get(k)) for k in ('en', 'hi', 'line')): e.append(f'{n}: closed to visitors now, choose another and do not name it')
         if norm(n) in seen: e.append(f'{n}: twice')
         seen.add(norm(n))
         if len({SITE[k] for k, p in P.items() if k in own(i) and key and all(w in p['n'] for w in key)}) < 2: e.append(f'{n}: not described by 2 websites, choose another')
@@ -244,9 +265,11 @@ def research(t, P):
         if len(j.get('tips', [])) < 2: e.append('2 tips')
         for q in j.get('tips', []) + j.get('foods', []): find(q, sorted(P))
         for q in j.get('tips', [])[:2]:
+            if any(shut(t, q.get(k)) for k in ('say', 'title', 'sub')): e.append('tip: leave out the closed place')
             if not quoted(P, q): e.append('tip quote not in the page: ' + str(q.get('quote'))[:60])
             if DIG.search(q.get('say', '') + q.get('title', '') + q.get('sub', '')) or LAT.search(q.get('say', '')): e.append('tip: say must be Devanagari, no digits')
             if len(q.get('title', '')) > 18 or len(q.get('sub', '')) > 28: e.append('tip: title max 16, sub max 24 characters')
+        if len(DEV.findall(str(j.get('caption')))) < 12: e.append('caption: Hindi in Devanagari letters, never in Latin letters')
         if not j.get('foods'): e.append('foods missing')
         for f in j.get('foods', [])[:2]:
             if not quoted(P, f): e.append(f'food quote of {f.get("en")} is not in the page')
@@ -323,7 +346,7 @@ def checked(t, F):
 def tally(F):
     """All sums of one person's trip from the daily figures, the fares and the tickets of the chosen sights. Runs again when a sight changes."""
     t = F['topic']; n, M = t['nights'], F['money']; fees = [s.get('price') or s.get('single') or 0 for d in F['days'] for s in d['spots']]
-    road = F['rail']['road'] if F['rail'] else F['air_km']; M['way'] = 0 if road <= 15 else int(round(road * 2 * 2.5 / 50) * 50)       # station or airport and back by bus / shared taxi, Rs 2.5 a km
+    road = F['rail']['road'] if F['rail'] else F['air_km']; M['way'] = 2 * t['last']['inr'] if F['rail'] and t.get('last') else 0 if road <= 15 else int(round(road * 2 * 2.5 / 50) * 50)       # station or airport and back by bus / shared taxi, Rs 2.5 a km
     M['stay_sum'] = int(round(M['room'] * n / 2 / 50) * 50); M['food_sum'] = int(round(M['food'] * (n + 1) / 100) * 100)
     legs = sum(x.get('inr', 0) for x in t.get('trips', [])) + sum(d['leg']['inr'] for d in F['days'] if d.get('leg')) + ((F.get('back') or {}).get('inr') or 0); M['legs'] = legs; M['move_sum'] = int(round((M['local'] * (n + 1) + M['way'] + legs) / 100) * 100); M['tickets'] = int(-(-(sum(fees) if t.get('fees') and all(s['ticket'] in ('free', 'checked', 'two sources') for d in F['days'] for s in d['spots']) else max(sum(fees), M['fun_sum'])) // 100) * 100)     # abroad: tickets every day (Dubai showed Rs 600 in all)
     M['go'] = 'Train' if F['rail'] else 'Flight'; M['go_sum'] = 2 * F['rail']['base']['sl'] if F['rail'] else M['flight_used']; M['land'] = M['stay_sum'] + M['food_sum'] + M['move_sum'] + M['tickets']
@@ -362,17 +385,17 @@ def collect(t):
     if t.get('stops'):
         P = {}; U = list(dict.fromkeys(x['slug'] for x in t['stops'])); one = {x['slug']: x for x in t['stops']}
         for i, sl in enumerate(U):
-            q = pages(dict(one[sl], trawell='', country=t['country'], visa=t['visa'])); q.pop('V', None) if i else None
+            q = pages(dict(one[sl], trawell=one[sl].get('trawell', ''), country=t.get('country', 'India'), visa=t.get('visa'))); q.pop('V', None) if i else None
             if len({SITE[k] for k in q if k != 'V'}) < 3: raise RuntimeError(f'fewer than 3 websites opened for {sl}')
             P.update({k if k == 'V' else f'{k}{i}': p for k, p in q.items()})
     else: P = pages(t)
     print('  pages', {k: len(p['text']) for k, p in P.items()})
     if len({SITE[k] for k in P}) < 3: raise RuntimeError('fewer than 3 websites opened')
-    a = P.get('A', {}).get('text', ''); m = re.search(r'Nearest Airport: (.{5,70}?)\((\d+) Kms', a); F["air_km"] = KM.get(t["slug"]) or (int(m[2]) if m else None) or (t.get('air_km') if ab else None)
+    a = (P.get('A') or P.get('A0') or {}).get('text', ''); m = re.search(r'Nearest Airport: (.{5,70}?)\((\d+) Kms', a); F["air_km"] = KM.get(t["slug"]) or (int(m[2]) if m else None) or (t.get('air_km') if ab else None)
     m = re.search(r'Nearest Train Station: (.{3,60}?)\((\d+) Kms', a); F['train'] = [re.sub(r' (Railway Station|Station)$', '', m[1].strip()), int(m[2])] if m and int(m[2]) <= 130 else None
     if F['air_km'] is None: raise RuntimeError('distance from the airport not found')
     if t.get('stops'):
-        G = [g for g in (months({'G': P[k]}) for k in sorted(P) if k[0] == 'G') if g]; both = sorted(set.intersection(*map(set, G))) if G else []; F['good'] = both if len(both) > 1 else G[0] if G else []
+        G = [g for g in (months({k[0]: P[k] for k in (f'A{i}', f'G{i}') if k in P}) for i in range(len(U))) if g]; both = sorted(set.intersection(*map(set, G))) if G else []; F['good'] = both if len(both) > 1 else G[0] if G else []
     else: F['good'] = months(P)
     if not F['good']: raise RuntimeError('best months not found')
     for p in P.values(): p['n'] = norm(p['text'])
@@ -383,6 +406,7 @@ def collect(t):
             if leg: d['leg'] = dict(leg, inr=fare(leg), start=t['stops'][i - 1]['name'])
         F['back'] = dict(t['back'], inr=fare(t['back'])) if t.get('back') else None
     if t.get('entry'): F['tips'] = [dict(t['entry'], visa=1)] + F['tips'][:2]          # entry rules abroad: checked by hand against official pages, never written by the AI
+    if t.get('tips'): F['tips'] = t['tips'] + F['tips'][:1]         # facts checked by hand go first (a closed valley, the months of snow)
     F['rain'] = [m for m in F['rain'] if m not in F['good']]
     x = get('https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=' + urllib.parse.quote(t['voy']), BOT)
     try:

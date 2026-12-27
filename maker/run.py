@@ -37,7 +37,7 @@ def voice(W, P):
 
 LOOK = """These are frames from a finished Hindi travel reel about {name}, {country}, in order (numbers in red). The style is a cartoon guide boy in front of real photos, clips and drawn scenes.
 Report only real defects that a viewer would notice: text cut off at the edge, text covering other text, unreadable text, a broken or empty scene, a picture that is ugly, offensive or clearly not from {name}/{region} or not the thing named in the title (a title naming a temple, fort, museum or waterfall over a sharp photo that does not show it is serious).
-NOT defects: city names standing on or beside the dashed flight lines of a map while they can be read, a plain coloured scene with a title and a drawn map pin, ticket, bed or bus instead of a photo (made so on purpose when no free photo exists; it is not empty and not a missing photo), blurred backgrounds behind a map pin, the guide boy standing in front of a picture, animation poses, empty space, the same title or counter ("3 / 6") on two or more frames in a row, mixed Hindi and English, prices you cannot verify.
+NOT defects: city names standing on or beside the dashed flight lines of a map while they can be read, a plain coloured scene with a title and a drawn map pin, ticket, bed or bus instead of a photo (made so on purpose when no free photo exists; it is not empty and not a missing photo), blurred backgrounds behind a map pin, scenery of the place behind a tip, a price or a closing line (only a title that NAMES a sight must match its picture), a snowy or green picture of the same place, the guide boy standing in front of a picture, animation poses, empty space, the same title or counter ("3 / 6") on two or more frames in a row, mixed Hindi and English, prices you cannot verify.
 Return JSON {{"problems":[{{"frame":3,"what":"short English","serious":true}}]}} - empty list when fine. serious = the reel must not be published like this."""
 
 
@@ -96,11 +96,26 @@ def finish(W, F, P, th, turn, m, lo=60, again=False):
     for i, s in enumerate(shots): L.append(f'{W}/src/f{i}.jpg'); sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{min(s, sec - .3):.2f}', '-i', f, '-frames:v', '1', '-q:v', '3', L[-1])
     bad = look(W, F, L)
     if bad: two = {str(p.get('frame')) for p in look(W, F, L)}; bad = [p for p in bad if str(p.get('frame')) in two]          # a real defect is seen twice; false alarms (Dubai map, 2026-12-24) are not
-    # one wrong picture must not throw a whole reel away (Dubai, 5 times, 2026-12-22..24): that sight gets a drawn scene, same voice, one more render
-    S = P['scenes']; fix = [S[int(p['frame'])] for p in bad if str(p.get('frame', '')).isdigit() and int(p['frame']) < len(S)]
-    if bad and not again and len(fix) == len(bad) <= 3 and all(s.get('day') and s['bg']['k'] in ('photo', 'clip') for s in fix):
-        for i, s in enumerate(fix): print('  other scene for', s['titles'][0]['a']); s['bg'] = dict(k='toon', n=i + 1, art='pin')
-        save(W + '/plan.json', P); return finish(W, F, P, th, turn, m, lo, True)
+    # one wrong picture must not throw a whole reel away (Dubai, 5 times, 2026-12-22..24): another real picture of that sight, a drawn scene only when there is none; same voice, one more render
+    S = P['scenes']; at = lambda p: S[int(p['frame'])] if str(p.get('frame', '')).isdigit() and int(p['frame']) < len(S) else None
+    # a drawn scene is ours on purpose: 'missing photo' about it threw away Puri, Varanasi, Udaipur, Jaisalmer, Gokarna (2026-12-26/27)
+    ours = lambda p: (at(p) or dict(bg={}))['bg'].get('k') == 'toon' and re.search(r'photo|picture|image|pin\b|icon|empty|blank|placeholder|missing', str(p.get('what')), re.I) and not re.search(r'cut off|overlap|unreadable|covers|broken text', str(p.get('what')), re.I)
+    for p in bad:
+        if ours(p): print('  drawn on purpose:', p['what'])
+    bad = [p for p in bad if not ours(p)]; fix = list({id(s): s for s in map(at, bad) if s}.values())
+    if bad and not again and all(map(at, bad)) and len(fix) <= 3 and all(s['bg']['k'] in ('photo', 'clip') for s in fix):
+        spots = [(d, s) for d in F.get('days', []) for s in d['spots']]; new = 0
+        for i, s in enumerate(fix):
+            d, o = next(((d, o) for d, o in spots if s.get('day') and (o.get('pic') or {}).get('id') == s['bg']['id']), (None, None)); was = s['bg']['id']
+            if o:
+                x = media.other(F, W, m['credits'], o, d.get('city') or F['topic']['name']); m['credits'][:] = [c for c in m['credits'] if c[0] != was]; new += 1
+                if x: o['pic'] = x
+                else: o.pop('pic')
+            else: x = next((c for c in m['clips'] if c['id'] != was and c['id'] not in {q['bg'].get('id') for q in S}), None) or next((c for c in m['clips'] if c['id'] != was), None)
+            s['bg'] = dict(k=x['kind'], id=x['id']) if x else dict(k='toon', n=i + 1, art='pin'); print('  other scene for', s['titles'][0]['a'], '->', x['id'] if x else 'drawn')
+        save(W + '/plan.json', P); save(W + '/media.json', m)
+        if new and F.get('money'): save(W + '/facts.json', F); pdf.make(F, m, th, W, W + '/out/itinerary.pdf')          # the wrong picture leaves the PDF too
+        return finish(W, F, P, th, turn, m, lo, True)
     if bad: raise RuntimeError(f'frames: {bad}')
     return dict(W=W, F=F, video=f, pdf=W + '/out/itinerary.pdf', seconds=round(sec, 2), cover=int(shots[0] * 1000), song=song, media=m, concept=P['concept'])
 
@@ -283,7 +298,7 @@ def put(git, change, msg):
         if git: sh('git', 'fetch', '-q', 'origin', 'main', cwd=ROOT); sh('git', 'reset', '-q', '--hard', 'origin/main', cwd=ROOT)
         change()
         if not git: return
-        sh('git', 'add', 'stock.json', 'guides.json', 'guides', 'maker/state.json', 'maker/CREDITS.md', *(['maker/series'] if os.path.isdir(HERE + '/series') else []), *(f for f in ('maker/trend.json', 'maker/trend_topics.json') if os.path.exists(f'{ROOT}/{f}')), cwd=ROOT)
+        sh('git', 'add', 'stock.json', 'guides.json', 'guides', 'maker/state.json', 'maker/CREDITS.md', *(['maker/series'] if os.path.isdir(HERE + '/series') else []), *(f for f in ('maker/costs.json', 'maker/trend.json', 'maker/trend_topics.json') if os.path.exists(f'{ROOT}/{f}')), cwd=ROOT)
         if not sh('git', 'status', '--porcelain', '-uno', cwd=ROOT).strip(): return
         sh('git', 'commit', '-q', '-m', msg, cwd=ROOT)
         try: sh('git', 'push', '-q', 'origin', 'HEAD:main', cwd=ROOT); return
@@ -324,7 +339,7 @@ def publish(r, git, again):
     def change():
         s = load(STOCK, []); old = [g['not_before'] for g in s if g['guide']['country'] == name and not g.get('tried') and not g.get('series') and g.get('not_before')]; entry['not_before'] = max(min(old + [entry['not_before']]), F['topic'].get('not_before', ''))          # a remade reel keeps its place, so no evening stays empty
         s = [g for g in s if g['guide']['country'] != name or g.get('tried') or g.get('series')] + [entry]; save(STOCK, s); open(f'{ROOT}/guides/{name.lower()}.txt', 'w', encoding='utf-8', newline='\n').write(caption(F) + '\n')
-        st = load(STATE, dict(turn=0, used=[], failed={})); st['turn'] += 1; st['used'] = [u for u in st['used'] if u['name'] != name] + [dict(slug=t['slug'], date=today, name=name)]; st['failed'].pop(t['slug'], None); save(STATE, st); c = HERE + '/CREDITS.md'
+        st = load(STATE, dict(turn=0, used=[], failed={})); st['turn'] += 1; st['used'] = [u for u in st['used'] if u['name'] != name] + [dict(slug=t['slug'], date=today, name=name)]; st['failed'].pop(t['slug'], None); st['first'] = [x for x in st.get('first', []) if x != t['slug']]; save(STATE, st); c = HERE + '/CREDITS.md'
         old = open(c, encoding='utf-8').read() if os.path.exists(c) else '# Credits of the automatic guides\n\nEverything is free for commercial use. Fonts: Baloo 2 (SIL OFL 1.1). Map: Natural Earth (public domain).\n'
         open(c, 'w', encoding='utf-8', newline='\n').write(old + f'\n## {name}, {today}\n\nMusic: {r["song"]} (Mixkit Stock Music Free License)\n\n| Page | By | Licence |\n|---|---|---|\n' + ''.join(f'| {u} | {str(b).replace("|", " ")} | {l} |\n' for _, u, b, l in r['media']['credits']))
     put(git, change, f'stock: {name} guide'); print(f'IN STOCK: {name}, {r["seconds"]} s')
@@ -348,6 +363,25 @@ def recheck(git):
             if not ok: st = load(STATE); st['used'] = [u for u in st['used'] if u['name'] != g['guide']['country']]; save(STATE, st)
             save(STOCK, s)
         put(git, change, f'fares checked: {g["guide"]["country"]}')
+
+
+def costs(git, most=6):
+    """Keeps the daily costs of every place in the repository, a few a run, so a silent price site stops no reel any more (2026-12-25)."""
+    C = load(HERE + '/costs.json', {}); age = lambda k: (now.date() - datetime.date.fromisoformat(C[k]['date'])).days if k in C else 999; Q = {'india': False}
+    for t in load(HERE + '/topics.json') + load(HERE + '/trend_topics.json', []):
+        for x in t.get('stops') or [t]: Q.setdefault(x['byt'], t.get('country', 'India') != 'India')
+    real = facts.get; new = {}; facts.get = lambda u, *a, **k: real(u, *a, **dict(k, tries=1)); none = C.get('_none', {}); miss = {}
+    try:
+        for k in sorted((k for k in Q if age(k) > 20 and not (none.get(k, '') > str(now.date() - datetime.timedelta(days=10)))), key=lambda k: (k != 'india', -age(k)))[:most]:
+            x = text(facts.get('https://www.budgetyourtrip.com/' + k)); v = facts.byt_read(k, x, Q[k]) if x else None; time.sleep(3)
+            if v: new[k] = dict(date=today, v=v)
+            else: miss[k] = today                                  # no page of its own: asked again after ten days
+    except Exception as e: print('  costs:', str(e)[:120])
+    finally: facts.get = real
+    print('  cost pages read:', list(new))
+
+    def change(): D = load(HERE + '/costs.json', {}); D.update(new); D['_none'] = {**D.get('_none', {}), **miss}; save(HERE + '/costs.json', D)
+    if new or miss: put(git, change, f'daily costs of {len(new)} places')
 
 
 def covers(git, only=None, most=6):
@@ -379,16 +413,20 @@ def main():
     if not keep:
         try: recheck(git)
         except Exception as e: print('fare check failed:', e)
+        try: costs(git)
+        except Exception as e: print('cost pages failed:', str(e)[:200])
     n = len([g for g in waiting(load(STOCK, [])) if not g.get('series') and not g.get('tips')]); st = load(STATE, dict(turn=0, used=[], failed={})); print(f'stock {n} of {TARGET}, made so far {st["turn"]}')
     if '--series' in sys.argv and sys.argv[sys.argv.index('--series') + 1] == 'tips': tips_run(git, keep, one or None); return
     if '--series' in sys.argv: series_run(git, keep, (one, sys.argv[sys.argv.index('--series') + 1])); return
-    if not one and os.environ.get('TIPS', 'off') == 'on' and tips_run(git, keep): return
+    first = [] if one else [t for s in st.get('first', []) for t in T if t['slug'] == s]          # places Rahul asked for (state.json "first") go before everything else
+    if first: print('asked for:', [t['name'] for t in first])
+    if not one and not first and os.environ.get('TIPS', 'off') == 'on' and tips_run(git, keep): return
     # Rahul's rule 2026-12-21: at least one reel from abroad always waits in the stock; when none is left, the next run makes one, even when the stock is full
     away = {t['name'] for t in T if t.get('country', 'India') != 'India'} | {'Thailand', 'Vietnam', 'Bali', 'Singapore', 'Sri Lanka'}
     need_abroad = not one and not any(g['guide']['country'].split(' ')[0] in away or g['guide']['country'] in away for g in waiting(load(STOCK, [])) if not g.get('series') and not g.get('tips'))
     if need_abroad: print('no reel from abroad in the stock: making one'); T = [t for t in T if t['name'] in away]
-    if n >= TARGET and not one and not need_abroad: print('stock is full'); return
-    if not one and os.environ.get('SERIES', 'off') == 'on' and series_run(git, keep): return
+    if n >= TARGET and not one and not need_abroad and not first: print('stock is full'); return
+    if not one and not first and os.environ.get('SERIES', 'off') == 'on' and series_run(git, keep): return
     used = {u['slug']: u['date'] for u in st['used']}; age = lambda s: (now.date() - datetime.date.fromisoformat(used[s])).days if s in used else 999
     L = [t for t in T if t['slug'] == one] if one else [t for t in T if t['slug'] not in used] + sorted((t for t in T if t['slug'] in used and age(t['slug']) >= 60), key=lambda t: used[t['slug']])
     wait = lambda f: {1: 1, 2: 4}.get(f['n'], 20)                # days until a failed place is tried again
@@ -404,7 +442,8 @@ def main():
         L += [t for t in load(HERE + '/trend_topics.json', []) if t['slug'] not in used and t['slug'] not in st['failed'] and t['slug'] not in {x['slug'] for x in L}]
         land = {t['name']: t.get('country', '') for t in T}; near = [land.get(u['name'], '') for u in sorted(st['used'], key=lambda u: u['date']) if land.get(u['name'], 'India') not in ('', 'India')][-2:] + [land.get(x, x) for x in W8]
         L.sort(key=lambda t: (far(t['name']) != (a <= h), t.get('country', '') in near and far(t['name']), t['slug'] in used, -sc.get(t['slug'], 0))); print('next places:', [(t['slug'], sc.get(t['slug'], 0)) for t in L[:6]])
-        if '--pick' in sys.argv: return
+        L = first + [t for t in L if t not in first]
+        if '--pick' in sys.argv: print('goes first:', L[0]['slug'] if L else None); return
     import visa
     for t in L[:3]:
         if not visa.still(t):                                       # the entry rule for Indians changed since it was written: a new one is taken when it is certain, else no reel
@@ -413,16 +452,16 @@ def main():
             t['entry'] = e
         print(f'=== {t["name"]}', flush=True)
         try:
-            r = make(t, st['turn'] + (1 if one and st['turn'] % 5 == 3 else 0))          # a place asked for by name always gets the Thailand style
+            r = make(t, st['turn'] + (1 if (one or t in first) and st['turn'] % 5 == 3 else 0))          # a place asked for by name always gets the Thailand style
             if keep: print('KEPT', r['video'], r['seconds']); return
             publish(r, git, any(g.get('tried') and g['guide']['country'] == t['name'] for g in load(STOCK, []))); return
         except Exception as e:
             why = f'{type(e).__name__}: {e}'[:400]; print('FAILED', t['name'], why); traceback.print_exc()
             if keep: sys.exit(1)
+            if why.startswith('RuntimeError: voice: 429'): print('voice quota is used up for today, the place comes again next time'); break          # not the place's fault: it is not counted
 
-            def change(): s = load(STATE, dict(turn=0, used=[], failed={})); f = s['failed'].get(t['slug'], dict(n=0)); s['failed'][t['slug']] = dict(n=f['n'] + 1, date=today, why=why); save(STATE, s)
+            def change(): s = load(STATE, dict(turn=0, used=[], failed={})); f = s['failed'].get(t['slug'], dict(n=0)); s['failed'][t['slug']] = dict(n=f['n'] + 1, date=today, why=why); s['first'] = [x for x in s.get('first', []) if x != t['slug'] or f['n'] < 2]; save(STATE, s)
             put(git, change, f'maker: {t["name"]} not made')
-            if why.startswith('RuntimeError: voice: 429'): print('voice quota is used up for today'); break
     print('nothing new this time'); sys.exit(1 if n < 4 else 0)     # GitHub sends an email only when the stock gets low
 
 

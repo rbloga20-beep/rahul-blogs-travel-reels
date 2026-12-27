@@ -68,50 +68,10 @@
   }
  ],
  "failed": {
-  "goa": {
-   "n": 2,
-   "date": "2026-12-24",
-   "why": "RuntimeError: frames: [{'frame': 10, 'what': 'empty scene with placeholder icon', 'serious': True}]"
-  },
-  "munnar": {
-   "n": 2,
-   "date": "2026-12-24",
-   "why": "RuntimeError: voice: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
-  },
-  "srinagar": {
-   "n": 2,
-   "date": "2026-12-26",
-   "why": "RuntimeError: no daily cost page"
-  },
-  "ooty": {
-   "n": 2,
-   "date": "2026-12-26",
-   "why": "RuntimeError: no daily cost page"
-  },
-  "leh": {
-   "n": 2,
-   "date": "2026-12-26",
-   "why": "RuntimeError: no daily cost page"
-  },
-  "shimla": {
-   "n": 2,
-   "date": "2026-12-26",
-   "why": "RuntimeError: no daily cost page"
-  },
-  "nepal": {
-   "n": 1,
-   "date": "2026-12-25",
-   "why": "RuntimeError: frames: [{'frame': 17, 'what': 'Metro mentioned for Nepal', 'serious': True}]"
-  },
   "hampi": {
    "n": 1,
    "date": "2026-12-26",
    "why": "RuntimeError: flight prices could not be confirmed by two pages"
-  },
-  "puri": {
-   "n": 2,
-   "date": "2026-12-27",
-   "why": "RuntimeError: frames: [{'frame': 13, 'what': 'temple photo used for night safety tip', 'serious': True}]"
   },
   "mysore": {
    "n": 1,
@@ -122,36 +82,6 @@
    "n": 1,
    "date": "2026-12-27",
    "why": "RuntimeError: no second hotel price source"
-  },
-  "udaipur": {
-   "n": 1,
-   "date": "2026-12-27",
-   "why": "RuntimeError: frames: [{'frame': 7, 'what': 'missing photo placeholder shown instead of Saheliyon Ki Bari', 'serious': True}]"
-  },
-  "jaipur": {
-   "n": 1,
-   "date": "2026-12-27",
-   "why": "RuntimeError: frames: [{'frame': 4, 'what': 'Taj Mahal is located in Agra, not Jaipur', 'serious': True}]"
-  },
-  "varanasi": {
-   "n": 1,
-   "date": "2026-12-27",
-   "why": "RuntimeError: frames: [{'frame': 5, 'what': 'Vishwanath Temple text over blank map pin scene', 'serious': True}]"
-  },
-  "jaisalmer": {
-   "n": 1,
-   "date": "2026-12-27",
-   "why": "RuntimeError: frames: [{'frame': 5, 'what': 'missing photo for Haveli', 'serious': True}]"
-  },
-  "gokarna": {
-   "n": 1,
-   "date": "2026-12-27",
-   "why": "RuntimeError: frames: [{'frame': 4, 'what': 'missing temple photo', 'serious': True}]"
-  },
-  "alleppey": {
-   "n": 1,
-   "date": "2026-12-27",
-   "why": "RuntimeError: voice: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
   }
  },
  "tips": {
@@ -171,5 +101,8 @@
     "done": true
    }
   }
- }
+ },
+ "first": [
+  "srinagar"
+ ]
 }

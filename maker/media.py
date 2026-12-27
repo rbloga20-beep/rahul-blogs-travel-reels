@@ -1,6 +1,6 @@
 """Finds free photos and clips (CC0 / public domain / Pixabay), lets the AI look at them, and prepares the chosen ones.
 Nothing is shown as a place unless the file's own title or tags name that place or its region."""
-import io, os, subprocess, urllib.parse
+import io, os, subprocess, urllib.parse, threading, time
 import concurrent.futures as cf
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 from net import *
@@ -12,12 +12,19 @@ norm = lambda s: re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
 BUSY = []                                                           # Wikimedia said "too many questions" twice: the other sites do the rest of this run
 
 
+ONE = threading.Lock()
+
+
 def commons(q):
     if len(BUSY) >= 2: return []
-    u = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', generator='search', gsrsearch=q + ' haslicense:unrestricted filetype:bitmap', gsrnamespace=6, gsrlimit=20, prop='imageinfo', iiprop='url|size|extmetadata|user', iiurlwidth=2560)); R = []
-    x = get(u, UA, tries=1, timeout=15)
-    if not x: BUSY.append(q)
-    for p in sorted(json.loads(x).get('query', {}).get('pages', {}).values(), key=lambda p: p['index']) if x else []:
+    u = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', **(dict(titles=q) if q.startswith('File:') else dict(generator='search', gsrsearch=q + ' haslicense:unrestricted filetype:bitmap', gsrnamespace=6, gsrlimit=20)), prop='imageinfo', iiprop='url|size|extmetadata|user', iiurlwidth=2560)); R = []
+    with ONE:                                                      # Wikimedia wants one question at a time (four at once were refused, Aru Valley and Nishat Bagh stayed empty, 2026-12-28)
+        ask = lambda: (lambda r: None if not r or '"error"' in r[:300] else r)(get(u, UA, tries=1, timeout=15)); x = ask()          # "Search is currently too busy" comes as a normal page
+        if not x and len(BUSY) < 2: time.sleep(32); x = ask()
+        if not x: BUSY.append(q)
+        time.sleep(.4)
+    for p in sorted(json.loads(x).get('query', {}).get('pages', {}).values(), key=lambda p: p.get('index', 0)) if x else []:
+        if not p.get('imageinfo'): continue
         i = p['imageinfo'][0]; lic = i['extmetadata'].get('LicenseShortName', {}).get('value', '')
         # free for commercial use: CC0 / public domain, or CC BY with the name in CREDITS; never share-alike (it would bind the whole reel)
         if not re.search(r'CC0|Public domain|^PD|^CC BY [0-9.]+$', lic, re.I) or re.search('SA|NC|ND', lic) or min(i['width'], i['height']) < 1100: continue
@@ -78,7 +85,7 @@ A picture fits only if it really shows the sheet's subject (check the title and 
 
 def find(F, work, need=6):
     t = F['topic']; name, region = t['name'], t['region']; J = []; voy = t['voy'] if isinstance(t['voy'], str) else t['voy'][0]
-    keys = {w for w in norm(name + ' ' + region + ' ' + voy).split() if len(w) > 2 and w not in ('west', 'south', 'north', 'east', 'pradesh', 'nadu', 'mount')}
+    keys = {w for w in norm(name + ' ' + region + ' ' + voy + ' ' + ' '.join(x['name'] for x in t.get('stops', []))).split() if len(w) > 2 and w not in ('west', 'south', 'north', 'east', 'pradesh', 'nadu', 'mount')}
     J.append(('scenery: clips of ' + name, None, [('v', q) for q in F['clips'][:3] + [name, region + (' india' if t.get('country', 'India') == 'India' else '')]] + [('c', name), ('i', name), ('u', name)], 8))
     for d in F['days']:
         for s in d['spots'] + d.get('extra', []):
@@ -162,6 +169,13 @@ def find(F, work, need=6):
             if s.get('pic') or any(all(w in norm(s['en']).split() for w in m.split()) for m in must): continue
             x = next(((e, x) for e in F['days'] if e.get('city') == d.get('city') for x in e.get('extra', []) if x.get('pic') and x.get('line') and (ab or fee(x) <= fee(s))), None)
             if x: x[0]['extra'].remove(x[1]); print('   no picture of', s['en'], '->', x[1]['en']); d['spots'][n] = x[1]
+    for d in F['days']:                                            # still none: a wider search only for this sight, before a drawn scene has to stand there
+        for s in d['spots']:
+            if not s.get('pic'): s['pic'] = other(F, work, cred, s, d.get('city') or name)
+            if not s.get('pic'): s.pop('pic', None)
+    for d in F['days']:                                            # still no free picture anywhere: left out, when the day keeps another sight with one and it is no must-see (Nishat Bagh, Pahalgam golf course)
+        for s in [s for s in d['spots'] if not s.get('pic') and not any(all(w in norm(s['en']).split() for w in m.split()) for m in must)]:
+            if any(o.get('pic') for o in d['spots']): d['spots'].remove(s); print('   no picture anywhere, left out:', s['en'])
     for d in F['days']: d.pop('extra', None)
     clips.sort(key=lambda m: m['kind'] != 'clip')                  # a moving opening when there is one
     spots = [s for d in F['days'] for s in d['spots']]; got = sum(1 for s in spots if s.get('pic'))
@@ -169,6 +183,51 @@ def find(F, work, need=6):
     print(f'   pictures: {got} of {len(spots)} sights, {len(clips)} scenery')
     if len(clips) < min(2, need) or len(used) < need: raise RuntimeError(f'too few real pictures of {name}')
     return dict(clips=clips, credits=cred)
+
+
+def other(F, work, cred, s, city):
+    """One more real picture of a sight: many search words, a strict look at the finished cut. None when no free one exists. Adds its line to `cred`."""
+    t, e = F['topic'], s['en']; had = {c[1] for c in cred} | set(s.get('not', [])); words = [w for w in norm(e).split() if len(w) > 2]; plain = set('the and temple road park lake valley national point view museum waterfall falls fort palace beach garden hill market city old'.split()) | set(norm(city + ' ' + t['name']).split())
+    own = [w for w in words if w not in plain and len(w) > 3]; here = set(norm(f'{city} {t["name"]} {t["region"]}').split()); R, seen = [], set()
+    for k, (f, cx, cy) in t.get('photos', {}).items():             # looked at by hand (topics.json "photos"): taken as it is
+        if k.lower() not in e.lower(): continue
+        x = next(iter(commons(f)), None)
+        if x and x['page'] not in had:
+            try: n = f'h{len(cred)}{len(e)}'; m = prepare(x, cx, cy, n, work); cred.append([n, x['page'], x['by'], x['lic']]); print('   hand-checked', x['page']); return m
+            except Exception as ex: print('   media failed', x['page'], str(ex)[:90])
+    also = next((v for k, v in t.get('pics', {}).items() if k.lower() in e.lower()), [])          # words by which photographers call it (the Lidder is 'river in Pahalgam')
+    Q = [(f, q) for q in dict.fromkeys([e, f'{e} {city}', *also, *s.get('media', []), ' '.join(own + [city])]) for f in (commons, unsplash, lambda q: pix(q, False), lambda q: pix(q, True), openverse) if f is commons or not q.startswith('File:')]
+    def ask(x):
+        try: return x[0](x[1])
+        except Exception: return []
+    BUSY.clear()
+    with cf.ThreadPoolExecutor(4) as ex: found = sum(ex.map(ask, Q), [])
+    for x in found:
+        n = norm(x['name']).split()
+        if x['page'] in had or x['url'] in seen or not (any(all(w in n for w in norm(a).split()) for a in also) or any(q.startswith(w[:6]) for w in own for q in n) if own else all(w in n for w in words) and here & set(n)): continue
+        seen.add(x['url']); R.append(x)
+    T = []
+    for x in R[:20]:
+        try: im = Image.open(io.BytesIO(get(x['small'], UA, tries=1, timeout=12, binary=True))).convert('RGB'); im.thumbnail((320, 225)); T.append((x, im))
+        except Exception: pass
+    print(f'   wider search {e}: {len(T)} candidates')
+    if not T: return None
+    W = Image.new('RGB', (4 * 330, -(-len(T) // 4) * 260), 'white'); d = ImageDraw.Draw(W)
+    for i, (x, im) in enumerate(T): p = (i % 4 * 330, i // 4 * 260); W.paste(im, p); d.text((p[0] + 4, p[1] + 228), f'#{i}', fill='red', font_size=26)
+    b = io.BytesIO(); W.save(b, 'JPEG', quality=80)
+    try: best = gemini(ASK.format(name=t['name'], region=t['region'], country=t.get('country', 'India'), top=4, sheets=f'Sheet 0, subject "sight: {e}":\n' + '\n'.join(f'  #{i} {x["name"][:130]}' for i, (x, _) in enumerate(T))), [b.getvalue()], temp=.1, check=lambda j: '' if j.get('picks') else 'sheet 0 once')['picks'][0].get('best') or []
+    except Exception as ex: print('   wider search', str(ex)[:80]); return None
+    for c in best[:4]:
+        if not isinstance(c.get('n'), int) or not 0 <= c['n'] < len(T): continue
+        x = T[c['n']][0]; n = f'w{len(cred)}{len(e)}{c["n"]}'
+        try:
+            m = prepare(x, float(c.get('x', .5)), float(c.get('y', .5)), n, work); f = f'{work}/assets/{n}.jpg' if m['kind'] == 'photo' else f'{work}/src/{n}_still.jpg'; o = io.BytesIO(); im = Image.open(f).convert('RGB'); im.thumbnail((720, 1280)); im.save(o, 'JPEG', quality=85)
+            r = gemini(f'This picture stands in a travel reel about {t["name"]} under the title "{e}" ({city}). Title and tags of the file: {x["name"][:200]}. Does it really show {e}, recognisable, not cut away, bright and attractive, without watermark? Return JSON {{"ok":true,"why":"max 8 words"}}', [o.getvalue()], temp=0, check=lambda j: '' if isinstance(j.get('ok'), bool) else 'ok: true or false')
+        except Exception as ex: print('   media failed', x['page'], str(ex)[:90]); continue
+        if not r['ok']: print('   not taken', x['page'], r.get('why')); continue
+        if x.get('dl'): get(x['dl'], dict(UA, Authorization='Client-ID ' + env('UNSPLASH_ACCESS_KEY')), tries=1)
+        cred.append([n, x['page'], x['by'], x['lic']]); print('   found', x['page']); return m
+    return None
 
 
 def stamped(ims):

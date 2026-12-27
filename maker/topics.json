@@ -11,7 +11,8 @@
   "mom": "dubai",
   "voy": "Dubai",
   "region": "dubai uae",
-  "slug": "dubai", "not_before": "2026-12-31",
+  "slug": "dubai",
+  "not_before": "2026-12-31",
   "country": "United Arab Emirates",
   "visa": "the United Arab Emirates",
   "air": [
@@ -721,9 +722,9 @@
   "slug": "jaipur"
  },
  {
-  "name": "Srinagar",
-  "hi": "श्रीनगर",
-  "nights": 4,
+  "name": "Kashmir",
+  "hi": "कश्मीर",
+  "nights": 5,
   "iata": "SXR",
   "air_hi": "श्रीनगर",
   "trawell": "jammu-kashmir/srinagar",
@@ -731,7 +732,164 @@
   "momondo": "srinagar",
   "voy": "Srinagar",
   "region": "kashmir",
-  "slug": "srinagar"
+  "slug": "srinagar",
+  "air_km": 12,
+  "stops": [
+   {
+    "slug": "srinagar",
+    "name": "Srinagar",
+    "hi": "श्रीनगर",
+    "nights": 2,
+    "byt": "india/srinagar",
+    "momondo": "srinagar",
+    "voy": "Srinagar",
+    "trawell": "jammu-kashmir/srinagar",
+    "thrill": "kashmir",
+    "must": [
+     "Dal Lake",
+     "Shalimar"
+    ]
+   },
+   {
+    "slug": "pahalgam",
+    "name": "Pahalgam",
+    "hi": "पहलगाम",
+    "nights": 2,
+    "byt": "india/pahalgam",
+    "momondo": "pahalgam",
+    "voy": "Pahalgam",
+    "trawell": "jammu-kashmir/pahalgam",
+    "must": [
+     "Betaab Valley",
+     "Aru Valley",
+     "Lidder"
+    ],
+    "leg": {
+     "say": "शेयर टैक्सी से, करीब तीन घंटे",
+     "screen": "शेयर Taxi, 3 घंटे",
+     "art": "bus",
+     "amt": 400,
+     "cur": "INR",
+     "src": "https://viakashmir.in/blog/kashmir-independent-travel-august-2026"
+    }
+   },
+   {
+    "slug": "gulmarg",
+    "name": "Gulmarg",
+    "hi": "गुलमर्ग",
+    "nights": 1,
+    "byt": "india/gulmarg",
+    "momondo": "gulmarg",
+    "voy": "Gulmarg",
+    "trawell": "jammu-kashmir/gulmarg",
+    "must": [
+     "Gondola"
+    ],
+    "leg": {
+     "say": "शेयर टैक्सी से, श्रीनगर होते हुए",
+     "screen": "शेयर Taxi, Srinagar होकर",
+     "art": "bus",
+     "amt": 800,
+     "cur": "INR",
+     "src": "https://viakashmir.in/blog/kashmir-independent-travel-august-2026"
+    }
+   }
+  ],
+  "back": {
+   "say": "टैक्सी से श्रीनगर लौटकर",
+   "screen": "Srinagar वापस, शेयर Taxi",
+   "art": "bus",
+   "amt": 400,
+   "cur": "INR",
+   "src": "https://viakashmir.in/blog/kashmir-independent-travel-august-2026"
+  },
+  "last": {
+   "to": "Srinagar",
+   "say": "सीधी वंदे भारत मिलती है, श्रीनगर तक",
+   "screen": "सीधी Vande Bharat",
+   "inr": 800,
+   "pdf": "सीधी Vande Bharat जाती है, Chair Car करीब ₹800 (एक तरफ़)। हर दिन नहीं चलती, इसलिए दिन IRCTC पर देख लेना। Road से करीब 265 km है।",
+   "src": "https://en.wikipedia.org/wiki/Srinagar%E2%80%93Jammu_Tawi_Vande_Bharat_Express | https://suzutravels.com/delhi-to-srinagar-train/"
+  },
+  "fees": {
+   "Gondola": 800,
+   "Apharwat": 1000
+  },
+  "fee_cur": "INR",
+  "avoid": [
+   "baisaran",
+   "बैसरन",
+   "बायसरन",
+   "chandanwari",
+   "चंदनवाड़ी",
+   "tulian",
+   "tulip",
+   "ट्यूलिप",
+   "yusmarg",
+   "युसमर्ग",
+   "sheshnag",
+   "शेषनाग",
+   "amarnath",
+   "अमरनाथ",
+   "kolahoi",
+   "tarsar",
+   "alpather",
+   "अलपाथर"
+  ],
+  "tips": [
+   {
+    "say": "पहलगाम की बैसरन घाटी, अभी बंद है। जाने से पहले ताज़ा हालात देख लो।",
+    "title": "Baisaran बंद है",
+    "sub": "ताज़ा हालात देखकर जाओ",
+    "src": "https://everythingkashmir.com/pahalgam/baisaran-valley | https://viakashmir.in/explore/pahalgam (27 Dec 2026)"
+   },
+   {
+    "say": "बर्फ़ देखनी है, तो दिसंबर से फ़रवरी के बीच गुलमर्ग जाओ।",
+    "title": "बर्फ़ कब मिलेगी?",
+    "sub": "Gulmarg: Dec से Feb",
+    "src": "https://en.wikivoyage.org/wiki/Gulmarg"
+   }
+  ],
+  "pics": {
+   "Lidder": [
+    "pahalgam river",
+    "lidder river"
+   ],
+   "Aru": [
+    "aru valley"
+   ],
+   "Nishat": [
+    "nishat bagh",
+    "nishat garden",
+    "mughal garden srinagar"
+   ],
+   "Shalimar": [
+    "shalimar bagh srinagar",
+    "shalimar garden srinagar"
+   ],
+   "Betaab": [
+    "betaab valley"
+   ]
+  },
+  "trips": [
+   {
+    "name": "Pahalgam local taxi (Betaab + Aru), Rs 2,000-3,000 a car, shared by three",
+    "amt": 800,
+    "src": "https://zoutons.com/news/pahalgam-trip-guide-2026 | https://vargiskhan.com/log/?p=23012"
+   }
+  ],
+  "photos": {
+   "Aru": [
+    "File:Aru Valley Kashmir.jpg",
+    0.62,
+    0.45
+   ],
+   "Lidder": [
+    "File:Lidder river kashmir.jpg",
+    0.5,
+    0.5
+   ]
+  }
  },
  {
   "name": "Darjeeling",

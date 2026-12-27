@@ -8,7 +8,7 @@ from facts import norm
 FILE, NEW = HERE + '/trend.json', HERE + '/trend_topics.json'
 MON = 'january february march april may june july august september october november december'.split()
 # other words people use for a place of the list
-ALSO = {'uae': ['dubai', 'abu dhabi'], 'dubai': ['uae'], 'japan': ['tokyo', 'kyoto', 'osaka'], 'nepal': ['kathmandu', 'pokhara'], 'philippines': ['manila', 'cebu', 'boracay'], 'maldives': ['male'], 'krabi': ['phi phi'], 'hanoi': ['ha long'], 'srinagar': ['kashmir', 'gulmarg', 'pahalgam'],
+ALSO = {'uae': ['dubai', 'abu dhabi'], 'dubai': ['uae'], 'japan': ['tokyo', 'kyoto', 'osaka'], 'nepal': ['kathmandu', 'pokhara'], 'philippines': ['manila', 'cebu', 'boracay'], 'maldives': ['male'], 'krabi': ['phi phi'], 'hanoi': ['ha long'], 'srinagar': ['srinagar', 'gulmarg', 'pahalgam', 'sonamarg'],
         'leh': ['ladakh', 'leh ladakh'], 'gangtok': ['sikkim'], 'shillong': ['meghalaya', 'cherrapunji'], 'pondicherry': ['puducherry'], 'alleppey': ['alappuzha'], 'varanasi': ['banaras', 'kashi'], 'puri': ['jagannath'], 'coorg': ['kodagu', 'madikeri'], 'ajmer-pushkar': ['pushkar', 'ajmer'],
         'visakhapatnam': ['vizag', 'araku'], 'aurangabad': ['ajanta', 'ellora'], 'munnar': [], 'dharamshala': ['mcleodganj', 'dharamsala'], 'agra': ['taj mahal'], 'chikmagalur': ['chikkamagaluru'], 'tawang': ['arunachal'], 'manali': []}
 WHOLE = {'krabi': 'thailand', 'pattaya': 'thailand', 'hanoi': 'vietnam', 'munnar': 'kerala', 'alleppey': 'kerala', 'manali': 'himachal', 'shimla': 'himachal'}          # the country or state counts too, for less

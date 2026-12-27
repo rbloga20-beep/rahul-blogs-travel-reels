@@ -37,7 +37,7 @@ def make(F, media, th, W, out):
     if L:
         P.append(f'<h2>पहला option: Train ({L["station"]} तक)</h2><table><tr><th>शहर</th><th>सबसे तेज़ train</th><th>Sleeper</th><th>3AC</th></tr>' + ''.join(f'<tr><td>{r["city"]}</td><td>{r["fast"] + " घंटे" if r["fast"] else "-"}</td><td><b>{inr(r["sl"])}</b></td><td>{inr(r["ac"])}</td></tr>' for r in L['table'])
                  + f'</table><p class="s">एक तरफ़ का लगभग किराया, एक इंसान का, सीधी train का ({month}). Superfast, Vande Bharat और Tatkal का किराया ज़्यादा होता है। Train का समय और seat IRCTC पर देख लेना। Trip के {D} दिन में train का सफ़र शामिल नहीं है।</p>'
-                 + box(f'{L["station"]} से {E(t["name"])}', f'करीब {L["road"]} km। Bus या शेयर taxi मिल जाती है।' if L['road'] > 15 else 'Station पास ही है, auto या taxi से पहुँच जाओगे।', 'm')
+                 + box(f'{L["station"]} से {E(t["name"])}', t['last']['pdf'] if t.get('last') else f'करीब {L["road"]} km। Bus या शेयर taxi मिल जाती है।' if L['road'] > 15 else 'Station पास ही है, auto या taxi से पहुँच जाओगे।', 'm')
                  + box('Seat जल्दी book करो', 'Sleeper की confirm seat जल्दी भर जाती है। IRCTC पर booking 60 दिन पहले खुलती है।', 'm y'))
     P.append(f'<h2>{"दूसरा option: " if L else ""}Flight कहाँ से सस्ती मिलेगी</h2>' + tb([('शहर', 'आना-जाना, लगभग')] + [(c, f'{r100(a)}-{r100(b)[1:]}') for c, a, b in M['table'][:8]])
              + f'<p class="s">ये {month} में दिखे किराए हैं। सबसे सस्ते {c1} और {c2} से मिले। तारीख के हिसाब से बदलते हैं। अपने शहर से वहाँ तक का किराया अलग से जोड़ना।</p>'

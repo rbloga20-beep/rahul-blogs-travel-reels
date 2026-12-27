@@ -3,6 +3,7 @@ Four different concepts and eight looks take turns, so two guides in a row never
 import re
 from hindi import *
 
+METRO = 'United Arab Emirates,Japan,Thailand,Singapore,Malaysia,Philippines,South Korea,Turkey,Azerbaijan,Uzbekistan,Kazakhstan,Georgia,Hong Kong,China,Egypt,France,Italy,Spain,Greece,Hungary,Russia,Qatar,Saudi Arabia,Australia'.split(',')          # 'Metro' was said for Nepal (2026-12-25)
 CONCEPTS = ['bill', 'quiz', 'wallet', 'days']
 DAYHI = dict(Monday='सोमवार', Tuesday='मंगलवार', Wednesday='बुधवार', Thursday='गुरुवार', Friday='शुक्रवार', Saturday='शनिवार', Sunday='रविवार')
 split = lambda x: [w for w in re.split(r'(?<=[,।?!])\s+', x) if w.strip()]
@@ -83,7 +84,10 @@ def make(F, turn, media):
         if z: e = b(f'और {z["hi"]} से, करीब {say(z["sl"])}।'); cs.append(card(e, f'{z["city"]} से' + grn(inr(z['sl']), 1.5), 0, 66))
         g = b(f'आना जाना, {r["hi"]} से, {say(M["go_sum"])}।'); pay(g, M['go_sum']); b('एसी का किराया, पी डी एफ में मिलेगा।')
         s = scene(a, toon(2, 'train'), T('कैसे पहुँचें?', '', badge()), cs, wipe=1); s['titles'].append(dict(at=c, a='Train सबसे सस्ती', b=f'{L["station"]} तक, Sleeper', badge=''))
-        if L['road'] > 15:
+        if t.get('last'):                                            # a second train from the station on (Jammu - Srinagar)
+            x = t['last']; a = b(f'{st} से, {x["say"]}।'); d = b(f'किराया, करीब {say(x["inr"])} रुपये।')
+            scene(a, toon(1, 'train'), T(f'{L["station"]} से {x["to"]}', x['screen']), [card(d, 'एक तरफ़' + grn(inr(x['inr']), 1.5), 1, 66)])
+        elif L['road'] > 15:
             a = b(f'{st} उतरकर,'); c = b(f'{hi} करीब {say(L["road"])} किलोमीटर है।'); d = b('बस या शेयर टैक्सी ले लो।')
             scene(a, toon(1, 'bus'), T(f'Station से {en}', f'करीब {L["road"]} km'), [card(d, 'Bus या Taxi', 1)])
         lo, hh = M['flight']; (c1, c2), (e1, e2) = M['cities'], M['cities_en']
@@ -113,8 +117,8 @@ def make(F, turn, media):
         s = scene(a, dict(k=m['kind'], id=m['id']) if m else toon(4, 'thali'), T('खाना', ' + '.join(f['screen'] for f in fs) if len(' + '.join(f['screen'] for f in fs)) < 30 else fs[0]['screen'], badge()), [card(d, '1 दिन' + grn(inr(M['food']), 1.5), 0, 70), card(e, f'{D} दिन' + grn(inr(M['food_sum']), 1.3), 1, 60)], wipe=1)
 
     def move():
-        sec('move'); a = b(dict(guide='और घूमना।', quiz='घूमने का खर्चा?', wallet='अब घूमना।', bill='चौथा खर्चा, घूमना।', days='अब घूमना।')[con]); c = b('बस, ऑटो और शेयर टैक्सी से,' if t.get('country', 'India') == 'India' else 'मेट्रो, बस और टैक्सी से,'); d = b(f'{"शहर बदलने का किराया भी जोड़कर" if t.get("stops") else "सब मिलाकर"}, करीब {say(M["move_sum"])} रुपये।'); pay(d, M['move_sum'])
-        scene(a, toon(0, 'bus'), T('घूमना', 'Bus + Auto + Shared Taxi' if t.get('country', 'India') == 'India' else 'Metro + Bus + Taxi', badge()), [card(d, f'पूरे {D} दिन' + grn(inr(M['move_sum']), 1.4), 1, 66)], wipe=1)
+        sec('move'); a = b(dict(guide='और घूमना।', quiz='घूमने का खर्चा?', wallet='अब घूमना।', bill='चौथा खर्चा, घूमना।', days='अब घूमना।')[con]); c = b('बस, ऑटो और शेयर टैक्सी से,' if t.get('country', 'India') == 'India' else 'मेट्रो, बस और टैक्सी से,' if t['country'] in METRO else 'बस और टैक्सी से,'); d = b(f'{"शहर बदलने का किराया भी जोड़कर" if t.get("stops") else "सब मिलाकर"}, करीब {say(M["move_sum"])} रुपये।'); pay(d, M['move_sum'])
+        scene(a, toon(0, 'bus'), T('घूमना', 'Bus + Auto + Shared Taxi' if t.get('country', 'India') == 'India' else 'Metro + Bus + Taxi' if t['country'] in METRO else 'Bus + Taxi', badge()), [card(d, f'पूरे {D} दिन' + grn(inr(M['move_sum']), 1.4), 1, 66)], wipe=1)
 
     def days():
         sec('days'); intro = b(dict(guide='अब देखना क्या है?', quiz=f'{N[D]} दिन में क्या देखें?', wallet='अब रास्ता देखो!', bill='अब घूमना शुरू!', days='अब दिन के हिसाब से देखो!')[con]); first = True

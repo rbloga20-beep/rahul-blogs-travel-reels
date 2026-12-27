@@ -596,5 +596,149 @@
    "scope": "place",
    "url": "https://www.budgetyourtrip.com/switzerland/geneva"
   }
+ },
+ "india/srinagar": {
+  "date": "2026-12-27",
+  "v": {
+   "room": [
+    547,
+    1250
+   ],
+   "local": [
+    94,
+    214
+   ],
+   "food": [
+    325,
+    748
+   ],
+   "fun": [
+    375,
+    857
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/srinagar"
+  }
+ },
+ "india": {
+  "date": "2026-12-28",
+  "v": {
+   "room": [
+    563,
+    1446
+   ],
+   "local": [
+    196,
+    543
+   ],
+   "food": [
+    560,
+    1434
+   ],
+   "fun": [
+    323,
+    872
+   ],
+   "scope": "India average",
+   "url": "https://www.budgetyourtrip.com/india"
+  }
+ },
+ "philippines/cebu": {
+  "date": "2026-12-27",
+  "v": {
+   "room": [
+    929,
+    2044
+   ],
+   "local": [
+    929,
+    2137
+   ],
+   "food": [
+    1300,
+    2973
+   ],
+   "fun": [
+    557,
+    1393
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/philippines/cebu"
+  }
+ },
+ "thailand/krabi": {
+  "date": "2026-12-27",
+  "v": {
+   "room": [
+    1393,
+    3623
+   ],
+   "local": [
+    185,
+    371
+   ],
+   "food": [
+    929,
+    2137
+   ],
+   "fun": [
+    371,
+    1022
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/thailand/krabi"
+  }
+ },
+ "india/munnar": {
+  "date": "2026-12-27",
+  "v": {
+   "room": [
+    435,
+    1064
+   ],
+   "local": [
+    161,
+    425
+   ],
+   "food": [
+    563,
+    1426
+   ],
+   "fun": [
+    409,
+    1013
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/munnar"
+  }
+ },
+ "_none": {
+  "india/kullu": "2026-12-27",
+  "india/pahalgam": "2026-12-27",
+  "india/gulmarg": "2026-12-27",
+  "india/rishikesh": "2026-12-27"
+ },
+ "india/udaipur": {
+  "date": "2026-12-27",
+  "v": {
+   "room": [
+    534,
+    1312
+   ],
+   "local": [
+    222,
+    591
+   ],
+   "food": [
+    639,
+    1607
+   ],
+   "fun": [
+    231,
+    599
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/udaipur"
+  }
  }
 }
