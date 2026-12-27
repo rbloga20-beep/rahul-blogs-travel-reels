@@ -92,7 +92,7 @@ def research(t):
 
 PICK = """You choose the background picture for each tip of a reel for Indian travellers: "{en}". Each image is a sheet of numbered pictures for one tip; titles and tags are listed below.
 Return JSON {{"picks":[{{"sheet":0,"best":[3,1]}}]}} with every sheet once; "best" = up to 3 numbers, best first, [] when nothing fits.
-A picture fits only when a viewer sees at once what the tip is about. Real, sharp, bright; a clip is better than a photo. Never: another country's flag, police or money presented as Indian, guns, readable names on documents, big faces looking into the camera, text, watermarks, drawings, anything sad or unpleasant.
+A picture fits only when a viewer sees at once what the tip is about. Real, sharp, bright; a clip is better than a photo. Indian money must be today's notes (Rs 500, 200, 100), never the withdrawn pink Rs 2000 note. Never: animated or falling money, another country's flag, police or money presented as Indian, guns, readable names on documents, big faces looking into the camera, text, watermarks, drawings, anything sad or unpleasant.
 {sheets}"""
 
 
@@ -118,7 +118,7 @@ def clips(j, W):
         for i, (c, im) in enumerate(T): S.paste(im, (i % 4 * 330, i // 4 * 260)); d.text((i % 4 * 330 + 4, i // 4 * 260 + 228), f'#{i} {c["kind"]}', fill='red', font_size=26)
         b = io.BytesIO(); S.save(b, 'JPEG', quality=80); imgs.append(b.getvalue())
         txt.append(f'Sheet {n}, ' + (f'tip "{x["screen"]}"' if x else 'opening of the reel (an airport or travel mood)') + f', searched "{q}":\n' + '\n'.join(f'  #{i} {c["name"][:120]}' for i, (c, _) in enumerate(T)))
-    a = gemini(PICK.format(en=j.get('en', ''), sheets='\n'.join(txt)), imgs, temp=.2, check=lambda a: '' if {p.get('sheet') for p in a.get('picks', [])} >= set(range(len(J))) else 'every sheet once')
+    a = gemini(PICK.format(en=j.get('en', ''), sheets='\n'.join(txt)), imgs, temp=.2, models=MODELS[::-1], check=lambda a: '' if {p.get('sheet') for p in a.get('picks', [])} >= set(range(len(J))) else 'every sheet once')
     best = {p['sheet']: p.get('best') or [] for p in a['picks']}; C, cred, op = [], [], []
     for n, ((q, x), T) in enumerate(zip(J, L)):
         mine = [i for i, (c, _) in enumerate(T) if x and x.get('use') and c['page'] == x['use']]          # a picture already looked at and chosen in tips_facts

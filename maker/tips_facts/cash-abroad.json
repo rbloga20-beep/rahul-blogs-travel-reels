@@ -15,7 +15,8 @@
    "warn": true,
    "pic": "indian rupee notes",
    "quote": "may take outside India Indian currency notes not exceeding ₹25,000",
-   "src": "A"
+   "src": "A",
+   "use": "https://unsplash.com/photos/a-person-holding-a-bunch-of-money-in-their-hand-dBpPQnKhC7U"
   },
   {
    "key": "moneybag",
@@ -25,7 +26,8 @@
    "warn": false,
    "pic": "counting dollar bills",
    "quote": "are allowed to purchase foreign currency notes / coins only up to USD 3000 per visit",
-   "src": "B"
+   "src": "B",
+   "use": "https://pixabay.com/videos/id-20857/"
   },
   {
    "key": "card",
@@ -35,7 +37,8 @@
    "warn": false,
    "pic": "paying with credit card",
    "quote": "Balance amount can be carried in the form of store value cards, travellers cheque or banker’s draft",
-   "src": "B"
+   "src": "B",
+   "use": "https://unsplash.com/photos/a-person-holding-a-credit-card-in-front-of-a-machine-3YSDTzqnVtQ"
   },
   {
    "key": "document",
