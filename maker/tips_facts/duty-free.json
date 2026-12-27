@@ -1,0 +1,75 @@
+{
+ "read": "2026-12-27",
+ "hook": "विदेश से शॉपिंग करके लौट रहे हो?",
+ "screen": "Duty Free Limit",
+ "cover": [
+  "विदेश से शॉपिंग?",
+  "कितना सामान Duty-Free?"
+ ],
+ "clips": [
+  "airport shopping bags",
+  "airplane landing"
+ ],
+ "items": [
+  {
+   "key": "baggage",
+   "screen": "Goods up to ₹75,000 free",
+   "hi": "पचहत्तर हज़ार तक फ़्री",
+   "say": "हवाई जहाज़ से लौटने पर, पचहत्तर हज़ार रुपये तक के नए सामान पर कोई ड्यूटी नहीं लगती।",
+   "warn": false,
+   "pic": "shopping bags",
+   "quote": "Duty free allowance 1. Resident 75,000/- 2. Tourist of Indian origin 75,000/-",
+   "src": "A"
+  },
+  {
+   "key": "laptop",
+   "screen": "One new laptop free (18+)",
+   "hi": "एक नया लैपटॉप भी फ़्री",
+   "say": "उम्र अठारह साल से ज़्यादा है, तो एक नया लैपटॉप अलग से बिना ड्यूटी ला सकते हो।",
+   "warn": false,
+   "pic": "new laptop computer",
+   "quote": "Duty-free import of one laptop (for passengers above 18 years)",
+   "src": "A"
+  },
+  {
+   "key": "alcohol",
+   "screen": "Alcohol: 2 litres max",
+   "hi": "शराब सिर्फ़ दो लीटर",
+   "say": "एक आदमी दो लीटर तक ही ला सकता है, उससे ज़्यादा पर ड्यूटी देनी पड़ेगी।",
+   "warn": true,
+   "pic": "wine bottles shop",
+   "quote": "Alcohol liquor or wine: 2 litres",
+   "src": "B"
+  },
+  {
+   "key": "cigarette",
+   "screen": "Cigarettes: 100 max",
+   "hi": "सिगरेट सिर्फ़ सौ",
+   "say": "सौ सिगरेट तक ही बिना ड्यूटी आती हैं, उससे ज़्यादा लाए तो बताना पड़ेगा।",
+   "warn": true,
+   "pic": "cigarette packs",
+   "quote": "100 sticks of cigarettes, 25 cigars, or 125 grams of tobacco",
+   "src": "B"
+  },
+  {
+   "key": "banned",
+   "screen": "TV is never duty-free",
+   "hi": "टीवी पर छूट नहीं",
+   "say": "विदेश से टीवी लाए, तो उस पर ड्यूटी लगेगी, चाहे वो सस्ता ही क्यों न हो।",
+   "warn": true,
+   "pic": "flat screen television",
+   "quote": "television is listed in Annexure-I and are excluded from the General Free Allowance",
+   "src": "B"
+  },
+  {
+   "key": "receipt",
+   "screen": "Limits cannot be combined",
+   "hi": "दो लोगों की लिमिट नहीं जुड़ती",
+   "say": "पति और पत्नी की लिमिट जोड़कर, एक महँगा सामान बिना ड्यूटी नहीं ला सकते।",
+   "warn": true,
+   "pic": "couple airport luggage",
+   "quote": "the free allowance of a passenger shall not be allowed to pool with the free allowance of any other passenger",
+   "src": "B"
+  }
+ ]
+}

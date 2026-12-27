@@ -1,0 +1,66 @@
+{
+ "read": "2026-12-27",
+ "until": "2027-04-30",
+ "hook": "फ़्लाइट कैंसिल हो गई, तो पैसे मिलेंगे?",
+ "screen": "Flight Cancelled?",
+ "cover": [
+  "Flight Cancel हो गई?",
+  "ये पैसे आपका हक़ है!"
+ ],
+ "clips": [
+  "airport departure board",
+  "airplane parked airport"
+ ],
+ "items": [
+  {
+   "key": "clock",
+   "screen": "Two weeks' notice",
+   "hi": "पहले बताना ज़रूरी है",
+   "say": "फ़्लाइट कैंसिल करनी हो, तो एयरलाइन को दो हफ़्ते पहले बताकर दूसरी फ़्लाइट देनी होती है।",
+   "warn": false,
+   "pic": "airport departure board",
+   "quote": "Airline to inform & arrange alternate flight at least two weeks in advance",
+   "src": "A"
+  },
+  {
+   "key": "ticket",
+   "screen": "New flight or full refund",
+   "hi": "दूसरी फ़्लाइट या रिफ़ंड",
+   "say": "दो हफ़्ते से कम समय बचा हो, तो एयरलाइन दूसरी फ़्लाइट देगी, या पूरा पैसा लौटाएगी।",
+   "warn": false,
+   "pic": "boarding pass ticket",
+   "quote": "Airline to arrange alternate flight within 2 hrs of original departure or refund the ticket",
+   "src": "A"
+  },
+  {
+   "key": "moneybag",
+   "screen": "Late cancel: up to ₹10,000",
+   "hi": "आख़िरी दिन कैंसिल हुई तो",
+   "say": "चौबीस घंटे के अंदर कैंसिल हुई, तो रिफ़ंड के साथ दस हज़ार रुपये तक मुआवज़ा मिल सकता है।",
+   "warn": false,
+   "pic": "counting indian rupees",
+   "quote": "Block time > 2 hr: One way fare + Fuel charge (Max. Rs. 10,000/-)",
+   "src": "A"
+  },
+  {
+   "key": "cash",
+   "screen": "Overbooked? Up to ₹20,000",
+   "hi": "सीट नहीं दी तो पैसे",
+   "say": "टिकट पक्का है फिर भी चढ़ने नहीं दिया, तो बीस हज़ार रुपये तक मुआवज़ा मिल सकता है।",
+   "warn": false,
+   "pic": "airport check in counter",
+   "quote": "400% of one way fare + fuel charge (Max. Rs. 20,000/-)",
+   "src": "A"
+  },
+  {
+   "key": "warning",
+   "screen": "Bad weather? No payout",
+   "hi": "मौसम ख़राब तो मुआवज़ा नहीं",
+   "say": "बाढ़ या तूफ़ान जैसी वजह एयरलाइन के हाथ में नहीं होती, तब ये मुआवज़ा नहीं मिलता।",
+   "warn": true,
+   "pic": "storm clouds airplane",
+   "quote": "No obligation in case of force majeure event",
+   "src": "A"
+  }
+ ]
+}

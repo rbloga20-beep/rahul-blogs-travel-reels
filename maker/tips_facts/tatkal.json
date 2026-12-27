@@ -1,0 +1,65 @@
+{
+ "read": "2026-12-27",
+ "hook": "तत्काल टिकट हर बार छूट जाता है?",
+ "screen": "Tatkal New Rules",
+ "cover": [
+  "Tatkal नहीं मिलता?",
+  "ये नियम जान लो!"
+ ],
+ "clips": [
+  "indian railway train",
+  "indian railway station"
+ ],
+ "items": [
+  {
+   "key": "idcard",
+   "screen": "Link Aadhaar with IRCTC",
+   "hi": "आधार जोड़ना ज़रूरी है",
+   "say": "आईआरसीटीसी अकाउंट में आधार वेरिफ़ाई नहीं है, तो ऑनलाइन तत्काल टिकट बुक नहीं होगा।",
+   "warn": true,
+   "pic": "typing on laptop",
+   "quote": "Tatkal tickets booked through IRCTC’s official website and mobile app will be available only to users authenticated with Aadhaar",
+   "src": "A"
+  },
+  {
+   "key": "clock",
+   "screen": "AC opens at 10 AM",
+   "hi": "एसी सुबह दस बजे",
+   "say": "एसी क्लास का तत्काल सुबह दस बजे खुलता है, इसलिए पाँच मिनट पहले लॉगिन कर लो।",
+   "warn": false,
+   "pic": "train interior berth",
+   "quote": "For AC classes, this restriction applies from 10:00 AM to 10:30 AM",
+   "src": "A"
+  },
+  {
+   "key": "train",
+   "screen": "Non-AC opens at 11 AM",
+   "hi": "स्लीपर सुबह ग्यारह बजे",
+   "say": "स्लीपर और बाकी नॉन एसी क्लास का तत्काल, सुबह ग्यारह बजे खुलता है।",
+   "warn": false,
+   "pic": "indian railway train",
+   "quote": "for non-AC classes, from 11:00 AM to 11:30 AM",
+   "src": "A"
+  },
+  {
+   "key": "check",
+   "screen": "Agents wait 30 minutes",
+   "hi": "एजेंट आधा घंटा बाहर",
+   "say": "पहले तीस मिनट एजेंट तत्काल बुक नहीं कर सकते, इसलिए ख़ुद बुक करने का यही सही मौक़ा है।",
+   "warn": false,
+   "pic": "railway station crowd india",
+   "quote": "will not be permitted to book opening-day Tatkal tickets during the first 30 minutes of the booking window",
+   "src": "A"
+  },
+  {
+   "key": "phone",
+   "screen": "Keep phone ready for OTP",
+   "hi": "ओटीपी के लिए फ़ोन रखो",
+   "say": "काउंटर या एजेंट से टिकट लो, तो मोबाइल पर ओटीपी आ सकता है, इसलिए सही नंबर देना।",
+   "warn": true,
+   "pic": "person using phone",
+   "quote": "will require OTP authentication sent to the mobile number provided by the user at the time of booking",
+   "src": "A"
+  }
+ ]
+}

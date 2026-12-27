@@ -1,0 +1,75 @@
+{
+ "read": "2026-12-27",
+ "hook": "फ़्लाइट टिकट ग़लत बुक हो गया?",
+ "screen": "Free Flight Cancel",
+ "cover": [
+  "Ticket ग़लत Book हुआ?",
+  "48 घंटे में Free Cancel!"
+ ],
+ "clips": [
+  "booking flight laptop",
+  "airplane window view"
+ ],
+ "items": [
+  {
+   "key": "clock",
+   "screen": "48 hours: free cancel",
+   "hi": "अड़तालीस घंटे तक फ़्री",
+   "say": "बुकिंग के अड़तालीस घंटे के अंदर, टिकट कैंसिल करने पर कोई एक्स्ट्रा चार्ज नहीं लगेगा।",
+   "warn": false,
+   "pic": "booking flight laptop",
+   "quote": "cancel or change air tickets without paying an additional charge within 48 hours of making the bookings",
+   "src": "A"
+  },
+  {
+   "key": "ticket",
+   "screen": "Change date: fare gap only",
+   "hi": "तारीख़ भी बदल सकते हो",
+   "say": "अड़तालीस घंटे के अंदर फ़्लाइट बदली, तो सिर्फ़ नई फ्लाइट का चालू किराया लगेगा।",
+   "warn": false,
+   "pic": "calendar planning travel",
+   "quote": "cancel or amend the ticket without any additional charges, except for the normal prevailing fare for the revised flight",
+   "src": "A"
+  },
+  {
+   "key": "warning",
+   "screen": "Not for last-minute trips",
+   "hi": "ये शर्त याद रखना",
+   "say": "घरेलू फ़्लाइट सात दिन, और इंटरनेशनल पंद्रह दिन से कम दूर हो, तो ये छूट नहीं मिलेगी।",
+   "warn": true,
+   "pic": "airport departure board",
+   "quote": "this facility shall not be available for a flight whose departure is less than seven days for domestic flights and 15 days for international flights",
+   "src": "A"
+  },
+  {
+   "key": "passport",
+   "screen": "Name wrong? 24 hours",
+   "hi": "नाम ग़लत है तो",
+   "say": "एयरलाइन की वेबसाइट से बुक किया है, तो चौबीस घंटे के अंदर नाम फ़्री में ठीक करवा लो।",
+   "warn": true,
+   "pic": "passport boarding pass",
+   "quote": "within 24 hours of making the booking, when the ticket is booked directly through the airline’s website",
+   "src": "A"
+  },
+  {
+   "key": "cash",
+   "screen": "Refund in 14 working days",
+   "hi": "रिफ़ंड की भी तारीख़ है",
+   "say": "एयरलाइन को चौदह कामकाजी दिनों के अंदर, रिफ़ंड पूरा करना होगा।",
+   "warn": false,
+   "pic": "counting indian rupees",
+   "quote": "the refund process is completed within 14 working days",
+   "src": "A"
+  },
+  {
+   "key": "phone",
+   "screen": "Booked by app? Ask airline",
+   "hi": "ऐप से बुक किया तो",
+   "say": "ट्रैवल ऐप या एजेंट से टिकट लिया हो, तब भी रिफ़ंड की ज़िम्मेदारी एयरलाइन की ही है।",
+   "warn": false,
+   "pic": "person using phone",
+   "quote": "in case of purchase of a ticket through a travel agent or portal, the onus of refund shall lie with the airlines",
+   "src": "A"
+  }
+ ]
+}

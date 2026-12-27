@@ -46,7 +46,6 @@
   "hi": "Flight cancel या late हो तो तुम्हारे हक़",
   "kind": "rules",
   "sources": [
-   "https://civilaviation.gov.in/sites/default/files/2025-01/Passenger%20Charter%20MoCA%20India%20Feb%202019%20%281%29.pdf",
    "https://pib.gov.in/PressReleasePage.aspx?PRID=1885978"
   ]
  },
@@ -56,7 +55,7 @@
   "hi": "Flight ticket book करने के बाद free cancel का नियम",
   "kind": "rules",
   "sources": [
-   "https://civilaviation.gov.in/sites/default/files/2025-01/Passenger%20Charter%20MoCA%20India%20Feb%202019%20%281%29.pdf"
+   "https://www.newsonair.gov.in/dgca-revises-ticket-refund-rules-for-airlines"
   ]
  },
  {
@@ -65,7 +64,7 @@
   "hi": "Tatkal ticket के नए नियम",
   "kind": "rules",
   "sources": [
-   "https://eparlib.sansad.in/bitstream/123456789/2994533/1/AU2787_Ak5anh.pdf",
+   "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2135694",
    "https://www.newsonair.gov.in/railways-announces-new-rules-for-tatkal-tickets-aadhaar-based-otp-authentication-must-from-july-1"
   ]
  },
@@ -75,9 +74,8 @@
   "hi": "विदेश में passport खो जाए तो क्या करें",
   "kind": "steps",
   "sources": [
-   "https://passportindia.gov.in/AppOnlineProject/online/faqLostDamagedPassports",
-   "https://www.indianembassynetherlands.gov.in/page/emergency-certificate-faqs/",
-   "https://www.indembassyhanoi.gov.in/page/emergency-certificate-in-case-of-loss-of-passport/"
+   "https://www.indembassyhanoi.gov.in/page/emergency-certificate-in-case-of-loss-of-passport/",
+   "https://www.indianembassynetherlands.gov.in/page/emergency-certificate-faqs/"
   ]
  },
  {
@@ -86,8 +84,8 @@
   "hi": "DigiYatra से airport पर बिना line",
   "kind": "steps",
   "sources": [
-   "https://civilaviation.gov.in/sites/default/files/2023-07/Digi%20Yatra%20Policy%20(DIGI%20YATRA).pdf",
-   "https://www.civilaviation.gov.in/node/6041"
+   "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1880272",
+   "https://civilaviation.gov.in/sites/default/files/2023-07/Digi%20Yatra%20Policy%20(DIGI%20YATRA).pdf"
   ]
  },
  {
@@ -96,7 +94,7 @@
   "hi": "बिना visa वाले देश, Indian passport पर",
   "kind": "list",
   "sources": [
-   "https://en.wikipedia.org/wiki/Visa_requirements_for_Indian_citizens"
+   "https://www.mea.gov.in/vffin"
   ]
  }
 ]

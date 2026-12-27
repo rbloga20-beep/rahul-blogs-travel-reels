@@ -1,0 +1,75 @@
+{
+ "read": "2026-12-27",
+ "hook": "दुबई से सोना लाने का सोच रहे हो?",
+ "screen": "Gold From Abroad",
+ "cover": [
+  "विदेश से सोना?",
+  "पहले ये नियम जान लो!"
+ ],
+ "clips": [
+  "gold jewellery shop",
+  "airplane landing"
+ ],
+ "items": [
+  {
+   "key": "warning",
+   "screen": "Short trip? No allowance",
+   "hi": "छोटी ट्रिप पर छूट नहीं",
+   "say": "गहनों की अलग वाली छूट सिर्फ़ उनको मिलती है, जो एक साल से ज़्यादा विदेश में रहे हों।",
+   "warn": true,
+   "pic": "traveler suitcase airport",
+   "quote": "A resident or tourist of Indian origin who has stayed abroad for more than one year may bring jewellery duty-free",
+   "src": "A"
+  },
+  {
+   "key": "jewellery",
+   "screen": "Women: 40 grams free",
+   "hi": "महिलाओं को चालीस ग्राम",
+   "say": "एक साल से ज़्यादा विदेश में रहने वाली महिला, चालीस ग्राम तक के गहने बिना ड्यूटी ला सकती है।",
+   "warn": false,
+   "pic": "gold bangles jewellery",
+   "quote": "Female passenger is allowed up to 40 grams duty-free",
+   "src": "A"
+  },
+  {
+   "key": "gold",
+   "screen": "Men: 20 grams free",
+   "hi": "पुरुषों को बीस ग्राम",
+   "say": "एक साल से ज़्यादा विदेश में रहने वाले पुरुष, बीस ग्राम तक के गहने बिना ड्यूटी ला सकते हैं।",
+   "warn": false,
+   "pic": "gold chain jewellery",
+   "quote": "Other than female passenger is allowed up to 20 grams duty-free",
+   "src": "A"
+  },
+  {
+   "key": "moneybag",
+   "screen": "Coins and bars: pay duty",
+   "hi": "सिक्के और बिस्किट पर ड्यूटी",
+   "say": "छूट सिर्फ़ गहनों पर है, सोने के सिक्के या बिस्किट लाए तो बताना ज़रूरी है।",
+   "warn": true,
+   "pic": "gold bars coins",
+   "quote": "gold or silver in any form other than ornaments is excluded from free allowances and must be declared",
+   "src": "A"
+  },
+  {
+   "key": "document",
+   "screen": "Own gold? Get a certificate",
+   "hi": "अपने गहनों का सर्टिफ़िकेट",
+   "say": "महँगे गहने भारत से ले जा रहे हो, तो जाने से पहले कस्टम्स से एक्सपोर्ट सर्टिफ़िकेट बनवा लो।",
+   "warn": false,
+   "pic": "signing document desk",
+   "quote": "before departure to obtain an Export Certificate (Form CBD-III)",
+   "src": "A"
+  },
+  {
+   "key": "fine",
+   "screen": "Hiding gold = Seizure",
+   "hi": "छुपाया तो सोना ज़ब्त",
+   "say": "सोना छुपाया तो ज़ब्त हो सकता है, जुर्माना लग सकता है, और केस भी हो सकता है।",
+   "warn": true,
+   "pic": "gold bars",
+   "quote": "Such violations may result in confiscation of goods, imposition of fines and penalties, and prosecution",
+   "src": "A"
+  }
+ ]
+}

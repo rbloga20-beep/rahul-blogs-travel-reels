@@ -120,4 +120,6 @@ export function due(ms, slots = '19:25') {
 }
 async function timer(env, ms) {
   if (due(ms, env.POST_SLOTS || '19:25')) await dispatch(env, 'guide.yml', { dry_run: 'false', timer: 'true' });
+  // tips (Wednesday) and packing reels (Friday) at 1 PM IST, never in the evening slot (Rahul 2026-12-27)
+  if ([3, 5].includes(new Date(ms + 330 * 60000).getUTCDay()) && due(ms, '12:55')) await dispatch(env, 'tips.yml', { dry_run: 'false', timer: 'true' });
 }

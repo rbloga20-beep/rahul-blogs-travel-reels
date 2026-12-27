@@ -66,7 +66,7 @@ def ready(t, P):
     """Facts already read from the official pages (tips_facts/<slug>.json, no AI quota needed). They count only while every quote still stands on its page;
     a page that does not open today is trusted for 120 days after the day it was read."""
     j = load(f'{HERE}/tips_facts/{t["slug"]}.json')
-    if not j: return None
+    if not j or str(datetime.date.today()) > j.get('until', '9999'): return None          # until = rules that are known to change soon
     old = (datetime.date.today() - datetime.date.fromisoformat(j['read'])).days; bad = []
     for x in j['items']:
         if (x['src'] in P and not series.quoted(P, x)) or (x['src'] not in P and old > 120): bad.append(x['screen'])

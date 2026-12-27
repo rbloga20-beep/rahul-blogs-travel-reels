@@ -1,0 +1,65 @@
+{
+ "read": "2026-12-27",
+ "hook": "एयरपोर्ट की लंबी लाइन में खड़े रहते हो?",
+ "screen": "DigiYatra App",
+ "cover": [
+  "Airport पर लंबी लाइन?",
+  "चेहरा दिखाओ, अंदर जाओ!"
+ ],
+ "clips": [
+  "airport queue people",
+  "airport terminal walking"
+ ],
+ "items": [
+  {
+   "key": "selfie",
+   "screen": "Your face is your pass",
+   "hi": "चेहरा ही आपका पास है",
+   "say": "एयरपोर्ट के गेट पर कैमरा चेहरा पहचान लेता है, बार बार आईडी नहीं दिखानी पड़ती।",
+   "warn": false,
+   "pic": "airport automatic gate",
+   "quote": "contactless, seamless processing of passengers at airports based on Facial Recognition Technology",
+   "src": "A"
+  },
+  {
+   "key": "idcard",
+   "screen": "Register once: Aadhaar",
+   "hi": "बस एक बार रजिस्टर करो",
+   "say": "डिजी यात्रा ऐप में आधार से वेरिफ़ाई करो और एक सेल्फ़ी लो, बस इतना ही काम है।",
+   "warn": false,
+   "pic": "person using phone",
+   "quote": "one-time registration on Digi Yatra app is required using Aadhar based validation and a self-image capture",
+   "src": "A"
+  },
+  {
+   "key": "phone",
+   "screen": "Android and iPhone",
+   "hi": "दोनों फ़ोन पर चलता है",
+   "say": "ऐप एंड्रॉयड और आईफ़ोन, दोनों के लिए है, घर से निकलने से पहले ही डाउनलोड कर लो।",
+   "warn": false,
+   "pic": "smartphone in hand",
+   "quote": "Digi Yatra App is available on both IoS and android",
+   "src": "A"
+  },
+  {
+   "key": "check",
+   "screen": "Data deleted in 24 hours",
+   "hi": "डेटा चौबीस घंटे में डिलीट",
+   "say": "सरकार के हिसाब से आपकी जानकारी फ़ोन में रहती है, और सर्वर से चौबीस घंटे में हट जाती है।",
+   "warn": false,
+   "pic": "data security phone",
+   "quote": "all the data will be purged from the servers within 24 hours of use",
+   "src": "A"
+  },
+  {
+   "key": "customs",
+   "screen": "Your choice, not a must",
+   "hi": "ज़रूरी नहीं, आपकी मर्ज़ी",
+   "say": "ऐप नहीं चाहिए, तो आईडी और टिकट दिखाकर नॉर्मल गेट से भी जा सकते हो।",
+   "warn": false,
+   "pic": "passenger showing passport airport",
+   "quote": "Creation and use of the Digi Yatra ID Travel Credential by a passenger will be completely voluntary",
+   "src": "B"
+  }
+ ]
+}

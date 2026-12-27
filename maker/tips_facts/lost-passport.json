@@ -1,0 +1,75 @@
+{
+ "read": "2026-12-27",
+ "hook": "विदेश में पासपोर्ट खो गया, अब क्या करोगे?",
+ "screen": "Passport Lost Abroad?",
+ "cover": [
+  "विदेश में Passport खो गया?",
+  "घबराओ मत, ये करो!"
+ ],
+ "clips": [
+  "worried traveler airport",
+  "airplane window view"
+ ],
+ "items": [
+  {
+   "key": "police",
+   "screen": "Police report first",
+   "hi": "सबसे पहले पुलिस रिपोर्ट",
+   "say": "पास के पुलिस स्टेशन जाकर रिपोर्ट लिखवाओ, और उसकी कॉपी अपने पास रखो।",
+   "warn": true,
+   "pic": "police station building",
+   "quote": "lodge FIR/Missing complaint at the nearest police station",
+   "src": "A"
+  },
+  {
+   "key": "embassy",
+   "screen": "Go to the Indian Embassy",
+   "hi": "फिर भारतीय दूतावास जाओ",
+   "say": "उस देश में जो भारतीय एम्बेसी है, वहाँ आपको ख़ुद जाना होगा।",
+   "warn": false,
+   "pic": "embassy building flag",
+   "quote": "has to visit the Embassy in person for issuance of EMERGENCY CERTIFICATE",
+   "src": "A"
+  },
+  {
+   "key": "document",
+   "screen": "Get Emergency Certificate",
+   "hi": "इमरजेंसी सर्टिफ़िकेट बनवाओ",
+   "say": "पासपोर्ट की जगह ये काग़ज़ मिलता है, इससे सीधे भारत वापस आ सकते हो।",
+   "warn": false,
+   "pic": "signing document desk",
+   "quote": "An Emergency Certificate is a one-way travel document issued to Indian nationals for return to India",
+   "src": "B"
+  },
+  {
+   "key": "idcard",
+   "screen": "Carry copies and photos",
+   "hi": "कॉपी और फ़ोटो साथ रखो",
+   "say": "पासपोर्ट, वीज़ा और आधार की कॉपी, और कुछ फ़ोटो, अलग बैग में और फ़ोन में भी रखो।",
+   "warn": false,
+   "pic": "passport copy documents",
+   "quote": "Copy of lost passport; iii. Copy of FIR/Missing complaint; iv. Copy of Vietnam visa; v. Copy of Indian identity card",
+   "src": "A"
+  },
+  {
+   "key": "banned",
+   "screen": "Only for return to India",
+   "hi": "दूसरे देश नहीं जा सकते",
+   "say": "इस सर्टिफ़िकेट से सिर्फ़ भारत लौट सकते हो, किसी और देश घूमने नहीं जा सकते।",
+   "warn": true,
+   "pic": "airport departure board",
+   "quote": "EC is only issued to return to India",
+   "src": "B"
+  },
+  {
+   "key": "customs",
+   "screen": "Ask about an exit visa",
+   "hi": "एग्ज़िट वीज़ा भी पूछो",
+   "say": "वियतनाम जैसे कुछ देशों में, निकलने से पहले एग्ज़िट वीज़ा भी लेना पड़ता है।",
+   "warn": true,
+   "pic": "passport stamp visa",
+   "quote": "the sole authority for granting mandatory exit visa on the Emergency Certificate",
+   "src": "A"
+  }
+ ]
+}

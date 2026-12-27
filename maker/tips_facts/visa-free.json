@@ -1,0 +1,76 @@
+{
+ "read": "2026-12-27",
+ "until": "2027-03-31",
+ "hook": "बिना वीज़ा विदेश घूमना है?",
+ "screen": "No Visa Countries",
+ "cover": [
+  "बिना Visa विदेश?",
+  "ये देश घूम आओ!"
+ ],
+ "clips": [
+  "airplane window view",
+  "world map travel"
+ ],
+ "items": [
+  {
+   "key": "temple",
+   "screen": "Nepal: No limit",
+   "hi": "नेपाल सबसे आसान",
+   "say": "नेपाल में वीज़ा नहीं लगता, और रहने की कोई लिमिट भी नहीं है।",
+   "warn": false,
+   "pic": "kathmandu nepal",
+   "quote": "19 Nepal No limit",
+   "src": "A"
+  },
+  {
+   "key": "castle",
+   "screen": "Bhutan: No limit",
+   "hi": "भूटान भी बिना वीज़ा",
+   "say": "भूटान के लिए वीज़ा नहीं चाहिए, पर जाने से पहले वहाँ का एंट्री परमिट ज़रूर देख लेना।",
+   "warn": false,
+   "pic": "bhutan monastery",
+   "quote": "5 Bhutan No limit",
+   "src": "A"
+  },
+  {
+   "key": "beach",
+   "screen": "Maldives: 90 days",
+   "hi": "मालदीव नब्बे दिन तक",
+   "say": "मालदीव में नब्बे दिन तक वीज़ा फ़्री एंट्री है, समुद्र वाली छुट्टी के लिए बढ़िया जगह।",
+   "warn": false,
+   "pic": "maldives beach",
+   "quote": "16 Maldives 90 Days",
+   "src": "A"
+  },
+  {
+   "key": "boat",
+   "screen": "Philippines: 14 days",
+   "hi": "फ़िलीपींस चौदह दिन",
+   "say": "चौदह दिन घूम सकते हो, बस पासपोर्ट छह महीने वैलिड हो, होटल बुक हो और वापसी का टिकट हो।",
+   "warn": false,
+   "pic": "philippines island boat",
+   "quote": "without a visa for a non-extendible period of 14 days for tourism purposes",
+   "src": "A"
+  },
+  {
+   "key": "city",
+   "screen": "Kazakhstan: 14 days",
+   "hi": "कज़ाकिस्तान चौदह दिन",
+   "say": "बर्फ़ और पहाड़ देखने हैं, तो कज़ाकिस्तान में चौदह दिन तक बिना वीज़ा रह सकते हो।",
+   "warn": false,
+   "pic": "almaty mountains",
+   "quote": "allowing a continuous visa-free stay in Kazakhstan for up to 14 days",
+   "src": "A"
+  },
+  {
+   "key": "sea",
+   "screen": "Seychelles: 90 days",
+   "hi": "सेशेल्स नब्बे दिन तक",
+   "say": "वीज़ा नहीं लगता, पर ट्रैवल ऑथराइज़ेशन के लिए थोड़ी फ़ीस देनी होती है।",
+   "warn": false,
+   "pic": "seychelles beach",
+   "quote": "30 Seychelles 90 Days Yes, but an amount of Euros 10-70 per person is charged",
+   "src": "A"
+  }
+ ]
+}

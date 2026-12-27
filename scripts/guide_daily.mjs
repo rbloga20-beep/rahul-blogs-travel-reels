@@ -7,34 +7,25 @@ import { spawnSync } from 'node:child_process';
 import { log, sleep, readJson, writeJson } from './lib.mjs';
 
 const dry = process.env.DRY_RUN === 'true', now = process.env.NOW === 'true';
-// TIPS=true: the weekly tips reel (Rahul 2026-12-21: weekdays only, never Saturday or Sunday), at 1 PM IST, apart from the daily guide
+// TIPS=true: the short reels at 1 PM IST, apart from the daily guide (Rahul 2026-12-27: tips and packing reels go out at 1 PM only, 7:30 PM belongs to the guides).
+// Wednesday = tips, Friday = packing (and other series reels); weekdays only, never Saturday or Sunday (Rahul 2026-12-21)
 const tips = process.env.TIPS === 'true', HOUR = tips ? '07:30' : '14:00';
 const ist = (d = new Date()) => new Date(d.getTime() + 19800000).toISOString(), today = ist().slice(0, 10);
-const stock = readJson('stock.json', []);
-const due = stock.filter((g) => g.approved && !g.tried && (g.not_before || '') <= today && !!g.tips === tips), ready = due.filter((g) => g.guide.link && g.guide.file);
+const stock = readJson('stock.json', []), short = (x) => !!(x.tips || x.series);
+const day = new Date(`${today}T12:00:00Z`).getUTCDay();
+const due = stock.filter((g) => g.approved && !g.tried && (g.not_before || '') <= today && short(g) === tips), ready = due.filter((g) => g.guide.link && g.guide.file);
 for (const g of due) if (!g.guide.file) log(`${g.guide.country}: waiting for its itinerary PDF link, skipped`);
 log(`today ${today} (IST), ready in stock: ${ready.length}`);
-const day = new Date(`${today}T12:00:00Z`).getUTCDay();
 if (tips && (day === 0 || day === 6)) { log('no tips reel on Saturday or Sunday'); process.exit(0); }
-if (!dry && stock.some((g) => g.tried === today && !!g.tips === tips)) { log('this reel was already sent today'); process.exit(0); }
-// Order (Rahul's rule 2026-12-20): after a place's main guide come the short reels of its series (which part, packing, apps),
-// the newest posted place first; only when none is ready does the next main guide go out.
+if (!dry && stock.some((g) => g.tried === today && short(g) === tips)) { log('this reel was already sent today'); process.exit(0); }
 const key = (x) => x.guide.id || x.guide.country;
-const posted = new Map();
-for (const x of stock) if (x.tried && !x.series) posted.set(x.guide.country, x.tried);
-for (const x of readJson('guides.json', [])) if (!x.id && !posted.has(x.country)) posted.set(x.country, '0');
-const KIND = ['choose', 'pack', 'apps'];
-// Rahul 2026-12-24: most reels are full guides, so a series reel goes out at most every fourth day
-const before = new Date(Date.parse(today) - 3 * 86400000).toISOString().slice(0, 10), rest = stock.some((x) => x.series && x.tried && x.tried >= before);
-const next = ready.filter((x) => !rest && x.series && posted.has(x.guide.country))
-  .sort((a, b) => posted.get(b.guide.country).localeCompare(posted.get(a.guide.country)) || KIND.indexOf(a.series.kind) - KIND.indexOf(b.series.kind));
 // Rahul 2026-12-24: one day a place abroad, the next day a place in India;
 // inside each group the reels in the Thailand style ("guide") go before the older styles.
 const home = new Set([...readJson('maker/topics.json', []), ...readJson('maker/trend_topics.json', [])].filter((t) => (t.country || 'India') === 'India').map((t) => t.name));
-const mains = ready.filter((x) => !x.series).sort((a, b) => (b.style === 'guide') - (a.style === 'guide'));
+const mains = [...ready].sort((a, b) => (b.style === 'guide') - (a.style === 'guide'));
 const last = stock.filter((x) => x.tried && !x.series && !x.tips).sort((a, b) => b.tried.localeCompare(a.tried)).slice(0, 1);
 const wantHome = last.length === 1 && !home.has(last[0].guide.country);
-const g = tips ? ready[0] : next[0] || mains.find((x) => home.has(x.guide.country) === wantHome) || mains[0];
+const g = tips ? ready.find((x) => (day === 5 ? x.series : x.tips)) : mains.find((x) => home.has(x.guide.country) === wantHome) || mains[0];
 if (!g) { log(stock.some((x) => x.approved && !x.tried) ? 'the next reel is for a later day' : 'STOCK IS EMPTY'); process.exit(0); }
 
 const caption = `guides/${key(g).toLowerCase()}.txt`;
