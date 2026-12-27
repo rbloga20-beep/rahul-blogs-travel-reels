@@ -137,6 +137,11 @@
    "n": 1,
    "date": "2026-12-27",
    "why": "RuntimeError: frames: [{'frame': 4, 'what': 'Taj Mahal is located in Agra, not Jaipur', 'serious': True}]"
+  },
+  "varanasi": {
+   "n": 1,
+   "date": "2026-12-27",
+   "why": "RuntimeError: frames: [{'frame': 5, 'what': 'Vishwanath Temple text over blank map pin scene', 'serious': True}]"
   }
  }
 }
