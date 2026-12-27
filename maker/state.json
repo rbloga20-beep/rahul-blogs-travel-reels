@@ -127,6 +127,11 @@
    "n": 1,
    "date": "2026-12-27",
    "why": "RuntimeError: no second hotel price source"
+  },
+  "udaipur": {
+   "n": 1,
+   "date": "2026-12-27",
+   "why": "RuntimeError: frames: [{'frame': 7, 'what': 'missing photo placeholder shown instead of Saheliyon Ki Bari', 'serious': True}]"
   }
  }
 }
