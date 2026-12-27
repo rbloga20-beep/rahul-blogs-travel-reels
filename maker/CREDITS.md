@@ -412,3 +412,21 @@ Music: Summer Fun.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/videos/id-143645/ | TravelingOnTheGoYoutubeCh | Pixabay Content License |
 | https://pixabay.com/videos/id-135760/ | TravelingOnTheGoYoutubeCh | Pixabay Content License |
 | https://pixabay.com/photos/monk-buddha-statue-sculpture-1782432/ | sasint | Pixabay Content License |
+
+## Cover of Chikmagalur, 2026-12-27
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/tea-garden-tea-plant-plantation-1396463/ | sarangib | Pixabay Content License |
+
+## Cover of Coorg, 2026-12-27
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/coffee-plantation-coffea-robusta-346878/ | sarangib | Pixabay Content License |
+
+## Cover of Philippines, 2026-12-27
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/philippines-boracay-white-beach-1800409/ | lapping | Pixabay Content License |

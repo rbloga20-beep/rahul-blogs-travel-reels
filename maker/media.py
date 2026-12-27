@@ -2,7 +2,7 @@
 Nothing is shown as a place unless the file's own title or tags name that place or its region."""
 import io, os, subprocess, urllib.parse
 import concurrent.futures as cf
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 from net import *
 
 UA = {'User-Agent': 'TravelGuideMediaFinder/1.0'}
@@ -52,10 +52,13 @@ def openverse(q):
     return R[:6]
 
 
+STOLEN = {8179327}                                                  # photos with a stock shop's watermark (Adobe Stock, found 2026-12-27)
+
+
 def pix(q, video):
     x = get(f"https://pixabay.com/api/{'videos/' if video else ''}?" + urllib.parse.urlencode(dict(key=env('PIXABAY_API_KEY'), q=q[:100], per_page=12, safesearch='true')), UA); R = []
     for h in json.loads(x).get('hits', []) if x else []:
-        if h.get('isAiGenerated') or re.search(r'\bai (generated|art)\b|ai-generated', h['tags'], re.I): continue
+        if h.get('id') in STOLEN or h.get('isAiGenerated') or re.search(r'\bai (generated|art)\b|ai-generated', h['tags'], re.I): continue
         slug = h['pageURL'].rstrip('/').split('/')[-1].rsplit('-', 1)[0].replace('-', ' ')
         if video:
             v = h['videos'].get('large') or {}; v = v if v.get('url') else h['videos']['medium']
@@ -168,6 +171,21 @@ def find(F, work, need=6):
     return dict(clips=clips, credits=cred)
 
 
+def stamped(ims):
+    """Numbers of the pictures that carry the pale repeated watermark of a stock shop. People upload stolen pictures to free sites
+    (Jaisalmer 2026-12-26: a Pixabay photo with "Adobe Stock" all over it); at a small size nobody sees it, so the fine detail is made strong first."""
+    out = []
+    for a in range(0, len(ims), 4):
+        B = []
+        for i, im in enumerate(ims[a:a + 4]):
+            im = im.convert('RGB'); im.thumbnail((1280, 1280)); g = im.convert('L'); e = Image.blend(g, ImageChops.add(ImageChops.subtract(g, g.filter(ImageFilter.GaussianBlur(9)), .28, 128), Image.new('L', g.size, 0)), .8)
+            b = io.BytesIO(); e.save(b, 'JPEG', quality=88); B.append(b.getvalue())
+        r = gemini(f'These {len(B)} grey pictures (number 0 to {len(B) - 1}, in this order) are photos with their fine detail made strong. Which of them carry a WATERMARK of a stock photo shop: a pale word such as "Adobe Stock", "shutterstock", "iStock", "Getty", "alamy", "dreamstime", "depositphotos", "123RF", often repeated and tilted over the whole picture? Signs, shop names, boards and writing on buildings that belong to the scene are NOT a watermark; neither is grain. Return JSON {{"marked":[{{"n":0,"word":"the word you can read"}}]}}, [] when none.',
+                   B, temp=0, models=MODELS[::-1], check=lambda j: '' if isinstance(j.get('marked'), list) and all(isinstance(m, dict) and isinstance(m.get('n'), int) for m in j['marked']) else 'marked: list of n and word')
+        out += [a + m['n'] for m in r['marked'] if 0 <= m['n'] < len(B) and re.search(r'adobe|stock|getty|alamy|dreamstime|deposit|123 ?rf|vecteezy|freepik|envato|pond5|bigstock|canva', str(m.get('word')), re.I)]
+    return out
+
+
 def probe(s, what): return subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', what, '-of', 'csv=p=0:s=x', s], capture_output=True, text=True, check=True).stdout.strip()
 
 
@@ -178,6 +196,10 @@ def prepare(x, cx, cy, n, work):
     open(s, 'wb').write(b)
     if x['kind'] == 'photo':
         im = Image.open(s).convert('RGB'); w, h = im.size; cw, ch = min(w, h * 9 / 16), min(h, w * 16 / 9)
+        if 'pixabay' in x['page']:                                 # anybody can upload there; the other sites look at each photo first
+            try: bad = stamped([im])
+            except RuntimeError as e: bad = []; print('   watermark check left out', str(e)[:80])
+            if bad: raise RuntimeError('watermark of a stock shop')
         l = min(max(0, cx * w - cw / 2), w - cw); t = min(max(0, cy * h - ch * .5), h - ch)
         im = im.crop((round(l), round(t), round(l + cw), round(t + ch))).resize((1200, 2134), Image.LANCZOS); im.save(f'{work}/assets/{n}.jpg', quality=90)
         im.crop((0, 440, 1200, 1640)).resize((700, 700)).save(f'{work}/src/{n}_pdf.jpg', quality=85); soft(im, n, work)

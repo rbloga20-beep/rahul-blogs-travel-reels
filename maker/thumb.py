@@ -75,24 +75,24 @@ def words(g, caption, tip=None):
     return dict(lines=L, sub='जा रहे हो?', tag=[re.search(r'(\d+) दिन', caption)[1] + ' दिन का खर्चा', re.search(r'(₹[\d,]+) से शुरू', caption)[1], 'से शुरू'])
 
 
-def photos(key, name, tip=None):
+def photos(key, name, tip=None, spots=()):
     """The reel's own checked photos (from CREDITS.md) and a few more of the same place."""
     import urllib.parse, media; from net import get, env
     s = open(HERE + '/CREDITS.md', encoding='utf-8').read(); s = ('\n' + s).split(f'\n## {key}, '); rows = re.findall(r'^\| (https?://\S+) \| (.*?) \| (.*?) \|$', s[-1].split('\n## ')[0], re.M) if len(s) > 1 else []; R = []
     for page, by, lic in rows:
         try:
-            if '/videos/' in page: continue
+            if '/videos/' in page or any(f'-{n}/' in page for n in media.STOLEN): continue
             if m := re.search(r'pixabay\.com/photos/(?:([a-z0-9-]+)-)?(\d+)/', page):
                 h = json.loads(get(f'https://pixabay.com/api/?key={env("PIXABAY_API_KEY")}&id={m[2]}', media.UA))['hits'][0]; R.append(dict(kind='photo', small=h['webformatURL'], url=h['largeImageURL'], page=page, by=by, lic=lic, name=(m[1] or '') + ' ' + h['tags']))
             elif m := re.search(r'unsplash\.com/photos/(\S+)', page):
                 i = json.loads(get('https://api.unsplash.com/photos/' + m[1][-11:], dict(media.UA, Authorization='Client-ID ' + env('UNSPLASH_ACCESS_KEY')), tries=2)); R.append(dict(kind='photo', small=i['urls']['small'], url=i['urls']['raw'] + '&w=2400&q=88&fm=jpg', page=page, by=by, lic=lic, name=m[1][:-12].replace('-', ' '), dl=i['links']['download_location']))
         except Exception as e: print('   cover photo left out', page[-50:], type(e).__name__)
-    have = {r['page'] for r in R}; Q = (tip.get('clips') or [])[:2] + [x['pic'] for x in tip.get('items', [])[:2]] if tip else [name + ' landmark', name + ' travel']
+    have = {r['page'] for r in R}; Q = (tip.get('clips') or [])[:2] + [x['pic'] for x in tip.get('items', [])[:2]] if tip else [name + ' landmark', name, name + ' hills' if 'India' in str(g_country(name)) else name + ' beach', *spots]
     for q in Q:
         for f in (lambda q: media.pix(q, False), media.unsplash):
-            try: R += [x for x in f(q) if x['page'] not in have and not have.add(x['page']) and (tip or any(w in media.norm(x['name']) for w in media.norm(name).split() if len(w) > 3))]
+            try: R += [x for x in f(q) if x['page'] not in have and not have.add(x['page']) and (tip or any(w in media.norm(x['name']) for w in media.norm(name if q.startswith(name) else q).split() if len(w) > 3))]
             except Exception as e: print('   cover search', q, type(e).__name__)
-    return R[:20]
+    return R[:28]
 
 
 def cover(g, caption, turn, W, tip=None):
@@ -102,7 +102,7 @@ def cover(g, caption, turn, W, tip=None):
     def small(x):
         try: i = Image.open(io.BytesIO(get(x['small'], media.UA, tries=2, timeout=15, binary=True))).convert('RGB'); i.thumbnail((380, 300)); return i
         except Exception: return None
-    P = photos(key, g['guide']['country'], tip)
+    m = re.search(r'Guide: (.+?) ✈', caption); P = photos(key, g['guide']['country'], tip, [f'{x.strip()} {g["guide"]["country"]}' for x in m[1].split(' + ')][:3] if m else ())
     with cf.ThreadPoolExecutor(5) as ex: T = [(x, i) for x, i in zip(P, ex.map(small, P)) if i]
     if not T: raise RuntimeError('no photo for the cover of ' + key)
     S = Image.new('RGB', (4 * 390, -(-len(T) // 4) * 340), 'white'); q = ImageDraw.Draw(S)
@@ -127,6 +127,11 @@ def cover(g, caption, turn, W, tip=None):
     if not first: raise RuntimeError('no cover for ' + key)
     if first[1].get('dl'): get(first[1]['dl'], dict(media.UA, Authorization='Client-ID ' + env_key()), tries=1)
     return first
+
+
+def g_country(name):
+    from net import load
+    return next((t.get('country', 'India') for t in load(HERE + '/topics.json') + load(HERE + '/trend_topics.json', []) if t['name'] == name), '')
 
 
 def env_key():

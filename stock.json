@@ -365,7 +365,8 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/krabi.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/krabi.pdf"
-  }
+  },
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/krabi-cover-946e81.jpg"
  },
  {
   "approved": true,
@@ -403,7 +404,8 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/coorg.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/coorg.pdf"
-  }
+  },
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/coorg-cover-a6bc4c.jpg"
  },
  {
   "approved": true,
@@ -478,7 +480,8 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/hanoi.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/hanoi.pdf"
-  }
+  },
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/hanoi-cover-d24c82.jpg"
  },
  {
   "approved": true,
@@ -517,7 +520,8 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/philippines.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/philippines.pdf"
-  }
+  },
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/philippines-cover-ae7f5b.jpg"
  },
  {
   "approved": true,
@@ -553,7 +557,8 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/darjeeling.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/darjeeling.pdf"
-  }
+  },
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/darjeeling-cover-5723d2.jpg"
  },
  {
   "approved": true,
@@ -589,10 +594,11 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/maldives.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/maldives.pdf"
-  }
+  },
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/maldives-cover-343406.jpg"
  },
  {
-  "approved": true,
+  "approved": false,
   "auto": true,
   "style": "guide",
   "not_before": "2026-12-27",
@@ -627,7 +633,8 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/jaisalmer.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaisalmer.pdf"
-  }
+  },
+  "why": "a photo with an Adobe Stock watermark (2026-12-27), made again"
  },
  {
   "approved": true,
@@ -664,7 +671,8 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/chikmagalur.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/chikmagalur.pdf"
-  }
+  },
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/chikmagalur-cover-a7d9c0.jpg"
  },
  {
   "approved": true,
