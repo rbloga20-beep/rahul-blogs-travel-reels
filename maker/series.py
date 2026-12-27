@@ -283,7 +283,7 @@ def pdf_pages(p, D):
     if 'pack' in D:
         I = D['pack']['items']; li = lambda ok: ''.join(f'<li><b>{E(x["screen"])}</b>: {E(x["say"])}</li>' for x in I if (x['verdict'] == 'pack') == ok)
         P.append(f'<h2>Packing list: {E(p["name"])}</h2><div class="box y"><h3>✓ ले जाओ</h3><ul>{li(True)}</ul></div><div class="box r m"><h3>✗ मत ले जाओ</h3><ul>{li(False)}</ul></div>'
-                 '<p class="s">ये list Wikivoyage और UK सरकार की travel advice जैसे पन्नों से बनी है। जाने से पहले नियम एक बार ज़रूर देख लेना।</p>')
+                 '<p class="s">ये list Wikivoyage और UK सरकार की travel advice जैसी websites से बनी है। जाने से पहले नियम एक बार ज़रूर देख लेना।</p>')
     if 'apps' in D or 'choose' in D:
         h = ''
         if 'apps' in D: h += '<h2>काम की Apps</h2><table><tr><th>किसलिए</th><th>App</th></tr>' + ''.join(f'<tr><td>{E(x["use"])}<div class="s">{E(x["say"])}</div></td><td>{E(" / ".join(x["names"]))}</td></tr>' for x in D['apps']['items']) + '</table>'

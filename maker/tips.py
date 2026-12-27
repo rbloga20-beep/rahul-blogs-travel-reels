@@ -40,6 +40,7 @@ Return JSON {{"items":[{{"key":"one key from KEYS","screen":"the rule on screen,
 "clips":["2 English search phrases for real stock videos that fit (e.g. 'airport passport check')"]}}
 Rules: 4 to 6 items, each a different point, the most useful and surprising first. A number on screen must stand in its quote. Plain tips a traveller can act on, no history of the law.
 Hindi lines: Devanagari only, natural spoken Hindi like a friend (तुम form: ले जाओ, देखो), English words people use (पासपोर्ट, कस्टम्स, फ़ॉर्म) in Devanagari letters, NO digits.
+Write the way people really talk: वेबसाइट or पेज (never पन्ना), कैश (never नकद), वैलिड (never वैध), फ़िंगरप्रिंट. English screen lines must have one meaning only ("Hiding cash = Penalty", not "Hide it = fine").
 KEYS: {keys}"""
 
 
@@ -149,7 +150,7 @@ def plan(t, j, turn, m):
     C = m.get('clips', []); K = {c['id']: c['kind'] for c in C}; op = m.get('open') or [c['id'] for c in C][:2]; clip = lambda i: dict(k=K[op[i % len(op)]], id=op[i % len(op)]) if op else toon(i)
     v = turn % 3
     sec('hook'); a = b(j['hook'])
-    c = b(['ये गलती, बहुत लोग करते हैं।', 'ज़्यादातर लोगों को, ये पता ही नहीं।', 'ये नियम, जान लो पहले।'][v]); d = b(f'{N[n]} बातें, सरकारी नियम से।'); e = b('स्क्रीनशॉट ले लो!' if v != 1 else 'वीडियो सेव कर लो!')
+    c = b(['यहीं पर, बहुत लोग गलती करते हैं।', 'ज़्यादातर लोगों को, ये पता ही नहीं होता।', 'एयरपोर्ट पर फँसने से, अच्छा है पहले जान लो।'][v]); d = b(f'ये {N[n]} बातें, जाने से पहले जान लो।'); e = b('स्क्रीनशॉट ले लो!' if v != 1 else 'वीडियो सेव कर लो!')
     scene(a, clip(0), T(*(j.get('cover') or [j['screen'], t['hi'] if len(t['hi']) <= 34 else ''])), [card(c, 'ध्यान दो!', 'stamp', 120)], cover=1)
     scene(d, toon(1, 'e:' + EMO[I[0]['key']]), T(f'{n} ज़रूरी बातें'), [card(e, 'Save करो' + f'<div class="grn" style="font-size:.8em">काम आएगा</div>', 1, 84)], open=1)
     for k, x in enumerate(I):
@@ -157,9 +158,9 @@ def plan(t, j, turn, m):
         say = [card(d, '⚠ ध्यान रहे', 'stamp', 84)] if x.get('warn') else []
         scene(a, toon(k + 2, 'e:' + EMO[x['key']]), T(x['screen'], '', f'Tip {k + 1}'), [] if x.get('bg') else say, wipe=int(k == 0))
         if x.get('bg'): scene(d, dict(k=K[x['bg']], id=x['bg']), T(x['screen'], '', f'Tip {k + 1}'), [card(d, x['hi'], 1, 92)] + say)          # the rule is read out over a real picture
-    sec('sum'); a = b('पूरी लिस्ट, एक बार में।'); c = b('दोस्तों को भी भेजो!')
+    sec('sum'); a = b('तो ये रही, पूरी लिस्ट।'); c = b('अपने दोस्तों को भी भेज देना!')
     scene(a, dict(k='table', n=0, rows=[[f'Tip {k + 1}', x['screen']] for k, x in enumerate(I)]), T('पूरी List'), [], wipe=1)
-    sec('end'); a = b('पूरी चेकलिस्ट, पीडीएफ़ में चाहिए?'); c = b('मुझे फ़ॉलो करो,'); d = b('और कुछ भी कमेंट कर दो,'); e = b('मैं तुमको डीएम कर दूँगा!')
+    sec('end'); a = b('इसकी पूरी चेकलिस्ट, पीडीएफ़ में चाहिए?'); c = b('मुझे फ़ॉलो करो,'); d = b('और कुछ भी कमेंट कर दो,'); e = b('मैं तुमको डीएम कर दूँगा!')
     scene(a, clip(1), T('पूरी Checklist चाहिए?'), [card(c, '1. Follow करो', 1, 104), card(d, '2. कुछ भी Comment करो', 0, 76), card(e, 'PDF आपके DM में!', 'stamp', 92)], open=1)
     split = lambda s: [w for w in re.split(r'(?<=[,।?!])\s+', s) if w.strip()]
     at = {}
@@ -172,7 +173,7 @@ def plan(t, j, turn, m):
 
 def caption(t, j):
     return (f'⚠️ {j["screen"]}: {t["hi"]} 👇\n' + '\n'.join(f'{k + 1}. {x["screen"]}' for k, x in enumerate(j['items'])) +
-            '\n\nनियम सरकारी पन्नों से लिए हैं, जाने से पहले एक बार official site पर ज़रूर देख लेना।\n🔖 Save कर लो, trip के time काम आएगा।\n'
+            '\n\nये सारे नियम सरकारी website से लिए गए हैं। नियम बदल सकते हैं, इसलिए जाने से पहले official website पर एक बार check कर लेना।\n🔖 Save कर लो, trip के time बहुत काम आएगा।\n'
             '📩 पूरी Checklist PDF चाहिए? Follow करके कुछ भी Comment कर दो, मैं तुमको DM कर दूँगा!\n\n#TravelTips #IndianTravellers #TravelRules #TravelHacks #RahulBlogs')
 
 
@@ -183,7 +184,7 @@ def pdf(t, j, out):
     th = load(HERE + '/themes.json')[0]; W = os.path.dirname(out) + '/tp'; shutil.rmtree(W, ignore_errors=True); os.makedirs(W + '/fonts')
     shutil.copy(HERE + '/assets/fonts/Baloo2-Variable.ttf', W + '/fonts/')
     body = (f'<h2>{E(t["hi"])}</h2><p class="s">{E(t["en"])}</p><ol>' + ''.join(f'<li><b>{E(x["screen"])}</b><br>{E(x["say"])}</li>' for x in j['items']) + '</ol>'
-            '<h3 class="m">Official पन्ने (नियम बदल सकते हैं, जाने से पहले देख लेना)</h3><ul class="s">' + ''.join(f'<li>{E(u)}</li>' for u in j['sources'].values()) + '</ul>')
+            '<h3 class="m">Official Pages (नियम बदल सकते हैं, जाने से पहले एक बार check कर लेना)</h3><ul class="s">' + ''.join(f'<li>{E(u)}</li>' for u in j['sources'].values()) + '</ul>')
     x = f'<!doctype html><html lang="hi"><head><meta charset="utf-8"><style>{pdfm.CSS.replace("AA", th["a"]).replace("BB", th["b"])} ol li{{margin:0 0 10px}}</style></head><body><section class="p">{body}<div class="f"><span>Rahul Blogs · @rahulblogsyt</span></div></section></body></html>'
     open(W + '/i.html', 'w', encoding='utf-8').write(x)
     from playwright.sync_api import sync_playwright

@@ -11,7 +11,7 @@
    "key": "cash",
    "screen": "Indian cash: ₹25,000 max",
    "hi": "भारतीय नोट की लिमिट",
-   "say": "भारत से बाहर जाते समय, पच्चीस हज़ार रुपये से ज़्यादा साथ मत ले जाओ।",
+   "say": "भारत से बाहर जाते समय, पच्चीस हज़ार रुपये से ज़्यादा कैश साथ नहीं ले जा सकते।",
    "warn": true,
    "pic": "indian rupee notes",
    "quote": "may take outside India Indian currency notes not exceeding ₹25,000",
@@ -21,7 +21,7 @@
    "key": "moneybag",
    "screen": "Foreign cash: $3,000 max",
    "hi": "विदेशी नोट की लिमिट",
-   "say": "ज़्यादातर देशों के लिए, एक ट्रिप पर तीन हज़ार डॉलर तक ही नकद मिलता है।",
+   "say": "ज़्यादातर देशों के लिए, एक ट्रिप पर तीन हज़ार डॉलर तक ही कैश मिलता है।",
    "warn": false,
    "pic": "counting dollar bills",
    "quote": "are allowed to purchase foreign currency notes / coins only up to USD 3000 per visit",
@@ -31,7 +31,7 @@
    "key": "card",
    "screen": "Rest on a forex card",
    "hi": "फ़ॉरेक्स कार्ड बनवा लो",
-   "say": "बाकी पैसा उसी में डाल लो, सारा नकद लेकर घूमने की ज़रूरत ही नहीं।",
+   "say": "बाकी पैसा इसी कार्ड में डाल लो, सारा कैश जेब में लेकर घूमने की ज़रूरत नहीं।",
    "warn": false,
    "pic": "paying with credit card",
    "quote": "Balance amount can be carried in the form of store value cards, travellers cheque or banker’s draft",
@@ -39,9 +39,9 @@
   },
   {
    "key": "document",
-   "screen": "Return: declare over $5,000",
-   "hi": "लौटते समय बताओ",
-   "say": "भारत लौटते समय पाँच हज़ार डॉलर से ज़्यादा के नोट हों, तो कस्टम्स का फ़ॉर्म भरो।",
+   "screen": "Over $5,000? Declare it",
+   "hi": "वापस आते समय बताओ",
+   "say": "भारत लौटते समय पाँच हज़ार डॉलर से ज़्यादा कैश हो, तो कस्टम्स का फ़ॉर्म भरना ज़रूरी है।",
    "warn": false,
    "pic": "airport luggage belt",
    "quote": "the aggregate value of foreign currency notes exceed US $5,000 or equivalent, you have to make a declaration to the Customs authority",
@@ -50,9 +50,9 @@
   },
   {
    "key": "fine",
-   "screen": "Hide it = fine",
-   "hi": "छुपाया तो नुकसान",
-   "say": "कैश छुपाया या ग़लत बताया, तो पैसा ज़ब्त हो सकता है, और जुर्माना भी लग सकता है।",
+   "screen": "Hiding cash = Penalty",
+   "hi": "छुपाया तो पछताओगे",
+   "say": "कैश छुपाया या ग़लत जानकारी दी, तो पैसा ज़ब्त हो सकता है, और जुर्माना भी लग सकता है।",
    "warn": true,
    "pic": "stack of money seized",
    "quote": "declaration may lead to confiscation, fines, penalties, or prosecution",
@@ -62,6 +62,6 @@
  ],
  "cover": [
   "विदेश जा रहे हो?",
-  "कितना Cash ले जाओगे?"
+  "कितना Cash ले जा सकते हो?"
  ]
 }
