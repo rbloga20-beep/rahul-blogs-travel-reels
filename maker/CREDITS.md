@@ -399,3 +399,16 @@ Facts: https://ftittp.mha.gov.in/fti/, https://pib.gov.in/PressReleasePage.aspx?
 | https://pixabay.com/videos/id-232538/ | Darioguzben | Pixabay Content License |
 | https://pixabay.com/videos/id-50326/ | Exceptional_3D | Pixabay Content License |
 | https://pixabay.com/videos/id-197974/ | EnchantedStudios | Pixabay Content License |
+
+## Thailand Packing, 2026-12-27
+
+Music: Summer Fun.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/beach-boat-lagoon-idyllic-island-1867026/ | Pexels | Pixabay Content License |
+| https://pixabay.com/photos/phra-nakhon-si-ayutthaya-lagoon-1822502/ | sasint | Pixabay Content License |
+| https://pixabay.com/photos/temple-architecture-building-facade-1670926/ | Michelle-Maria | Pixabay Content License |
+| https://pixabay.com/videos/id-143645/ | TravelingOnTheGoYoutubeCh | Pixabay Content License |
+| https://pixabay.com/videos/id-135760/ | TravelingOnTheGoYoutubeCh | Pixabay Content License |
+| https://pixabay.com/photos/monk-buddha-statue-sculpture-1782432/ | sasint | Pixabay Content License |

@@ -1,0 +1,94 @@
+{
+ "pack": {
+  "items": [
+   {
+    "key": "vape",
+    "screen": "Vape",
+    "hi": "वेप",
+    "verdict": "skip",
+    "say": "थाईलैंड में वेप रखना गैरकानूनी है, जेल भी हो सकती है",
+    "why": "गैरकानूनी है",
+    "quote": "Vapes, e-cigarettes, pods, e-liquid and heat-not-burn devices are illegal in Thailand.",
+    "src": "U"
+   },
+   {
+    "key": "shirt",
+    "screen": "Full Clothes",
+    "hi": "पूरे कपड़े",
+    "verdict": "pack",
+    "say": "मंदिरों में शॉर्ट्स और स्लीवलेस मना हैं, एक जोड़ी पूरे कपड़े ज़रूर रखो",
+    "why": "मंदिर के लिए ज़रूरी",
+    "quote": "Shorts and sleeveless shirts are highly inappropriate at sacred sites, as are short skirts.",
+    "src": "V"
+   },
+   {
+    "key": "repellent",
+    "screen": "Mosquito Spray",
+    "hi": "मॉस्किटो स्प्रे",
+    "verdict": "pack",
+    "say": "वहां मच्छर काटने से डेंगू का खतरा है, रिपेलेंट साथ रखो",
+    "why": "डेंगू से बचाव के लिए",
+    "quote": "dengue fever can be encountered just about anywhere, including the most modern cities. The only prevention is avoiding mosquito bites.",
+    "src": "V"
+   },
+   {
+    "key": "adapter",
+    "screen": "Plug Adapter",
+    "hi": "प्लग अडैप्टर",
+    "verdict": "pack",
+    "say": "वहां सॉकेट अलग हो सकते हैं, लैपटॉप के लिए अडैप्टर रख लो",
+    "why": "चार्जिंग के लिए ज़रूरी",
+    "quote": "Connecting your laptop to mains power will in many cases require that you use an adapter for a two-bladed outlet.",
+    "src": "V"
+   },
+   {
+    "key": "cigarette",
+    "screen": "Extra Cigarettes",
+    "hi": "सिगरेट",
+    "verdict": "skip",
+    "say": "सीमा से ज्यादा सिगरेट ले जाने पर, भारी जुर्माना लग सकता है",
+    "why": "ज्यादा लाना मना है",
+    "quote": "It is illegal to take more than 200 cigarettes per person into Thailand.",
+    "src": "U"
+   },
+   {
+    "key": "sunscreen",
+    "screen": "Banned Sunscreen",
+    "hi": "सनस्क्रीन",
+    "verdict": "skip",
+    "say": "समुद्री पार्कों में कुछ केमिकल वाली सनस्क्रीन पर, भारी जुर्माना है",
+    "why": "पार्क में बैन है",
+    "quote": "Sunscreen containing oxybenzone or octinoxate is banned in all marine national parks to protect coral reefs.",
+    "src": "V"
+   },
+   {
+    "key": "flipflops",
+    "screen": "Flip Flops",
+    "hi": "चप्पल",
+    "verdict": "pack",
+    "say": "मंदिरों में जूते बार-बार उतारने पड़ते हैं, चप्पल ले जाना आसान रहेगा",
+    "why": "उतारना-पहनना आसान",
+    "quote": "Flip-flops, hiking sandals, and clog-type shoes are usually a good pragmatic choice for traveling in Thailand",
+    "src": "V"
+   },
+   {
+    "key": "umbrella",
+    "screen": "Umbrella",
+    "hi": "छाता",
+    "verdict": "pack",
+    "say": "मानसून में तेज बारिश होती है, छाता साथ लेकर ही बाहर निकलो",
+    "why": "तेज बारिश से बचाव",
+    "quote": "when tropical monsoons hit most of the country. This doesn't mean it rains non-stop, but when it does it pours",
+    "src": "V"
+   }
+  ],
+  "surprise": 0,
+  "sources": {
+   "V": "https://en.wikivoyage.org/wiki/Thailand",
+   "U": "https://www.gov.uk/foreign-travel-advice/thailand",
+   "P": "https://en.wikipedia.org/wiki/Thailand"
+  },
+  "kind": "pack",
+  "date": "2026-12-22"
+ }
+}

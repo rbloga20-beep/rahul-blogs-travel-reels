@@ -1,5 +1,5 @@
 {
- "turn": 21,
+ "turn": 22,
  "used": [
   {
    "slug": "munnar",
@@ -152,6 +152,14 @@
   "fti-ttp": {
    "date": "2026-12-27",
    "done": true
+  }
+ },
+ "series": {
+  "thailand": {
+   "pack": {
+    "date": "2026-12-27",
+    "done": true
+   }
   }
  }
 }
