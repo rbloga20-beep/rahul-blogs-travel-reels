@@ -147,6 +147,11 @@
    "n": 1,
    "date": "2026-12-27",
    "why": "RuntimeError: frames: [{'frame': 4, 'what': 'missing temple photo', 'serious': True}]"
+  },
+  "alleppey": {
+   "n": 1,
+   "date": "2026-12-27",
+   "why": "RuntimeError: voice: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
   }
  },
  "tips": {
