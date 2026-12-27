@@ -460,7 +460,7 @@ def main():
             if keep: sys.exit(1)
             if why.startswith('RuntimeError: voice: 429'): print('voice quota is used up for today, the place comes again next time'); break          # not the place's fault: it is not counted
 
-            def change(): s = load(STATE, dict(turn=0, used=[], failed={})); f = s['failed'].get(t['slug'], dict(n=0)); s['failed'][t['slug']] = dict(n=f['n'] + 1, date=today, why=why); s['first'] = [x for x in s.get('first', []) if x != t['slug'] or f['n'] < 2]; save(STATE, s)
+            def change(): s = load(STATE, dict(turn=0, used=[], failed={})); f = s['failed'].get(t['slug'], dict(n=0)); s['failed'][t['slug']] = dict(n=f['n'] + 1, date=today, why=why); s['first'] = [x for x in s.get('first', []) if x != t['slug'] or f['n'] < 6]; save(STATE, s)
             put(git, change, f'maker: {t["name"]} not made')
     print('nothing new this time'); sys.exit(1 if n < 4 else 0)     # GitHub sends an email only when the stock gets low
 
