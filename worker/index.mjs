@@ -118,7 +118,11 @@ export function due(ms, slots = '19:25') {
   const ist = new Date(ms + 330 * 60000), m = ist.getUTCHours() * 60 + ist.getUTCMinutes();
   return slots.split(',').some(s => { const [h, mi] = s.split(':').map(Number), d = m - (h * 60 + mi); return [0, 30, 90].some(x => d >= x && d < x + 5); });
 }
+// Reels that are on Instagram/Facebook but not on YouTube go there in the morning, one every 40 minutes from 7:00 to 11:40 IST
+// (Rahul 2026-12-27). With nothing left to send the job ends at once.
+export function morning(ms) { const ist = new Date(ms + 330 * 60000), d = ist.getUTCHours() * 60 + ist.getUTCMinutes() - 420; return d >= 0 && d < 285 && d % 40 < 5; }
 async function timer(env, ms) {
+  if (morning(ms)) await dispatch(env, 'youtube.yml', { mode: 'post', timer: 'true' });
   if (due(ms, env.POST_SLOTS || '19:25')) await dispatch(env, 'guide.yml', { dry_run: 'false', timer: 'true' });
   // tips (Wednesday) and packing reels (Friday) at 1 PM IST, never in the evening slot (Rahul 2026-12-27)
   if ([3, 5].includes(new Date(ms + 330 * 60000).getUTCDay()) && due(ms, '12:55')) await dispatch(env, 'tips.yml', { dry_run: 'false', timer: 'true' });

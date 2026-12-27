@@ -72,7 +72,7 @@ def words(g, caption, tip=None):
         k = g['series']['kind']; return dict(lines=[name.upper()], **dict(pack=dict(sub='Packing List', tag=['क्या ले जाएँ,', 'क्या नहीं?']), choose=dict(sub='कहाँ जाएँ?', tag=['सही जगह', 'चुन लो!']), apps=dict(sub='काम की Apps', tag=['जाने से पहले', 'डाल लो!']))[k])
     m = re.search(r'📍 (.+?)(?: का पूरा|:)', caption); title = re.sub(r'\s+(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$', '', m[1].strip() if m else name)
     L = [x.strip().upper() for x in title.split(' + ')]; L = L if len(L) == 1 else [L[0] + ' +', ' + '.join(L[1:])]
-    return dict(lines=L, sub='जा रहे हो?', tag=[re.search(r'(\d+) दिन', caption)[1] + ' दिन का खर्चा', re.search(r'(₹[\d,]+) से शुरू', caption)[1], 'से शुरू'])
+    return dict(lines=L, sub='जा रहे हो?', tag=[re.search(r'(\d+) दिन', caption)[1] + ' दिन का खर्चा', *((m[1], 'से शुरू') if (m := re.search(r'(₹[\d,]+) से शुरू', caption)) else ((re.search(r'₹\d[\d,]*\d', caption) or ['पूरा हिसाब'])[0], 'में पूरा!'))])
 
 
 def photos(key, name, tip=None, spots=()):

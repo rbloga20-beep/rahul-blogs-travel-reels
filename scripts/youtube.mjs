@@ -73,9 +73,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!ready()) { log('YouTube is not connected yet'); process.exit(0); }
   if (check) { log('channel ' + (await channel()).snippet.title); process.exit(0); }
   if (!g) process.exit(0);
-  const url = stock.find((x) => keyOf(x.guide) === keyOf(g))?.video || RELEASE + keyOf(g).toLowerCase().replace(/ /g, '') + '.mp4';
-  const r = await fetch(url); if (!r.ok) throw new Error(`${keyOf(g)}: video HTTP ${r.status}`);
-  const cl = stock.find((x) => keyOf(x.guide) === keyOf(g))?.cover, cr = cl ? await fetch(cl).catch(() => null) : null;
-  const id = await upload(g, Buffer.from(await r.arrayBuffer()), priv ? 'private' : 'public', cr?.ok ? Buffer.from(await cr.arrayBuffer()) : null);
-  g.yt_video_id = id; writeJson('guides.json', all);
+  // one reel a run; a reel that fails must not hold up the ones behind it
+  let sent = 0;
+  for (const g of L) {
+    try {
+      const st = stock.find((x) => keyOf(x.guide) === keyOf(g)), r = await fetch(st?.video || RELEASE + keyOf(g).toLowerCase().replace(/ /g, '') + '.mp4'); if (!r.ok) throw new Error(`video HTTP ${r.status}`);
+      const cr = st?.cover ? await fetch(st.cover).catch(() => null) : null;
+      g.yt_video_id = await upload(g, Buffer.from(await r.arrayBuffer()), priv ? 'private' : 'public', cr?.ok ? Buffer.from(await cr.arrayBuffer()) : null);
+      writeJson('guides.json', all); sent = 1; break;
+    } catch (e) { log(`${keyOf(g)} FAILED: ${short(e.message)}`); }
+  }
+  if (!sent) process.exit(1);
 }

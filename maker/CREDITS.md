@@ -430,3 +430,27 @@ Music: Summer Fun.mp3 (Mixkit Stock Music Free License)
 | Page | By | Licence |
 |---|---|---|
 | https://pixabay.com/photos/philippines-boracay-white-beach-1800409/ | lapping | Pixabay Content License |
+
+## Cover of Vietnam, 2026-12-27
+
+| Page | By | Licence |
+|---|---|---|
+| https://unsplash.com/photos/rice-terraces-in-mu-cang-chai-PeRt3uMmjYM | Hoach Le Dinh | Unsplash License |
+
+## Cover of Bali, 2026-12-27
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/architecture-bali-bali-travel-5072773/ | 16018388 | Pixabay Content License |
+
+## Cover of Singapore, 2026-12-27
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/city-ferris-wheel-travel-tourism-6599328/ | jonleong64 | Pixabay Content License |
+
+## Cover of Sri Lanka, 2026-12-27
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/sigiriya-sri-lanka-dambulla-459197/ | Poswiecie | Pixabay Content License |

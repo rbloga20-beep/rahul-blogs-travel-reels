@@ -1,7 +1,7 @@
 name: YouTube catch-up
 
 # The daily reel goes to YouTube together with Instagram and Facebook. This job brings the older reels one by one,
-# and any reel whose YouTube upload failed on its day.
+# and any reel whose YouTube upload failed on its day. The Cloudflare timer starts it every 40 minutes from 7:00 to 11:40 IST.
 on:
   schedule:
     - cron: '35 4 * * *'
@@ -12,6 +12,10 @@ on:
         type: choice
         options: [check, private, post]
         default: check
+      timer:
+        description: 'started by the timer (obeys the YT_POST switch)'
+        type: string
+        default: 'false'
 
 concurrency:
   group: youtube
@@ -22,7 +26,7 @@ permissions:
 
 jobs:
   youtube:
-    if: github.event_name != 'schedule' || vars.YT_POST == 'on'
+    if: (github.event_name != 'schedule' && inputs.timer != 'true') || vars.YT_POST == 'on'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
