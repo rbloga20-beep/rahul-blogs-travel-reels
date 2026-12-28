@@ -721,7 +721,11 @@
   "india/ooty": "2026-12-28",
   "india/shillong": "2026-12-28",
   "india/madikeri": "2026-12-28",
-  "india/hampi": "2026-12-28"
+  "india/hampi": "2026-12-28",
+  "india/shimla": "2026-12-28",
+  "india/wayanad": "2026-12-28",
+  "india/kodaikanal": "2026-12-28",
+  "india/alappuzha": "2026-12-28"
  },
  "india/udaipur": {
   "date": "2026-12-27",
@@ -767,6 +771,52 @@
    ],
    "scope": "place",
    "url": "https://www.budgetyourtrip.com/india/leh"
+  }
+ },
+ "india/jaisalmer": {
+  "date": "2026-12-28",
+  "v": {
+   "room": [
+    444,
+    1126
+   ],
+   "local": [
+    422,
+    1006
+   ],
+   "food": [
+    834,
+    1944
+   ],
+   "fun": [
+    416,
+    1031
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/jaisalmer"
+  }
+ },
+ "india/amritsar": {
+  "date": "2026-12-28",
+  "v": {
+   "room": [
+    828,
+    1893
+   ],
+   "local": [
+    610,
+    1372
+   ],
+   "food": [
+    1192,
+    2706
+   ],
+   "fun": [
+    534,
+    1245
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/amritsar"
   }
  }
 }
