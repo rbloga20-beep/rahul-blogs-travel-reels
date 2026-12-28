@@ -477,3 +477,25 @@ Music: Electro Dreams.mp3 (Mixkit Stock Music Free License)
 | Page | By | Licence |
 |---|---|---|
 | https://pixabay.com/photos/dal-lake-srinagar-landscape-3396109/ | mohdrashidsmc | Pixabay Content License |
+
+## Kashmir, 2026-12-28
+
+Music: A Special Feeling.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/landscape-dal-lake-srinagar-view-2149844/ | thestorychef | Pixabay Content License |
+| https://pixabay.com/photos/mountains-snow-nature-kashmir-tour-9297805/ | u_fealp810k5 | Pixabay Content License |
+| https://unsplash.com/photos/green-and-brown-wooden-house-on-lake-near-snow-covered-mountain-during-daytime-72GwiojCwoI | Isa | Unsplash License |
+| https://pixabay.com/photos/landscape-view-himalayas-kashmir-2176348/ | thestorychef | Pixabay Content License |
+| https://pixabay.com/photos/haji-peer-azad-kashmir-nature-4405256/ | NomanSaeed492 | Pixabay Content License |
+| https://pixabay.com/photos/landscape-view-himalayas-kashmir-2176347/ | thestorychef | Pixabay Content License |
+| https://pixabay.com/videos/id-232090/ | filmakershally | Pixabay Content License |
+| https://pixabay.com/videos/id-326743/ | asifsharif | Pixabay Content License |
+| https://pixabay.com/videos/id-284038/ | Manmohan_Singh | Pixabay Content License |
+| https://pixabay.com/videos/id-302811/ | Swkclicks | Pixabay Content License |
+| https://commons.wikimedia.org/wiki/File:Aru_Valley_Kashmir.jpg | Andy king50 | CC0 |
+| https://commons.wikimedia.org/wiki/File:Lidder_river_kashmir.jpg | Amolmore8999 | CC0 |
+| https://unsplash.com/photos/a-small-building-with-a-lot-of-trees-around-it-XH0aXEzRiPU | Sam Clickx | Unsplash License |
+| https://unsplash.com/photos/a-river-running-through-a-lush-green-valley-Ux2g1IMRUG0 | RAHUL KUMAR | Unsplash License |
+| https://unsplash.com/photos/red-cable-car-on-focus-photography-Vkkg9XoUcZI | Digjot Singh | Unsplash License |

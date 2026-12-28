@@ -757,14 +757,14 @@
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/thailand-packing-cover-af1365.jpg"
  },
  {
-  "approved": false,
+  "approved": true,
   "auto": true,
   "style": "guide",
   "not_before": "2026-12-29",
   "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/kashmir.mp4",
-  "bytes": 78100467,
-  "seconds": 139.6,
-  "cover_ms": 5750,
+  "bytes": 80104409,
+  "seconds": 140.93,
+  "cover_ms": 4880,
   "fare": {
    "iata": "SXR",
    "cities": [
@@ -781,12 +781,9 @@
   "guide": {
    "country": "Kashmir",
    "words": [
-    "dal lake",
-    "gondola",
     "gulmarg",
     "kashmir",
     "pahalgam",
-    "shikara",
     "srinagar",
     "कश्मीर",
     "गुलमर्ग",
@@ -795,8 +792,6 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/kashmir.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/kashmir.pdf"
-  },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/kashmir-cover-d7767b.jpg",
-  "why": "snow months called rain; made again"
+  }
  }
 ]

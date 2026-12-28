@@ -1,5 +1,5 @@
 {
- "turn": 23,
+ "turn": 24,
  "used": [
   {
    "slug": "munnar",
@@ -91,7 +91,5 @@
    }
   }
  },
- "first": [
-  "srinagar"
- ]
+ "first": []
 }
