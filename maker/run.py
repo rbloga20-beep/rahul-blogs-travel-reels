@@ -322,11 +322,11 @@ def release(tag, file, name):
 def caption(F):
     """Price first, then the line of the AI, Save, the DM line and five hashtags."""
     t, M, L = F['topic'], F['money'], F.get('rail'); tag = re.sub(r'[^A-Za-z]', '', t['name']); reg = ''.join(w.capitalize() for w in t['region'].split()[:2])
-    how = f'{L["base"]["city"]} से train, hotel, खाना और घूमना मिलाकर। Flight कहाँ से सस्ती मिलेगी, वो भी बताया है।' if L else f'{M["home"]} से flight, hotel, खाना और घूमना मिलाकर।'
+    how = f'{L["base"]["city"]} से train, hotel, खाना और घूमना मिलाकर।' + (' Flight कहाँ से सस्ती मिलेगी, वो भी बताया है।' if M['flight'] else '') if L else f'{M["home"]} से flight, hotel, खाना और घूमना मिलाकर।'
     tags = list(dict.fromkeys([tag, tag + 'Trip', *([x['name'].replace(' ', '') for x in t['stops']] if t.get('stops') else [reg]), 'BudgetTravel', 'TravelGuide', 'RahulBlogs']))
     if F.get('concept') == 'guide':                                   # the caption of the two reels that did best
         sp = list(dict.fromkeys(x['name'] for x in t['stops'])) if t.get('stops') and not t.get('title') else [s['screen'] for d in F['days'] for s in d['spots']][:3]; ab = t.get('country', 'India') != 'India'
-        return f'📍 {t.get("title", t["name"])} का पूरा {t["nights"] + 1} दिन का Guide: {" + ".join(sp)} ✈️\n{"Visa, flight" if ab else "Train, flight" if L else "Flight"}, hotel, घूमने की जगहें और पूरा खर्चा ({inr(M["round"])} से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n📩 पूरी Itinerary PDF चाहिए? Follow करके कुछ भी Comment कर दो, मैं तुमको DM कर दूँगा!\n\n' + ' '.join('#' + x for x in tags if x)
+        return f'📍 {t.get("title", t["name"])} का पूरा {t["nights"] + 1} दिन का Guide: {" + ".join(sp)} {"✈️" if M["flight"] else "🚆"}\n{"Visa, flight" if ab else "Train का किराया" if not M["flight"] else "Train, flight" if L else "Flight"}, hotel, घूमने की जगहें और पूरा खर्चा ({inr(M["round"])} से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n📩 पूरी Itinerary PDF चाहिए? Follow करके कुछ भी Comment कर दो, मैं तुमको DM कर दूँगा!\n\n' + ' '.join('#' + x for x in tags if x)
     return f'📍 {t["name"]}: {t["nights"] + 1} दिन का पूरा trip, लगभग {inr(M["round"])} से शुरू 😍\n{how}\n{F["caption"].strip()}\n\n🔖 Save कर लो, booking के time काम आएगा।\n📩 पूरी Itinerary PDF चाहिए? Follow करके कुछ भी Comment कर दो, मैं तुमको DM कर दूँगा!\n\n' + ' '.join('#' + x for x in tags if x)
 
 
@@ -334,7 +334,7 @@ def publish(r, git, again):
     F = r['F']; t = F['topic']; name = t['name'] + (now.strftime(' %B %Y') if again else ''); slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
     v, p = release('stock', r['video'], slug + '.mp4'), release('itinerary', r['pdf'], slug + '.pdf')
     entry = dict(approved=True, auto=True, style=F.get('concept', ''), not_before=(now + datetime.timedelta(days=1)).strftime('%Y-%m-%d'), video=v, bytes=os.path.getsize(r['video']), seconds=r['seconds'], cover_ms=r['cover'],
-                 fare=dict(iata=t['iata'], cities=F['money']['cities_en'], range=F['money']['flight'], date=today, slug=t['slug']), guide=dict(country=name, words=sorted({w.lower() for w in [t['name'], t['hi'], *F['words']]}), link=f'{SELF}/itinerary/{slug}.pdf', file=p))
+                 fare=dict(iata=t['iata'], cities=F['money']['cities_en'], range=F['money']['flight'], date=today, slug=t['slug']) if F['money']['flight'] else None, guide=dict(country=name, words=sorted({w.lower() for w in [t['name'], t['hi'], *F['words']]}), link=f'{SELF}/itinerary/{slug}.pdf', file=p))
 
     def change():
         s = load(STOCK, []); old = [g['not_before'] for g in s if g['guide']['country'] == name and not g.get('tried') and not g.get('series') and g.get('not_before')]; entry['not_before'] = max(min(old + [entry['not_before']]), F['topic'].get('not_before', ''))          # a remade reel keeps its place, so no evening stays empty

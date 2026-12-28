@@ -8,6 +8,11 @@ ORD = {1: 'पहला', 2: 'दूसरा', 3: 'तीसरा', 4: 'चौ
 assert len(N) == 100
 
 
+def rest(r):
+    """The part after हज़ार or लाख: 2100 -> दो हज़ार एक सौ, never 'दो हज़ार सौ'."""
+    return N[r // 100] + ' सौ' + (' ' + N[r % 100] if r % 100 else '') if 100 <= r < 1000 else say(r)
+
+
 def say(v):
     """1300 -> तेरह सौ, 1500 -> डेढ़ हज़ार, 12500 -> साढ़े बारह हज़ार, 14200 -> चौदह हज़ार दो सौ"""
     v = int(v)
@@ -22,9 +27,9 @@ def say(v):
     if v < 100000:
         k, r = divmod(v, 1000)
         if r == 500: return 'साढ़े ' + N[k] + ' हज़ार'
-        return N[k] + ' हज़ार' + (' ' + say(r) if r else '')
+        return N[k] + ' हज़ार' + (' ' + rest(r) if r else '')
     k, r = divmod(v, 100000)
-    return N[k] + ' लाख' + (' ' + say(r) if r else '')
+    return N[k] + ' लाख' + (' ' + rest(r) if r else '')
 
 
 def rng(a, b):

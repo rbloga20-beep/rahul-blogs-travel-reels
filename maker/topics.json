@@ -1023,7 +1023,15 @@
   "momondo": "hampi",
   "voy": "Hampi",
   "region": "karnataka",
-  "slug": "hampi"
+  "slug": "hampi",
+  "train_only": true,
+  "fees": {
+   "Vittala": 40,
+   "Chariot": 0,
+   "Lotus": 40,
+   "Elephant": 40
+  },
+  "fee_cur": "INR"
  },
  {
   "name": "Shimla",

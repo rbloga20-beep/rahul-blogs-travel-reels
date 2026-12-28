@@ -69,7 +69,7 @@ def the_map(F):
     B += [(490, 1565, 1080, 1920), (0, 1130, 400, 1920)]            # the fare card and the guide boy
     B.append((d[0] - 34, d[1] - 92, d[0] + 34, d[1] + 6)); o['dl'] = label(d, F['topic']['name'], 52); o['dn'] = F['topic']['name']; o['dest'] = d
     for i, n in enumerate(L): p = pr(*names[n][2:]); fr.append(dict(n=n, p=p, l=label(p, n, 42), hot=n in hot, bend=round((1 if p[0] < d[0] else -1) * (.22 + .1 * (i % 2)) * math.dist(p, d))))
-    o['from'] = fr; far = [n for n in ('Delhi', 'Bengaluru', 'Mumbai') if n in names]; o['start'] = max((pr(*names[n][2:]) for n in far), key=lambda p: math.dist(p, d)) if math.dist(pr(*names[far[0]][2:]), d) < 150 else pr(*names[far[0]][2:])
+    o['train'] = not F['money']['flight']; o['from'] = fr; far = [n for n in ('Delhi', 'Bengaluru', 'Mumbai') if n in names]; o['start'] = max((pr(*names[n][2:]) for n in far), key=lambda p: math.dist(p, d)) if math.dist(pr(*names[far[0]][2:]), d) < 150 else pr(*names[far[0]][2:])
     if F['topic'].get('country', 'India') != 'India':                 # the country itself in green on the opening map
         x, y = AIR[F['topic']['iata']]; inside = lambda r: sum((a[1] > y) != (b[1] > y) and x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0] for a, b in zip(r, r[1:] + r[:1])) % 2
         near = lambda R: min(math.dist((x, y), c) for r in R for c in r)

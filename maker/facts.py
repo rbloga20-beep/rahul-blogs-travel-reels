@@ -88,11 +88,15 @@ def byt_live(slug, abroad=False):
     return None
 
 
-def hotels(slug):
-    x = text(get('https://www.momondo.in/hotels/' + slug, tries=2)); i = x.find('cheap hotels in'); j = x.find('Get the best value', i)
+def hotels(slug, own=None):
+    x = text(get('https://www.momondo.in/hotels/' + slug, tries=2) or ''); i = x.find('cheap hotels in'); j = x.find('Get the best value', i)
     p = [num(q) for q in re.findall(r'₹ ?([\d,]+) View Deal', x[i:j] if i > 0 and j > i else '')]
     q = [num(z) for z in re.findall(r'₹ ?([\d,]{3,7})', x)]; q = sorted(z for z in q if 300 < z < 40000)
-    return dict(cheap=int(st.median(p)) if p else None, quart=int(q[len(q) // 4]) if len(q) > 12 else None, url='https://www.momondo.in/hotels/' + slug)
+    r = dict(cheap=int(st.median(p)) if p else None, quart=int(q[len(q) // 4]) if len(q) > 12 else None, url='https://www.momondo.in/hotels/' + slug)
+    if own and not r['cheap'] and not r['quart']:                  # momondo has no page for the place (Udupi): the hotel list of holidify is the second source, its cheaper quarter counts
+        u = f'https://www.holidify.com/places/{own}/hotels-where-to-stay.html'; y = text(get(u, BROWSER, tries=2) or ''); q = sorted(z for z in (num(z) for z in re.findall(r'₹ ?([\d,]+) onwards', y)) if 300 < z < 40000)
+        if len(q) >= 8: r.update(quart=int(q[len(q) // 4]), url=u)
+    return r
 
 
 def pages(t):
@@ -157,7 +161,7 @@ Rules:
 - exactly {days} days. {route} Never 2 times the same spot. Choose the most famous sights that at least 2 different websites describe.
 - fee, fee2, free, closed: null when the pages do not say it. Never guess. fee2 must come from a different website than fee.
 - spare: {spare} more famous, easily photographed sights that are not in days, same rules and fields as a spot; "day" = a day whose city it belongs to.
-- 2 foods that the pages link with {name} or its state. 2 tips about behaviour, safety, closures or clothes that really matter there; every tip makes ONE claim only, and its own quote must say exactly that (no second claim added).{visa} rain: months of heavy rain or snow trouble, or null.
+- 2 foods that the pages link with {name} or its state. 2 tips about behaviour, safety, closures or clothes that really matter there; every tip makes ONE claim only, and its own quote must say exactly that (no second claim added).{visa} rain: months of heavy rain (never snow), or null.
 - Hindi in Devanagari only: natural, like a friend talking (तुम form: देखो, जाओ), commas where one breathes. English words people use (ट्रेक, बोटिंग, व्यू पॉइंट) in Devanagari letters. NO digits, NO prices, NO number words, NO superlatives that the pages do not support. The lines must not repeat the spot's name.
 - "screen", "title", "sub": Latin letters for English words and names, Devanagari for Hindi words. No digits.
 
@@ -275,6 +279,7 @@ def research(t, P):
         if len(DEV.findall(str(j.get('caption')))) < 12: j['caption'] = 'कब जाएँ, कैसे पहुँचें, कहाँ घूमें और कितना खर्च आएगा, सब एक ही वीडियो में।'          # came in Latin letters
         if not j.get('foods'): e.append('foods missing')
         for f in j.get('foods', [])[:2]:
+            if t.get('country', 'India') == 'India' and re.search(r'pasta|pizza|burger|sandwich|noodle|pancake|falafel|hummus|continental|israeli|italian|cuisine|^food', f.get('en', ''), re.I): e.append(f'food {f["en"]} is not Indian: take a local dish')          # Hampi's cafes: pasta
             if not quoted(P, f): e.append(f'food quote of {f.get("en")} is not in the page')
             if LAT.search(f.get('hi', '')) or not f.get('hi'): e.append('food hi must be Devanagari')
         return '; '.join(e[:8])
@@ -295,12 +300,16 @@ def research(t, P):
         for s in d['spots'] + d['extra']:
             a, b = s.get('fee'), s.get('fee2'); s['price'] = None; s['ticket'] = 'ask'
             a = a if a and quoted(P, a) and amount(a) else None; b = b if b and quoted(P, b) and amount(b) else None
+            if t.get('country', 'India') == 'India':                   # Hampi 2026-12-28: Rs 600 was the ticket for foreigners, Indians pay Rs 40
+                a, b = (None if q and re.search('foreign', q['quote'], re.I) and not re.search('indian', q['quote'], re.I) else q for q in (a, b))
+                a, b = (None if q and q['inr'] > 300 and not (a and b) else q for q in (a, b))          # one page alone and that high: nothing is said
             if a and b and SITE[a['src']] != SITE[b['src']] and .6 <= a['inr'] / b['inr'] <= 1.67: s['price'] = int(max(a['inr'], b['inr'])); s['ticket'] = 'two sources'   # the higher one: an old page shows the old, lower price
             elif quoted(P, s.get('free')) and re.search(r'free|no entry|entry fee:? (none|nil)', s['free']['quote'], re.I): s['ticket'] = 'ask' if a or b else 'free'
             elif (a or b) and '-->' in (a or b)['quote']: pass                     # a sale list (75 --> 10): often a child's or an extra ticket
             elif a or b: s['ticket'] = 'one source'; s['single'] = int((a or b)['inr'])
             if not quoted(P, s.get('closed')) or (s.get('closed') or {}).get('day', '') not in s['closed']['quote']: s['closed'] = None
-    r = j.get('rain'); j['rain'] = [MEN.index(m) for m in r['months'] if m in MEN] if r and quoted(P, r) else []
+    r = j.get('rain'); j['rain'] = [MEN.index(m) for m in r['months'] if m in MEN] if r and quoted(P, r) and re.search(r'rain|monsoon|shower|downpour', r['quote'], re.I) and not re.search('snow', r['quote'], re.I) else []          # snow months are not 'बारिश' (Kashmir said Dec-Feb, 2026-12-28)
+    for q, k in [(s, 'line') for d in j['days'] for s in d['spots'] + d['extra']] + [(x, 'say') for x in j.get('tips', [])]: q[k] = (q.get(k) or '').strip().rstrip(',').strip()
     return j
 
 
@@ -336,6 +345,8 @@ def review(t, P, j):
 
 def checked(t, F):
     """Ticket prices checked by hand on official or seller pages (topics.json "fees", in the money of "fee_cur") go before what the AI read; 0 = no trustworthy price, nothing is said."""
+    for d in F['days']:                                            # names of sights the AI wrote wrongly in Hindi (topics.json "hi_names"): Kaup came as 'कॉपी बीच'
+        for s in d['spots'] + d.get('extra', []): s['hi'] = next((v for q, v in t.get('hi_names', {}).items() if q.lower() in s['en'].lower()), s['hi'])
     if not t.get('fees'): return
     Q = json.loads(get('https://open.er-api.com/v6/latest/INR', BOT, tries=3) or '{}').get('rates', {}); k = 1 / Q[t['fee_cur']]
     for x in F['topic'].get('trips', []): x['inr'] = int(round(x['amt'] * k / 50) * 50)          # the bus of a day trip (Tokyo - Mount Fuji and back)
@@ -360,11 +371,14 @@ def tally(F):
 def collect(t):
     today = datetime.date.today(); F = dict(topic=t, date=str(today), month=today.strftime('%B %Y'))
     ab = t.get('country', 'India') != 'India'; AIR.setdefault(t['iata'], tuple(t['air'])) if ab else None
-    fl = flights(t['iata'], t.get('mom')); print('  flights', [(r['city'], r['low'], r['lo'], r['top'], r.get('second')) for r in fl[:5]])
+    only = bool(t.get('train_only')) and not ab                   # Rahul 2026-12-28: Hampi, Mysore, Udupi are told by train, no flight anywhere
+    F['rail'] = rail(t['slug']) if only else None
+    if only and not F['rail']: raise RuntimeError('no train found')
+    fl = [] if only else flights(t['iata'], t.get('mom')); print('  flights', [(r['city'], r['low'], r['lo'], r['top'], r.get('second')) for r in fl[:5]])
     top = fl[:2]
-    if len(fl) < 3 or not all(r.get('second') for r in top): raise RuntimeError('flight prices could not be confirmed by two pages')
+    if not only and (len(fl) < 3 or not all(r.get('second') for r in top)): raise RuntimeError('flight prices could not be confirmed by two pages')
     def cost(x):
-        b, h = byt(x['byt'], ab), hotels(x['momondo']); print('  costs', x.get('name'), b, h)
+        b, h = byt(x['byt'], ab), hotels(x['momondo'], x['slug']); print('  costs', x.get('name'), b, h)
         if not b: raise RuntimeError('no daily cost page')
         # abroad the mid-range figures are far above a budget trip (Dubai: 3x), so only the budget column counts there
         rooms = [v for v in (b['room'][0] * 2, None if ab else b['room'][1] * 2, h['cheap'] and int(h['cheap'] * 1.3), h['quart']) if v]
@@ -378,12 +392,13 @@ def collect(t):
         b = {k: [avg(lambda c: c[0][k][q]) for q in (0, 1)] for k in ('room', 'local', 'food', 'fun')}; b.update(scope='place', url=C[t['stops'][0]['slug']][0]['url']); h = C[t['stops'][0]['slug']][1]; room_ = avg(lambda c: c[2])
         assert sum(x['nights'] for x in t['stops']) == t['nights'], 'nights of the stops'
     else: b, h, room_ = cost(t)
-    room = int(round(room_ / 100) * 100); lo, hi = r500(min(r['lo'] for r in top)), r500(max(r['top'] for r in top), True)
+    room = int(round(room_ / 100) * 100); lo, hi = (0, 0) if only else (r500(min(r['lo'] for r in top)), r500(max(r['top'] for r in top), True))
     if hi > lo * 2: hi = r500(lo * 2)
     home = next((r for r in fl if r['code'] in ('DEL', 'BLR') and r.get('second')), None)
-    if not home: raise RuntimeError('flight price from Delhi or Bengaluru not confirmed')
+    if not home and not only: raise RuntimeError('flight price from Delhi or Bengaluru not confirmed')
     mix = lambda k, step: int(round((b[k][0] * (1 if ab else .6) + b[k][1] * (0 if ab else .4)) / step) * step)
-    F['money'] = dict(flight=[lo, hi], flight_used=r500((home['lo'] + min(home['top'], home['lo'] * 2)) / 2, True), home=home['city'], home_hi=home['hi'], cities=[r['hi'] for r in top], cities_en=[r['city'] for r in top], table=[[r['city'], r['lo'], r['top']] for r in fl],
+    B = F['rail']['base'] if only else home
+    F['money'] = dict(flight=None if only else [lo, hi], flight_used=0 if only else r500((home['lo'] + min(home['top'], home['lo'] * 2)) / 2, True), home=B['city'], home_hi=B['hi'], cities=[r['hi'] for r in top], cities_en=[r['city'] for r in top], table=[[r['city'], r['lo'], r['top']] for r in fl],
                       room=max(600, room), food=max(300, mix('food', 50)), local=max(100, mix('local', 50)), src=dict(daily=b['url'], scope=b['scope'], hotel=h['url']))
     if t.get('stops'):
         P = {}; U = list(dict.fromkeys(x['slug'] for x in t['stops'])); one = {x['slug']: x for x in t['stops']}
@@ -396,7 +411,7 @@ def collect(t):
     if len({SITE[k] for k in P}) < 3: raise RuntimeError('fewer than 3 websites opened')
     a = (P.get('A') or P.get('A0') or {}).get('text', ''); m = re.search(r'Nearest Airport: (.{5,70}?)\((\d+) Kms', a); F["air_km"] = KM.get(t["slug"]) or (int(m[2]) if m else None) or (t.get('air_km') if ab else None)
     m = re.search(r'Nearest Train Station: (.{3,60}?)\((\d+) Kms', a); F['train'] = [re.sub(r' (Railway Station|Station)$', '', m[1].strip()), int(m[2])] if m and int(m[2]) <= 130 else None
-    if F['air_km'] is None: raise RuntimeError('distance from the airport not found')
+    if F['air_km'] is None and not only: raise RuntimeError('distance from the airport not found')
     if t.get('stops'):
         G = [g for g in (months({k[0]: P[k] for k in (f'A{i}', f'G{i}') if k in P}) for i in range(len(U))) if g]; both = sorted(set.intersection(*map(set, G))) if G else []; F['good'] = both if len(both) > 1 else G[0] if G else []
     else: F['good'] = months(P)
@@ -419,7 +434,7 @@ def collect(t):
     if abs(F['at'][0] - AIR[t['iata']][0]) + abs(F['at'][1] - AIR[t['iata']][1]) > 5: F['at'] = list(AIR[t['iata']])
     F['sources'] = {k: p['url'] for k, p in P.items()}
     # money: one person, room shared by two; inside India the way there is counted by train (sleeper), flight is the second choice
-    F['rail'] = None if ab else rail(t['slug']); print('  train', F['rail'] and (F['rail']['station'], [(r['city'], r['sl'], r['ac'], r['fast']) for r in F['rail']['table']]))
+    F['rail'] = F['rail'] if only else None if ab else rail(t['slug']); print('  train', F['rail'] and (F['rail']['station'], [(r['city'], r['sl'], r['ac'], r['fast']) for r in F['rail']['table']]))
     F['money']['fun_sum'] = (b['fun'][0] + b['fun'][1]) / 2 * (t['nights'] + 1) if ab else b['fun'][0]; checked(t, F); tally(F)
     return F
 

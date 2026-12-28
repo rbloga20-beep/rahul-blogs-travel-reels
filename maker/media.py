@@ -62,6 +62,13 @@ def openverse(q):
 STOLEN = {8179327}                                                  # photos with a stock shop's watermark (Adobe Stock, found 2026-12-27)
 
 
+def hand(f):
+    """A picture chosen by hand in topics.json "photos": 'File:...' (Wikimedia) or 'unsplash:words|id' or 'pixabay:words|id' (found again by its words, so the same free-licence checks apply)."""
+    if f.startswith('File:'): return commons(f)
+    w, q = f.split(':', 1); q, i = q.split('|')
+    return [x for x in (unsplash(q) if w == 'unsplash' else pix(q, False)) if x['page'].rstrip('/').endswith('-' + i)]
+
+
 def pix(q, video):
     x = get(f"https://pixabay.com/api/{'videos/' if video else ''}?" + urllib.parse.urlencode(dict(key=env('PIXABAY_API_KEY'), q=q[:100], per_page=12, safesearch='true')), UA); R = []
     for h in json.loads(x).get('hits', []) if x else []:
@@ -79,7 +86,7 @@ def pix(q, video):
 
 ASK = """You choose pictures for a travel guide about {name} ({region}, {country}). Each image is a sheet of numbered pictures for one subject; their titles and tags are listed below.
 Return JSON {{"picks":[{{"sheet":0,"best":[{{"n":3,"x":0.5,"y":0.5}}]}}]}} with every sheet once. "best": up to {top} numbers, best first; [] when nothing fits. x and y (0 to 1) = the point that must be in the middle of the cut: the main subject's centre, for an animal its head (a tall 9:16 cut is made around it).
-A picture fits only if it really shows the sheet's subject (check the title and tags, and what you see), is a real sharp photo or clip, bright and attractive, without watermark, text, borders, drawings, big faces, weapons, or anything unpleasant. For "scenery" sheets it must really be {name} or its region. For "sight" sheets that very sight must be visible (a temple sheet needs the temple itself, not hills near it). When unsure, leave it out.
+A picture fits only if it really shows the sheet's subject (check the title and tags, and what you see), is a real sharp photo or clip, bright and attractive, without watermark, text, borders, drawings, big faces, weapons, or anything unpleasant. For "scenery" sheets it must really be {name} or its region: a landscape, street, beach or landmark, never a single bird, animal, flower, person, statue or office building. For "sight" sheets that very sight must be visible (a temple sheet needs the temple building itself, not hills near it and not a statue or idol from anywhere). When unsure, leave it out.
 {sheets}"""
 
 
@@ -163,6 +170,13 @@ def find(F, work, need=6):
             if new: cred[:] = [q for q in cred if q[0] != o['pic']['id']]; o['pic'] = new
             elif turn and p.get('other'): o.pop('pic')             # a wrong place and nothing better: the sight counts as one without a picture; a weak picture of the right place stays
         if not bad: break
+    for s in [s for d in F['days'] for s in d['spots']]:           # a picture looked at by hand (topics.json "photos") goes before what the AI chose (Udupi's temple had only a brass idol, 2026-12-28)
+        for k, (f, cx, cy) in t.get('photos', {}).items():
+            if k.lower() not in s['en'].lower(): continue
+            try:
+                x = next(iter(hand(f)), None); m = x and take(x, dict(x=cx, y=cy), f'm{len(used)}')
+                if m: cred[:] = [q for q in cred if q[0] != (s.get('pic') or {}).get('id')]; s['pic'] = m; print('   hand-checked', x['page'])
+            except Exception as e: print('   hand-checked picture not read', k, str(e)[:80])
     ab, fee = t.get('country', 'India') != 'India', lambda s: s.get('price') or s.get('single') or 0; must = [norm(m) for v in (t.get('famous') or {}).values() for m in v[1]]
     for d in F['days']:                                            # Rahul 2026-12-24: no drawn scene where a sight belongs; a sight without a real picture gives its place to one that has one
         for n, s in enumerate(d['spots']):
@@ -191,7 +205,7 @@ def other(F, work, cred, s, city):
     own = [w for w in words if w not in plain and len(w) > 3]; here = set(norm(f'{city} {t["name"]} {t["region"]}').split()); R, seen = [], set()
     for k, (f, cx, cy) in t.get('photos', {}).items():             # looked at by hand (topics.json "photos"): taken as it is
         if k.lower() not in e.lower(): continue
-        x = next(iter(commons(f)), None)
+        x = next(iter(hand(f)), None)
         if x and x['page'] not in had:
             try: n = f'h{len(cred)}{len(e)}'; m = prepare(x, cx, cy, n, work); cred.append([n, x['page'], x['by'], x['lic']]); print('   hand-checked', x['page']); return m
             except Exception as ex: print('   media failed', x['page'], str(ex)[:90])

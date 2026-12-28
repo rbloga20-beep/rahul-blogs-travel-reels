@@ -90,6 +90,7 @@ def make(F, turn, media):
         elif L['road'] > 15:
             a = b(f'{st} उतरकर,'); c = b(f'{hi} करीब {say(L["road"])} किलोमीटर है।'); d = b('बस या शेयर टैक्सी ले लो।')
             scene(a, toon(1, 'bus'), T(f'Station से {en}', f'करीब {L["road"]} km'), [card(d, 'Bus या Taxi', 1)])
+        if not M['flight']: return                                 # told by train only
         lo, hh = M['flight']; (c1, c2), (e1, e2) = M['cities'], M['cities_en']
         a = b('जल्दी पहुँचना है, तो फ़्लाइट।'); c = b('दिल्ली या बेंगलुरु से ले सकते हो।'); d = b(f'और इंडिया में सबसे सस्ती मिलती है, {c1} और {c2} से।'); e = b(f'आना जाना, लगभग {rng(lo, hh)} रुपये।')
         s = scene(a, dict(k='map', hot=[d, e1, e2], first=c), T('या फिर Flight', 'Delhi या Bengaluru'), [card(e, 'आना-जाना' + grn(f'{inr(lo)}-{inr(hh)[1:]}', 1.1), 1, 62)], wipe=1); s['x'] = -10; side[0] = 620
@@ -172,13 +173,13 @@ def make(F, turn, media):
             for hh, en2, v in ((M['go_hi'] if 'go_hi' in M else ('ट्रेन' if L else 'फ़्लाइट'), M['go'], M['go_sum']), ('होटल', f'{n} रात Hotel', M['stay_sum']), ('खाना', 'खाना', M['food_sum']), ('घूमना', 'घूमना', M['move_sum']), ('टिकट', 'Tickets', M['tickets'])):
                 rows.append([en2, inr(v), b(f'{hh}, {say(v)}।')])
             c = b(f'कुल, लगभग {say(R)} रुपये!')
-            if L: b(f'{M["home_hi"]} से फ़्लाइट लोगे, तो करीब {say(round((M["flight_used"] - M["go_sum"]) / 500) * 500 or 500)} रुपये ज़्यादा।')
+            if L and M['flight']: b(f'{M["home_hi"]} से फ़्लाइट लोगे, तो करीब {say(round((M["flight_used"] - M["go_sum"]) / 500) * 500 or 500)} रुपये ज़्यादा।')
             scene(a, dict(k='table', n=5, rows=rows), T('पूरा हिसाब'), [card(c, 'कुल, लगभग' + red(inr(R), 1.6), 1, 66)], wipe=1); return
         sec('total'); rows = [[M['go'], M['go_sum']], ['Hotel', M['stay_sum']], ['खाना', M['food_sum']], ['घूमना', M['move_sum']], ['Tickets', M['tickets']]]
         a = b(dict(guide='अब पूरा हिसाब!', quiz='तो कुल कितना?', wallet='अब जेब देखो!', bill='अब पूरा बिल!', days='अब कुल हिसाब!')[con]); c = b(f'खर्चा, करीब {say(R)} रुपये, एक इंसान का।'); cs = [card(c, 'कुल' + (red if con == 'wallet' else grn)(inr(R), 1.7), 1, 66)]
         if con == 'wallet': d = b(f'और बचे, {say(W - R)}!'); cs[0]['end'] = d; cs.append(card(d, 'बचे' + grn(inr(W - R), 1.7), 1, 66))
         else: b('हो गया ना बजट में?')
-        if L: b(f'{M["home_hi"]} से फ़्लाइट लोगे, तो करीब {say(round((M["flight_used"] - M["go_sum"]) / 500) * 500 or 500)} रुपये ज़्यादा।')
+        if L and M['flight']: b(f'{M["home_hi"]} से फ़्लाइट लोगे, तो करीब {say(round((M["flight_used"] - M["go_sum"]) / 500) * 500 or 500)} रुपये ज़्यादा।')
         scene(a, dict(k='table', n=0, rows=[[x, inr(v)] for x, v in rows]), T(dict(guide='पूरा हिसाब', quiz='कुल कितना?', wallet='अब जेब देखो!', bill='पूरा बिल', days='कुल हिसाब')[con], '', badge()), cs, wipe=1)
 
     for f in ([visa] if con == 'guide' else []) + (dict(guide=[season, flight, days, stay, food, move], days=[flight, days, stay, food, move], quiz=[flight, stay, food, days, move], wallet=[flight, stay, food, move, days], bill=[flight, stay, food, move, days])[con]) + ([tips, total] if con == 'guide' else [season, tips, total]): f()

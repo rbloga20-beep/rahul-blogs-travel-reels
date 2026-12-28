@@ -17,7 +17,15 @@
    "tour package from bangalore to mysore ooty",
    "tour package from bangalore to mysore",
    "hotels in mysore"
-  ]
+  ],
+  "train_only": true,
+  "photos": {
+   "Chamund": [
+    "File:Chamundeshwari Temple gopuram Mysuru.jpg",
+    0.5,
+    0.45
+   ]
+  }
  },
  {
   "name": "Udupi",
@@ -37,6 +45,36 @@
    "trip from bangalore to udupi",
    "hotels in udupi",
    "road trip from bangalore to udupi"
-  ]
+  ],
+  "train_only": true,
+  "fees": {
+   "Mary": 350
+  },
+  "fee_cur": "INR",
+  "photos": {
+   "Krishna": [
+    "File:Drummers, Udupi Krishna temple, Karnataka, India (464052318).jpg",
+    0.5,
+    0.5
+   ],
+   "Mary": [
+    "unsplash:udupi|ZRT81xV1Ln0",
+    0.55,
+    0.5
+   ],
+   "Malpe": [
+    "pixabay:malpe|172600",
+    0.3,
+    0.5
+   ]
+  },
+  "hi_names": {
+   "Kaup": "कापू बीच",
+   "Kapu": "कापू बीच",
+   "Malpe": "मालपे बीच",
+   "Mary": "सेंट मेरीज़ आइलैंड",
+   "Krishna": "श्री कृष्ण मंदिर",
+   "Kudlu": "कुडलू फॉल्स"
+  }
  }
 ]
