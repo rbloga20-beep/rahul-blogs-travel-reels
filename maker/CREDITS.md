@@ -517,3 +517,9 @@ Music: A Special Feeling.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/rainforest-mollem-national-park-384944/ | sarangib | Pixabay Content License |
 | https://unsplash.com/photos/a-group-of-people-standing-in-front-of-a-white-building-HKDKb1s-cpw | KUSHAGRA DHALL | Unsplash License |
 | https://unsplash.com/photos/a-grassy-hill-with-a-body-of-water-in-the-background-EwwKTkIkGxI | Avin CP | Unsplash License |
+
+## Cover of Goa, 2026-12-29
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/fort-tower-watch-tower-aguada-250238/ | mittalpatel | Pixabay Content License |
