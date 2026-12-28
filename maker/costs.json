@@ -725,7 +725,11 @@
   "india/shimla": "2026-12-28",
   "india/wayanad": "2026-12-28",
   "india/kodaikanal": "2026-12-28",
-  "india/alappuzha": "2026-12-28"
+  "india/alappuzha": "2026-12-28",
+  "india/nainital": "2026-12-28",
+  "india/mahabaleshwar": "2026-12-28",
+  "india/puri": "2026-12-28",
+  "india/dharamshala": "2026-12-28"
  },
  "india/udaipur": {
   "date": "2026-12-27",
@@ -817,6 +821,52 @@
    ],
    "scope": "place",
    "url": "https://www.budgetyourtrip.com/india/amritsar"
+  }
+ },
+ "india/pondicherry": {
+  "date": "2026-12-28",
+  "v": {
+   "room": [
+    556,
+    1333
+   ],
+   "local": [
+    188,
+    473
+   ],
+   "food": [
+    627,
+    1587
+   ],
+   "fun": [
+    347,
+    932
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/pondicherry"
+  }
+ },
+ "india/jodhpur": {
+  "date": "2026-12-28",
+  "v": {
+   "room": [
+    483,
+    1212
+   ],
+   "local": [
+    217,
+    545
+   ],
+   "food": [
+    766,
+    1875
+   ],
+   "fun": [
+    398,
+    985
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/jodhpur"
   }
  }
 }
