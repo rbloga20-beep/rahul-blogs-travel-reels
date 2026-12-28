@@ -1,6 +1,6 @@
 """Finds free photos and clips (CC0 / public domain / Pixabay), lets the AI look at them, and prepares the chosen ones.
 Nothing is shown as a place unless the file's own title or tags name that place or its region."""
-import io, os, subprocess, urllib.parse, threading, time
+import io, os, pathlib, subprocess, urllib.parse, threading, time
 import concurrent.futures as cf
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 from net import *
@@ -64,6 +64,8 @@ STOLEN = {8179327}                                                  # photos wit
 
 def hand(f):
     """A picture chosen by hand in topics.json "photos": 'File:...' (Wikimedia) or 'unsplash:words|id' or 'pixabay:words|id' (found again by its words, so the same free-licence checks apply)."""
+    o = load(HERE + '/hand/hand.json', {}).get(f)                  # kept in the project: Wikimedia refuses downloads when it is busy (2026-12-28)
+    if o: u = pathlib.Path(HERE, 'hand', o['file']).as_uri(); return [dict(kind='photo', small=u, url=u, page=o['page'], name=o['file'], lic=o['lic'], by=o['by'])]
     if f.startswith('File:'): return commons(f)
     w, q = f.split(':', 1); q, i = q.split('|')
     return [x for x in (unsplash(q) if w == 'unsplash' else pix(q, False)) if x['page'].rstrip('/').endswith('-' + i)]
@@ -263,7 +265,7 @@ def probe(s, what): return subprocess.run(['ffprobe', '-v', 'error', '-select_st
 
 def prepare(x, cx, cy, n, work):
     os.makedirs(work + '/src', exist_ok=True); os.makedirs(work + '/assets', exist_ok=True); s = f'{work}/src/{n}' + ('.mp4' if x['kind'] == 'clip' else '.img')
-    b = get(x['url'], UA, tries=4, timeout=180, binary=True)
+    b = get(x["url"], UA, tries=4 if x["kind"] == "clip" else 2, timeout=180 if x["kind"] == "clip" else 45, binary=True)          # a photo has other candidates: no minutes of waiting for one
     if not b: raise RuntimeError('download')
     open(s, 'wb').write(b)
     if x['kind'] == 'photo':

@@ -47,6 +47,7 @@ def make(F, media, th, W, out):
     def tick(s):
         if s.get('price'): return f'Ticket: करीब {inr(s["price"])}'
         if s['ticket'] == 'free': return 'Entry free'
+        if s['ticket'] == 'inside': return 'अलग ticket नहीं, पिछली जगह के ticket में शामिल'
         if s.get('single'): return f'Ticket: करीब {inr(s["single"])} (एक ही जगह लिखा मिला, gate पर देख लेना)'
         return 'Ticket है या नहीं, gate पर या official site पर देख लेना'
     spare = [c['id'] for c in media['clips'][1:] + media['clips'][:1]]; cards = []; k = 0

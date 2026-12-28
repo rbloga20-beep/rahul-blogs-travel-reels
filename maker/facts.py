@@ -354,7 +354,9 @@ def checked(t, F):
         for s in d['spots'] + d.get('extra', []):
             v = next((v for q, v in t['fees'].items() if all(w in norm(s['en']).split() for w in norm(q).split())), None)
             if v is None: continue
-            s.pop('single', None); s['price'] = int(round(v * k / 50) * 50) or None; s['ticket'] = 'checked' if v else 'ask'
+            s.pop('single', None)
+            if v == 'in': s['price'] = None; s['ticket'] = 'inside'; continue          # stands inside a sight that is already paid for (Stone Chariot in the Vittala Temple)
+            s['price'] = (int(v) if t['fee_cur'] == 'INR' else int(round(v * k / 50) * 50)) or None; s['ticket'] = 'checked' if v else 'ask'
 
 
 def tally(F):
@@ -362,7 +364,7 @@ def tally(F):
     t = F['topic']; n, M = t['nights'], F['money']; fees = [s.get('price') or s.get('single') or 0 for d in F['days'] for s in d['spots']]
     road = F['rail']['road'] if F['rail'] else F['air_km']; M['way'] = 2 * t['last']['inr'] if F['rail'] and t.get('last') else 0 if road <= 15 else int(round(road * 2 * 2.5 / 50) * 50)       # station or airport and back by bus / shared taxi, Rs 2.5 a km
     M['stay_sum'] = int(round(M['room'] * n / 2 / 50) * 50); M['food_sum'] = int(round(M['food'] * (n + 1) / 100) * 100)
-    legs = sum(x.get('inr', 0) for x in t.get('trips', [])) + sum(d['leg']['inr'] for d in F['days'] if d.get('leg')) + ((F.get('back') or {}).get('inr') or 0); M['legs'] = legs; M['move_sum'] = int(round((M['local'] * (n + 1) + M['way'] + legs) / 100) * 100); M['tickets'] = int(-(-(sum(fees) if t.get('fees') and all(s['ticket'] in ('free', 'checked', 'two sources') for d in F['days'] for s in d['spots']) else max(sum(fees), M['fun_sum'])) // 100) * 100)     # abroad: tickets every day (Dubai showed Rs 600 in all)
+    legs = sum(x.get('inr', 0) for x in t.get('trips', [])) + sum(d['leg']['inr'] for d in F['days'] if d.get('leg')) + ((F.get('back') or {}).get('inr') or 0); M['legs'] = legs; M['move_sum'] = int(round((M['local'] * (n + 1) + M['way'] + legs) / 100) * 100); M['tickets'] = int(-(-(sum(fees) if t.get('fees') and all(s['ticket'] in ('free', 'checked', 'two sources', 'inside') for d in F['days'] for s in d['spots']) else max(sum(fees), M['fun_sum'])) // 100) * 100)     # abroad: tickets every day (Dubai showed Rs 600 in all)
     M['go'] = 'Train' if F['rail'] else 'Flight'; M['go_sum'] = 2 * F['rail']['base']['sl'] if F['rail'] else M['flight_used']; M['land'] = M['stay_sum'] + M['food_sum'] + M['move_sum'] + M['tickets']
     more = r500(M['go_sum'] + M['land'], True) - M['go_sum'] - M['land']; M['move_sum'] += more; M['land'] += more; M['total'] = M['round'] = M['go_sum'] + M['land']          # the rows add up to a round total
     M['by_air'] = M['land'] + M['flight_used']

@@ -1027,7 +1027,7 @@
   "train_only": true,
   "fees": {
    "Vittala": 40,
-   "Chariot": 0,
+   "Chariot": "in",
    "Lotus": 40,
    "Elephant": 40
   },
