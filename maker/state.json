@@ -1,5 +1,5 @@
 {
- "turn": 24,
+ "turn": 25,
  "used": [
   {
    "slug": "munnar",
@@ -70,6 +70,11 @@
    "slug": "srinagar",
    "date": "2026-12-28",
    "name": "Kashmir"
+  },
+  {
+   "slug": "goa",
+   "date": "2026-12-29",
+   "name": "Goa"
   }
  ],
  "failed": {},

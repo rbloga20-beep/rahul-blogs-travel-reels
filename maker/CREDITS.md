@@ -499,3 +499,21 @@ Music: A Special Feeling.mp3 (Mixkit Stock Music Free License)
 | https://unsplash.com/photos/a-small-building-with-a-lot-of-trees-around-it-XH0aXEzRiPU | Sam Clickx | Unsplash License |
 | https://unsplash.com/photos/a-river-running-through-a-lush-green-valley-Ux2g1IMRUG0 | RAHUL KUMAR | Unsplash License |
 | https://unsplash.com/photos/red-cable-car-on-focus-photography-Vkkg9XoUcZI | Digjot Singh | Unsplash License |
+
+## Goa, 2026-12-29
+
+Music: A Special Feeling.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/fort-watchtower-aguada-fortress-250240/ | mittalpatel | Pixabay Content License |
+| https://wordpress.org/photos/photo/461675b38e/ | Sahib Khan | CC0 |
+| https://wordpress.org/photos/photo/397675b38b/ | Sahib Khan | CC0 |
+| https://pixabay.com/photos/goa-basilica-bom-jesus-church-172819/ | sarangib | Pixabay Content License |
+| https://pixabay.com/videos/id-175338/ | AntonioCPacheco | Pixabay Content License |
+| https://pixabay.com/videos/id-175339/ | AntonioCPacheco | Pixabay Content License |
+| https://pixabay.com/photos/church-historical-goa-building-250243/ | mittalpatel | Pixabay Content License |
+| https://pixabay.com/photos/forests-valley-nature-mountains-179269/ | sarangib | Pixabay Content License |
+| https://pixabay.com/photos/rainforest-mollem-national-park-384944/ | sarangib | Pixabay Content License |
+| https://unsplash.com/photos/a-group-of-people-standing-in-front-of-a-white-building-HKDKb1s-cpw | KUSHAGRA DHALL | Unsplash License |
+| https://unsplash.com/photos/a-grassy-hill-with-a-body-of-water-in-the-background-EwwKTkIkGxI | Avin CP | Unsplash License |
