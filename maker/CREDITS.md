@@ -648,3 +648,9 @@ Music: Easy Monday.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/videos/id-210552/ | D-GM | Pixabay Content License |
 | https://commons.wikimedia.org/wiki/File:Pattaya_Floating_Market.JPG | Horiuchi73 | Public domain |
 | https://pixabay.com/photos/thailand-koh-larn-pattaya-water-2708341/ | stijnooievaar | Pixabay Content License |
+
+## Cover of Pattaya, 2026-12-30
+
+| Page | By | Licence |
+|---|---|---|
+| https://unsplash.com/photos/golden-buddha-statue-at-top-of-ornate-staircase-7Yp3Gg2Sn2U | Nandhu Kumar | Unsplash License |
