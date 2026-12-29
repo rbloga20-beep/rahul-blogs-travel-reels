@@ -548,3 +548,9 @@ Music: Harp Relax.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/videos/id-307398/ | u_6cnilicef2 | Pixabay Content License |
 | https://pixabay.com/videos/id-258656/ | TungArt7 | Pixabay Content License |
 | https://pixabay.com/videos/id-390479/ | rajivdhojbista | Pixabay Content License |
+
+## Cover of Nepal, 2026-12-29
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/nepal-bodnath-stupa-908837/ | delmee | Pixabay Content License |
