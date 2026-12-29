@@ -597,3 +597,9 @@ Music: Feel Alive.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/train-railway-hills-travel-2055307/ | antriksh | Pixabay Content License |
 | https://pixabay.com/videos/id-359897/ | iandianreeltrip | Pixabay Content License |
 | https://pixabay.com/videos/id-216250/ | iamadinaad | Pixabay Content License |
+
+## Cover of Shimla, 2026-12-29
+
+| Page | By | Licence |
+|---|---|---|
+| https://unsplash.com/photos/majestic-yellow-church-tower-with-a-red-cross-and-clocks-ZPZxJAt1Qbo | Asha Pradhan | Unsplash License |
