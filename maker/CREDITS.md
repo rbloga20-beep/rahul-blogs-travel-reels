@@ -579,3 +579,21 @@ Music: Tears of Joy.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/videos/id-175815/ | vikashkr50 | Pixabay Content License |
 | https://pixabay.com/photos/leh-ladakh-kashmir-tourism-3859196/ | Heartography | Pixabay Content License |
 | https://pixabay.com/photos/tsemo-maitreya-temple-leh-ladakh-4780855/ | shaq64 | Pixabay Content License |
+
+## Shimla, 2026-12-29
+
+Music: Feel Alive.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/landscape-travel-mountain-hill-4765145/ | shalender | Pixabay Content License |
+| https://pixabay.com/photos/shimla-himachal-temple-travel-4267507/ | simranjeetrocksingh | Pixabay Content License |
+| https://pixabay.com/photos/landscape-travel-mountain-hill-4765124/ | shalender | Pixabay Content License |
+| https://pixabay.com/photos/viceregal-lodge-heritage-building-7454567/ | balouriarajesh | Pixabay Content License |
+| https://unsplash.com/photos/city-near-mountain-under-blue-sky-during-daytime-y3nWJ-QznP4 | Naman Pandey | Unsplash License |
+| https://pixabay.com/photos/shimla-city-mountains-sunset-5903633/ | travelphotographer | Pixabay Content License |
+| https://unsplash.com/photos/a-city-with-a-mountain-in-the-background-e3orsiJa178 | Tahir Ansari | Unsplash License |
+| https://pixabay.com/photos/shimla-india-institute-school-111303/ | 12019 | Pixabay Content License |
+| https://pixabay.com/photos/train-railway-hills-travel-2055307/ | antriksh | Pixabay Content License |
+| https://pixabay.com/videos/id-359897/ | iandianreeltrip | Pixabay Content License |
+| https://pixabay.com/videos/id-216250/ | iamadinaad | Pixabay Content License |
