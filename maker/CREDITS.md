@@ -603,3 +603,24 @@ Music: Feel Alive.mp3 (Mixkit Stock Music Free License)
 | Page | By | Licence |
 |---|---|---|
 | https://unsplash.com/photos/majestic-yellow-church-tower-with-a-red-cross-and-clocks-ZPZxJAt1Qbo | Asha Pradhan | Unsplash License |
+
+## Varanasi, 2026-12-29
+
+Music: Slow Pop.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/ganga-ghats-varanasi-ganga-river-5268994/ | balouriarajesh | Pixabay Content License |
+| https://pixabay.com/photos/brahmin-priests-yak-tail-fan-8211539/ | ardhamaanava | Pixabay Content License |
+| https://pixabay.com/photos/india-ganges-holier-flow-372/ | Simon | Pixabay Content License |
+| https://pixabay.com/videos/id-346722/ | artosuraj | Pixabay Content License |
+| https://pixabay.com/photos/sarnath-varanasi-india-buddha-2278124/ | indranil | Pixabay Content License |
+| https://pixabay.com/photos/kachori-rajasthan-historical-food-658791/ | Jeevan | Pixabay Content License |
+| https://pixabay.com/photos/dal-baati-churma-indian-cuisine-10315405/ | kumarsu6745_ | Pixabay Content License |
+| https://pixabay.com/videos/id-340491/ | artosuraj | Pixabay Content License |
+| https://pixabay.com/photos/india-varinasia-ganges-boats-1309206/ | TonW | Pixabay Content License |
+| https://pixabay.com/videos/id-86686/ | 21778395 | Pixabay Content License |
+| https://pixabay.com/videos/id-397352/ | artosuraj | Pixabay Content License |
+| https://pixabay.com/videos/id-396895/ | artosuraj | Pixabay Content License |
+| https://pixabay.com/videos/id-396891/ | artosuraj | Pixabay Content License |
+| https://pixabay.com/videos/id-397351/ | artosuraj | Pixabay Content License |
