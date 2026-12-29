@@ -1,28 +1,28 @@
 {
- "at": "2026-12-28T22:53:31+00:00",
+ "at": "2026-12-29T12:10:27+00:00",
  "places": [
   {
    "name": "Kashmir",
    "label": "Kashmir",
    "slug": "srinagar",
    "home": true,
-   "score": 77.2,
+   "score": 77.8,
    "parts": {
-    "yt": 39.3,
+    "yt": 39.8,
     "google": 13.4,
     "social": 15.0,
     "search": 9.6
    },
-   "yt_day": 132126,
-   "channels": 8,
+   "yt_day": 152617,
+   "channels": 9,
    "google": 200,
-   "posts": 94,
+   "posts": 92,
    "top": {
     "id": "Jn0xQ0X5U5w",
     "title": "Heavy Snowfall in Sonmarg Kashmir | Srinagar to Sonmarg Full Tour Guide | Live snowfall Kashmir Vlog",
     "channel": "AC Delhi Vlogs",
-    "views": 182331,
-    "day": 80433
+    "views": 190517,
+    "day": 67552
    },
    "was": 61.0
   },
@@ -31,48 +31,73 @@
    "label": "Goa",
    "slug": "goa",
    "home": true,
-   "score": 69.0,
+   "score": 68.3,
    "parts": {
-    "yt": 42.6,
+    "yt": 41.8,
     "google": 0.0,
-    "social": 11.4,
+    "social": 11.6,
     "search": 15.0
    },
-   "yt_day": 356905,
+   "yt_day": 273388,
    "channels": 7,
    "google": 0,
-   "posts": 31,
+   "posts": 32,
    "top": {
     "id": "RY2VTcDvWZA",
     "title": "Goa Trip Planning 2026 | ChatGPT Found Hidden Places in Goa?",
     "channel": "Anshu Swati",
-    "views": 112139,
-    "day": 194043
+    "views": 135537,
+    "day": 119802
    },
    "was": 66.7
+  },
+  {
+   "name": "Shimla",
+   "label": "Shimla",
+   "slug": "shimla",
+   "home": true,
+   "score": 58.3,
+   "parts": {
+    "yt": 37.0,
+    "google": 13.4,
+    "social": 3.6,
+    "search": 4.2
+   },
+   "yt_day": 65505,
+   "channels": 6,
+   "google": 200,
+   "posts": 2,
+   "top": {
+    "id": "p1BcZk29TlI",
+    "title": "भारत की 4 सबसे खूबसूरत ट्रेन यात्राएं! 🚂✨ | कोंकण, शिमला, अराकू और रामेश्वरम #Shorts",
+    "channel": "@TrackAlpha",
+    "views": 226736,
+    "day": 32427
+   },
+   "was": 49.1
   },
   {
    "name": "Leh",
    "label": "Ladakh (Leh)",
    "slug": "leh",
    "home": true,
-   "score": 54.3,
+   "score": 53.7,
    "parts": {
     "yt": 45.0,
     "google": 0.0,
-    "social": 5.9,
+    "social": 5.3,
     "search": 3.4
    },
-   "yt_day": 731225,
+   "yt_day": 723438,
    "channels": 3,
    "google": 0,
-   "posts": 5,
+   "posts": 4,
    "top": {
     "id": "OcV4kY2-lqs",
     "title": "Ladakh's Extreme Cold Is Unreal | Ladakh Winter Travel | Coldest Places in India#ladakh #ladakhtrip",
     "channel": "Indian Brothers Vlogs",
-    "views": 4669919,
-    "day": 714082
+    "views": 5018023,
+    "day": 707443
    },
    "was": 54.3
   },
@@ -81,23 +106,23 @@
    "label": "Vietnam",
    "slug": "vietnam",
    "home": false,
-   "score": 50.6,
+   "score": 50.2,
    "parts": {
-    "yt": 40.2,
+    "yt": 39.9,
     "google": 0.0,
-    "social": 10.3,
+    "social": 10.4,
     "search": 0.0
    },
-   "yt_day": 175508,
-   "channels": 7,
+   "yt_day": 155140,
+   "channels": 6,
    "google": 0,
    "posts": 22,
    "top": {
     "id": "wv28wvZUOkM",
     "title": "Vietnam Trip Budget Breakdown 🇻🇳 | How much does a Vietnam trip from India actually cost",
     "channel": "TEJASWI ANUMOLE",
-    "views": 377849,
-    "day": 153614
+    "views": 402588,
+    "day": 133610
    },
    "was": 48.1
   },
@@ -106,48 +131,73 @@
    "label": "Manali",
    "slug": "manali",
    "home": true,
-   "score": 49.3,
+   "score": 49.7,
    "parts": {
-    "yt": 33.9,
+    "yt": 34.6,
     "google": 0.0,
-    "social": 10.0,
+    "social": 9.7,
     "search": 5.4
    },
-   "yt_day": 26239,
-   "channels": 6,
+   "yt_day": 31902,
+   "channels": 7,
    "google": 0,
-   "posts": 20,
+   "posts": 18,
    "top": {
     "id": "wMWTavKKW1A",
     "title": "Best Places to Visit in Himachal, Ranked Honestly! #shorts #himachal #spiti #india #manali #shimla",
     "channel": "Varun | TheHostmenTales ",
-    "views": 118364,
-    "day": 16057
+    "views": 121452,
+    "day": 15325
    },
    "was": 49.2
+  },
+  {
+   "name": "Varanasi",
+   "label": "Varanasi",
+   "slug": "varanasi",
+   "home": true,
+   "score": 49.6,
+   "parts": {
+    "yt": 41.1,
+    "google": 0.0,
+    "social": 5.3,
+    "search": 3.2
+   },
+   "yt_day": 224191,
+   "channels": 3,
+   "google": 0,
+   "posts": 4,
+   "top": {
+    "id": "AQrZANC45sE",
+    "title": "😱 10 రోజులు ఒకే ట్రైన్‌లో! ₹17,000కే 6 పుణ్యక్షేత్రాలు | IRCTC Tour Package 2027 🚆 #shorts #railway",
+    "channel": "NaniGo 18 🌍🚆",
+    "views": 1048559,
+    "day": 175677
+   },
+   "was": 43.2
   },
   {
    "name": "Nepal",
    "label": "Nepal",
    "slug": "nepal",
    "home": false,
-   "score": 48.9,
+   "score": 49.2,
    "parts": {
-    "yt": 38.9,
+    "yt": 38.8,
     "google": 0.0,
-    "social": 7.6,
+    "social": 7.9,
     "search": 2.4
    },
-   "yt_day": 116671,
-   "channels": 9,
+   "yt_day": 113464,
+   "channels": 8,
    "google": 0,
-   "posts": 9,
+   "posts": 10,
    "top": {
     "id": "ijZRV3_iRDs",
     "title": "Nepal Trip Under 10,000 😱🇳🇵",
     "channel": "Culture Exchange",
-    "views": 3698099,
-    "day": 226769
+    "views": 3738186,
+    "day": 221704
    },
    "was": 47.9
   },
@@ -156,23 +206,23 @@
    "label": "Bali",
    "slug": "bali",
    "home": false,
-   "score": 47.4,
+   "score": 45.7,
    "parts": {
-    "yt": 40.1,
+    "yt": 39.8,
     "google": 0.0,
-    "social": 7.2,
+    "social": 5.9,
     "search": 0.0
    },
-   "yt_day": 169400,
-   "channels": 4,
+   "yt_day": 151984,
+   "channels": 3,
    "google": 0,
-   "posts": 8,
+   "posts": 5,
    "top": {
     "id": "6rbyFlc3K8I",
     "title": "Bali Mein ₹1 Ki Value ₹400! 😱 Itna Sasta Hai Ye Desh 🇮🇩 | Bali Travel Budget",
     "channel": "Travelwitharyann",
-    "views": 649460,
-    "day": 141288
+    "views": 660209,
+    "day": 128192
    },
    "was": 47.6
   },
@@ -181,73 +231,48 @@
    "label": "Udaipur",
    "slug": "udaipur",
    "home": true,
-   "score": 47.3,
+   "score": 45.4,
    "parts": {
     "yt": 36.8,
     "google": 0.0,
-    "social": 7.2,
+    "social": 5.3,
     "search": 3.3
    },
-   "yt_day": 62013,
+   "yt_day": 61038,
    "channels": 4,
    "google": 0,
-   "posts": 8,
+   "posts": 4,
    "top": {
     "id": "Sg__3luRBM8",
     "title": "Udaipur has become one of India's most sought-after destinations for celebrity weddings.",
     "channel": "Rishabh Dhankani",
-    "views": 1593635,
-    "day": 61900
+    "views": 1602431,
+    "day": 60932
    },
    "was": 40.0
-  },
-  {
-   "name": "Shimla",
-   "label": "Shimla",
-   "slug": "shimla",
-   "home": true,
-   "score": 47.2,
-   "parts": {
-    "yt": 37.0,
-    "google": 0.0,
-    "social": 5.9,
-    "search": 4.2
-   },
-   "yt_day": 66785,
-   "channels": 6,
-   "google": 0,
-   "posts": 5,
-   "top": {
-    "id": "p1BcZk29TlI",
-    "title": "भारत की 4 सबसे खूबसूरत ट्रेन यात्राएं! 🚂✨ | कोंकण, शिमला, अराकू और रामेश्वरम #Shorts",
-    "channel": "@TrackAlpha",
-    "views": 204730,
-    "day": 31796
-   },
-   "was": 49.1
   },
   {
    "name": "Thailand",
    "label": "Thailand",
    "slug": "thailand",
    "home": false,
-   "score": 45.0,
+   "score": 44.3,
    "parts": {
-    "yt": 34.0,
+    "yt": 33.2,
     "google": 0.0,
     "social": 11.0,
     "search": 0.0
    },
-   "yt_day": 26893,
-   "channels": 14,
+   "yt_day": 21273,
+   "channels": 12,
    "google": 0,
    "posts": 27,
    "top": {
     "id": "Juq41TLRiCI",
     "title": "Thailand, Bali Bhool Jao! 😍 Indians Ke Liye 5 Visa-Free Countries 🌍✈",
     "channel": "Travelwitharyann",
-    "views": 36168,
-    "day": 22344
+    "views": 36859,
+    "day": 16969
    },
    "was": 42.4
   },
@@ -256,39 +281,64 @@
    "label": "Meghalaya (Shillong)",
    "slug": "shillong",
    "home": true,
-   "score": 44.5,
+   "score": 43.7,
    "parts": {
     "yt": 36.4,
     "google": 0.0,
-    "social": 7.6,
+    "social": 6.9,
     "search": 0.4
    },
-   "yt_day": 497199,
+   "yt_day": 482846,
    "channels": 2,
    "google": 0,
-   "posts": 9,
+   "posts": 7,
    "top": {
     "id": "AyDNKB4I1rs",
     "title": "The Secret Side of India 🇮🇳 ।Exploring meghalaya",
     "channel": "Elite Trip ",
-    "views": 3076669,
-    "day": 481419
+    "views": 3248440,
+    "day": 467787
    },
    "was": 42.3
+  },
+  {
+   "name": "Philippines",
+   "label": "Philippines",
+   "slug": "philippines",
+   "home": false,
+   "score": 42.3,
+   "parts": {
+    "yt": 35.2,
+    "google": 0.0,
+    "social": 5.9,
+    "search": 1.2
+   },
+   "yt_day": 38312,
+   "channels": 3,
+   "google": 0,
+   "posts": 5,
+   "top": {
+    "id": "cKwUkPBMQpw",
+    "title": "Philippines Guide 2027 for Indians: VISA-FREE + direct flights!! 🇵🇭",
+    "channel": "The Curry and Pho by Himanshu and Arushi",
+    "views": 87026,
+    "day": 29815
+   },
+   "was": 31.8
   },
   {
    "name": "Russia",
    "label": "Russia",
    "slug": "russia",
    "home": false,
-   "score": 41.7,
+   "score": 41.5,
    "parts": {
-    "yt": 39.4,
+    "yt": 39.2,
     "google": 0.0,
     "social": 2.3,
     "search": 0.0
    },
-   "yt_day": 135414,
+   "yt_day": 125598,
    "channels": 3,
    "google": 0,
    "posts": 1,
@@ -296,35 +346,10 @@
     "id": "xh5TUPBmb2I",
     "title": "Scorpio-N Reached Mongolia - Russia Border 🇷🇺🇲🇳 |World Road Trip| #EP-53",
     "channel": "Indian Backpacker",
-    "views": 908100,
-    "day": 135047
+    "views": 911557,
+    "day": 125252
    },
    "was": 42.1
-  },
-  {
-   "name": "Varanasi",
-   "label": "Varanasi",
-   "slug": "varanasi",
-   "home": true,
-   "score": 41.2,
-   "parts": {
-    "yt": 34.4,
-    "google": 0.0,
-    "social": 3.6,
-    "search": 3.2
-   },
-   "yt_day": 237045,
-   "channels": 2,
-   "google": 0,
-   "posts": 2,
-   "top": {
-    "id": "AQrZANC45sE",
-    "title": "😱 10 రోజులు ఒకే ట్రైన్‌లో! ₹17,000కే 6 పుణ్యక్షేత్రాలు | IRCTC Tour Package 2027 🚆 #shorts #railway",
-    "channel": "NaniGo 18 🌍🚆",
-    "views": 1018026,
-    "day": 187993
-   },
-   "was": 43.2
   },
   {
    "name": "Maldives",
@@ -333,12 +358,12 @@
    "home": false,
    "score": 41.0,
    "parts": {
-    "yt": 32.8,
+    "yt": 32.7,
     "google": 0.0,
     "social": 4.6,
     "search": 3.7
    },
-   "yt_day": 18550,
+   "yt_day": 18172,
    "channels": 3,
    "google": 0,
    "posts": 3,
@@ -346,33 +371,58 @@
     "id": "RZkcGIDgxbs",
     "title": "Maldives Under ₹40,000 🇲🇻 | Complete Budget Travel Guide, Itinerary & Tips | Maldives on a Budget",
     "channel": "Distance between",
-    "views": 386968,
-    "day": 16336
+    "views": 388880,
+    "day": 16042
    },
    "was": 40.3
+  },
+  {
+   "name": "Dubai",
+   "label": "Dubai",
+   "slug": "dubai",
+   "home": false,
+   "score": 39.7,
+   "parts": {
+    "yt": 33.2,
+    "google": 0.0,
+    "social": 0,
+    "search": 6.5
+   },
+   "yt_day": 21002,
+   "channels": 4,
+   "google": 0,
+   "posts": 0,
+   "top": {
+    "id": "HYFcNCA2fCM",
+    "title": "Finally dubai la pohchlo 🇦🇪🥹 First International Trip 😱",
+    "channel": "Rushikesh Gadekar vlogs",
+    "views": 182980,
+    "day": 12778
+   },
+   "was": 38.5
   },
   {
    "name": "Jaisalmer",
    "label": "Jaisalmer",
    "slug": "jaisalmer",
    "home": true,
-   "score": 40.9,
+   "score": 38.4,
    "parts": {
-    "yt": 31.4,
+    "yt": 31.2,
     "google": 0.0,
-    "social": 5.9,
+    "social": 3.6,
     "search": 3.6
    },
-   "yt_day": 81488,
+   "yt_day": 74769,
    "channels": 2,
    "google": 0,
-   "posts": 5,
+   "posts": 2,
    "top": {
     "id": "qTfmj3WHLlI",
     "title": "Jaisalmer Travel Guide | Places to Visit, Desert Safari, Budget & Complete Itinerary",
     "channel": "Etriptodotin",
-    "views": 256391,
-    "day": 78763
+    "views": 274404,
+    "day": 72047
    },
    "was": 0
   },
@@ -381,14 +431,14 @@
    "label": "Coorg",
    "slug": "coorg",
    "home": true,
-   "score": 38.3,
+   "score": 38.2,
    "parts": {
-    "yt": 28.3,
+    "yt": 28.2,
     "google": 0.0,
     "social": 0,
     "search": 10.0
    },
-   "yt_day": 26616,
+   "yt_day": 25609,
    "channels": 2,
    "google": 0,
    "posts": 0,
@@ -396,58 +446,33 @@
     "id": "zre8AnM6irk",
     "title": "కర్ణాటకలోని టాప్ 8 అద్భుతమైన ప్రదేశాలు 😍 | Top 8 Tourist Places in Karnataka, India 🇮🇳",
     "channel": "K Point India",
-    "views": 500852,
-    "day": 53222
+    "views": 510237,
+    "day": 51208
    },
    "was": 43.1
-  },
-  {
-   "name": "Dubai",
-   "label": "Dubai",
-   "slug": "dubai",
-   "home": false,
-   "score": 38.2,
-   "parts": {
-    "yt": 31.7,
-    "google": 0.0,
-    "social": 0,
-    "search": 6.5
-   },
-   "yt_day": 13528,
-   "channels": 3,
-   "google": 0,
-   "posts": 0,
-   "top": {
-    "id": "HYFcNCA2fCM",
-    "title": "Finally dubai la pohchlo 🇦🇪🥹 First International Trip 😱",
-    "channel": "Rushikesh Gadekar vlogs",
-    "views": 182836,
-    "day": 13282
-   },
-   "was": 38.5
   },
   {
    "name": "Rameswaram",
    "label": "Rameswaram",
    "slug": "rameswaram",
    "home": true,
-   "score": 37.9,
+   "score": 36.0,
    "parts": {
-    "yt": 37.9,
+    "yt": 36.0,
     "google": 0.0,
     "social": 0,
     "search": 0.0
    },
-   "yt_day": 87203,
-   "channels": 4,
+   "yt_day": 48354,
+   "channels": 3,
    "google": 0,
    "posts": 0,
    "top": {
-    "id": "mrRl72aXe3A",
-    "title": "Rameswaram Railway Station 🇮🇳 | India Ka Aakhri Railway Station?APJ Abdul Kalam Ki Janmabhoomi! �",
-    "channel": "SHAHNAWAZ VLOGS",
-    "views": 363561,
-    "day": 38678
+    "id": "p1BcZk29TlI",
+    "title": "भारत की 4 सबसे खूबसूरत ट्रेन यात्राएं! 🚂✨ | कोंकण, शिमला, अराकू और रामेश्वरम #Shorts",
+    "channel": "@TrackAlpha",
+    "views": 226736,
+    "day": 32427
    },
    "was": 38.0
   },
@@ -456,23 +481,23 @@
    "label": "Switzerland",
    "slug": "switzerland",
    "home": false,
-   "score": 34.6,
+   "score": 35.9,
    "parts": {
-    "yt": 28.7,
+    "yt": 28.6,
     "google": 0.0,
-    "social": 5.9,
+    "social": 7.3,
     "search": 0.0
    },
-   "yt_day": 5428,
+   "yt_day": 5332,
    "channels": 3,
    "google": 0,
-   "posts": 5,
+   "posts": 8,
    "top": {
     "id": "luvxUeGB5hM",
     "title": "Switzerland of India?🏡Gulmarg, Kashmir in Winter & Summer| Ramsha Sultan #kashmir #kashmirtourism",
     "channel": "Ramsha Sultan",
-    "views": 156783,
-    "day": 5949
+    "views": 157452,
+    "day": 5851
    },
    "was": 28.4
   },
@@ -483,21 +508,21 @@
    "home": true,
    "score": 34.4,
    "parts": {
-    "yt": 22.3,
+    "yt": 21.4,
     "google": 0.0,
-    "social": 8.9,
+    "social": 9.7,
     "search": 3.2
    },
-   "yt_day": 22600,
+   "yt_day": 15099,
    "channels": 1,
    "google": 0,
-   "posts": 14,
+   "posts": 18,
    "top": {
     "id": "4s5NVy9Uf1w",
     "title": "हवा महल से जयपुर के 13 प्रसिद्ध पर्यटन स्थल कितनी दूर हैं? 😍 | Jaipur Travel Guide | #shorts",
     "channel": "Trackmy Safar",
-    "views": 18191,
-    "day": 22600
+    "views": 20510,
+    "day": 15099
    },
    "was": 0
   },
@@ -506,89 +531,39 @@
    "label": "Darjeeling",
    "slug": "darjeeling",
    "home": true,
-   "score": 33.4,
+   "score": 34.2,
    "parts": {
     "yt": 25.2,
     "google": 0.0,
-    "social": 4.6,
+    "social": 5.3,
     "search": 3.6
    },
-   "yt_day": 8831,
+   "yt_day": 8717,
    "channels": 2,
    "google": 0,
-   "posts": 3,
+   "posts": 4,
    "top": {
     "id": "G_4VUkSbM6U",
     "title": "Darjeeling 3 Days Budget Trip Under ₹5500 | Offbeat Itinerary #shorts #darjeeling#travel #travelvlog",
     "channel": "journeywithzimy",
-    "views": 237928,
-    "day": 8113
+    "views": 239551,
+    "day": 8017
    },
    "was": 34.3
-  },
-  {
-   "name": "Philippines",
-   "label": "Philippines",
-   "slug": "philippines",
-   "home": false,
-   "score": 33.2,
-   "parts": {
-    "yt": 25.2,
-    "google": 0.0,
-    "social": 6.8,
-    "search": 1.2
-   },
-   "yt_day": 8573,
-   "channels": 2,
-   "google": 0,
-   "posts": 7,
-   "top": {
-    "id": "yUKm-moLnng",
-    "title": "Philippines Visa Free for Indians | 14 Days Without Visa + 5-Day Island Itinerary (Malayalam)",
-    "channel": "Abu Hatim",
-    "views": 121517,
-    "day": 8462
-   },
-   "was": 31.8
-  },
-  {
-   "name": "Hanoi",
-   "label": "Hanoi",
-   "slug": "hanoi",
-   "home": false,
-   "score": 32.5,
-   "parts": {
-    "yt": 27.3,
-    "google": 0.0,
-    "social": 0,
-    "search": 5.1
-   },
-   "yt_day": 18890,
-   "channels": 2,
-   "google": 0,
-   "posts": 0,
-   "top": {
-    "id": "N3rBTn7QujA",
-    "title": "Vietnam Trip from India | Budget Travel Guide, E-Visa, Hanoi to Ho Chi Minh City (Malayalam)",
-    "channel": "Abu Hatim",
-    "views": 544015,
-    "day": 37694
-   },
-   "was": 29.4
   },
   {
    "name": "Dharamshala",
    "label": "Dharamshala",
    "slug": "dharamshala",
    "home": true,
-   "score": 31.9,
+   "score": 31.8,
    "parts": {
-    "yt": 31.9,
+    "yt": 31.8,
     "google": 0.0,
     "social": 0,
     "search": 0.0
    },
-   "yt_day": 96063,
+   "yt_day": 94022,
    "channels": 2,
    "google": 0,
    "posts": 0,
@@ -596,160 +571,185 @@
     "id": "cmGQdOX_xco",
     "title": "NOT How I Expected My Himachal Trip to Start! 🚍😭",
     "channel": "DCT EATS",
-    "views": 2175654,
-    "day": 95997
+    "views": 2181428,
+    "day": 93957
    },
    "was": 32.0
-  },
-  {
-   "name": "Japan",
-   "label": "Japan",
-   "slug": "japan",
-   "home": false,
-   "score": 30.4,
-   "parts": {
-    "yt": 11.2,
-    "google": 0.0,
-    "social": 9.1,
-    "search": 10.0
-   },
-   "yt_day": 56,
-   "channels": 2,
-   "google": 0,
-   "posts": 15,
-   "top": {
-    "id": "ABOv5FRtec8",
-    "title": "Japan Nahi… Udaipur Hai! Budget Mein Foreign Wali Feel #shorts",
-    "channel": "Safar Budget Mein",
-    "views": 913,
-    "day": 108
-   },
-   "was": 35.8
   },
   {
    "name": "Kanyakumari",
    "label": "Kanyakumari",
    "slug": "kanyakumari",
    "home": true,
-   "score": 28.7,
+   "score": 30.0,
    "parts": {
     "yt": 25.9,
     "google": 0.0,
-    "social": 2.3,
+    "social": 3.6,
     "search": 0.5
    },
-   "yt_day": 11281,
+   "yt_day": 11089,
    "channels": 2,
    "google": 0,
-   "posts": 1,
+   "posts": 2,
    "top": {
     "id": "1I9vXt7AH3g",
     "title": "India's Last Point |Kanyakumari Travel Guide #shorts #tamilnadu #travel #nature #kanyakumari",
     "channel": "GoWith_Nikhil",
-    "views": 258029,
-    "day": 10138
+    "views": 258231,
+    "day": 9930
    },
    "was": 26.5
   },
   {
-   "name": "Malaysia",
-   "label": "Malaysia",
-   "slug": "malaysia",
+   "name": "Japan",
+   "label": "Japan",
+   "slug": "japan",
    "home": false,
-   "score": 27.7,
+   "score": 29.5,
    "parts": {
-    "yt": 21.3,
+    "yt": 11.1,
     "google": 0.0,
-    "social": 6.4,
-    "search": 0.0
+    "social": 8.5,
+    "search": 10.0
    },
-   "yt_day": 14492,
-   "channels": 1,
-   "google": 0,
-   "posts": 6,
-   "top": {
-    "id": "de5RvQ4vNoY",
-    "title": "6 travel rules that changed for Indians in 2026 🇮🇳",
-    "channel": "The Curry and Pho by Himanshu and Arushi",
-    "views": 112543,
-    "day": 14492
-   },
-   "was": 27.5
-  },
-  {
-   "name": "Tawang",
-   "label": "Tawang",
-   "slug": "tawang",
-   "home": true,
-   "score": 26.4,
-   "parts": {
-    "yt": 18.7,
-    "google": 0.0,
-    "social": 6.8,
-    "search": 0.8
-   },
-   "yt_day": 852,
+   "yt_day": 52,
    "channels": 2,
    "google": 0,
-   "posts": 7,
+   "posts": 12,
    "top": {
-    "id": "RJdtLOXPuGs",
-    "title": "Arunachal Pradesh 5-Day Trip Budget Under ₹11,000! 🏔️💸",
-    "channel": "Ghoomne Ke Keede ",
-    "views": 21472,
-    "day": 784
+    "id": "ABOv5FRtec8",
+    "title": "Japan Nahi… Udaipur Hai! Budget Mein Foreign Wali Feel #shorts",
+    "channel": "Safar Budget Mein",
+    "views": 913,
+    "day": 101
    },
-   "was": 26.1
+   "was": 35.8
   },
   {
    "name": "Kathmandu",
    "label": "Kathmandu",
    "slug": "kathmandu",
    "home": false,
-   "score": 25.9,
+   "score": 28.1,
    "parts": {
-    "yt": 25.9,
+    "yt": 25.8,
     "google": 0.0,
-    "social": 0,
+    "social": 2.3,
     "search": 0.0
    },
-   "yt_day": 113384,
+   "yt_day": 110852,
    "channels": 1,
    "google": 0,
-   "posts": 0,
+   "posts": 1,
    "top": {
     "id": "ijZRV3_iRDs",
     "title": "Nepal Trip Under 10,000 😱🇳🇵",
     "channel": "Culture Exchange",
-    "views": 3698099,
-    "day": 226769
+    "views": 3738186,
+    "day": 221704
    },
    "was": 26.0
   },
   {
-   "name": "Bhutan",
-   "label": "Bhutan",
-   "slug": "bhutan",
-   "home": false,
-   "score": 25.7,
+   "name": "Hampi",
+   "label": "Hampi",
+   "slug": "hampi",
+   "home": true,
+   "score": 27.8,
    "parts": {
-    "yt": 19.3,
+    "yt": 22.6,
     "google": 0.0,
-    "social": 6.4,
-    "search": 0.0
+    "social": 4.6,
+    "search": 0.6
    },
-   "yt_day": 324,
-   "channels": 4,
+   "yt_day": 25604,
+   "channels": 1,
    "google": 0,
-   "posts": 6,
+   "posts": 3,
    "top": {
-    "id": "Ywkk5S7_qgw",
-    "title": "5 Countries Indians Can Visit Without a Visa or Passport! 🌍🇮🇳 #passport #shorts",
-    "channel": "Bhavesh ka facts",
-    "views": 4685,
-    "day": 477
+    "id": "zre8AnM6irk",
+    "title": "కర్ణాటకలోని టాప్ 8 అద్భుతమైన ప్రదేశాలు 😍 | Top 8 Tourist Places in Karnataka, India 🇮🇳",
+    "channel": "K Point India",
+    "views": 510237,
+    "day": 51208
+   },
+   "was": 29.4
+  },
+  {
+   "name": "Hanoi",
+   "label": "Hanoi",
+   "slug": "hanoi",
+   "home": false,
+   "score": 27.0,
+   "parts": {
+    "yt": 21.9,
+    "google": 0.0,
+    "social": 0,
+    "search": 5.1
+   },
+   "yt_day": 18612,
+   "channels": 1,
+   "google": 0,
+   "posts": 0,
+   "top": {
+    "id": "N3rBTn7QujA",
+    "title": "Vietnam Trip from India | Budget Travel Guide, E-Visa, Hanoi to Ho Chi Minh City (Malayalam)",
+    "channel": "Abu Hatim",
+    "views": 557846,
+    "day": 37225
+   },
+   "was": 29.4
+  },
+  {
+   "name": "Puri",
+   "label": "Puri",
+   "slug": "puri",
+   "home": true,
+   "score": 26.4,
+   "parts": {
+    "yt": 23.3,
+    "google": 0.0,
+    "social": 0,
+    "search": 3.1
+   },
+   "yt_day": 4372,
+   "channels": 2,
+   "google": 0,
+   "posts": 0,
+   "top": {
+    "id": "Aq6GRmojODY",
+    "title": "जगन्नाथ पुरी यात्रा कैसे करें? 🚩 Jagannath Puri 3 Days Budget Trip Plan  #JagannathPuri #PuriTrip",
+    "channel": "Mukul Arora",
+    "views": 4203,
+    "day": 4322
    },
    "was": 0
+  },
+  {
+   "name": "Sri Lanka",
+   "label": "Sri Lanka",
+   "slug": "sri-lanka",
+   "home": false,
+   "score": 25.3,
+   "parts": {
+    "yt": 17.1,
+    "google": 0.0,
+    "social": 8.2,
+    "search": 0.0
+   },
+   "yt_day": 468,
+   "channels": 2,
+   "google": 0,
+   "posts": 11,
+   "top": {
+    "id": "B8Unb7cs8-M",
+    "title": "Complete Sri Lanka Trip Cost from India | Flights, Hotels, Food & Shopping #travel #srilanka #yt",
+    "channel": "Renuka Anthwal",
+    "views": 8757,
+    "day": 463
+   },
+   "was": 27.3
   }
  ],
  "videos": [
@@ -757,11 +757,11 @@
    "id": "OcV4kY2-lqs",
    "title": "Ladakh's Extreme Cold Is Unreal | Ladakh Winter Travel | Coldest Places in India#ladakh #ladakhtrip",
    "channel": "Indian Brothers Vlogs",
-   "subs": 17500,
-   "views": 4669919,
-   "likes": 52721,
-   "comments": 723,
-   "day": 714082,
+   "subs": 17700,
+   "views": 5018023,
+   "likes": 56572,
+   "comments": 756,
+   "day": 707443,
    "sec": 26,
    "at": "2026-12-22T09:56:17Z",
    "places": [
@@ -769,45 +769,14 @@
    ]
   },
   {
-   "id": "_ID3Xq4_LUk",
-   "title": "Goa Trip Gone Wrong 😱💔 #shorts #comedy #funny #viralshorts",
-   "channel": "Viraj Dhali",
-   "subs": 2430000,
-   "views": 1352412,
-   "likes": 27847,
-   "comments": 33,
-   "day": 570607,
-   "sec": 68,
-   "at": "2026-12-26T14:00:32Z",
-   "places": [
-    "Goa"
-   ]
-  },
-  {
-   "id": "VeDbvWZ3ZGs",
-   "title": "Why Is Goa Losing Its Tourists?",
-   "channel": "Mohit Rajput",
-   "subs": 153000,
-   "views": 1637354,
-   "likes": 41362,
-   "comments": 1174,
-   "day": 492425,
-   "sec": 40,
-   "at": "2026-12-25T15:05:24Z",
-   "places": [
-    "Goa",
-    "Vietnam"
-   ]
-  },
-  {
    "id": "AyDNKB4I1rs",
    "title": "The Secret Side of India 🇮🇳 ।Exploring meghalaya",
    "channel": "Elite Trip ",
-   "subs": 26600,
-   "views": 3076669,
-   "likes": 76274,
-   "comments": 182,
-   "day": 481419,
+   "subs": 27600,
+   "views": 3248440,
+   "likes": 80650,
+   "comments": 188,
+   "day": 467787,
    "sec": 40,
    "at": "2026-12-22T13:30:43Z",
    "places": [
@@ -815,70 +784,42 @@
    ]
   },
   {
-   "id": "wS-bnRR_OX4",
-   "title": "No Road No Flights❌ KASHMIR HEAVY SNOWFALL RECORDED | INDIAN RAILWAYS PROUD MOMENT #railways #shorts",
-   "channel": "Cartoon Carwala",
-   "subs": 103000,
-   "views": 453078,
-   "likes": 9810,
-   "comments": 227,
-   "day": 356793,
-   "sec": 45,
-   "at": "2026-12-27T16:24:55Z",
+   "id": "tARUH_xf98s",
+   "title": "Indian currency will be accepted in nepal 🇳🇵 #travel #nepal",
+   "channel": "Rehan Fact",
+   "subs": 189000,
+   "views": 5207680,
+   "likes": 38963,
+   "comments": 224,
+   "day": 262974,
+   "sec": 54,
+   "at": "2026-12-09T16:54:04Z",
    "places": [
-    "Kashmir"
+    "Nepal"
    ]
   },
   {
-   "id": "LW-0HCbp56Y",
-   "title": "Why Is Goa Empty in Peak Season? 😱 #shorts #goatourism",
-   "channel": "Anukul Suresh",
-   "subs": 3840,
-   "views": 969738,
-   "likes": 33256,
-   "comments": 2571,
-   "day": 288045,
-   "sec": 99,
-   "at": "2026-12-25T14:05:35Z",
-   "places": [
-    "Goa"
-   ]
-  },
-  {
-   "id": "yEzxB7W0x10",
-   "title": "Why are tourists moving away from Goa?",
-   "channel": "nbk8.8",
-   "subs": 29700,
-   "views": 694207,
-   "likes": 0,
-   "comments": 127,
-   "day": 255195,
-   "sec": 50,
-   "at": "2026-12-26T05:36:17Z",
-   "places": []
-  },
-  {
-   "id": "TDveLKV8ug4",
-   "title": "Rameshwaram Travel Guide | Rameshwaram to Dhanushkodi | Places to Visit, Budget & Complete Itinerary",
-   "channel": "Universal Adventures",
-   "subs": 5060,
-   "views": 338934,
-   "likes": 5573,
-   "comments": 68,
-   "day": 240047,
-   "sec": 82,
-   "at": "2026-12-27T13:00:19Z",
+   "id": "jw2V_8y9ZGo",
+   "title": "India’s Most Peaceful State | Mizoram | Northeast India",
+   "channel": "Kanishk Gupta",
+   "subs": 2210000,
+   "views": 5361817,
+   "likes": 78435,
+   "comments": 4001,
+   "day": 223731,
+   "sec": 1335,
+   "at": "2026-12-05T13:00:08Z",
    "places": []
   },
   {
    "id": "ijZRV3_iRDs",
    "title": "Nepal Trip Under 10,000 😱🇳🇵",
    "channel": "Culture Exchange",
-   "subs": 279000,
-   "views": 3698099,
-   "likes": 71495,
-   "comments": 370,
-   "day": 226769,
+   "subs": 280000,
+   "views": 3738186,
+   "likes": 72656,
+   "comments": 374,
+   "day": 221704,
    "sec": 107,
    "at": "2026-12-12T15:30:22Z",
    "places": [
@@ -887,42 +828,40 @@
    ]
   },
   {
-   "id": "jw2V_8y9ZGo",
-   "title": "India’s Most Peaceful State | Mizoram | Northeast India",
-   "channel": "Kanishk Gupta",
-   "subs": 2210000,
-   "views": 5307686,
-   "likes": 78024,
-   "comments": 3987,
-   "day": 226707,
-   "sec": 1335,
-   "at": "2026-12-05T13:00:08Z",
+   "id": "KamLmU6WjdE",
+   "title": "Trip To Kuldara Village With Reo | Most Haunted Village Of India😰 | Anant Rastogi ",
+   "channel": "Anant Rastogi",
+   "subs": 19200000,
+   "views": 3592952,
+   "likes": 23566,
+   "comments": 1338,
+   "day": 196860,
+   "sec": 663,
+   "at": "2026-12-11T06:08:38Z",
    "places": []
   },
   {
-   "id": "RY2VTcDvWZA",
-   "title": "Goa Trip Planning 2026 | ChatGPT Found Hidden Places in Goa?",
-   "channel": "Anshu Swati",
-   "subs": 116000,
-   "views": 112139,
-   "likes": 4815,
-   "comments": 101,
-   "day": 194043,
-   "sec": 35,
-   "at": "2026-12-28T09:01:20Z",
-   "places": [
-    "Goa"
-   ]
+   "id": "TDveLKV8ug4",
+   "title": "Rameshwaram Travel Guide | Rameshwaram to Dhanushkodi | Places to Visit, Budget & Complete Itinerary",
+   "channel": "Universal Adventures",
+   "subs": 5340,
+   "views": 349360,
+   "likes": 5720,
+   "comments": 71,
+   "day": 177757,
+   "sec": 82,
+   "at": "2026-12-27T13:00:19Z",
+   "places": []
   },
   {
    "id": "AQrZANC45sE",
    "title": "😱 10 రోజులు ఒకే ట్రైన్‌లో! ₹17,000కే 6 పుణ్యక్షేత్రాలు | IRCTC Tour Package 2027 🚆 #shorts #railway",
    "channel": "NaniGo 18 🌍🚆",
-   "subs": 9400,
-   "views": 1018026,
-   "likes": 24002,
-   "comments": 92,
-   "day": 187993,
+   "subs": 9610,
+   "views": 1048559,
+   "likes": 24877,
+   "comments": 96,
+   "day": 175677,
    "sec": 98,
    "at": "2026-12-23T12:55:35Z",
    "places": [
@@ -930,46 +869,104 @@
    ]
   },
   {
-   "id": "M2Y04AYvHp8",
-   "title": "Forget Beaches! Goa’s This Most Unique Dam Will Blow Your Mind",
-   "channel": "Dream Vacay",
-   "subs": 2520,
-   "views": 4494186,
-   "likes": 30344,
-   "comments": 156,
-   "day": 183914,
-   "sec": 17,
-   "at": "2026-12-04T12:25:09Z",
-   "places": [
-    "Goa"
-   ]
-  },
-  {
    "id": "u3f1x9SJ4yo",
    "title": "Bali & Thailand velladam aapeyandi! 😱🏝️#vietnam #travel #facts #shorts",
    "channel": "IamSandeep Patel",
-   "subs": 149000,
-   "views": 1334742,
-   "likes": 26861,
-   "comments": 181,
-   "day": 157674,
+   "subs": 151000,
+   "views": 1371805,
+   "likes": 27683,
+   "comments": 187,
+   "day": 152107,
    "sec": 50,
    "at": "2026-12-20T11:43:36Z",
    "places": []
+  },
+  {
+   "id": "X8Rm3UREkVc",
+   "title": "Delhi to Leh 🏔️ | 1,020 KM Himalayan Journey! #shorts",
+   "channel": "Veda English",
+   "subs": 3500,
+   "views": 287169,
+   "likes": 741,
+   "comments": 5,
+   "day": 144600,
+   "sec": 12,
+   "at": "2026-12-27T12:30:41Z",
+   "places": [
+    "Leh"
+   ]
   },
   {
    "id": "wv28wvZUOkM",
    "title": "Vietnam Trip Budget Breakdown 🇻🇳 | How much does a Vietnam trip from India actually cost",
    "channel": "TEJASWI ANUMOLE",
    "subs": 294000,
-   "views": 377849,
-   "likes": 10384,
-   "comments": 69,
-   "day": 153614,
+   "views": 402588,
+   "likes": 10989,
+   "comments": 70,
+   "day": 133610,
    "sec": 93,
    "at": "2026-12-26T11:51:31Z",
    "places": [
     "Vietnam"
+   ]
+  },
+  {
+   "id": "mZbOPMAVAPA",
+   "title": "Im scary 😱😱🇳🇵#nepal #india #bangladesh #travel #adventure #pakistan #somsom",
+   "channel": "Som Som ",
+   "subs": 63800,
+   "views": 560375,
+   "likes": 4362,
+   "comments": 30,
+   "day": 129665,
+   "sec": 23,
+   "at": "2026-12-25T04:27:13Z",
+   "places": [
+    "Nepal"
+   ]
+  },
+  {
+   "id": "6rbyFlc3K8I",
+   "title": "Bali Mein ₹1 Ki Value ₹400! 😱 Itna Sasta Hai Ye Desh 🇮🇩 | Bali Travel Budget",
+   "channel": "Travelwitharyann",
+   "subs": 138000,
+   "views": 660209,
+   "likes": 18344,
+   "comments": 1630,
+   "day": 128192,
+   "sec": 61,
+   "at": "2026-12-24T08:34:15Z",
+   "places": [
+    "Bali"
+   ]
+  },
+  {
+   "id": "DuvgW0qfQ_k",
+   "title": "Ayodhya 2 Day Budget Itinerary Under ₹2,500 | Ram Mandir Darshan & Stay Guide #shorts #ayodhya",
+   "channel": "Travelsimplified",
+   "subs": 1410,
+   "views": 381728,
+   "likes": 7964,
+   "comments": 622,
+   "day": 126939,
+   "sec": 74,
+   "at": "2026-12-26T12:00:07Z",
+   "places": []
+  },
+  {
+   "id": "xh5TUPBmb2I",
+   "title": "Scorpio-N Reached Mongolia - Russia Border 🇷🇺🇲🇳 |World Road Trip| #EP-53",
+   "channel": "Indian Backpacker",
+   "subs": 3730000,
+   "views": 911557,
+   "likes": 18204,
+   "comments": 278,
+   "day": 125252,
+   "sec": 2110,
+   "at": "2026-12-22T05:30:28Z",
+   "places": [
+    "Russia"
    ]
   }
  ],
@@ -978,11 +975,11 @@
    "id": "OcV4kY2-lqs",
    "title": "Ladakh's Extreme Cold Is Unreal | Ladakh Winter Travel | Coldest Places in India#ladakh #ladakhtrip",
    "channel": "Indian Brothers Vlogs",
-   "subs": 17500,
-   "views": 4669919,
-   "likes": 52721,
-   "comments": 723,
-   "day": 714082,
+   "subs": 17700,
+   "views": 5018023,
+   "likes": 56572,
+   "comments": 756,
+   "day": 707443,
    "sec": 26,
    "at": "2026-12-22T09:56:17Z",
    "places": [
@@ -990,30 +987,14 @@
    ]
   },
   {
-   "id": "VeDbvWZ3ZGs",
-   "title": "Why Is Goa Losing Its Tourists?",
-   "channel": "Mohit Rajput",
-   "subs": 153000,
-   "views": 1637354,
-   "likes": 41362,
-   "comments": 1174,
-   "day": 492425,
-   "sec": 40,
-   "at": "2026-12-25T15:05:24Z",
-   "places": [
-    "Goa",
-    "Vietnam"
-   ]
-  },
-  {
    "id": "AyDNKB4I1rs",
    "title": "The Secret Side of India 🇮🇳 ।Exploring meghalaya",
    "channel": "Elite Trip ",
-   "subs": 26600,
-   "views": 3076669,
-   "likes": 76274,
-   "comments": 182,
-   "day": 481419,
+   "subs": 27600,
+   "views": 3248440,
+   "likes": 80650,
+   "comments": 188,
+   "day": 467787,
    "sec": 40,
    "at": "2026-12-22T13:30:43Z",
    "places": [
@@ -1021,55 +1002,29 @@
    ]
   },
   {
-   "id": "LW-0HCbp56Y",
-   "title": "Why Is Goa Empty in Peak Season? 😱 #shorts #goatourism",
-   "channel": "Anukul Suresh",
-   "subs": 3840,
-   "views": 969738,
-   "likes": 33256,
-   "comments": 2571,
-   "day": 288045,
-   "sec": 99,
-   "at": "2026-12-25T14:05:35Z",
+   "id": "tARUH_xf98s",
+   "title": "Indian currency will be accepted in nepal 🇳🇵 #travel #nepal",
+   "channel": "Rehan Fact",
+   "subs": 189000,
+   "views": 5207680,
+   "likes": 38963,
+   "comments": 224,
+   "day": 262974,
+   "sec": 54,
+   "at": "2026-12-09T16:54:04Z",
    "places": [
-    "Goa"
+    "Nepal"
    ]
-  },
-  {
-   "id": "yEzxB7W0x10",
-   "title": "Why are tourists moving away from Goa?",
-   "channel": "nbk8.8",
-   "subs": 29700,
-   "views": 694207,
-   "likes": 0,
-   "comments": 127,
-   "day": 255195,
-   "sec": 50,
-   "at": "2026-12-26T05:36:17Z",
-   "places": []
-  },
-  {
-   "id": "TDveLKV8ug4",
-   "title": "Rameshwaram Travel Guide | Rameshwaram to Dhanushkodi | Places to Visit, Budget & Complete Itinerary",
-   "channel": "Universal Adventures",
-   "subs": 5060,
-   "views": 338934,
-   "likes": 5573,
-   "comments": 68,
-   "day": 240047,
-   "sec": 82,
-   "at": "2026-12-27T13:00:19Z",
-   "places": []
   },
   {
    "id": "ijZRV3_iRDs",
    "title": "Nepal Trip Under 10,000 😱🇳🇵",
    "channel": "Culture Exchange",
-   "subs": 279000,
-   "views": 3698099,
-   "likes": 71495,
-   "comments": 370,
-   "day": 226769,
+   "subs": 280000,
+   "views": 3738186,
+   "likes": 72656,
+   "comments": 374,
+   "day": 221704,
    "sec": 107,
    "at": "2026-12-12T15:30:22Z",
    "places": [
@@ -1078,18 +1033,59 @@
    ]
   },
   {
+   "id": "TDveLKV8ug4",
+   "title": "Rameshwaram Travel Guide | Rameshwaram to Dhanushkodi | Places to Visit, Budget & Complete Itinerary",
+   "channel": "Universal Adventures",
+   "subs": 5340,
+   "views": 349360,
+   "likes": 5720,
+   "comments": 71,
+   "day": 177757,
+   "sec": 82,
+   "at": "2026-12-27T13:00:19Z",
+   "places": []
+  },
+  {
    "id": "AQrZANC45sE",
    "title": "😱 10 రోజులు ఒకే ట్రైన్‌లో! ₹17,000కే 6 పుణ్యక్షేత్రాలు | IRCTC Tour Package 2027 🚆 #shorts #railway",
    "channel": "NaniGo 18 🌍🚆",
-   "subs": 9400,
-   "views": 1018026,
-   "likes": 24002,
-   "comments": 92,
-   "day": 187993,
+   "subs": 9610,
+   "views": 1048559,
+   "likes": 24877,
+   "comments": 96,
+   "day": 175677,
    "sec": 98,
    "at": "2026-12-23T12:55:35Z",
    "places": [
     "Varanasi"
+   ]
+  },
+  {
+   "id": "u3f1x9SJ4yo",
+   "title": "Bali & Thailand velladam aapeyandi! 😱🏝️#vietnam #travel #facts #shorts",
+   "channel": "IamSandeep Patel",
+   "subs": 151000,
+   "views": 1371805,
+   "likes": 27683,
+   "comments": 187,
+   "day": 152107,
+   "sec": 50,
+   "at": "2026-12-20T11:43:36Z",
+   "places": []
+  },
+  {
+   "id": "X8Rm3UREkVc",
+   "title": "Delhi to Leh 🏔️ | 1,020 KM Himalayan Journey! #shorts",
+   "channel": "Veda English",
+   "subs": 3500,
+   "views": 287169,
+   "likes": 741,
+   "comments": 5,
+   "day": 144600,
+   "sec": 12,
+   "at": "2026-12-27T12:30:41Z",
+   "places": [
+    "Leh"
    ]
   }
  ],
@@ -1097,242 +1093,233 @@
   {
    "name": "Vimal Pandey",
    "id": "UC4oySDwy16Ii2N_8o7kFGgA",
-   "subs": 28400,
-   "median": 121468,
+   "subs": 28500,
+   "median": 121516,
    "week": 0.7,
    "shorts": 100,
    "n": 49,
    "best": {
     "id": "LDn7vMD8LG0",
     "title": "10 Must Visit Temples in India 🇮🇳🙏 #Shorts #travel #viral #1million #new #trending #temples",
-    "views": 4130692
+    "views": 4130769
    }
   },
   {
    "name": "TopGalaxy",
    "id": "UCHPMJ9tnADcX0-zDApNSP1Q",
    "subs": 35600,
-   "median": 36070,
+   "median": 36087,
    "week": 2.1,
    "shorts": 100,
    "n": 50,
    "best": {
     "id": "L1o-vnJ2-Qg",
     "title": "7 Must-Visit Places in Kerala 🌴😍 | God's Own Country 🇮🇳 #shorts",
-    "views": 2545577
+    "views": 2553051
    }
   },
   {
    "name": "Travelling Knowledge Shorts",
    "id": "UCtvhkIJhB6U_7uIB4LBEcSw",
-   "subs": 20500,
-   "median": 28952,
+   "subs": 21100,
+   "median": 30483,
    "week": 7.8,
    "shorts": 100,
    "n": 50,
    "best": {
     "id": "WY-KIoGdPOI",
     "title": "Manali-Kasol छोड़ो! सिर्फ ₹800 में Sangla Valley Plan #shorts",
-    "views": 2214747
-   }
-  },
-  {
-   "name": "Explore with Suraj ",
-   "id": "UCpVOfX3aEilF--L9N-lypDw",
-   "subs": 161000,
-   "median": 16374,
-   "week": 6.1,
-   "shorts": 90,
-   "n": 50,
-   "best": {
-    "id": "dZA33faVMcI",
-    "title": "Welcome to Bali, Indonesia – The Island of Gods! 😍🌴",
-    "views": 2344730
+    "views": 2244061
    }
   },
   {
    "name": "GHUMNE CHALO ",
    "id": "UCMiRrG1T8KC96TlpXMFQKaw",
-   "subs": 738,
-   "median": 15534,
+   "subs": 746,
+   "median": 16954,
    "week": 1.8,
    "shorts": 100,
    "n": 30,
    "best": {
     "id": "OdN_SfsBmKg",
     "title": "7 Places to visit in india! December to February #travel #indianexplorers",
-    "views": 82144
-   }
-  },
-  {
-   "name": "EXPLORE DX",
-   "id": "UCNxNEU1KkVYREajLreF6mBw",
-   "subs": 4050,
-   "median": 13708,
-   "week": 2.8,
-   "shorts": 100,
-   "n": 27,
-   "best": {
-    "id": "L4OsGbRRo5c",
-    "title": "Vaishno Devi Yatra Guide 2026 | Budget, Travel & Important Tips 🙏 #Shorts",
-    "views": 1735271
-   }
-  },
-  {
-   "name": "The Indian Routine Dad",
-   "id": "UC3qntV75mpSE86pQ68mwo8g",
-   "subs": 6670,
-   "median": 10000,
-   "week": 5.4,
-   "shorts": 98,
-   "n": 50,
-   "best": {
-    "id": "otsrKN9iUys",
-    "title": "Vaishno Devi Yatra में मिलने वाली 7 चीजें FREE 😍 | 7 Free Facilities | Mata Vaishno Devi",
-    "views": 1638910
+    "views": 82692
    }
   },
   {
    "name": "GoWith_Nikhil",
    "id": "UCdRAdM2gD_zeAkovDUM6JJw",
-   "subs": 10400,
-   "median": 9530,
+   "subs": 10600,
+   "median": 9566,
    "week": 3.3,
    "shorts": 100,
    "n": 50,
    "best": {
     "id": "AR_RKHPiyCo",
     "title": "Skip Manali this time explore the hidden beauty of Jibhi! 🌲🏔️  #jibhi #himachal #manali",
-    "views": 1793212
+    "views": 1822008
+   }
+  },
+  {
+   "name": "Go Global With Abid ",
+   "id": "UC8gWA41HQWozTHcNoMllpTQ",
+   "subs": 120000,
+   "median": 6971,
+   "week": 6.4,
+   "shorts": 26,
+   "n": 50,
+   "best": {
+    "id": "ggNkTpG3hng",
+    "title": "Best Visa Free Country and Direct TRC - Residence Permit || Earn in $$$ || No Visa Required#free",
+    "views": 49810
+   }
+  },
+  {
+   "name": "Dimaak Tours",
+   "id": "UCqA1BWL3xcDdBlGoC8TmNBw",
+   "subs": 73300,
+   "median": 6327,
+   "week": 9.1,
+   "shorts": 74,
+   "n": 50,
+   "best": {
+    "id": "DInYDr-p9pI",
+    "title": "How Many Nights and How Much? 8 International Trips from India #travelwithdimaak",
+    "views": 478217
    }
   },
   {
    "name": "Nature Loves 127",
    "id": "UCnZbtQnkING2oIhiptqFHMg",
-   "subs": 913,
-   "median": 3598,
+   "subs": 933,
+   "median": 3678,
    "week": 2.2,
    "shorts": 100,
    "n": 41,
    "best": {
     "id": "MW981IOeEjU",
     "title": "7 Hidden Places in Kerala 😍🌴 | Kerala Travel Guide #TravelIndia #TravelShorts #YouTubeShorts",
-    "views": 348416
+    "views": 354936
    }
   },
   {
-   "name": "Trackmy Safar",
-   "id": "UCzZXQDKPIC8e2HmuJDL6d0Q",
-   "subs": 4790,
-   "median": 2013,
-   "week": 22.1,
+   "name": "Travel Connection",
+   "id": "UC8STQ_e6itr_vmz_gBR5hGg",
+   "subs": 6570,
+   "median": 1976,
+   "week": 2.6,
    "shorts": 100,
    "n": 50,
    "best": {
-    "id": "0BchmcC9arA",
-    "title": "Delhi to Char Dham Yatra 🚩 चारों धाम कितनी दूर? पूरा रूट जानें | Kedarnath Badrinath #shorts",
-    "views": 480705
+    "id": "VizkFuDdE2Y",
+    "title": "Kerala 5 day itinerary: Kochi, Munnar, Thekkady, Alleppey and Kovalam",
+    "views": 341476
+   }
+  },
+  {
+   "name": "Universal Adventures",
+   "id": "UCHc94ag6VdHNZ85PeL-brog",
+   "subs": 5340,
+   "median": 1871,
+   "week": 4.7,
+   "shorts": 84,
+   "n": 50,
+   "best": {
+    "id": "aqewEFDnerA",
+    "title": "17 Spiritual Places to Visit Before You Die | Travel India",
+    "views": 656855
    }
   }
  ],
  "sample": [
   15,
-  645
+  578
  ],
  "works": [
   {
-   "key": "guide",
-   "hi": "title में guide या itinerary",
-   "with_": 1.47,
-   "without": 0.96,
-   "n": 151,
-   "m": 494,
-   "times": 1.53
-  },
-  {
    "key": "minute",
    "hi": "1 मिनट से छोटा video",
-   "with_": 0.99,
-   "without": 1.25,
-   "n": 482,
-   "m": 163,
-   "times": 0.79
+   "with_": 1.0,
+   "without": 1.28,
+   "n": 437,
+   "m": 141,
+   "times": 0.78
   },
   {
    "key": "cost",
    "hi": "title में खर्चा या ₹",
-   "with_": 1.13,
+   "with_": 1.24,
    "without": 1.0,
-   "n": 152,
-   "m": 493,
-   "times": 1.14
+   "n": 145,
+   "m": 433,
+   "times": 1.24
   },
   {
-   "key": "hindi",
-   "hi": "title में देवनागरी",
-   "with_": 1.14,
+   "key": "guide",
+   "hi": "title में guide या itinerary",
+   "with_": 1.23,
    "without": 1.0,
-   "n": 108,
-   "m": 537,
-   "times": 1.14
-  },
-  {
-   "key": "number",
-   "hi": "title में दिन या गिनती",
-   "with_": 1.11,
-   "without": 1.0,
-   "n": 98,
-   "m": 547,
-   "times": 1.11
+   "n": 135,
+   "m": 443,
+   "times": 1.23
   },
   {
    "key": "short_title",
    "hi": "60 अक्षर से छोटा title",
    "with_": 0.99,
-   "without": 1.07,
-   "n": 302,
-   "m": 343,
-   "times": 0.93
+   "without": 1.15,
+   "n": 305,
+   "m": 273,
+   "times": 0.86
   },
   {
    "key": "question",
    "hi": "title में सवाल",
-   "with_": 1.06,
-   "without": 1.0,
-   "n": 57,
-   "m": 588,
-   "times": 1.06
+   "with_": 1.12,
+   "without": 1.03,
+   "n": 44,
+   "m": 534,
+   "times": 1.1
   },
   {
    "key": "emoji",
    "hi": "title में emoji",
    "with_": 1.0,
-   "without": 1.02,
-   "n": 355,
-   "m": 290,
-   "times": 0.98
+   "without": 1.08,
+   "n": 275,
+   "m": 303,
+   "times": 0.92
+  },
+  {
+   "key": "number",
+   "hi": "title में दिन या गिनती",
+   "with_": 1.07,
+   "without": 1.03,
+   "n": 85,
+   "m": 493,
+   "times": 1.04
   }
  ],
  "hours": [
   {
    "hour": "12-15",
-   "rel": 1.72,
-   "n": 100
+   "rel": 1.59,
+   "n": 105
   },
   {
    "hour": "21-24",
-   "rel": 1.33,
-   "n": 65
+   "rel": 1.4,
+   "n": 59
   },
   {
-   "hour": "18-21",
-   "rel": 1.01,
-   "n": 287
+   "hour": "9-12",
+   "rel": 1.17,
+   "n": 47
   },
   {
    "hour": "6-9",
    "rel": 1.0,
-   "n": 70
+   "n": 47
   }
  ],
  "hashtags": [
@@ -1340,155 +1327,155 @@
    "tag": "#travel",
    "kind": "travel",
    "place": "",
-   "channels": 44,
+   "channels": 53,
    "posts": 56,
-   "day": 1150030,
-   "home": 14,
-   "away": 12,
-   "score": 20.68
+   "day": 1711043,
+   "home": 16,
+   "away": 16,
+   "score": 21.12
   },
   {
    "tag": "#budgettravel",
    "kind": "travel",
    "place": "",
-   "channels": 39,
+   "channels": 41,
    "posts": 0,
-   "day": 1138999,
-   "home": 17,
-   "away": 14,
-   "score": 17.68
+   "day": 725821,
+   "home": 15,
+   "away": 15,
+   "score": 17.65
   },
   {
    "tag": "#indiatravel",
    "kind": "travel",
    "place": "",
-   "channels": 26,
+   "channels": 29,
    "posts": 9,
-   "day": 806104,
-   "home": 8,
+   "day": 718435,
+   "home": 11,
    "away": 1,
-   "score": 17.19
+   "score": 17.4
   },
   {
    "tag": "#kashmir",
    "kind": "place",
    "place": "Kashmir",
-   "channels": 15,
-   "posts": 14,
-   "day": 944575,
-   "home": 14,
+   "channels": 10,
+   "posts": 16,
+   "day": 318570,
+   "home": 7,
    "away": 1,
-   "score": 16.66
-  },
-  {
-   "tag": "#goa",
-   "kind": "place",
-   "place": "Goa",
-   "channels": 13,
-   "posts": 8,
-   "day": 1564624,
-   "home": 13,
-   "away": 1,
-   "score": 15.86
-  },
-  {
-   "tag": "#tourism",
-   "kind": "travel",
-   "place": "",
-   "channels": 5,
-   "posts": 18,
-   "day": 496065,
-   "home": 1,
-   "away": 2,
-   "score": 15.65
+   "score": 15.84
   },
   {
    "tag": "#explore",
    "kind": "travel",
    "place": "",
-   "channels": 5,
+   "channels": 6,
    "posts": 19,
-   "day": 96196,
-   "home": 1,
+   "day": 96638,
+   "home": 2,
    "away": 1,
-   "score": 15.07
+   "score": 15.2
   },
   {
    "tag": "#internationaltravel",
    "kind": "travel",
    "place": "",
-   "channels": 22,
+   "channels": 23,
    "posts": 0,
-   "day": 179284,
+   "day": 158765,
    "home": 0,
    "away": 14,
-   "score": 15.06
-  },
-  {
-   "tag": "#srinagar",
-   "kind": "place",
-   "place": "Kashmir",
-   "channels": 4,
-   "posts": 15,
-   "day": 420574,
-   "home": 4,
-   "away": 0,
-   "score": 14.97
-  },
-  {
-   "tag": "#travelguide",
-   "kind": "travel",
-   "place": "",
-   "channels": 13,
-   "posts": 7,
-   "day": 166241,
-   "home": 8,
-   "away": 2,
-   "score": 14.73
+   "score": 15.15
   },
   {
    "tag": "#keralatourism",
    "kind": "travel",
    "place": "",
-   "channels": 13,
+   "channels": 12,
    "posts": 5,
-   "day": 254243,
+   "day": 243453,
    "home": 8,
    "away": 0,
-   "score": 14.58
+   "score": 14.38
   },
   {
-   "tag": "#kashmirtourism",
+   "tag": "#goa",
    "kind": "place",
-   "place": "Kashmir",
-   "channels": 6,
-   "posts": 11,
-   "day": 191883,
-   "home": 6,
-   "away": 1,
-   "score": 14.28
+   "place": "Goa",
+   "channels": 8,
+   "posts": 7,
+   "day": 319941,
+   "home": 7,
+   "away": 0,
+   "score": 14.1
+  },
+  {
+   "tag": "#manali",
+   "kind": "place",
+   "place": "Manali",
+   "channels": 9,
+   "posts": 7,
+   "day": 144237,
+   "home": 9,
+   "away": 0,
+   "score": 13.96
   },
   {
    "tag": "#traveltips",
    "kind": "travel",
    "place": "",
    "channels": 15,
-   "posts": 0,
-   "day": 357682,
+   "posts": 1,
+   "day": 106954,
    "home": 1,
-   "away": 4,
-   "score": 14.15
+   "away": 5,
+   "score": 13.83
   },
   {
-   "tag": "#vietnam",
-   "kind": "place",
-   "place": "Vietnam",
-   "channels": 8,
-   "posts": 3,
-   "day": 956563,
+   "tag": "#travelguide",
+   "kind": "travel",
+   "place": "",
+   "channels": 11,
+   "posts": 5,
+   "day": 100664,
+   "home": 7,
+   "away": 2,
+   "score": 13.8
+  },
+  {
+   "tag": "#wanderlust",
+   "kind": "travel",
+   "place": "",
+   "channels": 4,
+   "posts": 17,
+   "day": 9980,
    "home": 1,
-   "away": 4,
-   "score": 13.59
+   "away": 1,
+   "score": 13.66
+  },
+  {
+   "tag": "#tourism",
+   "kind": "travel",
+   "place": "",
+   "channels": 5,
+   "posts": 16,
+   "day": 7755,
+   "home": 1,
+   "away": 1,
+   "score": 13.55
+  },
+  {
+   "tag": "#kashmirtourism",
+   "kind": "place",
+   "place": "Kashmir",
+   "channels": 4,
+   "posts": 11,
+   "day": 90620,
+   "home": 4,
+   "away": 1,
+   "score": 13.55
   },
   {
    "tag": "#munnar",
@@ -1496,43 +1483,65 @@
    "place": "Munnar",
    "channels": 8,
    "posts": 8,
-   "day": 56225,
+   "day": 55565,
    "home": 7,
    "away": 0,
-   "score": 13.55
-  },
-  {
-   "tag": "#wanderlust",
-   "kind": "travel",
-   "place": "",
-   "channels": 3,
-   "posts": 17,
-   "day": 10172,
-   "home": 1,
-   "away": 1,
-   "score": 13.52
-  },
-  {
-   "tag": "#goatourism",
-   "kind": "place",
-   "place": "Goa",
-   "channels": 9,
-   "posts": 1,
-   "day": 1393757,
-   "home": 7,
-   "away": 1,
-   "score": 13.45
+   "score": 13.54
   },
   {
    "tag": "#rajasthantourism",
    "kind": "travel",
    "place": "",
-   "channels": 6,
+   "channels": 7,
    "posts": 6,
-   "day": 142128,
+   "day": 178593,
    "home": 5,
    "away": 0,
-   "score": 13.04
+   "score": 13.39
+  },
+  {
+   "tag": "#vietnam",
+   "kind": "place",
+   "place": "Vietnam",
+   "channels": 8,
+   "posts": 4,
+   "day": 203824,
+   "home": 0,
+   "away": 2,
+   "score": 13.2
+  },
+  {
+   "tag": "#tamilnadutourism",
+   "kind": "travel",
+   "place": "",
+   "channels": 7,
+   "posts": 4,
+   "day": 239846,
+   "home": 2,
+   "away": 0,
+   "score": 12.99
+  },
+  {
+   "tag": "#ladakh",
+   "kind": "place",
+   "place": "Leh",
+   "channels": 9,
+   "posts": 0,
+   "day": 1011572,
+   "home": 8,
+   "away": 0,
+   "score": 12.98
+  },
+  {
+   "tag": "#nepal",
+   "kind": "place",
+   "place": "Nepal",
+   "channels": 10,
+   "posts": 0,
+   "day": 416219,
+   "home": 0,
+   "away": 8,
+   "score": 12.93
   },
   {
    "tag": "#visafreecountries",
@@ -1540,10 +1549,32 @@
    "place": "",
    "channels": 11,
    "posts": 0,
-   "day": 192785,
+   "day": 180993,
    "home": 0,
    "away": 5,
-   "score": 12.9
+   "score": 12.87
+  },
+  {
+   "tag": "#indiatourism",
+   "kind": "travel",
+   "place": "",
+   "channels": 6,
+   "posts": 4,
+   "day": 223747,
+   "home": 1,
+   "away": 0,
+   "score": 12.66
+  },
+  {
+   "tag": "#srinagar",
+   "kind": "place",
+   "place": "Kashmir",
+   "channels": 1,
+   "posts": 13,
+   "day": 17166,
+   "home": 1,
+   "away": 0,
+   "score": 12.61
   },
   {
    "tag": "#thailand",
@@ -1551,120 +1582,76 @@
    "place": "Thailand",
    "channels": 10,
    "posts": 0,
-   "day": 306201,
-   "home": 1,
-   "away": 7,
-   "score": 12.79
-  },
-  {
-   "tag": "#tamilnadutourism",
-   "kind": "travel",
-   "place": "",
-   "channels": 7,
-   "posts": 2,
-   "day": 310337,
-   "home": 2,
-   "away": 0,
-   "score": 12.47
-  },
-  {
-   "tag": "#manali",
-   "kind": "place",
-   "place": "Manali",
-   "channels": 5,
-   "posts": 7,
-   "day": 37435,
-   "home": 6,
-   "away": 0,
-   "score": 12.46
-  },
-  {
-   "tag": "#bali",
-   "kind": "place",
-   "place": "Bali",
-   "channels": 6,
-   "posts": 2,
-   "day": 616656,
+   "day": 50403,
    "home": 1,
    "away": 6,
-   "score": 12.39
-  },
-  {
-   "tag": "#goatrip",
-   "kind": "place",
-   "place": "Goa",
-   "channels": 4,
-   "posts": 4,
-   "day": 506120,
-   "home": 7,
-   "away": 0,
-   "score": 12.3
-  },
-  {
-   "tag": "#goatravel",
-   "kind": "place",
-   "place": "Goa",
-   "channels": 7,
-   "posts": 0,
-   "day": 1293141,
-   "home": 7,
-   "away": 1,
-   "score": 12.29
+   "score": 12.01
   },
   {
    "tag": "#indiantourism",
    "kind": "travel",
    "place": "",
-   "channels": 9,
+   "channels": 8,
    "posts": 0,
-   "day": 184072,
+   "day": 169139,
    "home": 4,
    "away": 0,
-   "score": 12.24
+   "score": 11.83
+  },
+  {
+   "tag": "#shimla",
+   "kind": "place",
+   "place": "Shimla",
+   "channels": 8,
+   "posts": 0,
+   "day": 162591,
+   "home": 7,
+   "away": 0,
+   "score": 11.81
+  },
+  {
+   "tag": "#wintertravel",
+   "kind": "travel",
+   "place": "",
+   "channels": 9,
+   "posts": 0,
+   "day": 61115,
+   "home": 4,
+   "away": 0,
+   "score": 11.76
+  },
+  {
+   "tag": "#goatourism",
+   "kind": "place",
+   "place": "Goa",
+   "channels": 6,
+   "posts": 1,
+   "day": 274686,
+   "home": 5,
+   "away": 0,
+   "score": 11.62
   },
   {
    "tag": "#vacation",
    "kind": "travel",
    "place": "",
-   "channels": 5,
-   "posts": 7,
-   "day": 9448,
+   "channels": 4,
+   "posts": 6,
+   "day": 8672,
    "home": 0,
-   "away": 3,
-   "score": 11.86
+   "away": 2,
+   "score": 11.25
   },
   {
-   "tag": "#kashmirsnowfall",
-   "kind": "place",
-   "place": "Kashmir",
-   "channels": 1,
-   "posts": 8,
-   "day": 77117,
-   "home": 1,
-   "away": 0,
-   "score": 11.86
-  },
-  {
-   "tag": "#indiatourism",
+   "tag": "#traveldiaries",
    "kind": "travel",
    "place": "",
-   "channels": 6,
-   "posts": 1,
-   "day": 229606,
-   "home": 1,
-   "away": 0,
-   "score": 11.54
-  },
-  {
-   "tag": "#manalitrip",
-   "kind": "place",
-   "place": "Manali",
-   "channels": 3,
-   "posts": 5,
-   "day": 57168,
-   "home": 3,
-   "away": 0,
-   "score": 11.36
+   "channels": 1,
+   "posts": 26,
+   "day": 5,
+   "home": 0,
+   "away": 1,
+   "score": 11.24
   }
  ],
  "google": [
@@ -1677,6 +1664,17 @@
    "at": "2026-12-27T17:50:00+00:00",
    "places": [
     "Srinagar"
+   ]
+  },
+  {
+   "q": "shimla weather",
+   "traffic": 200,
+   "where": [
+    "IN-HP"
+   ],
+   "at": "2026-12-29T01:50:00+00:00",
+   "places": [
+    "Shimla"
    ]
   },
   {
@@ -1727,42 +1725,42 @@
  "x": [],
  "social": {
   "Instagram": {
-   "n": 390,
+   "n": 394,
    "places": {
-    "Thailand": 18,
-    "Vietnam": 17,
-    "Japan": 11,
-    "Kashmir": 10,
-    "Goa": 10,
-    "Manali": 9,
-    "Bali": 8,
-    "Hyderabad": 7
-   }
-  },
-  "Facebook": {
-   "n": 310,
-   "places": {
-    "Kashmir": 18,
-    "Goa": 13,
-    "Jaipur": 10,
-    "Manali": 10,
-    "Thailand": 8,
-    "Philippines": 7,
-    "Sri Lanka": 7,
+    "Vietnam": 18,
+    "Thailand": 17,
+    "Goa": 12,
+    "Kashmir": 11,
+    "Japan": 10,
+    "Manali": 8,
+    "Hyderabad": 7,
     "Agra": 6
    }
   },
+  "Facebook": {
+   "n": 317,
+   "places": {
+    "Kashmir": 15,
+    "Goa": 13,
+    "Jaipur": 12,
+    "Manali": 9,
+    "Thailand": 9,
+    "Agra": 7,
+    "Munnar": 6,
+    "Sri Lanka": 5
+   }
+  },
   "X": {
-   "n": 155,
+   "n": 151,
    "places": {
     "Kashmir": 66,
-    "Goa": 8,
+    "Goa": 7,
     "Maldives": 3,
-    "Varanasi": 2,
+    "Switzerland": 3,
+    "Nepal": 2,
     "Shimla": 2,
-    "Tawang": 2,
-    "Leh": 2,
-    "Vietnam": 1
+    "Vietnam": 1,
+    "Sri Lanka": 1
    }
   }
  },
@@ -1770,24 +1768,26 @@
   {
    "name": "Thailand",
    "yt": "SxCfroMSkxc",
-   "yt_views": 1223,
-   "yt_likes": 24,
+   "yt_views": 1436,
+   "yt_likes": 28,
    "fb_views": 151,
-   "ig_likes": 436,
+   "ig_likes": 442,
    "ig_comments": 63
   },
   {
    "name": "Vietnam",
    "yt": "oxgP5s89h7g",
-   "yt_views": 1815,
-   "yt_likes": 37,
+   "yt_views": 2163,
+   "yt_likes": 44,
    "fb_views": 31,
-   "ig_likes": 2431,
+   "ig_likes": 2483,
    "ig_comments": 158
   },
   {
    "name": "Bali",
-   "yt": null,
+   "yt": "Q5_9bdougck",
+   "yt_views": 599,
+   "yt_likes": 13,
    "fb_views": 35,
    "ig_likes": 2,
    "ig_comments": 0
@@ -1796,7 +1796,7 @@
    "name": "Singapore",
    "yt": null,
    "fb_views": 199,
-   "ig_likes": 22,
+   "ig_likes": 23,
    "ig_comments": 4
   },
   {
@@ -1817,31 +1817,31 @@
    "name": "Japan",
    "yt": null,
    "fb_views": 16,
-   "ig_likes": 4,
+   "ig_likes": 5,
    "ig_comments": 0
   },
   {
    "name": "Manali",
    "yt": null,
    "fb_views": 208,
-   "ig_likes": 20,
+   "ig_likes": 21,
    "ig_comments": 0
   },
   {
    "name": "UAE",
    "yt": "q3wb4iAmXnA",
-   "yt_views": 1988,
-   "yt_likes": 45,
+   "yt_views": 2097,
+   "yt_likes": 47,
    "fb_views": 12,
-   "ig_likes": 40,
+   "ig_likes": 41,
    "ig_comments": 6
   },
   {
    "name": "Coorg",
    "yt": "XrxVqyjPYi4",
-   "yt_views": 589,
-   "yt_likes": 9,
-   "fb_views": 92,
+   "yt_views": 631,
+   "yt_likes": 11,
+   "fb_views": 114,
    "ig_likes": 1,
    "ig_comments": 0
   }
@@ -1859,10 +1859,12 @@
   "Tips fti-ttp",
   "Thailand Packing",
   "Kashmir",
-  "Goa"
+  "Goa",
+  "Nepal",
+  "Leh",
+  "Shimla"
  ],
  "late": [
-  "Bali",
   "Singapore",
   "Sri Lanka",
   "Munnar",
@@ -1871,66 +1873,66 @@
  ],
  "tips": [
   {
-   "head": "Ladakh (Leh) की reel सबसे पहले",
+   "head": "Varanasi की reel सबसे पहले",
    "do": "इस वक़्त सबसे ज़्यादा यही चल रही है और हमारी reel अभी नहीं है। Maker इसे आगे रखेगा।",
-   "why": "YouTube पर रोज़ 7.3 लाख views, 3 channels, 5 public posts"
+   "why": "YouTube पर रोज़ 2.2 लाख views, 3 channels, 4 public posts"
   },
   {
    "head": "Stock में से पहले ये",
-   "do": "भारत में Kashmir और विदेश में Maldives। शाम 7:30 की posting यही क्रम अपने आप लेती है।",
-   "why": "Kashmir: YouTube पर रोज़ 1.3 लाख views, 8 channels, Google पर 200+ searches, 94 public posts | Maldives: YouTube पर रोज़ 18,550 views, 3 channels, 3 public posts"
+   "do": "भारत में Kashmir और विदेश में Nepal। शाम 7:30 की posting यही क्रम अपने आप लेती है।",
+   "why": "Kashmir: YouTube पर रोज़ 1.5 लाख views, 9 channels, Google पर 200+ searches, 92 public posts | Nepal: YouTube पर रोज़ 1.1 लाख views, 8 channels, 10 public posts"
   },
   {
-   "head": "सबसे ज़्यादा फ़र्क: title में guide या itinerary",
+   "head": "सबसे ज़्यादा फ़र्क: title में खर्चा या ₹",
    "do": "अगली reels में इसे बनाए रखो।",
-   "why": "ऐसी 151 videos को अपने channel की आम video से 1.47 गुना views मिले, बाकी 494 को 0.96 गुना"
+   "why": "ऐसी 145 videos को अपने channel की आम video से 1.24 गुना views मिले, बाकी 433 को 1.0 गुना"
   },
   {
    "head": "Title में ये भी रखो",
-   "do": "खर्चा या ₹, देवनागरी, दिन या गिनती। हमारे title में ये पहले से हैं, इन्हें हटाना मत।",
-   "why": "title में खर्चा या ₹: 1.13 गुना (152 videos) | title में देवनागरी: 1.14 गुना (108 videos) | title में दिन या गिनती: 1.11 गुना (98 videos)"
+   "do": "guide या itinerary, सवाल। हमारे title में ये पहले से हैं, इन्हें हटाना मत।",
+   "why": "title में guide या itinerary: 1.23 गुना (135 videos) | title में सवाल: 1.12 गुना (44 videos)"
   },
   {
    "head": "छोटे channel से सीखो",
    "do": "\"Ladakh's Extreme Cold Is Unreal | Ladakh Winter Travel | Coldest Places in India\" देखो: पहले 3 सेकंड में क्या दिखाया है, वही तरीका अपनी जगह और अपने footage के साथ आज़माओ।",
-   "why": "सिर्फ़ 17,500 subscribers, फिर भी 46.7 लाख views"
+   "why": "सिर्फ़ 17,700 subscribers, फिर भी 50.2 लाख views"
   },
   {
    "head": "हमारी सबसे बड़ी reel: Vietnam",
    "do": "अगली reel की शुरुआत और रफ़्तार इसी जैसी रखो।",
-   "why": "Instagram पर 2,431 likes और 158 comments, बाकी reels में बीच वाली को 21 likes"
+   "why": "Instagram पर 2,483 likes और 158 comments, बाकी reels में बीच वाली को 22 likes"
   }
  ],
  "sources": {
   "X (Twitter)": {
    "ok": true,
-   "n": 276,
-   "what": "भारत के पिछले 24 घंटे के 276 trends पढ़े, 0 travel के, और 155 public travel posts"
+   "n": 284,
+   "what": "भारत के पिछले 24 घंटे के 284 trends पढ़े, 0 travel के, और 151 public travel posts"
   },
   "Google Trends": {
    "ok": true,
-   "n": 5,
-   "what": "भारत और 19 राज्यों की 191 trending searches पढ़ीं, 5 travel की (पिछले 3 दिन)"
+   "n": 6,
+   "what": "भारत और 19 राज्यों की 187 trending searches पढ़ीं, 6 travel की (पिछले 3 दिन)"
   },
   "YouTube": {
    "ok": true,
-   "n": 332,
-   "what": "18 searches से पिछले 30 दिन की 689 videos पढ़ीं, 332 हमारे काम की"
+   "n": 338,
+   "what": "18 searches से पिछले 30 दिन की 692 videos पढ़ीं, 338 हमारे काम की"
   },
   "Instagram": {
    "ok": true,
-   "n": 390,
-   "what": "पिछले 7 दिन की 390 public travel posts (जगहों का ज़िक्र और hashtags; views यहाँ नहीं मिलते)"
+   "n": 394,
+   "what": "पिछले 7 दिन की 394 public travel posts (जगहों का ज़िक्र और hashtags; views यहाँ नहीं मिलते)"
   },
   "Facebook": {
    "ok": true,
-   "n": 310,
-   "what": "पिछले 7 दिन की 310 public travel posts (जगहों का ज़िक्र और hashtags; views यहाँ नहीं मिलते)"
+   "n": 317,
+   "what": "पिछले 7 दिन की 317 public travel posts (जगहों का ज़िक्र और hashtags; views यहाँ नहीं मिलते)"
   },
   "YouTube search": {
    "ok": true,
-   "n": 1430,
-   "what": "भारत में YouTube पर लोग जो लिखते हैं, ऐसे 1430 सुझाव पढ़े"
+   "n": 1607,
+   "what": "भारत में YouTube पर लोग जो लिखते हैं, ऐसे 1607 सुझाव पढ़े"
   }
  }
 }
