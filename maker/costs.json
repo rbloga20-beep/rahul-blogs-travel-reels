@@ -741,7 +741,10 @@
   "india/pachmarhi": "2026-12-29",
   "india/aurangabad": "2026-12-29",
   "india/tawang": "2026-12-29",
-  "india/kanyakumari": "2026-12-29"
+  "india/kanyakumari": "2026-12-29",
+  "india/visakhapatnam": "2026-12-29",
+  "india/bhubaneswar": "2026-12-29",
+  "india/udupi": "2026-12-29"
  },
  "india/udaipur": {
   "date": "2026-12-27",
@@ -879,6 +882,52 @@
    ],
    "scope": "place",
    "url": "https://www.budgetyourtrip.com/india/jodhpur"
+  }
+ },
+ "india/pushkar": {
+  "date": "2026-12-29",
+  "v": {
+   "room": [
+    415,
+    1035
+   ],
+   "local": [
+    161,
+    414
+   ],
+   "food": [
+    593,
+    1506
+   ],
+   "fun": [
+    266,
+    687
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/pushkar"
+  }
+ },
+ "india/mysore": {
+  "date": "2026-12-29",
+  "v": {
+   "room": [
+    504,
+    1230
+   ],
+   "local": [
+    238,
+    668
+   ],
+   "food": [
+    657,
+    1687
+   ],
+   "fun": [
+    298,
+    778
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/india/mysore"
   }
  }
 }
