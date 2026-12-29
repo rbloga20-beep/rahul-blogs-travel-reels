@@ -833,5 +833,43 @@
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/goa.pdf"
   },
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/goa-cover-448945.jpg"
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-30",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/nepal.mp4",
+  "bytes": 87076482,
+  "seconds": 139.1,
+  "cover_ms": 4720,
+  "fare": {
+   "iata": "KTM",
+   "cities": [
+    "Delhi",
+    "Mumbai"
+   ],
+   "range": [
+    13500,
+    27000
+   ],
+   "date": "2026-12-29",
+   "slug": "nepal"
+  },
+  "guide": {
+   "country": "Nepal",
+   "words": [
+    "annapurna",
+    "kathmandu",
+    "nepal",
+    "phewa",
+    "pokhara",
+    "काठमांडू",
+    "नेपाल",
+    "पोखरा"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/nepal.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/nepal.pdf"
+  }
  }
 ]

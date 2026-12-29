@@ -523,3 +523,28 @@ Music: A Special Feeling.mp3 (Mixkit Stock Music Free License)
 | Page | By | Licence |
 |---|---|---|
 | https://pixabay.com/photos/fort-tower-watch-tower-aguada-250238/ | mittalpatel | Pixabay Content License |
+
+## Nepal, 2026-12-29
+
+Music: Harp Relax.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/kathmandu-nepal-asia-temple-unesco-3218077/ | manusama | Pixabay Content License |
+| https://unsplash.com/photos/a-large-building-with-a-fountain-in-front-of-it-uFC9J1akzVc | kiran awale | Unsplash License |
+| https://pixabay.com/photos/nepal-buddhism-stupa-holy-403/ | Simon | Pixabay Content License |
+| https://pixabay.com/photos/pokhara-nepal-boats-colorful-boats-1699787/ | SimonaRi | Pixabay Content License |
+| https://wordpress.org/photos/photo/401657c771/ | Dajeema Rai | CC0 |
+| https://unsplash.com/photos/people-on-parachute-over-green-mountains-during-daytime-zRWq-7SWVSU | Kaushal Subedi | Unsplash License |
+| https://unsplash.com/photos/white-and-gray-concrete-structure-VhKot3A5ZE4 | Prasesh Shiwakoti (Lomash) | Unsplash License |
+| https://wordpress.org/photos/photo/3666a27d74/ | Mumtahina Faguni | CC0 |
+| https://unsplash.com/photos/swayambhunath-with-a-tower-and-flags-94iPKSnh34w | Falco Negenman | Unsplash License |
+| https://pixabay.com/photos/temple-palace-durbar-square-street-5790082/ | 10914001 | Pixabay Content License |
+| https://pixabay.com/photos/nepal-kathmandu-durbar-square-739723/ | wreindl | Pixabay Content License |
+| https://pixabay.com/photos/meal-dish-plate-thukpa-momos-5590186/ | MomoKing | Pixabay Content License |
+| https://pixabay.com/videos/id-153821/ | dbghale | Pixabay Content License |
+| https://pixabay.com/videos/id-163356/ | NatureOfLife | Pixabay Content License |
+| https://pixabay.com/videos/id-395058/ | rajivdhojbista | Pixabay Content License |
+| https://pixabay.com/videos/id-307398/ | u_6cnilicef2 | Pixabay Content License |
+| https://pixabay.com/videos/id-258656/ | TungArt7 | Pixabay Content License |
+| https://pixabay.com/videos/id-390479/ | rajivdhojbista | Pixabay Content License |
