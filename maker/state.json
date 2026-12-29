@@ -1,5 +1,5 @@
 {
- "turn": 26,
+ "turn": 27,
  "used": [
   {
    "slug": "munnar",
@@ -80,6 +80,11 @@
    "slug": "nepal",
    "date": "2026-12-29",
    "name": "Nepal"
+  },
+  {
+   "slug": "leh",
+   "date": "2026-12-29",
+   "name": "Leh"
   }
  ],
  "failed": {},

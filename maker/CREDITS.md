@@ -554,3 +554,28 @@ Music: Harp Relax.mp3 (Mixkit Stock Music Free License)
 | Page | By | Licence |
 |---|---|---|
 | https://pixabay.com/photos/nepal-bodnath-stupa-908837/ | delmee | Pixabay Content License |
+
+## Leh, 2026-12-29
+
+Music: Tears of Joy.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/leh-palace-ladakh-mountains-sky-3859217/ | Heartography | Pixabay Content License |
+| https://unsplash.com/photos/a-group-of-buildings-sitting-on-top-of-a-mountain-OCMffenGB3Y | Rutpratheep Nilpechr | Unsplash License |
+| https://pixabay.com/photos/monk-preparing-mandala-mandala-343037/ | smenon | Pixabay Content License |
+| https://pixabay.com/photos/monastery-ladakh-india-397885/ | cascayoyo | Pixabay Content License |
+| https://pixabay.com/photos/leh-khardung-la-passport-pass-road-232730/ | wreindl | Pixabay Content License |
+| https://pixabay.com/photos/leh-ladhak-india-himalayas-2123749/ | kaushikchug | Pixabay Content License |
+| https://pixabay.com/photos/tso-chu-lake-leh-ladhak-blue-2123750/ | kaushikchug | Pixabay Content License |
+| https://pixabay.com/photos/nature-water-travel-sky-leh-3022921/ | vgnavada | Pixabay Content License |
+| https://pixabay.com/photos/meal-dish-plate-momos-dumplings-5589923/ | MomoKing | Pixabay Content License |
+| https://pixabay.com/photos/mountains-river-leh-ladakh-india-2691172/ | suketdedhia | Pixabay Content License |
+| https://pixabay.com/photos/leh-palace-ladakh-mountains-sky-3859217/ | Heartography | Pixabay Content License |
+| https://pixabay.com/photos/town-fall-india-royal-spirit-le-h-7901424/ | BEBA123 | Pixabay Content License |
+| https://pixabay.com/videos/id-175816/ | vikashkr50 | Pixabay Content License |
+| https://pixabay.com/videos/id-118414/ | u_eofayi9q8c | Pixabay Content License |
+| https://pixabay.com/videos/id-266966/ | 49414194 | Pixabay Content License |
+| https://pixabay.com/videos/id-175815/ | vikashkr50 | Pixabay Content License |
+| https://pixabay.com/photos/leh-ladakh-kashmir-tourism-3859196/ | Heartography | Pixabay Content License |
+| https://pixabay.com/photos/tsemo-maitreya-temple-leh-ladakh-4780855/ | shaq64 | Pixabay Content License |
