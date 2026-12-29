@@ -624,3 +624,9 @@ Music: Slow Pop.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/videos/id-396895/ | artosuraj | Pixabay Content License |
 | https://pixabay.com/videos/id-396891/ | artosuraj | Pixabay Content License |
 | https://pixabay.com/videos/id-397351/ | artosuraj | Pixabay Content License |
+
+## Cover of Varanasi, 2026-12-29
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/india-varanasi-ghat-architecture-3086808/ | Makalu | Pixabay Content License |
