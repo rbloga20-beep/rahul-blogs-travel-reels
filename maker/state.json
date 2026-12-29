@@ -1,5 +1,5 @@
 {
- "turn": 29,
+ "turn": 30,
  "used": [
   {
    "slug": "munnar",
@@ -95,15 +95,14 @@
    "slug": "varanasi",
    "date": "2026-12-29",
    "name": "Varanasi"
+  },
+  {
+   "slug": "pattaya",
+   "date": "2026-12-30",
+   "name": "Pattaya"
   }
  ],
- "failed": {
-  "pattaya": {
-   "n": 1,
-   "date": "2026-12-29",
-   "why": "AttributeError: 'int' object has no attribute 'get'"
-  }
- },
+ "failed": {},
  "tips": {
   "cash-abroad": {
    "date": "2026-12-27",

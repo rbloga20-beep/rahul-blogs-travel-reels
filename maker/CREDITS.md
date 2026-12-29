@@ -630,3 +630,21 @@ Music: Slow Pop.mp3 (Mixkit Stock Music Free License)
 | Page | By | Licence |
 |---|---|---|
 | https://pixabay.com/photos/india-varanasi-ghat-architecture-3086808/ | Makalu | Pixabay Content License |
+
+## Pattaya, 2026-12-30
+
+Music: Easy Monday.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/videos/id-154670/ | PattayaRealEstate | Pixabay Content License |
+| https://wordpress.org/photos/photo/82065be071/ | Prahlad | CC0 |
+| https://commons.wikimedia.org/wiki/File:WalkingStreet.jpg | Simplydipu | Public domain |
+| https://pixabay.com/photos/nong-nooch-garden-park-5707026/ | Richcity | Pixabay Content License |
+| https://pixabay.com/photos/big-buddha-wat-phra-yai-temple-3727501/ | AdamHillTravel | Pixabay Content License |
+| https://pixabay.com/photos/thai-curry-green-curry-curry-chili-1736806/ | sharonang | Pixabay Content License |
+| https://pixabay.com/photos/pad-thai-pad-thai-prawn-thai-food-4705276/ | Huahom | Pixabay Content License |
+| https://pixabay.com/videos/id-76450/ | ryasnyansky | Pixabay Content License |
+| https://pixabay.com/videos/id-210552/ | D-GM | Pixabay Content License |
+| https://commons.wikimedia.org/wiki/File:Pattaya_Floating_Market.JPG | Horiuchi73 | Public domain |
+| https://pixabay.com/photos/thailand-koh-larn-pattaya-water-2708341/ | stijnooievaar | Pixabay Content License |

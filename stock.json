@@ -988,5 +988,44 @@
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/varanasi.pdf"
   },
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/varanasi-cover-d5d8a9.jpg"
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-31",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/pattaya.mp4",
+  "bytes": 67485836,
+  "seconds": 112.4,
+  "cover_ms": 5189,
+  "fare": {
+   "iata": "BKK",
+   "cities": [
+    "Kolkata",
+    "Mumbai"
+   ],
+   "range": [
+    18500,
+    31000
+   ],
+   "date": "2026-12-30",
+   "slug": "pattaya"
+  },
+  "guide": {
+   "country": "Pattaya",
+   "words": [
+    "beach",
+    "koh larn",
+    "pattaya",
+    "thailand",
+    "walking street",
+    "थाईलैंड",
+    "पटाया",
+    "पैटाया",
+    "बीच"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/pattaya.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/pattaya.pdf"
+  }
  }
 ]
