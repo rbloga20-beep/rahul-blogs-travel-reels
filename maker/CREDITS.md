@@ -688,3 +688,24 @@ Facts: https://pib.gov.in/PressReleasePage.aspx?PRID=2222384, https://a2ztaxcorp
 | https://unsplash.com/photos/a-group-of-cigarettes-sitting-on-top-of-a-wooden-table-KThe9Aw7IFk | Haim Charbit | Unsplash License |
 | https://unsplash.com/photos/turned-off-flat-screen-tv-KzGhmrQmB6I | Dario | Unsplash License |
 | https://unsplash.com/photos/people-with-luggage-walking-in-a-modern-airport-terminal-aHlVTQ8RI_0 | David Geneugelijk | Unsplash License |
+
+## Jaipur, 2026-12-30
+
+Music: Forest Walk.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://wordpress.org/photos/photo/7496435a54/ | Bigul Malayi | CC0 |
+| https://pixabay.com/photos/hawa-mahal-palace-architecture-6156123/ | dedishari | Pixabay Content License |
+| https://pixabay.com/photos/india-jaipur-palace-rajasthan-1463837/ | LuisValiente | Pixabay Content License |
+| https://pixabay.com/photos/architecture-building-travel-sky-3258599/ | ultraspeed | Pixabay Content License |
+| https://pixabay.com/photos/fort-travel-tourism-amer-rajasthan-6772812/ | mkumar123 | Pixabay Content License |
+| https://unsplash.com/photos/amber-fort-zigzagging-paths-in-jaipur-ZgbzOZW9U3o | Meriç Dağlı | Unsplash License |
+| https://pixabay.com/photos/hawa-mahal-palace-architecture-6156123/ | dedishari | Pixabay Content License |
+| https://unsplash.com/photos/men-riding-decorated-horses-past-hawa-mahal-6rDbvXzIVpQ | Aditya Siva | Unsplash License |
+| https://pixabay.com/photos/temple-women-pillar-india-jaipur-3370930/ | dMz | Pixabay Content License |
+| https://pixabay.com/photos/jaipur-india-sunset-architecture-4027735/ | praful_Sharma | Pixabay Content License |
+| https://pixabay.com/photos/corridor-hallway-building-columns-5587351/ | ayushis1205 | Pixabay Content License |
+| https://pixabay.com/videos/id-236224/ | Mudit_verma | Pixabay Content License |
+| https://pixabay.com/videos/id-374534/ | sorabhjoshi0119 | Pixabay Content License |
+| https://unsplash.com/photos/a-view-of-a-city-from-the-top-of-a-hill-xOCVMz0eT2w | Abhinav | Unsplash License |

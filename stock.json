@@ -260,43 +260,6 @@
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/japan-cover-08b81f.jpg"
  },
  {
-  "approved": false,
-  "auto": true,
-  "style": "guide",
-  "not_before": "2026-12-22",
-  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/jaipur.mp4",
-  "bytes": 57138638,
-  "seconds": 103.47,
-  "cover_ms": 5670,
-  "fare": {
-   "iata": "JAI",
-   "cities": [
-    "Delhi",
-    "Pune"
-   ],
-   "range": [
-    5500,
-    11000
-   ],
-   "date": "2026-12-24",
-   "slug": "jaipur"
-  },
-  "guide": {
-   "country": "Jaipur",
-   "words": [
-    "amer fort",
-    "hawa mahal",
-    "jaipur",
-    "pink city",
-    "rajasthan tourism",
-    "जयपुर"
-   ],
-   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/jaipur.pdf",
-   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaipur.pdf"
-  },
-  "why": "fares changed to 5523-16973"
- },
- {
   "approved": true,
   "auto": true,
   "style": "guide",
@@ -1050,5 +1013,42 @@
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/tips-duty-free.pdf"
   },
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/tips-duty-free-cover-568ad7.jpg"
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2026-12-22",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/jaipur.mp4",
+  "bytes": 56955590,
+  "seconds": 103.37,
+  "cover_ms": 5260,
+  "fare": {
+   "iata": "JAI",
+   "cities": [
+    "Delhi",
+    "Mumbai"
+   ],
+   "range": [
+    5500,
+    11000
+   ],
+   "date": "2026-12-30",
+   "slug": "jaipur"
+  },
+  "guide": {
+   "country": "Jaipur",
+   "words": [
+    "amer fort",
+    "hawa mahal",
+    "jaipur",
+    "pink city",
+    "rajasthan",
+    "आमेर किला",
+    "जयपुर"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/jaipur.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaipur.pdf"
+  }
  }
 ]
