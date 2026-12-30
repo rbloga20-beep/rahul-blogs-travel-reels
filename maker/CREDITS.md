@@ -654,3 +654,21 @@ Music: Easy Monday.mp3 (Mixkit Stock Music Free License)
 | Page | By | Licence |
 |---|---|---|
 | https://unsplash.com/photos/golden-buddha-statue-at-top-of-ornate-staircase-7Yp3Gg2Sn2U | Nandhu Kumar | Unsplash License |
+
+## Jaisalmer, 2026-12-30
+
+Music: Just Keep Walking.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://wordpress.org/photos/photo/7006974f6e/ | Nimesh Gorfad | CC0 |
+| https://commons.wikimedia.org/wiki/File:Jaisalmer_fort_city.jpg | Jparande | Public domain |
+| https://pixabay.com/photos/architecture-travel-palace-ancient-3188539/ | Glavo | Pixabay Content License |
+| https://pixabay.com/photos/temple-building-golden-hour-dome-3181803/ | Glavo | Pixabay Content License |
+| https://unsplash.com/photos/ancient-ruins-of-stone-buildings-in-a-dry-landscape-6KJ5Mj9Kg4s | Rohit Dey | Unsplash License |
+| https://unsplash.com/photos/two-people-riding-a-camel-in-the-desert-tNxbVY83AfU | Meghna Rawat | Unsplash License |
+| https://pixabay.com/photos/temple-building-golden-hour-dome-3181803/ | Glavo | Pixabay Content License |
+| https://pixabay.com/videos/id-344540/ | InOldNews | Pixabay Content License |
+| https://pixabay.com/photos/rajasthan-jaisalmer-fort-tourism-7861018/ | mahigkworld | Pixabay Content License |
+| https://pixabay.com/videos/id-344539/ | InOldNews | Pixabay Content License |
+| https://pixabay.com/photos/sunset-sun-dusk-eve-landscape-3191579/ | Glavo | Pixabay Content License |

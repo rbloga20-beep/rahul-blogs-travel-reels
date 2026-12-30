@@ -1,5 +1,5 @@
 {
- "turn": 30,
+ "turn": 31,
  "used": [
   {
    "slug": "munnar",
@@ -100,6 +100,11 @@
    "slug": "pattaya",
    "date": "2026-12-30",
    "name": "Pattaya"
+  },
+  {
+   "slug": "jaisalmer",
+   "date": "2026-12-30",
+   "name": "Jaisalmer"
   }
  ],
  "failed": {},
