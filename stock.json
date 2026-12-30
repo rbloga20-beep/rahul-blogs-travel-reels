@@ -1027,5 +1027,26 @@
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaisalmer.pdf"
   },
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/jaisalmer-cover-bf5825.jpg"
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "tips": {
+   "slug": "duty-free"
+  },
+  "not_before": "2026-12-31",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/tips-duty-free.mp4",
+  "bytes": 35713669,
+  "seconds": 43.7,
+  "cover_ms": 3380,
+  "guide": {
+   "country": "Travel Tips",
+   "id": "Tips duty-free",
+   "title": "Duty Free Limit",
+   "what": "\"Duty Free Limit\" की पूरी Checklist",
+   "words": [],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/tips-duty-free.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/tips-duty-free.pdf"
+  }
  }
 ]

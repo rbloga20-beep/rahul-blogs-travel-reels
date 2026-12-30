@@ -672,3 +672,19 @@ Music: Just Keep Walking.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/rajasthan-jaisalmer-fort-tourism-7861018/ | mahigkworld | Pixabay Content License |
 | https://pixabay.com/videos/id-344539/ | InOldNews | Pixabay Content License |
 | https://pixabay.com/photos/sunset-sun-dusk-eve-landscape-3191579/ | Glavo | Pixabay Content License |
+
+## Tips duty-free, 2026-12-30
+
+Music: Traveling Along.mp3 (Mixkit Stock Music Free License)
+Facts: https://pib.gov.in/PressReleasePage.aspx?PRID=2222384, https://a2ztaxcorp.net/wp-content/uploads/2026/02/CBIC-International-Travel-Guide.pdf
+
+| Page | By | Licence |
+|---|---|---|
+| https://unsplash.com/photos/people-walking-through-sunlit-airport-terminal-rUXh5USKfUQ | Briana Tozour | Unsplash License |
+| https://pixabay.com/videos/id-32945/ | Stuck1 | Pixabay Content License |
+| https://unsplash.com/photos/photo-of-woman-holding-white-and-black-paper-bags-_3Q3tsJ01nc | freestocks | Unsplash License |
+| https://unsplash.com/photos/open-macbook-air-on-wooden-desk-RSCirJ70NDM | Howard Bouchevereau | Unsplash License |
+| https://pixabay.com/photos/wine-bottles-drinks-alcohol-glass-4421378/ | sweetlouise | Pixabay Content License |
+| https://unsplash.com/photos/a-group-of-cigarettes-sitting-on-top-of-a-wooden-table-KThe9Aw7IFk | Haim Charbit | Unsplash License |
+| https://unsplash.com/photos/turned-off-flat-screen-tv-KzGhmrQmB6I | Dario | Unsplash License |
+| https://unsplash.com/photos/people-with-luggage-walking-in-a-modern-airport-terminal-aHlVTQ8RI_0 | David Geneugelijk | Unsplash License |

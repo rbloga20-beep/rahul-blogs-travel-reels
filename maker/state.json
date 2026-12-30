@@ -1,5 +1,5 @@
 {
- "turn": 31,
+ "turn": 32,
  "used": [
   {
    "slug": "munnar",
@@ -115,6 +115,10 @@
   },
   "fti-ttp": {
    "date": "2026-12-27",
+   "done": true
+  },
+  "duty-free": {
+   "date": "2026-12-30",
    "done": true
   }
  },
