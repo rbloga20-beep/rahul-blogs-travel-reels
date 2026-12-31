@@ -1053,5 +1053,41 @@
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaipur.pdf"
   },
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/jaipur-cover-928a61.jpg"
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "wallet",
+  "not_before": "2027-01-01",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/udaipur.mp4",
+  "bytes": 61299695,
+  "seconds": 95.1,
+  "cover_ms": 3130,
+  "fare": {
+   "iata": "UDR",
+   "cities": [
+    "Pune",
+    "Delhi"
+   ],
+   "range": [
+    8500,
+    17000
+   ],
+   "date": "2026-12-31",
+   "slug": "udaipur"
+  },
+  "guide": {
+   "country": "Udaipur",
+   "words": [
+    "city palace",
+    "lake pichola",
+    "mewar",
+    "rajasthan",
+    "udaipur",
+    "उदयपुर"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/udaipur.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/udaipur.pdf"
+  }
  }
 ]

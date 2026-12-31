@@ -709,3 +709,22 @@ Music: Forest Walk.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/videos/id-236224/ | Mudit_verma | Pixabay Content License |
 | https://pixabay.com/videos/id-374534/ | sorabhjoshi0119 | Pixabay Content License |
 | https://unsplash.com/photos/a-view-of-a-city-from-the-top-of-a-hill-xOCVMz0eT2w | Abhinav | Unsplash License |
+
+## Udaipur, 2026-12-31
+
+Music: Summer Fun.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://wordpress.org/photos/photo/3306ac12a8/ | Akshat Bordia | CC0 |
+| https://pixabay.com/photos/udaipur-city-palace-architecture-3229676/ | Glavo | Pixabay Content License |
+| https://pixabay.com/videos/id-201412/ | AbdulWahab_092 | Pixabay Content License |
+| https://pixabay.com/videos/id-35408/ | jay_chanderiya | Pixabay Content License |
+| https://pixabay.com/photos/india-udaipur-city-palace-3612588/ | Makalu | Pixabay Content License |
+| https://unsplash.com/photos/city-palace-on-lake-pichola-udaipur-IEArgDckRuQ | Pranav Panchal | Unsplash License |
+| https://pixabay.com/videos/id-97920/ | abhitoshniwal69 | Pixabay Content License |
+| https://pixabay.com/videos/id-6694/ | bottlein | Pixabay Content License |
+| https://pixabay.com/photos/india-udaipur-lake-pichola-boat-5216762/ | marinacath | Pixabay Content License |
+| https://pixabay.com/photos/hunt-mandir-india-moated-castle-629499/ | jpeter2 | Pixabay Content License |
+| https://wordpress.org/photos/photo/37665906c6/ | Bigul Malayi | CC0 |
+| https://wordpress.org/photos/photo/5126590680/ | Bigul Malayi | CC0 |
