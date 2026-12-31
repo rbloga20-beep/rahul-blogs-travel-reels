@@ -401,7 +401,8 @@
     12000
    ],
    "date": "2026-12-25",
-   "slug": "pondicherry"
+   "slug": "pondicherry",
+   "checked": "2026-12-31"
   },
   "guide": {
    "country": "Pondicherry",
