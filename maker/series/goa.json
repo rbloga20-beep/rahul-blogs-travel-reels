@@ -1,0 +1,97 @@
+{
+ "pack": {
+  "items": [
+   {
+    "key": "sunscreen",
+    "screen": "Sunscreen",
+    "hi": "सनस्क्रीन",
+    "verdict": "pack",
+    "say": "गोवा के बीच पर जाते समय, सनस्क्रीन साथ ले जाओ।",
+    "why": "कड़ी धूप से त्वचा बचाएं",
+    "quote": "Temperatures in winter and summer can be extreme, so do not forget sunscreen.",
+    "src": "V"
+   },
+   {
+    "key": "taxi",
+    "screen": "Uber App",
+    "hi": "उबर ऐप",
+    "verdict": "skip",
+    "say": "गोवा में उबर और ओला बैन हैं, लोकल टैक्सी ही लो।",
+    "why": "उबर ओला गोवा में बैन हैं",
+    "quote": "Uber and Ola and other ride sharing services with 4 wheelers are banned in Goa.",
+    "src": "V"
+   },
+   {
+    "key": "scooter",
+    "screen": "Helmet",
+    "hi": "हेलमेट",
+    "verdict": "pack",
+    "say": "स्कूटर चलाते वक्त हेलमेट पहनो, नहीं तो जुर्माना लगेगा।",
+    "why": "हेलमेट पहनना जरूरी है",
+    "quote": "Wearing a crash helmet is compulsory when you go on any major roads",
+    "src": "V"
+   },
+   {
+    "key": "ticket",
+    "screen": "Train Ticket",
+    "hi": "ट्रेन टिकट",
+    "verdict": "pack",
+    "say": "गोवा की ट्रेनें फुल रहती हैं, टिकट पहले से बुक करो।",
+    "why": "ट्रेन टिकट पहले बुक करें",
+    "quote": "It is advisable for tourists to make reservations well in advance as the major trains, such as Konkan Kanya and the Nethravati Express, are usually heavily booked.",
+    "src": "V"
+   },
+   {
+    "key": "idcard",
+    "screen": "ID Card",
+    "hi": "पहचान पत्र",
+    "verdict": "pack",
+    "say": "होटल और इंटरनेट के लिए, अपना पहचान पत्र साथ रखो।",
+    "why": "होटल के लिए आईडी जरूरी",
+    "quote": "Make sure to bring your passport and visa/OCI wherever you go, as most hotels will not rent out rooms without a valid passport",
+    "src": "I"
+   },
+   {
+    "key": "thermal",
+    "screen": "Thermal Wear",
+    "hi": "थर्मल कपड़े",
+    "verdict": "skip",
+    "say": "गोवा का मौसम गर्म रहता है, गर्म कपड़े मत लेकर जाओ।",
+    "why": "समुद्र तट पर गर्मी रहती है",
+    "quote": null,
+    "src": "V"
+   },
+   {
+    "key": "gloves",
+    "screen": "Gloves",
+    "hi": "दस्ताने",
+    "verdict": "skip",
+    "say": "यहाँ बहुत गर्मी होती है, दस्ताने मत लेकर जाओ।",
+    "why": "गर्म मौसम में जरूरत नहीं",
+    "quote": null,
+    "src": "V"
+   },
+   {
+    "key": "swimsuit",
+    "screen": "Swimsuit",
+    "hi": "स्विमशूट",
+    "verdict": "pack",
+    "say": "समुद्र किनारे मजे करने के लिए, स्विमसूट जरूर साथ लाओ।",
+    "why": "समुद्र में तैरने के लिए",
+    "quote": "Relax at the beaches — Goa has an almost unbroken 70 km coastline of beaches.",
+    "src": "V"
+   }
+  ],
+  "surprise": 2,
+  "sources": {
+   "V": "https://en.wikivoyage.org/wiki/Goa",
+   "S": "https://en.wikivoyage.org/wiki/Goa",
+   "I": "https://en.wikivoyage.org/wiki/India",
+   "A": "https://www.trawell.in/goa",
+   "C": "https://www.holidify.com/places/goa/sightseeing-and-things-to-do.html",
+   "G": "https://www.holidify.com/places/goa/"
+  },
+  "kind": "pack",
+  "date": "2027-01-01"
+ }
+}

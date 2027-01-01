@@ -1,5 +1,5 @@
 {
- "turn": 34,
+ "turn": 35,
  "used": [
   {
    "slug": "munnar",
@@ -136,6 +136,12 @@
   "thailand": {
    "pack": {
     "date": "2026-12-27",
+    "done": true
+   }
+  },
+  "goa": {
+   "pack": {
+    "date": "2027-01-01",
     "done": true
    }
   }
