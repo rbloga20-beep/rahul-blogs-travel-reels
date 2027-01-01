@@ -762,3 +762,9 @@ Music: Serene View.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/shillong-cloud-ipdc-2844384/ | Mobilephotography_Tareq | Pixabay Content License |
 | https://pixabay.com/photos/shillong-cloud-cherapunji-hill-2847249/ | Mobilephotography_Tareq | Pixabay Content License |
 | https://unsplash.com/photos/a-man-standing-in-front-of-a-hut-with-a-thatched-roof-hJQY7_cCaIg | Mrinmoy | Unsplash License |
+
+## Cover of Shillong, 2027-01-02
+
+| Page | By | Licence |
+|---|---|---|
+| https://unsplash.com/photos/a-river-with-trees-and-hills-around-it-9Z0r2NuwABQ | Kunwar Raj Singh Ranhotra | Unsplash License |
