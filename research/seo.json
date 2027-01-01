@@ -1,84 +1,4 @@
 {
- "Munnar": {
-  "key": "Munnar",
-  "place": "Munnar",
-  "date": "2027-01-01",
-  "hashtags": [
-   "#munnar",
-   "#indiatravel",
-   "#keralatourism"
-  ],
-  "proof": {
-   "#indiatravel": {
-    "channels": 26,
-    "posts": 18,
-    "day": 448367
-   },
-   "#keralatourism": {
-    "channels": 9,
-    "posts": 5,
-    "day": 155691
-   },
-   "#munnar": {
-    "channels": 7,
-    "posts": 5,
-    "day": 45791
-   }
-  },
-  "keywords": [
-   {
-    "q": "munnar travel guide",
-    "w": 2.31
-   },
-   {
-    "q": "munnar trip",
-    "w": 1.95
-   },
-   {
-    "q": "munnar tourist places",
-    "w": 1.94
-   },
-   {
-    "q": "munnar trip plan",
-    "w": 1.9
-   },
-   {
-    "q": "munnar trip from bangalore",
-    "w": 1.2
-   },
-   {
-    "q": "munnar trip cost",
-    "w": 1.0
-   },
-   {
-    "q": "munnar itinerary",
-    "w": 1.0
-   },
-   {
-    "q": "munnar budget trip",
-    "w": 1.0
-   }
-  ],
-  "title": "Munnar जा रहे हो? 4 दिन का पूरा Guide, खर्चा ₹9,000 से शुरू | Munnar Travel Guide",
-  "description": "📍 Munnar का पूरा 4 दिन का Guide: Blossom Park + Eravikulam Park + Tea Museum ✈️\nTrain, flight, hotel, घूमने की जगहें और पूरा खर्चा (₹9,000 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Munnar Travel Guide, Munnar Trip, Munnar Tourist Places.\n\n{CTA}\n\n#munnar #indiatravel #keralatourism",
-  "tags": [
-   "munnar travel guide",
-   "munnar trip",
-   "munnar tourist places",
-   "munnar trip plan",
-   "munnar trip from bangalore",
-   "munnar trip cost",
-   "munnar itinerary",
-   "munnar budget trip",
-   "munnar ghumne ki jagah",
-   "munnar travel cost",
-   "munnar ghumne ka kharcha",
-   "munnar travel guide hindi",
-   "munnar tour",
-   "munnar tour cost",
-   "travel guide in hindi"
-  ]
- },
  "Manali": {
   "key": "Manali",
   "place": "Manali",
@@ -90,29 +10,29 @@
   ],
   "proof": {
    "#indiatravel": {
-    "channels": 26,
-    "posts": 18,
-    "day": 448367
+    "channels": 30,
+    "posts": 20,
+    "day": 992273
    },
    "#manali": {
-    "channels": 10,
-    "posts": 3,
-    "day": 671065
+    "channels": 16,
+    "posts": 2,
+    "day": 993866
    },
    "#manalitrip": {
-    "channels": 6,
+    "channels": 8,
     "posts": 0,
-    "day": 360075
+    "day": 607530
    }
   },
   "keywords": [
    {
     "q": "manali trip",
-    "w": 2.13
+    "w": 2.12
    },
    {
     "q": "manali travel guide",
-    "w": 2.13
+    "w": 2.12
    },
    {
     "q": "manali budget trip",
@@ -171,18 +91,18 @@
   "proof": {
    "#budgettravel": {
     "channels": 43,
-    "posts": 4,
-    "day": 944751
+    "posts": 5,
+    "day": 932460
    },
    "#internationaltravel": {
-    "channels": 24,
+    "channels": 21,
     "posts": 2,
-    "day": 116346
+    "day": 109786
    },
    "#japan": {
     "channels": 3,
-    "posts": 2,
-    "day": 983640
+    "posts": 0,
+    "day": 954723
    }
   },
   "keywords": [
@@ -192,7 +112,7 @@
    },
    {
     "q": "japan trip cost from india",
-    "w": 1.78
+    "w": 1.88
    },
    {
     "q": "japan travel guide",
@@ -207,15 +127,15 @@
     "w": 1.0
    },
    {
+    "q": "japan trip plan from india",
+    "w": 1.0
+   },
+   {
     "q": "japan tour",
     "w": 1.0
    },
    {
     "q": "japan budget trip",
-    "w": 1.0
-   },
-   {
-    "q": "japan ghumne ka kharcha",
     "w": 1.0
    }
   ],
@@ -227,15 +147,15 @@
    "japan travel guide",
    "japan itinerary",
    "japan trip",
+   "japan trip plan from india",
    "japan tour",
    "japan budget trip",
    "japan ghumne ka kharcha",
    "japan travel guide from india",
    "japan tourist places",
-   "japan trip cost",
+   "japan trip cost from india budget",
    "japan itinerary from india",
    "japan trip from india budget",
-   "japan trip plan from india",
    "japan travel guide hindi"
   ]
  },
@@ -251,19 +171,19 @@
   "proof": {
    "#budgettravel": {
     "channels": 43,
-    "posts": 4,
-    "day": 944751
+    "posts": 5,
+    "day": 932460
    },
    "#internationaltravel": {
-    "channels": 24,
+    "channels": 21,
     "posts": 2,
-    "day": 116346
+    "day": 109786
    }
   },
   "keywords": [
    {
     "q": "krabi tourist places",
-    "w": 3.48
+    "w": 3.47
    },
    {
     "q": "krabi budget trip",
@@ -275,7 +195,7 @@
    },
    {
     "q": "krabi travel guide",
-    "w": 1.58
+    "w": 1.57
    },
    {
     "q": "krabi tour guide",
@@ -308,10 +228,10 @@
    "krabi trip plan",
    "krabi me ghumne ki jagah",
    "krabi itinerary 5 days",
+   "krabi hindi",
    "krabi tour plan",
    "krabi trip from india",
-   "krabi travel guide hindi",
-   "travel guide in hindi"
+   "krabi travel guide hindi"
   ]
  },
  "Pondicherry": {
@@ -325,19 +245,19 @@
   ],
   "proof": {
    "#indiatravel": {
-    "channels": 26,
-    "posts": 18,
-    "day": 448367
+    "channels": 30,
+    "posts": 20,
+    "day": 992273
    },
    "#pondicherry": {
-    "channels": 12,
+    "channels": 11,
     "posts": 0,
-    "day": 43452
+    "day": 51808
    },
    "#pondicherrytourism": {
-    "channels": 6,
+    "channels": 5,
     "posts": 0,
-    "day": 21610
+    "day": 30630
    }
   },
   "keywords": [
@@ -347,7 +267,7 @@
    },
    {
     "q": "pondicherry tourist places",
-    "w": 2.03
+    "w": 2.02
    },
    {
     "q": "pondicherry trip from bangalore",
@@ -359,11 +279,11 @@
    },
    {
     "q": "pondicherry trip",
-    "w": 1.21
+    "w": 1.0
    },
    {
     "q": "pondicherry travel guide",
-    "w": 1.21
+    "w": 1.0
    },
    {
     "q": "pondicherry trip cost",
@@ -405,19 +325,23 @@
   "proof": {
    "#budgettravel": {
     "channels": 43,
-    "posts": 4,
-    "day": 944751
+    "posts": 5,
+    "day": 932460
    },
    "#internationaltravel": {
-    "channels": 24,
+    "channels": 21,
     "posts": 2,
-    "day": 116346
+    "day": 109786
    }
   },
   "keywords": [
    {
     "q": "hanoi trip from india",
-    "w": 4.0
+    "w": 3.9
+   },
+   {
+    "q": "hanoi trip",
+    "w": 2.2
    },
    {
     "q": "hanoi budget trip",
@@ -426,10 +350,6 @@
    {
     "q": "hanoi trip plan",
     "w": 1.8
-   },
-   {
-    "q": "hanoi trip",
-    "w": 1.6
    },
    {
     "q": "hanoi tourist places",
@@ -449,12 +369,12 @@
    }
   ],
   "title": "Hanoi जा रहे हो? 5 दिन का पूरा Guide, खर्चा ₹40,500 से शुरू | Hanoi Trip From India",
-  "description": "📍 Hanoi: 5 दिन का पूरा trip, लगभग ₹40,500 से शुरू 😍\nDelhi से flight, hotel, खाना और घूमना मिलाकर।\nHanoi की ऐतिहासिक गलियों, सुंदर झीलों और बेजोड़ कल्चर को देखने के लिए यह गाइड पढ़ें।\n\n🔖 Save कर लो, booking के time काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Hanoi Trip From India, Hanoi Budget Trip, Hanoi Trip Plan.\n\n{CTA}\n\n#hanoi #internationaltravel #budgettravel",
+  "description": "📍 Hanoi: 5 दिन का पूरा trip, लगभग ₹40,500 से शुरू 😍\nDelhi से flight, hotel, खाना और घूमना मिलाकर।\nHanoi की ऐतिहासिक गलियों, सुंदर झीलों और बेजोड़ कल्चर को देखने के लिए यह गाइड पढ़ें।\n\n🔖 Save कर लो, booking के time काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Hanoi Trip From India, Hanoi Trip, Hanoi Budget Trip.\n\n{CTA}\n\n#hanoi #internationaltravel #budgettravel",
   "tags": [
    "hanoi trip from india",
+   "hanoi trip",
    "hanoi budget trip",
    "hanoi trip plan",
-   "hanoi trip",
    "hanoi tourist places",
    "hanoi tour plan",
    "hanoi travel guide",
@@ -475,71 +395,76 @@
   "hashtags": [
    "#darjeeling",
    "#indiatravel",
-   "#budgettravel"
+   "#travel"
   ],
   "proof": {
-   "#budgettravel": {
-    "channels": 43,
-    "posts": 4,
-    "day": 944751
+   "#travel": {
+    "channels": 59,
+    "posts": 48,
+    "day": 1953021
    },
    "#indiatravel": {
-    "channels": 26,
-    "posts": 18,
-    "day": 448367
+    "channels": 30,
+    "posts": 20,
+    "day": 992273
+   },
+   "#darjeeling": {
+    "channels": 12,
+    "posts": 0,
+    "day": 355341
    }
   },
   "keywords": [
+   {
+    "q": "darjeeling travel guide",
+    "w": 3.52
+   },
+   {
+    "q": "darjeeling tour",
+    "w": 3.3
+   },
    {
     "q": "darjeeling trip",
     "w": 2.51
    },
    {
-    "q": "darjeeling travel guide",
-    "w": 2.51
+    "q": "darjeeling tour guide",
+    "w": 2.25
+   },
+   {
+    "q": "darjeeling trip cost",
+    "w": 2.2
    },
    {
     "q": "darjeeling tour plan",
     "w": 2.1
    },
    {
+    "q": "darjeeling tourist places",
+    "w": 1.95
+   },
+   {
     "q": "darjeeling budget trip",
     "w": 1.7
-   },
-   {
-    "q": "darjeeling tour guide",
-    "w": 1.6
-   },
-   {
-    "q": "darjeeling tourist places",
-    "w": 1.3
-   },
-   {
-    "q": "darjeeling tour",
-    "w": 1.0
-   },
-   {
-    "q": "darjeeling trip cost",
-    "w": 1.0
    }
   ],
   "title": "Darjeeling जा रहे हो? 4 दिन का पूरा Guide, खर्चा ₹11,000 से शुरू | Darjeeling Travel Guide",
-  "description": "📍 Darjeeling का पूरा 4 दिन का Guide: DHR Toy Train + Tiger Hill Viewpoint + Batasia Loop Garden ✈️\nTrain, flight, hotel, घूमने की जगहें और पूरा खर्चा (₹11,000 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Darjeeling Trip, Darjeeling Travel Guide, Darjeeling Tour Plan.\n\n{CTA}\n\n#darjeeling #indiatravel #budgettravel",
+  "description": "📍 Darjeeling का पूरा 4 दिन का Guide: DHR Toy Train + Tiger Hill Viewpoint + Batasia Loop Garden ✈️\nTrain, flight, hotel, घूमने की जगहें और पूरा खर्चा (₹11,000 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Darjeeling Travel Guide, Darjeeling Tour, Darjeeling Trip.\n\n{CTA}\n\n#darjeeling #indiatravel #travel",
   "tags": [
-   "darjeeling trip",
    "darjeeling travel guide",
-   "darjeeling tour plan",
-   "darjeeling budget trip",
-   "darjeeling tour guide",
-   "darjeeling tourist places",
    "darjeeling tour",
+   "darjeeling trip",
+   "darjeeling tour guide",
    "darjeeling trip cost",
+   "darjeeling tour plan",
+   "darjeeling tourist places",
+   "darjeeling budget trip",
+   "darjeeling tour budget",
    "darjeeling itinerary",
    "darjeeling trip plan",
    "darjeeling ghumne ki jagah",
    "darjeeling trip budget",
    "darjeeling budget trip plan",
-   "darjeeling trip plan budget",
    "darjeeling travel guide hindi"
   ]
  },
@@ -555,65 +480,65 @@
   "proof": {
    "#budgettravel": {
     "channels": 43,
-    "posts": 4,
-    "day": 944751
+    "posts": 5,
+    "day": 932460
    },
    "#internationaltravel": {
-    "channels": 24,
+    "channels": 21,
     "posts": 2,
-    "day": 116346
+    "day": 109786
    }
   },
   "keywords": [
    {
-    "q": "maldives trip from india",
-    "w": 1.4
-   },
-   {
-    "q": "maldives trip cost from india",
-    "w": 1.3
-   },
-   {
-    "q": "maldives trip cost",
-    "w": 1.1
-   },
-   {
     "q": "maldives trip",
-    "w": 1.0
+    "w": 2.04
    },
    {
     "q": "maldives travel guide",
-    "w": 1.0
+    "w": 2.04
    },
    {
     "q": "maldives tour",
-    "w": 1.0
+    "w": 2.04
    },
    {
     "q": "maldives itinerary",
-    "w": 1.0
+    "w": 2.04
    },
    {
-    "q": "maldives budget trip plan",
-    "w": 1.0
+    "q": "maldives tourist places",
+    "w": 1.94
+   },
+   {
+    "q": "maldives tour guide",
+    "w": 1.54
+   },
+   {
+    "q": "maldives trip from india",
+    "w": 1.5
+   },
+   {
+    "q": "maldives trip cost",
+    "w": 1.3
    }
   ],
-  "title": "Maldives जा रहे हो? 4 दिन का पूरा Guide, खर्चा ₹88,000 से शुरू | Maldives Trip Cost From India",
-  "description": "📍 Maldives का पूरा 4 दिन का Guide: Malé City + Scuba Diving Spot + Banana Reef Site ✈️\nVisa, flight, hotel, घूमने की जगहें और पूरा खर्चा (₹88,000 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Maldives Trip From India, Maldives Trip Cost From India, Maldives Trip Cost.\n\n{CTA}\n\n#maldives #internationaltravel #budgettravel",
+  "title": "Maldives जा रहे हो? 4 दिन का पूरा Guide, खर्चा ₹88,000 से शुरू | Maldives Travel Guide",
+  "description": "📍 Maldives का पूरा 4 दिन का Guide: Malé City + Scuba Diving Spot + Banana Reef Site ✈️\nVisa, flight, hotel, घूमने की जगहें और पूरा खर्चा (₹88,000 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Maldives Trip, Maldives Travel Guide, Maldives Tour.\n\n{CTA}\n\n#maldives #internationaltravel #budgettravel",
   "tags": [
-   "maldives trip from india",
-   "maldives trip cost from india",
-   "maldives trip cost",
    "maldives trip",
    "maldives travel guide",
    "maldives tour",
    "maldives itinerary",
+   "maldives tourist places",
+   "maldives tour guide",
+   "maldives trip from india",
+   "maldives trip cost",
    "maldives budget trip plan",
+   "maldives budget trip",
    "maldives trip plan",
    "maldives ghumne ki jagah",
    "maldives travel guide from india",
-   "maldives tourist places",
-   "maldives budget trip",
    "maldives ghumne ka kharcha",
    "maldives travel guide hindi"
   ]
@@ -625,18 +550,18 @@
   "hashtags": [
    "#chikmagalur",
    "#indiatravel",
-   "#budgettravel"
+   "#travel"
   ],
   "proof": {
-   "#budgettravel": {
-    "channels": 43,
-    "posts": 4,
-    "day": 944751
+   "#travel": {
+    "channels": 59,
+    "posts": 48,
+    "day": 1953021
    },
    "#indiatravel": {
-    "channels": 26,
-    "posts": 18,
-    "day": 448367
+    "channels": 30,
+    "posts": 20,
+    "day": 992273
    }
   },
   "keywords": [
@@ -674,7 +599,7 @@
    }
   ],
   "title": "Chikmagalur जा रहे हो? 3 दिन का पूरा Guide, खर्चा ₹6,500 से शुरू | Chikmagalur Trip Plan",
-  "description": "📍 Chikmagalur: 3 दिन का पूरा trip, लगभग ₹6,500 से शुरू 😍\nBengaluru से train, hotel, खाना और घूमना मिलाकर। Flight कहाँ से सस्ती मिलेगी, वो भी बताया है।\nChikmagalur के खूबसूरत पहाड़ों और कॉफी के बागानों की सैर का पूरा प्लान।\n\n🔖 Save कर लो, booking के time काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Chikmagalur Trip Plan, Chikmagalur Trip From Bangalore, Chikmagalur Budget Trip From Bangalore.\n\n{CTA}\n\n#chikmagalur #indiatravel #budgettravel",
+  "description": "📍 Chikmagalur: 3 दिन का पूरा trip, लगभग ₹6,500 से शुरू 😍\nBengaluru से train, hotel, खाना और घूमना मिलाकर। Flight कहाँ से सस्ती मिलेगी, वो भी बताया है।\nChikmagalur के खूबसूरत पहाड़ों और कॉफी के बागानों की सैर का पूरा प्लान।\n\n🔖 Save कर लो, booking के time काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Chikmagalur Trip Plan, Chikmagalur Trip From Bangalore, Chikmagalur Budget Trip From Bangalore.\n\n{CTA}\n\n#chikmagalur #indiatravel #travel",
   "tags": [
    "chikmagalur trip plan",
    "chikmagalur trip from bangalore",
@@ -687,9 +612,9 @@
    "chikmagalur budget trip",
    "chikmagalur ghumne ki jagah",
    "chikmagalur itinerary for 3 days",
-   "chikmagalur trip plan for 3 days",
    "chikmagalur visit places",
-   "chikmagalur itinerary from bangalore"
+   "chikmagalur trip plan for 3 days",
+   "chikmagalur mein ghumne ki jagah"
   ]
  },
  "Tips fti-ttp": {
@@ -699,111 +624,31 @@
   "hashtags": [
    "#internationaltravel",
    "#budgettravel",
-   "#visafreecountries"
+   "#traveltips"
   ],
   "proof": {
    "#budgettravel": {
     "channels": 43,
-    "posts": 4,
-    "day": 944751
+    "posts": 5,
+    "day": 932460
    },
    "#internationaltravel": {
-    "channels": 24,
+    "channels": 21,
     "posts": 2,
-    "day": 116346
+    "day": 109786
    },
-   "#visafreecountries": {
-    "channels": 12,
-    "posts": 0,
-    "day": 24021
+   "#traveltips": {
+    "channels": 13,
+    "posts": 3,
+    "day": 86350
    }
   },
   "keywords": [],
   "title": null,
-  "description": "⚠️ Immigration Line? Skip!: Airport पर immigration की line से बचने का मुफ़्त तरीका 👇\n1. Free e-Gate: 30 seconds\n2. No fee at all\n3. At 14 Indian airports\n4. ftittp.mha.gov.in\n5. Give fingerprints once\n6. Apply a month early\n\nये सारे नियम सरकारी website से लिए गए हैं। नियम बदल सकते हैं, इसलिए जाने से पहले official website पर एक बार check कर लेना।\n🔖 Save कर लो, trip के time बहुत काम आएगा।\n\n{CTA}\n\n#internationaltravel #budgettravel #visafreecountries",
+  "description": "⚠️ Immigration Line? Skip!: Airport पर immigration की line से बचने का मुफ़्त तरीका 👇\n1. Free e-Gate: 30 seconds\n2. No fee at all\n3. At 14 Indian airports\n4. ftittp.mha.gov.in\n5. Give fingerprints once\n6. Apply a month early\n\nये सारे नियम सरकारी website से लिए गए हैं। नियम बदल सकते हैं, इसलिए जाने से पहले official website पर एक बार check कर लेना।\n🔖 Save कर लो, trip के time बहुत काम आएगा।\n\n{CTA}\n\n#internationaltravel #budgettravel #traveltips",
   "tags": [
    "travel tips hindi",
    "travel guide in hindi"
-  ]
- },
- "Thailand Packing": {
-  "key": "Thailand Packing",
-  "place": "Thailand",
-  "date": "2027-01-01",
-  "hashtags": [
-   "#thailand",
-   "#thailandtravel",
-   "#internationaltravel"
-  ],
-  "proof": {
-   "#internationaltravel": {
-    "channels": 24,
-    "posts": 2,
-    "day": 116346
-   },
-   "#thailand": {
-    "channels": 14,
-    "posts": 0,
-    "day": 52250
-   },
-   "#thailandtravel": {
-    "channels": 11,
-    "posts": 0,
-    "day": 1592
-   }
-  },
-  "keywords": [
-   {
-    "q": "thailand trip from india",
-    "w": 2.88
-   },
-   {
-    "q": "thailand travel guide",
-    "w": 2.38
-   },
-   {
-    "q": "thailand itinerary",
-    "w": 2.06
-   },
-   {
-    "q": "thailand budget trip",
-    "w": 1.83
-   },
-   {
-    "q": "thailand trip cost from india",
-    "w": 1.8
-   },
-   {
-    "q": "thailand trip",
-    "w": 1.71
-   },
-   {
-    "q": "thailand tour",
-    "w": 1.48
-   },
-   {
-    "q": "thailand trip cost",
-    "w": 1.45
-   }
-  ],
-  "title": null,
-  "description": "🧳 Thailand जा रहे हो? Bag में क्या रखें, क्या नहीं: पूरी list 👇\n✅ Full Clothes, Mosquito Spray, Plug Adapter, Flip Flops, Umbrella\n❌ Vape, Extra Cigarettes, Banned Sunscreen\n\n🔖 Save कर लो, trip के time काम आएगा।\n\n{CTA}\n\n#thailand #thailandtravel #internationaltravel",
-  "tags": [
-   "thailand trip from india",
-   "thailand travel guide",
-   "thailand itinerary",
-   "thailand budget trip",
-   "thailand trip cost from india",
-   "thailand trip",
-   "thailand tour",
-   "thailand trip cost",
-   "thailand budget trip from india",
-   "thailand trip plan",
-   "thailand ghumne ka kharcha",
-   "thailand travel guide from india",
-   "thailand tourist places",
-   "thailand trip plan from india",
-   "thailand travel guide hindi"
   ]
  },
  "Goa": {
@@ -812,42 +657,42 @@
   "date": "2027-01-01",
   "hashtags": [
    "#goa",
-   "#goatourism",
-   "#indiatravel"
+   "#indiatravel",
+   "#travel"
   ],
   "proof": {
+   "#travel": {
+    "channels": 59,
+    "posts": 48,
+    "day": 1953021
+   },
    "#indiatravel": {
-    "channels": 26,
-    "posts": 18,
-    "day": 448367
+    "channels": 30,
+    "posts": 20,
+    "day": 992273
    },
    "#goa": {
     "channels": 9,
     "posts": 6,
-    "day": 163398
-   },
-   "#goatourism": {
-    "channels": 6,
-    "posts": 1,
-    "day": 124715
+    "day": 164404
    }
   },
   "keywords": [
    {
     "q": "goa trip",
-    "w": 3.49
+    "w": 3.26
    },
    {
     "q": "goa travel guide",
-    "w": 3.49
+    "w": 3.26
    },
    {
     "q": "goa tourist places",
-    "w": 3.27
+    "w": 3.26
    },
    {
     "q": "goa itinerary",
-    "w": 3.27
+    "w": 3.26
    },
    {
     "q": "goa tour guide",
@@ -863,11 +708,11 @@
    },
    {
     "q": "goa trip cost",
-    "w": 1.6
+    "w": 1.59
    }
   ],
   "title": "Goa जा रहे हो? 4 दिन का पूरा Guide, खर्चा ₹1,77,500 से शुरू | Goa Travel Guide",
-  "description": "📍 Goa का पूरा 4 दिन का Guide: Baga Beach + Fort Aguada + Calangute Beach ✈️\nTrain, flight, hotel, घूमने की जगहें और पूरा खर्चा (₹1,77,500 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Goa Trip, Goa Travel Guide, Goa Tourist Places.\n\n{CTA}\n\n#goa #goatourism #indiatravel",
+  "description": "📍 Goa का पूरा 4 दिन का Guide: Baga Beach + Fort Aguada + Calangute Beach ✈️\nTrain, flight, hotel, घूमने की जगहें और पूरा खर्चा (₹1,77,500 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Goa Trip, Goa Travel Guide, Goa Tourist Places.\n\n{CTA}\n\n#goa #indiatravel #travel",
   "tags": [
    "goa trip",
    "goa travel guide",
@@ -891,25 +736,25 @@
   "place": "Nepal",
   "date": "2027-01-01",
   "hashtags": [
-   "#nepal",
    "#nepaltravel",
+   "#nepal",
    "#internationaltravel"
   ],
   "proof": {
    "#internationaltravel": {
-    "channels": 24,
+    "channels": 21,
     "posts": 2,
-    "day": 116346
-   },
-   "#nepal": {
-    "channels": 7,
-    "posts": 0,
-    "day": 20509
+    "day": 109786
    },
    "#nepaltravel": {
-    "channels": 4,
-    "posts": 1,
-    "day": 206006
+    "channels": 6,
+    "posts": 0,
+    "day": 229357
+   },
+   "#nepal": {
+    "channels": 8,
+    "posts": 0,
+    "day": 21523
    }
   },
   "keywords": [
@@ -923,7 +768,7 @@
    },
    {
     "q": "nepal travel guide",
-    "w": 1.64
+    "w": 1.65
    },
    {
     "q": "nepal trip plan",
@@ -934,8 +779,8 @@
     "w": 1.57
    },
    {
-    "q": "nepal budget trip",
-    "w": 1.57
+    "q": "nepal budget trip from india",
+    "w": 1.1
    },
    {
     "q": "nepal trip cost",
@@ -947,20 +792,20 @@
    }
   ],
   "title": "Nepal जा रहे हो? 6 दिन का पूरा Guide, खर्चा ₹29,500 से शुरू | Nepal Budget Trip From India",
-  "description": "📍 Nepal का पूरा 6 दिन का Guide: Kathmandu + Pokhara ✈️\nVisa, flight, hotel, घूमने की जगहें और पूरा खर्चा (₹29,500 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Nepal Trip, Nepal Trip From India, Nepal Travel Guide.\n\n{CTA}\n\n#nepal #nepaltravel #internationaltravel",
+  "description": "📍 Nepal का पूरा 6 दिन का Guide: Kathmandu + Pokhara ✈️\nVisa, flight, hotel, घूमने की जगहें और पूरा खर्चा (₹29,500 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Nepal Trip, Nepal Trip From India, Nepal Travel Guide.\n\n{CTA}\n\n#nepaltravel #nepal #internationaltravel",
   "tags": [
    "nepal trip",
    "nepal trip from india",
    "nepal travel guide",
    "nepal trip plan",
    "nepal tour",
-   "nepal budget trip",
+   "nepal budget trip from india",
    "nepal trip cost",
    "nepal itinerary",
    "nepal ghumne ki jagah",
-   "nepal budget trip from india",
    "nepal travel guide from india",
    "nepal tourist places",
+   "nepal budget trip from delhi",
    "nepal ghumne ka kharcha",
    "nepal trip cost from delhi",
    "nepal travel guide hindi"
@@ -973,29 +818,29 @@
   "hashtags": [
    "#ladakh",
    "#indiatravel",
-   "#budgettravel"
+   "#travel"
   ],
   "proof": {
-   "#budgettravel": {
-    "channels": 43,
-    "posts": 4,
-    "day": 944751
+   "#travel": {
+    "channels": 59,
+    "posts": 48,
+    "day": 1953021
    },
    "#indiatravel": {
-    "channels": 26,
-    "posts": 18,
-    "day": 448367
+    "channels": 30,
+    "posts": 20,
+    "day": 992273
    },
    "#ladakh": {
-    "channels": 4,
+    "channels": 3,
     "posts": 0,
-    "day": 178304
+    "day": 30511
    }
   },
   "keywords": [
    {
     "q": "leh trip plan",
-    "w": 1.9
+    "w": 2.0
    },
    {
     "q": "leh trip budget",
@@ -1027,7 +872,7 @@
    }
   ],
   "title": "Leh जा रहे हो? 6 दिन का पूरा Guide, खर्चा ₹30,000 से शुरू | Leh Trip Plan",
-  "description": "📍 Leh का पूरा 6 दिन का Guide: Shanti Stupa + Leh Palace + Namgyal Tsemo Gompa ✈️\nFlight, hotel, घूमने की जगहें और पूरा खर्चा (₹30,000 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Leh Trip Plan, Leh Trip Budget, Leh Tour Plan.\n\n{CTA}\n\n#ladakh #indiatravel #budgettravel",
+  "description": "📍 Leh का पूरा 6 दिन का Guide: Shanti Stupa + Leh Palace + Namgyal Tsemo Gompa ✈️\nFlight, hotel, घूमने की जगहें और पूरा खर्चा (₹30,000 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Leh Trip Plan, Leh Trip Budget, Leh Tour Plan.\n\n{CTA}\n\n#ladakh #indiatravel #travel",
   "tags": [
    "leh trip plan",
    "leh trip budget",
@@ -1053,23 +898,23 @@
   "hashtags": [
    "#shimla",
    "#indiatravel",
-   "#budgettravel"
+   "#travel"
   ],
   "proof": {
-   "#budgettravel": {
-    "channels": 43,
-    "posts": 4,
-    "day": 944751
+   "#travel": {
+    "channels": 59,
+    "posts": 48,
+    "day": 1953021
    },
    "#indiatravel": {
-    "channels": 26,
-    "posts": 18,
-    "day": 448367
+    "channels": 30,
+    "posts": 20,
+    "day": 992273
    },
    "#shimla": {
-    "channels": 4,
+    "channels": 5,
     "posts": 0,
-    "day": 96632
+    "day": 101099
    }
   },
   "keywords": [
@@ -1083,7 +928,7 @@
    },
    {
     "q": "shimla tour guide",
-    "w": 1.4
+    "w": 1.3
    },
    {
     "q": "shimla trip budget from delhi",
@@ -1107,7 +952,7 @@
    }
   ],
   "title": "Shimla जा रहे हो? 4 दिन का पूरा Guide, खर्चा ₹8,500 से शुरू | Shimla Trip Plan",
-  "description": "📍 Shimla का पूरा 4 दिन का Guide: Kalka Shimla Train + The Ridge Open Space + Christ Church Shimla ✈️\nTrain, flight, hotel, घूमने की जगहें और पूरा खर्चा (₹8,500 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Shimla Trip Plan, Shimla Trip From Delhi, Shimla Tour Guide.\n\n{CTA}\n\n#shimla #indiatravel #budgettravel",
+  "description": "📍 Shimla का पूरा 4 दिन का Guide: Kalka Shimla Train + The Ridge Open Space + Christ Church Shimla ✈️\nTrain, flight, hotel, घूमने की जगहें और पूरा खर्चा (₹8,500 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Shimla Trip Plan, Shimla Trip From Delhi, Shimla Tour Guide.\n\n{CTA}\n\n#shimla #indiatravel #travel",
   "tags": [
    "shimla trip plan",
    "shimla trip from delhi",
@@ -1133,23 +978,23 @@
   "hashtags": [
    "#kashi",
    "#indiatravel",
-   "#budgettravel"
+   "#travel"
   ],
   "proof": {
-   "#budgettravel": {
-    "channels": 43,
-    "posts": 4,
-    "day": 944751
+   "#travel": {
+    "channels": 59,
+    "posts": 48,
+    "day": 1953021
    },
    "#indiatravel": {
-    "channels": 26,
-    "posts": 18,
-    "day": 448367
+    "channels": 30,
+    "posts": 20,
+    "day": 992273
    },
    "#kashi": {
     "channels": 3,
     "posts": 0,
-    "day": 183337
+    "day": 175256
    }
   },
   "keywords": [
@@ -1158,11 +1003,11 @@
     "w": 2.1
    },
    {
-    "q": "varanasi trip budget",
+    "q": "varanasi tour guide",
     "w": 1.4
    },
    {
-    "q": "varanasi tour guide",
+    "q": "varanasi trip budget",
     "w": 1.3
    },
    {
@@ -1187,11 +1032,11 @@
    }
   ],
   "title": "Varanasi जा रहे हो? 3 दिन का पूरा Guide, खर्चा ₹5,500 से शुरू | Varanasi Trip Plan",
-  "description": "📍 Varanasi: 3 दिन का पूरा trip, लगभग ₹5,500 से शुरू 😍\nDelhi से train, hotel, खाना और घूमना मिलाकर। Flight कहाँ से सस्ती मिलेगी, वो भी बताया है।\nवाराणसी की पवित्र गलियों, घाटों और शाम की Ganga Aarti का अद्भुत अनुभव लें!\n\n🔖 Save कर लो, booking के time काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Varanasi Trip Plan, Varanasi Trip Budget, Varanasi Tour Guide.\n\n{CTA}\n\n#kashi #indiatravel #budgettravel",
+  "description": "📍 Varanasi: 3 दिन का पूरा trip, लगभग ₹5,500 से शुरू 😍\nDelhi से train, hotel, खाना और घूमना मिलाकर। Flight कहाँ से सस्ती मिलेगी, वो भी बताया है।\nवाराणसी की पवित्र गलियों, घाटों और शाम की Ganga Aarti का अद्भुत अनुभव लें!\n\n🔖 Save कर लो, booking के time काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Varanasi Trip Plan, Varanasi Tour Guide, Varanasi Trip Budget.\n\n{CTA}\n\n#kashi #indiatravel #travel",
   "tags": [
    "varanasi trip plan",
-   "varanasi trip budget",
    "varanasi tour guide",
+   "varanasi trip budget",
    "varanasi trip",
    "varanasi travel guide",
    "varanasi tour",
@@ -1199,10 +1044,10 @@
    "varanasi itinerary",
    "varanasi budget trip",
    "varanasi ghumne ki jagah",
-   "varanasi tour plan",
    "varanasi travel cost",
    "varanasi itinerary 3 days",
-   "varanasi ghumne ka plan",
+   "varanasi tourist places",
+   "varanasi budget trip plan",
    "varanasi travel guide hindi"
   ]
  },
@@ -1218,13 +1063,13 @@
   "proof": {
    "#budgettravel": {
     "channels": 43,
-    "posts": 4,
-    "day": 944751
+    "posts": 5,
+    "day": 932460
    },
    "#internationaltravel": {
-    "channels": 24,
+    "channels": 21,
     "posts": 2,
-    "day": 116346
+    "day": 109786
    }
   },
   "keywords": [
@@ -1234,7 +1079,7 @@
    },
    {
     "q": "pattaya trip cost",
-    "w": 2.1
+    "w": 2.2
    },
    {
     "q": "pattaya trip plan",
@@ -1257,8 +1102,8 @@
     "w": 1.3
    },
    {
-    "q": "pattaya travel guide",
-    "w": 1.25
+    "q": "pattaya trip",
+    "w": 1.0
    }
   ],
   "title": "Pattaya जा रहे हो? 4 दिन का पूरा Guide, खर्चा ₹47,500 से शुरू | Pattaya Trip Cost From India",
@@ -1271,8 +1116,8 @@
    "pattaya tour guide",
    "pattaya trip cost from india",
    "pattaya tour plan",
-   "pattaya travel guide",
    "pattaya trip",
+   "pattaya travel guide",
    "pattaya tour",
    "pattaya itinerary",
    "pattaya budget trip",
@@ -1292,19 +1137,19 @@
   ],
   "proof": {
    "#indiatravel": {
-    "channels": 26,
-    "posts": 18,
-    "day": 448367
+    "channels": 30,
+    "posts": 20,
+    "day": 992273
    },
    "#rajasthantourism": {
-    "channels": 9,
-    "posts": 8,
-    "day": 206577
+    "channels": 5,
+    "posts": 10,
+    "day": 163248
    },
    "#jaisalmer": {
-    "channels": 3,
+    "channels": 6,
     "posts": 0,
-    "day": 124199
+    "day": 137161
    }
   },
   "keywords": [
@@ -1313,8 +1158,24 @@
     "w": 2.7
    },
    {
+    "q": "jaisalmer travel guide",
+    "w": 1.85
+   },
+   {
+    "q": "jaisalmer trip cost",
+    "w": 1.85
+   },
+   {
+    "q": "jaisalmer itinerary",
+    "w": 1.85
+   },
+   {
+    "q": "jaisalmer budget trip",
+    "w": 1.85
+   },
+   {
     "q": "jaisalmer trip budget",
-    "w": 1.6
+    "w": 1.7
    },
    {
     "q": "jaisalmer trip guide",
@@ -1323,38 +1184,22 @@
    {
     "q": "jaisalmer tour guide",
     "w": 1.1
-   },
-   {
-    "q": "jaisalmer trip",
-    "w": 1.0
-   },
-   {
-    "q": "jaisalmer travel guide",
-    "w": 1.0
-   },
-   {
-    "q": "jaisalmer visit best time",
-    "w": 1.0
-   },
-   {
-    "q": "jaisalmer tour",
-    "w": 1.0
    }
   ],
   "title": "Jaisalmer जा रहे हो? 3 दिन का पूरा Guide, खर्चा ₹8,500 से शुरू | Jaisalmer Trip Plan",
-  "description": "📍 Jaisalmer का पूरा 3 दिन का Guide: Gadisar Lake + Jaisalmer Fort + Patwon Ki Haveli ✈️\nTrain, flight, hotel, घूमने की जगहें और पूरा खर्चा (₹8,500 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Jaisalmer Trip Plan, Jaisalmer Trip Budget, Jaisalmer Trip Guide.\n\n{CTA}\n\n#jaisalmer #indiatravel #rajasthantourism",
+  "description": "📍 Jaisalmer का पूरा 3 दिन का Guide: Gadisar Lake + Jaisalmer Fort + Patwon Ki Haveli ✈️\nTrain, flight, hotel, घूमने की जगहें और पूरा खर्चा (₹8,500 से शुरू), सब एक ही वीडियो में।\n\n🔖 Save कर लो, trip पर काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Jaisalmer Trip Plan, Jaisalmer Travel Guide, Jaisalmer Trip Cost.\n\n{CTA}\n\n#jaisalmer #indiatravel #rajasthantourism",
   "tags": [
    "jaisalmer trip plan",
+   "jaisalmer travel guide",
+   "jaisalmer trip cost",
+   "jaisalmer itinerary",
+   "jaisalmer budget trip",
    "jaisalmer trip budget",
    "jaisalmer trip guide",
    "jaisalmer tour guide",
    "jaisalmer trip",
-   "jaisalmer travel guide",
    "jaisalmer visit best time",
    "jaisalmer tour",
-   "jaisalmer trip cost",
-   "jaisalmer itinerary",
-   "jaisalmer budget trip",
    "jaisalmer trip from delhi",
    "jaisalmer ghumne ki jagah",
    "jaisalmer tour plan",
@@ -1368,28 +1213,28 @@
   "hashtags": [
    "#internationaltravel",
    "#budgettravel",
-   "#visafreecountries"
+   "#traveltips"
   ],
   "proof": {
    "#budgettravel": {
     "channels": 43,
-    "posts": 4,
-    "day": 944751
+    "posts": 5,
+    "day": 932460
    },
    "#internationaltravel": {
-    "channels": 24,
+    "channels": 21,
     "posts": 2,
-    "day": 116346
+    "day": 109786
    },
-   "#visafreecountries": {
-    "channels": 12,
-    "posts": 0,
-    "day": 24021
+   "#traveltips": {
+    "channels": 13,
+    "posts": 3,
+    "day": 86350
    }
   },
   "keywords": [],
   "title": null,
-  "description": "⚠️ Duty Free Limit: विदेश से लौटते समय कितना सामान duty-free 👇\n1. Goods up to ₹75,000 free\n2. One new laptop free (18+)\n3. Alcohol: 2 litres max\n4. Cigarettes: 100 max\n5. TV is never duty-free\n6. Limits cannot be combined\n\nये सारे नियम सरकारी website से लिए गए हैं। नियम बदल सकते हैं, इसलिए जाने से पहले official website पर एक बार check कर लेना।\n🔖 Save कर लो, trip के time बहुत काम आएगा।\n\n{CTA}\n\n#internationaltravel #budgettravel #visafreecountries",
+  "description": "⚠️ Duty Free Limit: विदेश से लौटते समय कितना सामान duty-free 👇\n1. Goods up to ₹75,000 free\n2. One new laptop free (18+)\n3. Alcohol: 2 litres max\n4. Cigarettes: 100 max\n5. TV is never duty-free\n6. Limits cannot be combined\n\nये सारे नियम सरकारी website से लिए गए हैं। नियम बदल सकते हैं, इसलिए जाने से पहले official website पर एक बार check कर लेना।\n🔖 Save कर लो, trip के time बहुत काम आएगा।\n\n{CTA}\n\n#internationaltravel #budgettravel #traveltips",
   "tags": [
    "travel tips hindi",
    "travel guide in hindi"
@@ -1406,25 +1251,25 @@
   ],
   "proof": {
    "#indiatravel": {
-    "channels": 26,
-    "posts": 18,
-    "day": 448367
+    "channels": 30,
+    "posts": 20,
+    "day": 992273
    },
    "#rajasthantourism": {
-    "channels": 9,
-    "posts": 8,
-    "day": 206577
+    "channels": 5,
+    "posts": 10,
+    "day": 163248
    },
    "#jaipur": {
-    "channels": 5,
+    "channels": 3,
     "posts": 4,
-    "day": 86493
+    "day": 53753
    }
   },
   "keywords": [
    {
     "q": "jaipur trip plan",
-    "w": 2.3
+    "w": 2.2
    },
    {
     "q": "jaipur trip from delhi",
@@ -1486,30 +1331,22 @@
   ],
   "proof": {
    "#indiatravel": {
-    "channels": 26,
-    "posts": 18,
-    "day": 448367
+    "channels": 30,
+    "posts": 20,
+    "day": 992273
    },
    "#rajasthantourism": {
-    "channels": 9,
-    "posts": 8,
-    "day": 206577
+    "channels": 5,
+    "posts": 10,
+    "day": 163248
    },
    "#udaipur": {
-    "channels": 10,
-    "posts": 2,
-    "day": 258987
+    "channels": 4,
+    "posts": 3,
+    "day": 53789
    }
   },
   "keywords": [
-   {
-    "q": "udaipur trip",
-    "w": 2.01
-   },
-   {
-    "q": "udaipur itinerary",
-    "w": 2.01
-   },
    {
     "q": "udaipur trip plan",
     "w": 1.9
@@ -1517,6 +1354,10 @@
    {
     "q": "udaipur budget trip plan",
     "w": 1.3
+   },
+   {
+    "q": "udaipur trip",
+    "w": 1.0
    },
    {
     "q": "udaipur travel guide",
@@ -1531,20 +1372,24 @@
     "w": 1.0
    },
    {
+    "q": "udaipur itinerary",
+    "w": 1.0
+   },
+   {
     "q": "udaipur budget trip",
     "w": 1.0
    }
   ],
   "title": "Udaipur जा रहे हो? 3 दिन का पूरा Guide, खर्चा ₹7,000 से शुरू | Udaipur Budget Trip Plan",
-  "description": "📍 Udaipur: 3 दिन का पूरा trip, लगभग ₹7,000 से शुरू 😍\nDelhi से train, hotel, खाना और घूमना मिलाकर। Flight कहाँ से सस्ती मिलेगी, वो भी बताया है।\nझीलों के शहर Udaipur में महलों की भव्यता और शानदार sunset का जादू महसूस करें।\n\n🔖 Save कर लो, booking के time काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Udaipur Trip, Udaipur Itinerary, Udaipur Trip Plan.\n\n{CTA}\n\n#udaipur #indiatravel #rajasthantourism",
+  "description": "📍 Udaipur: 3 दिन का पूरा trip, लगभग ₹7,000 से शुरू 😍\nDelhi से train, hotel, खाना और घूमना मिलाकर। Flight कहाँ से सस्ती मिलेगी, वो भी बताया है।\nझीलों के शहर Udaipur में महलों की भव्यता और शानदार sunset का जादू महसूस करें।\n\n🔖 Save कर लो, booking के time काम आएगा।\n\nयह video उनके लिए है जो ये ढूँढ रहे हैं: Udaipur Trip Plan, Udaipur Budget Trip Plan, Udaipur Trip.\n\n{CTA}\n\n#udaipur #indiatravel #rajasthantourism",
   "tags": [
-   "udaipur trip",
-   "udaipur itinerary",
    "udaipur trip plan",
    "udaipur budget trip plan",
+   "udaipur trip",
    "udaipur travel guide",
    "udaipur tour",
    "udaipur trip cost",
+   "udaipur itinerary",
    "udaipur budget trip",
    "udaipur trip from delhi",
    "udaipur ghumne ki jagah",
