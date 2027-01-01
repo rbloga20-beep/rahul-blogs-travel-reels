@@ -743,3 +743,22 @@ Music: A Special Feeling.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/forests-valley-nature-mountains-179269/ | sarangib | Pixabay Content License |
 | https://unsplash.com/photos/a-sandy-beach-next-to-the-ocean-with-palm-trees-xWFL4KNd_2A | Ishvani Hans | Unsplash License |
 | https://pixabay.com/photos/rainforest-mollem-national-park-384944/ | sarangib | Pixabay Content License |
+
+## Shillong, 2027-01-02
+
+Music: Serene View.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://commons.wikimedia.org/wiki/File:Ward%27s_Lake,_Shillong_India.jpg | Udayan Singh | CC0 |
+| https://unsplash.com/photos/green-field-viewing-lake-under-orange-and-blue-skies-6diM4O5BxOs | Thanuj Mathew | Unsplash License |
+| https://pixabay.com/photos/shillong-cloud-cherapunji-hill-2847249/ | Mobilephotography_Tareq | Pixabay Content License |
+| https://pixabay.com/photos/meal-dish-plate-momos-dumplings-5589923/ | MomoKing | Pixabay Content License |
+| https://pixabay.com/videos/id-331760/ | Aristonjohn | Pixabay Content License |
+| https://pixabay.com/videos/id-394638/ | abdulkayum97 | Pixabay Content License |
+| https://pixabay.com/photos/shillong-cloud-hills-nature-green-2847245/ | Mobilephotography_Tareq | Pixabay Content License |
+| https://pixabay.com/videos/id-299030/ | ajmirakhatun | Pixabay Content License |
+| https://pixabay.com/photos/shillong-cloud-hills-green-2847246/ | Mobilephotography_Tareq | Pixabay Content License |
+| https://pixabay.com/photos/shillong-cloud-ipdc-2844384/ | Mobilephotography_Tareq | Pixabay Content License |
+| https://pixabay.com/photos/shillong-cloud-cherapunji-hill-2847249/ | Mobilephotography_Tareq | Pixabay Content License |
+| https://unsplash.com/photos/a-man-standing-in-front-of-a-hut-with-a-thatched-roof-hJQY7_cCaIg | Mrinmoy | Unsplash License |

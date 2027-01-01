@@ -1122,5 +1122,44 @@
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/goa.pdf"
   },
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/goa-packing-cover-1cb15e.jpg"
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "style": "guide",
+  "not_before": "2027-01-03",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/shillong.mp4",
+  "bytes": 61171482,
+  "seconds": 119.8,
+  "cover_ms": 4850,
+  "fare": {
+   "iata": "GAU",
+   "cities": [
+    "Kolkata",
+    "Delhi"
+   ],
+   "range": [
+    8500,
+    17000
+   ],
+   "date": "2027-01-02",
+   "slug": "shillong"
+  },
+  "guide": {
+   "country": "Shillong",
+   "words": [
+    "hill station",
+    "meghalaya",
+    "scotland of the east",
+    "shillong",
+    "travel guide",
+    "पर्यटन",
+    "मेघालय",
+    "शिलॉन्ग",
+    "हिल स्टेशन"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/shillong.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/shillong.pdf"
+  }
  }
 ]
