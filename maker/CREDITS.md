@@ -871,3 +871,27 @@ Music: Feel Alive.mp3 (Mixkit Stock Music Free License)
 | Page | By | Licence |
 |---|---|---|
 | https://unsplash.com/photos/swayambhunath-stupa-in-nepal-L4NA2qRqK0s | Bikalpa Pokhrel | Unsplash License |
+
+## Hong Kong, 2027-01-02
+
+Music: Slow Pop.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://commons.wikimedia.org/wiki/File:Hong_Kong._Funicular_railway_to_Victoria_Peak._Passing_point.jpg | Lord Jaraxxus | Public domain |
+| https://pixabay.com/photos/hong-kong-lantau-island-hong-kong-1441383/ | tee2tee | Pixabay Content License |
+| https://pixabay.com/photos/giant-buddha-of-tian-tan-zen-1173975/ | janeb13 | Pixabay Content License |
+| https://pixabay.com/photos/hong-kong-china-city-chinese-asian-383963/ | periplo8 | Pixabay Content License |
+| https://pixabay.com/photos/dimsum-chinese-cuisine-chinese-food-2097947/ | jonathanvalencia5 | Pixabay Content License |
+| https://pixabay.com/photos/portuguese-egg-tart-%E8%9B%8B%E6%8C%9E-macau-1266429/ | cegoh | Pixabay Content License |
+| https://pixabay.com/videos/id-160699/ | Eaktas06 | Pixabay Content License |
+| https://pixabay.com/videos/id-267744/ | TungArt7 | Pixabay Content License |
+| https://pixabay.com/videos/id-246840/ | ImbaStock | Pixabay Content License |
+| https://pixabay.com/videos/id-3249/ | bellergy | Pixabay Content License |
+| https://pixabay.com/videos/id-23490/ | cgregory1642 | Pixabay Content License |
+| https://pixabay.com/videos/id-2860/ | bellergy | Pixabay Content License |
+| https://pixabay.com/videos/id-2885/ | bellergy | Pixabay Content License |
+| https://unsplash.com/photos/city-skyline-during-night-time-JD4P2rfAkvc | Daniam Chou | Unsplash License |
+| https://pixabay.com/photos/hong-kong-ferry-ships-2440531/ | Manne1409 | Pixabay Content License |
+| https://unsplash.com/photos/red-and-yellow-paper-lanterns-hanging-besides-white-canopy-tent-vj0aHUzZeqQ | P. Bc | Unsplash License |
+| https://unsplash.com/photos/a-group-of-people-walking-down-a-street-next-to-tall-buildings-qj8nt15ycWw | Richard Lu | Unsplash License |

@@ -1495,5 +1495,66 @@
   },
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/nepal-cover-ef4a7b.jpg",
   "tried": "2027-01-02"
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "budget": {
+   "ok": true,
+   "date": "2027-01-02",
+   "total": 67500,
+   "days": 5,
+   "land": 27500,
+   "home": false,
+   "guess": {
+    "room": [
+     4150.0,
+     7850.0
+    ],
+    "food": [
+     1550.0,
+     3050.0
+    ],
+    "local": [
+     525.0,
+     975.0
+    ],
+    "tickets": [
+     4500.0,
+     6750.0
+    ]
+   }
+  },
+  "style": "guide",
+  "not_before": "2027-01-03",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/hong-kong.mp4",
+  "bytes": 89447839,
+  "seconds": 135.13,
+  "cover_ms": 5390,
+  "fare": {
+   "iata": "HKG",
+   "cities": [
+    "Hyderabad",
+    "Kolkata"
+   ],
+   "range": [
+    30000,
+    55500
+   ],
+   "date": "2027-01-02",
+   "slug": "hong-kong"
+  },
+  "guide": {
+   "country": "Hong Kong",
+   "words": [
+    "hong kong",
+    "hongkong",
+    "victoria peak",
+    "हांगकांग",
+    "हॉन्ग कॉन्ग"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/hong-kong.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/hong-kong.pdf"
+  }
  }
 ]

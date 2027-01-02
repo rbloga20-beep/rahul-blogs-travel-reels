@@ -1,5 +1,5 @@
 {
- "turn": 40,
+ "turn": 41,
  "used": [
   {
    "slug": "munnar",
@@ -100,6 +100,11 @@
    "slug": "nepal",
    "date": "2027-01-02",
    "name": "Nepal"
+  },
+  {
+   "slug": "hong-kong",
+   "date": "2027-01-02",
+   "name": "Hong Kong"
   }
  ],
  "failed": {},
@@ -132,7 +137,6 @@
   }
  },
  "first": [
-  "hong-kong",
   "krabi",
   "azerbaijan",
   "kazakhstan",
