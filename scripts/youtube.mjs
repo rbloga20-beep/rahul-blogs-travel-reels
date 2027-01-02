@@ -58,7 +58,8 @@ export async function upload(g, bytes, privacy = 'public', cover = null) {
   const last = (await get('playlistItems', { part: 'snippet', playlistId: c.contentDetails.relatedPlaylists.uploads, maxResults: '50' })).items || [];
   // the researched title may have changed since the broken run, so "X जा रहे हो? 7 दिन" of the last two weeks counts as the same reel
   const start = (s) => s.match(/^.+? जा रहे हो\? \d+ दिन/)?.[0], mine = start(t.title) || start(usual(g).title);
-  const same = last.find((v) => [t.title, usual(g).title].includes(v.snippet.title) || (mine && start(v.snippet.title) === mine && Date.now() - Date.parse(v.snippet.publishedAt) < 14 * 864e5)); if (same) { log('youtube: already there'); return same.snippet.resourceId.videoId; }
+  const taken = new Set(readJson('guides.json', []).filter((x) => keyOf(x) !== keyOf(g)).map((x) => x.yt_video_id).filter(Boolean));          // a video that belongs to another reel (the first Goa) is not this one
+  const same = last.find((v) => !taken.has(v.snippet.resourceId.videoId) && ([t.title, usual(g).title].includes(v.snippet.title) || (mine && start(v.snippet.title) === mine && Date.now() - Date.parse(v.snippet.publishedAt) < 14 * 864e5))); if (same) { log('youtube: already there'); return same.snippet.resourceId.videoId; }
   const s = await http('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', { method: 'POST',
     headers: { Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(bytes.length) },
     body: JSON.stringify({ snippet: { ...t, categoryId: '19', defaultLanguage: 'hi', defaultAudioLanguage: 'hi' },
