@@ -807,3 +807,9 @@ Music: Harp Relax.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/holiday-maldives-paradise-3220774/ | pasja1000 | Pixabay Content License |
 | https://pixabay.com/photos/the-pier-paradise-maldives-3536874/ | pasja1000 | Pixabay Content License |
 | https://unsplash.com/photos/an-aerial-view-of-a-beach-and-hotels-p1bm8vIzTK0 | Matheen Faiz | Unsplash License |
+
+## Cover of Maldives, 2027-01-02
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/maldives-atoll-from-above-seascape-4354115/ | JonnyBelvedere | Pixabay Content License |
