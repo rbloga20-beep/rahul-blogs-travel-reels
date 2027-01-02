@@ -1,0 +1,204 @@
+{
+ "written": "2027-01-02",
+ "until": "2027-06-10",
+ "cur": "KZT",
+ "money": {
+  "room": 2600,
+  "food": 1100,
+  "local": 600
+ },
+ "good": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "rain": [],
+ "days": [
+  [
+   {
+    "en": "Ascension Cathedral",
+    "hi": "असेंशन कैथेड्रल",
+    "screen": "Ascension Cathedral",
+    "line": "पार्क के बीच में, लकड़ी का बना रंगीन चर्च",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Zenkov Cathedral Almaty",
+     "Ascension Cathedral Almaty"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Medeu",
+    "hi": "मेडेउ",
+    "screen": "Medeu",
+    "line": "पहाड़ों के बीच, बर्फ़ पर स्केटिंग का मशहूर मैदान",
+    "fee": null,
+    "must": 1,
+    "media": [
+     "Medeu Almaty"
+    ],
+    "note": "बाहर से देखना free, skating का ticket अलग"
+   },
+   {
+    "en": "Shymbulak",
+    "hi": "शिम्बुलाक",
+    "screen": "Shymbulak",
+    "line": "केबल कार से, बर्फ़ीले पहाड़ों के ऊपर तक जाओ",
+    "fee": 12000,
+    "fee_hi": "केबल कार, आना जाना",
+    "fee_en": "Cable Car",
+    "must": 1,
+    "media": [
+     "Shymbulak ski resort",
+     "Medeu Almaty"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Charyn Canyon",
+    "hi": "चारिन कैन्यन",
+    "screen": "Charyn Canyon",
+    "line": "लाल चट्टानों की गहरी घाटी, अमेरिका के ग्रैंड कैन्यन जैसी",
+    "fee": 27000,
+    "fee_hi": "दो जगह का पूरा टूर",
+    "fee_en": "Day Tour",
+    "must": 1
+   },
+   {
+    "en": "Kolsai Lake",
+    "hi": "कोलसाई झील",
+    "screen": "Kolsai Lake",
+    "line": "पहाड़ और जंगल के बीच साफ़ नीला पानी, इसी टूर में शामिल है",
+    "fee": "in",
+    "must": 1,
+    "media": [
+     "Kolsai lakes Kazakhstan"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "First President Park",
+    "hi": "फ़र्स्ट प्रेसिडेंट पार्क",
+    "screen": "First President Park",
+    "line": "बड़े बड़े खंभे और फ़व्वारे, पीछे बर्फ़ीले पहाड़ दिखते हैं",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "First President Park Almaty"
+    ]
+   },
+   {
+    "en": "Kok Tobe",
+    "hi": "कोक टोबे हिल",
+    "screen": "Kok Tobe Hill",
+    "line": "शाम को यहाँ से, पूरे शहर की लाइटें दिखती हैं",
+    "fee": 3500,
+    "fee_hi": "मिनी बस, आना जाना",
+    "fee_en": "Mini Bus",
+    "must": 1,
+    "media": [
+     "Kok Tobe Almaty",
+     "Almaty view"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Green Bazaar",
+    "hi": "ग्रीन बाज़ार",
+    "screen": "Green Bazaar",
+    "line": "सूखे मेवे और यहाँ का खाना, सस्ते में चखो",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Green Bazaar Almaty"
+    ]
+   }
+  ]
+ ],
+ "foods": [
+  {
+   "en": "Lagman",
+   "hi": "लगमान",
+   "screen": "Lagman",
+   "media": [
+    "lagman noodles"
+   ]
+  },
+  {
+   "en": "Samsa",
+   "hi": "समसा",
+   "screen": "Samsa",
+   "media": [
+    "samsa pastry tandoor"
+   ]
+  }
+ ],
+ "tips": [
+  {
+   "say": "कई डिश में घोड़े का मांस होता है, पूछकर ही ऑर्डर करना",
+   "title": "Meat पूछ लो",
+   "sub": "Order करने से पहले"
+  },
+  {
+   "say": "कोक टोबे की केबल कार मरम्मत में बंद मिल सकती है, तब मिनी बस से जाना",
+   "title": "Cable Car देख लेना",
+   "sub": "Kok Tobe, मरम्मत"
+  }
+ ],
+ "clips": [
+  "Almaty Kazakhstan mountains",
+  "Kazakhstan canyon",
+  "Almaty city"
+ ],
+ "words": [
+  "kazakhstan",
+  "almaty",
+  "charyn",
+  "shymbulak",
+  "कज़ाकिस्तान",
+  "अल्माटी"
+ ],
+ "caption": "बिना visa के बर्फ़ीले पहाड़, लाल canyon और नीली झीलें, वो भी budget में।",
+ "src": [
+  "https://uvu.kz/en/tourism/",
+  "https://about-kazakhstan.com/shymbulak/",
+  "https://rentus.kz/en/blog/kok-tobe-kanatnaya-doroga/",
+  "https://en.wikivoyage.org/wiki/Almaty",
+  "https://www.kazakhstantourism.org/almaty-prices/"
+ ],
+ "photos": {
+  "Kok Tobe": [
+   "pixabay:almaty city|7230203",
+   0.5,
+   0.5
+  ],
+  "Medeu": [
+   "pixabay:medeu|5965235",
+   0.5,
+   0.5
+  ],
+  "Charyn": [
+   "pixabay:charyn canyon|2723599",
+   0.5,
+   0.5
+  ],
+  "First President": [
+   "pixabay:almaty city|2459531",
+   0.35,
+   0.5
+  ],
+  "Green Bazaar": [
+   "pixabay:spice bazaar nuts|4857006",
+   0.5,
+   0.5
+  ]
+ }
+}

@@ -118,8 +118,8 @@ def make(F, turn, media):
         s = scene(a, dict(k=m['kind'], id=m['id']) if m else toon(4, 'thali'), T('खाना', ' + '.join(f['screen'] for f in fs) if len(' + '.join(f['screen'] for f in fs)) < 30 else fs[0]['screen'], badge()), [card(d, '1 दिन' + grn(inr(M['food']), 1.5), 0, 70), card(e, f'{D} दिन' + grn(inr(M['food_sum']), 1.3), 1, 60)], wipe=1)
 
     def move():
-        sec('move'); a = b(dict(guide='और घूमना।', quiz='घूमने का खर्चा?', wallet='अब घूमना।', bill='चौथा खर्चा, घूमना।', days='अब घूमना।')[con]); c = b('बस, ऑटो और शेयर टैक्सी से,' if t.get('country', 'India') == 'India' else 'मेट्रो, बस और टैक्सी से,' if t['country'] in METRO else 'बस और टैक्सी से,'); d = b(f'{"शहर बदलने का किराया भी जोड़कर" if t.get("stops") else "सब मिलाकर"}, करीब {say(M["move_sum"])} रुपये।'); pay(d, M['move_sum'])
-        scene(a, toon(0, 'bus'), T('घूमना', 'Bus + Auto + Shared Taxi' if t.get('country', 'India') == 'India' else 'Metro + Bus + Taxi' if t['country'] in METRO else 'Bus + Taxi', badge()), [card(d, f'पूरे {D} दिन' + grn(inr(M['move_sum']), 1.4), 1, 66)], wipe=1)
+        sec('move'); a = b(dict(guide='और घूमना।', quiz='घूमने का खर्चा?', wallet='अब घूमना।', bill='चौथा खर्चा, घूमना।', days='अब घूमना।')[con]); c = b(t['by_hi'] if t.get('by_hi') else 'बस, ऑटो और शेयर टैक्सी से,' if t.get('country', 'India') == 'India' else 'मेट्रो, बस और टैक्सी से,' if t['country'] in METRO else 'बस और टैक्सी से,'); d = b(f'{"शहर बदलने का किराया भी जोड़कर" if any(x.get("leg") for x in F["days"]) else t.get("move_hi", "सब मिलाकर")}, करीब {say(M["move_sum"])} रुपये।'); pay(d, M['move_sum'])
+        scene(a, toon(0, 'bus'), T('घूमना', 'Bus + Auto + Shared Taxi' if t.get('country', 'India') == 'India' else t['move_en'] if t.get('move_en') else 'Metro + Bus + Taxi' if t['country'] in METRO else 'Bus + Taxi', badge()), [card(d, f'पूरे {D} दिन' + grn(inr(M['move_sum']), 1.4), 1, 66)], wipe=1)
 
     def days():
         sec('days'); intro = b(dict(guide='अब देखना क्या है?', quiz=f'{N[D]} दिन में क्या देखें?', wallet='अब रास्ता देखो!', bill='अब घूमना शुरू!', days='अब दिन के हिसाब से देखो!')[con]); first = True
@@ -133,7 +133,7 @@ def make(F, turn, media):
             for k, s in enumerate(d['spots']):
                 a = b(f'{ORD[i]} दिन, {s["hi"]}।' if k == 0 else f'{"फिर" if i % 2 else "और वहीं से"}, {s["hi"]}।'.replace('और वहीं से', 'उसके बाद'))
                 c = b(s['line']) if s['line'] else a; cs = []
-                if s.get('price'): e = b(f'टिकट, करीब {say(s["price"])} रुपये।'); cs.append(card(e, 'Ticket' + grn(inr(s['price']), 1.5), 0, 66))
+                if s.get('price'): e = b(f'{s.get("fee_hi", "टिकट")}, करीब {say(s["price"])} रुपये।'); cs.append(card(e, s.get('fee_en', 'Ticket') + grn(inr(s['price']), 1.5), 0, 66))
                 elif s['ticket'] == 'free': e = b('और ये फ़्री है।'); cs.append(card(e, 'FREE', 'stamp', 120))
                 if s.get('closed') and s['closed']['day'] in DAYHI: e = b(f'{DAYHI[s["closed"]["day"]]} को बंद रहता है।'); cs.append(card(e, f'{s["closed"]["day"]} को बंद', 1, 70))
                 m = s.get('pic'); scene(intro if first else a, dict(k=m['kind'], id=m['id']) if m else blur('pin'), T(s['screen'], '', f'दिन {i}' + (f'  ·  {badge()}' if first and con == 'quiz' else '')), cs, wipe=int(k == 0 and i in (1, 3)), day=i); first = False

@@ -1,0 +1,198 @@
+{
+ "written": "2027-01-02",
+ "until": "2027-05-31",
+ "cur": "HKD",
+ "money": {
+  "room": 5200,
+  "food": 1800,
+  "local": 500
+ },
+ "good": [
+  0,
+  1,
+  9,
+  10,
+  11
+ ],
+ "rain": [
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "days": [
+  [
+   {
+    "en": "Victoria Harbour",
+    "hi": "विक्टोरिया हार्बर",
+    "screen": "Victoria Harbour",
+    "line": "रात को सामने की ऊँची इमारतें, रोशनी से जगमगाती हैं",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Victoria Harbour Hong Kong night"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Victoria Peak",
+    "hi": "विक्टोरिया पीक",
+    "screen": "Victoria Peak",
+    "line": "यहाँ से पूरा हॉन्ग कॉन्ग, एक साथ दिखता है",
+    "fee": 116,
+    "fee_hi": "पीक ट्राम, आना जाना",
+    "fee_en": "Peak Tram",
+    "must": 1,
+    "media": [
+     "Victoria Peak Hong Kong",
+     "Hong Kong skyline from the Peak"
+    ]
+   },
+   {
+    "en": "Star Ferry",
+    "hi": "स्टार फ़ेरी",
+    "screen": "Star Ferry",
+    "line": "सस्ती नाव में बैठकर, समुद्र पार करो",
+    "fee": 9,
+    "must": 1,
+    "media": [
+     "Star Ferry Hong Kong"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Ngong Ping 360",
+    "hi": "न्गोंग पिंग केबल कार",
+    "screen": "Ngong Ping 360",
+    "line": "समुद्र और पहाड़ों के ऊपर से गुज़रती, लंबी केबल कार",
+    "fee": 295,
+    "must": 1,
+    "media": [
+     "Ngong Ping cable car"
+    ]
+   },
+   {
+    "en": "Tian Tan Buddha",
+    "hi": "बिग बुद्धा",
+    "screen": "Big Buddha",
+    "line": "पहाड़ी पर बैठे बुद्ध की, विशाल मूर्ति",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Tian Tan Buddha Hong Kong"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Wong Tai Sin Temple",
+    "hi": "वोंग ताई सिन मंदिर",
+    "screen": "Wong Tai Sin Temple",
+    "line": "ऊँची इमारतों के बीच, रंग बिरंगा पुराना मंदिर",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Wong Tai Sin Temple Hong Kong"
+    ]
+   },
+   {
+    "en": "Temple Street Night Market",
+    "hi": "टेम्पल स्ट्रीट मार्केट",
+    "screen": "Temple Street Market",
+    "line": "रात को सस्ता खाना और शॉपिंग, दोनों यहीं मिलते हैं",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Temple Street Hong Kong"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Mong Kok",
+    "hi": "मोंग कोक",
+    "screen": "Mong Kok",
+    "line": "बड़े बड़े बोर्ड और भीड़ भरी गलियाँ, असली हॉन्ग कॉन्ग यही है",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Mong Kok Hong Kong street"
+    ]
+   }
+  ]
+ ],
+ "foods": [
+  {
+   "en": "Dim Sum",
+   "hi": "डिम सम",
+   "screen": "Dim Sum",
+   "media": [
+    "Dim Sum"
+   ]
+  },
+  {
+   "en": "Egg Tart",
+   "hi": "एग टार्ट",
+   "screen": "Egg Tart",
+   "media": [
+    "Egg Tart"
+   ]
+  }
+ ],
+ "tips": [
+  {
+   "say": "डिज़्नीलैंड जाना हो, तो उसका टिकट इस हिसाब से अलग है",
+   "title": "Disneyland अलग",
+   "sub": "Ticket अलग से"
+  },
+  {
+   "say": "ऑक्टोपस कार्ड ले लो, मेट्रो, बस और नाव, सब में चलता है",
+   "title": "Octopus Card लो",
+   "sub": "Metro + Bus + नाव"
+  }
+ ],
+ "clips": [
+  "Hong Kong skyline",
+  "Hong Kong city night",
+  "Hong Kong street"
+ ],
+ "words": [
+  "hong kong",
+  "hongkong",
+  "victoria peak",
+  "हॉन्ग कॉन्ग",
+  "हांगकांग"
+ ],
+ "caption": "ऊँची इमारतें, पहाड़ और समुद्र एक ही शहर में, सस्ते में घूमने का पूरा plan।",
+ "src": [
+  "https://www.pelago.com/en-AU/articles/peak-tram-hong-kong/",
+  "https://www.np360.com.hk/en/tickets-promotions/tickets-tours/cable-car-tickets",
+  "https://www.cathaypacific.com/cx/en_IN/inspiration/hong-kong/hong-kong-budget-itinerary.html",
+  "https://radicalstorage.com/travel/is-hong-kong-expensive/"
+ ],
+ "photos": {
+  "Star Ferry": [
+   "pixabay:star ferry hong kong|2440531",
+   0.5,
+   0.5
+  ],
+  "Victoria Harbour": [
+   "unsplash:victoria harbour hong kong|JD4P2rfAkvc",
+   0.7,
+   0.5
+  ],
+  "Wong Tai Sin": [
+   "unsplash:wong tai sin|vj0aHUzZeqQ",
+   0.4,
+   0.5
+  ],
+  "Temple Street": [
+   "unsplash:temple street hong kong|qj8nt15ycWw",
+   0.5,
+   0.5
+  ]
+ }
+}

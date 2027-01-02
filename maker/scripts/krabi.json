@@ -1,0 +1,181 @@
+{
+ "written": "2027-01-02",
+ "until": "2027-05-31",
+ "cur": "THB",
+ "by_hi": "सोंगथेव और टैक्सी से,",
+ "move_en": "Songthaew + Taxi",
+ "money": {
+  "room": 2300,
+  "food": 1050,
+  "local": 550
+ },
+ "good": [
+  0,
+  1,
+  2,
+  3,
+  10,
+  11
+ ],
+ "rain": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "days": [
+  [
+   {
+    "en": "Ao Nang Beach",
+    "hi": "आओ नांग बीच",
+    "screen": "Ao Nang Beach",
+    "line": "शाम को यहीं बैठकर, सनसेट देखो",
+    "fee": 0,
+    "must": 1
+   }
+  ],
+  [
+   {
+    "en": "Railay Beach",
+    "hi": "रेले बीच",
+    "screen": "Railay Beach",
+    "line": "ऊँची ऊँची चट्टानों से घिरा बीच, यहाँ सिर्फ़ नाव से पहुँचते हैं",
+    "fee": 200,
+    "fee_hi": "नाव, आना जाना",
+    "fee_en": "नाव",
+    "must": 1
+   },
+   {
+    "en": "Phra Nang Cave Beach",
+    "hi": "फ्रा नांग बीच",
+    "screen": "Phra Nang Beach",
+    "line": "रेले से पैदल पहुँचो, चट्टान की गुफा में छोटा सा मंदिर है",
+    "fee": 0,
+    "must": 1
+   }
+  ],
+  [
+   {
+    "en": "Poda Island",
+    "hi": "पोडा आइलैंड",
+    "screen": "Poda Island",
+    "line": "फ़ोर आइलैंड टूर लो, साफ़ नीले पानी में तैरो",
+    "fee": 1100,
+    "fee_hi": "पूरे दिन का टूर",
+    "fee_en": "4 Island Tour",
+    "must": 1,
+    "media": [
+     "Koh Poda Krabi"
+    ]
+   },
+   {
+    "en": "Chicken Island",
+    "hi": "चिकन आइलैंड",
+    "screen": "Chicken Island",
+    "line": "मुर्गे की गर्दन जैसी चट्टान, इसी टूर में दिखती है",
+    "fee": "in",
+    "must": 1,
+    "media": [
+     "Koh Kai Krabi chicken island"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Tiger Cave Temple",
+    "hi": "टाइगर केव मंदिर",
+    "screen": "Tiger Cave Temple",
+    "line": "बारह सौ से ज़्यादा सीढ़ियाँ चढ़ो, ऊपर से पूरा क्राबी दिखता है",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Wat Tham Suea Krabi"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Krabi Town",
+    "hi": "क्राबी टाउन",
+    "screen": "Krabi Town",
+    "line": "नदी किनारे का शहर, खाना और शॉपिंग यहाँ सस्ती है",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Krabi town river",
+     "Khao Khanab Nam"
+    ]
+   }
+  ]
+ ],
+ "foods": [
+  {
+   "en": "Pad Thai",
+   "hi": "पैड थाई",
+   "screen": "Pad Thai",
+   "media": [
+    "Pad Thai"
+   ]
+  },
+  {
+   "en": "Mango Sticky Rice",
+   "hi": "मैंगो स्टिकी राइस",
+   "screen": "Mango Sticky Rice",
+   "media": [
+    "Mango Sticky Rice"
+   ]
+  }
+ ],
+ "tips": [
+  {
+   "say": "फ़ी फ़ी आइलैंड भी जाना हो, तो एक दिन और पैसे अलग से रखना",
+   "title": "Phi Phi अलग से",
+   "sub": "1 दिन और जोड़ लो"
+  },
+  {
+   "say": "आइलैंड की एंट्री फ़ीस वहीं देनी होती है, थोड़ा कैश साथ रखना",
+   "title": "Cash साथ रखो",
+   "sub": "Island की Entry Fee"
+  }
+ ],
+ "clips": [
+  "Krabi Thailand beach",
+  "Railay beach aerial",
+  "Krabi islands longtail boat"
+ ],
+ "words": [
+  "krabi",
+  "railay",
+  "ao nang",
+  "thailand",
+  "क्राबी",
+  "रेले",
+  "थाईलैंड"
+ ],
+ "caption": "Bangkok और Phuket से हटकर, चट्टानों और नीले पानी वाला Thailand।",
+ "src": [
+  "https://www.nomadotravel.app/en/guides/krabi-on-a-budget",
+  "https://4islandkrabi.tours/tour-price.html",
+  "https://mad-traveller.com/posts/krabi-attraction-tours-parks-caves-pools/",
+  "https://www.momondo.in/hotels/ao-nang"
+ ],
+ "photos": {
+  "Chicken Island": [
+   "pixabay:poda island|1127102",
+   0.27,
+   0.5
+  ],
+  "Railay": [
+   "pixabay:railay beach|3573351",
+   0.55,
+   0.5
+  ],
+  "Tiger Cave": [
+   "pixabay:tiger cave temple krabi|2689269",
+   0.35,
+   0.5
+  ]
+ }
+}

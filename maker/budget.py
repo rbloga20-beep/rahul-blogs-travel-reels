@@ -29,9 +29,9 @@ def sane(slug, v, avg=None):
 def table(F):
     """What the viewer sees, out of the facts."""
     t, M = F['topic'], F['money']; D = t['nights'] + 1; legs = M.get('legs', 0) + M.get('way', 0)
-    return dict(name=t['name'], country=t.get('country', 'India'), days=D, nights=t['nights'], go=M['go'], home=M['home'], go_sum=M['go_sum'], room=M['room'], stay_sum=M['stay_sum'], food=M['food'], food_sum=M['food_sum'], local=M['local'], legs=legs,
+    return dict(name=t['name'], country=t.get('country', 'India'), days=D, nights=t['nights'], go=M['go'], home=M['home'], go_sum=M['go_sum'], trips=sum(x.get('inr', 0) for x in t.get('trips', [])), hand=bool(t.get('hand')), room=M['room'], stay_sum=M['stay_sum'], food=M['food'], food_sum=M['food_sum'], local=M['local'], legs=legs,
                 move_sum=M['move_sum'], tickets=M['tickets'], total=M['round'], by_air=M.get('flight_used') and M['land'] + M['flight_used'], stops=[x['name'] for x in t.get('stops', [])], sights=[s['en'] for d in F['days'] for s in d['spots']],
-                known=bool(t.get('fees')) and all(s.get('ticket') in ('free', 'checked', 'two sources', 'inside') for d in F['days'] for s in d['spots']))
+                known=bool(t.get('fees')) and all(s.get('note') or s.get('ticket') in ('free', 'checked', 'two sources', 'inside') for d in F['days'] for s in d['spots']))
 
 
 def limits(B):
@@ -65,13 +65,14 @@ def guess(B):
 
 
 def far(B, G):
-    """Rows that lie outside the estimates (with some room on both sides, because prices move)."""
+    """Rows that lie outside the estimates (with some room on both sides, because prices move; a little more for the tickets of a hand-written script, each of them was looked up at the seller)."""
     v = dict(room=B['room'], food=B['food_sum'] / B['days'], local=max(0, B['move_sum'] - B.get('legs', 0)) / B['days'], tickets=B['tickets']); o = {}
     for k in ROWS:
         lo, hi = G[k]; slack = 400 if k == 'tickets' else 250 if k == 'local' else 0; less = dict(tickets=100, local=50).get(k, 0)
         if k == 'local' and B.get('dark'): continue
+        if k == 'local' and B.get('trips') and lo * .6 - less <= v[k] + B['trips'] / B['days'] <= hi * 1.3 + slack: continue          # the speedboat of the Maldives stands in the same row: with it the row is right
         if k == 'tickets' and B.get('known') and v[k] < lo: continue                      # every ticket of this trip was checked on its own page: free sights may be cheap
-        if v[k] < lo * (.42 if k == 'room' else .6) - less or v[k] > hi * 1.3 + slack: o[k] = [round(v[k]), lo, hi]          # rooms: our low figure comes from two hotel sites, the estimates lean to better rooms
+        if v[k] < lo * (.42 if k == 'room' else .6) - less or v[k] > hi * (1.5 if k == 'tickets' and B.get('hand') else 1.3) + slack: o[k] = [round(v[k]), lo, hi]          # rooms: our low figure comes from two hotel sites, the estimates lean to better rooms
     return o
 
 

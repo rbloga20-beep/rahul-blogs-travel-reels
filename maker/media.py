@@ -59,7 +59,7 @@ def openverse(q):
     return R[:6]
 
 
-STOLEN = {8179327}                                                  # photos with a stock shop's watermark (Adobe Stock, found 2026-12-27)
+STOLEN = {8179327, 141457}                                                  # photos with a stock shop's watermark (Adobe Stock, found 2026-12-27)
 
 
 def hand(f):
@@ -172,9 +172,10 @@ def find(F, work, need=6):
             if new: cred[:] = [q for q in cred if q[0] != o['pic']['id']]; o['pic'] = new
             elif turn and p.get('other'): o.pop('pic')             # a wrong place and nothing better: the sight counts as one without a picture; a weak picture of the right place stays
         if not bad: break
-    for s in [s for d in F['days'] for s in d['spots']]:           # a picture looked at by hand (topics.json "photos") goes before what the AI chose (Udupi's temple had only a brass idol, 2026-12-28)
+    for s in [s for d in F['days'] for s in d['spots']] + F['foods']:           # a picture looked at by hand (topics.json "photos") goes before what the AI chose (Udupi's temple had only a brass idol, 2026-12-28)
         for k, (f, cx, cy) in t.get('photos', {}).items():
             if k.lower() not in s['en'].lower(): continue
+            if not f: s.pop('pic', None); continue                 # named as having no free picture: better none than a wrong one (dal puri came as dahi vada, 2027-01-02)
             try:
                 x = next(iter(hand(f)), None); m = x and take(x, dict(x=cx, y=cy), f'm{len(used)}')
                 if m: cred[:] = [q for q in cred if q[0] != (s.get('pic') or {}).get('id')]; s['pic'] = m; print('   hand-checked', x['page'])
@@ -206,7 +207,7 @@ def other(F, work, cred, s, city):
     t, e = F['topic'], s['en']; had = {c[1] for c in cred} | set(s.get('not', [])); words = [w for w in norm(e).split() if len(w) > 2]; plain = set('the and temple road park lake valley national point view museum waterfall falls fort palace beach garden hill market city old'.split()) | set(norm(city + ' ' + t['name']).split())
     own = [w for w in words if w not in plain and len(w) > 3]; here = set(norm(f'{city} {t["name"]} {t["region"]}').split()); R, seen = [], set()
     for k, (f, cx, cy) in t.get('photos', {}).items():             # looked at by hand (topics.json "photos"): taken as it is
-        if k.lower() not in e.lower(): continue
+        if not f or k.lower() not in e.lower(): continue
         x = next(iter(hand(f)), None)
         if x and x['page'] not in had:
             try: n = f'h{len(cred)}{len(e)}'; m = prepare(x, cx, cy, n, work); cred.append([n, x['page'], x['by'], x['lic']]); print('   hand-checked', x['page']); return m
@@ -278,7 +279,7 @@ def prepare(x, cx, cy, n, work):
         im = im.crop((round(l), round(t), round(l + cw), round(t + ch))).resize((1200, 2134), Image.LANCZOS); im.save(f'{work}/assets/{n}.jpg', quality=90)
         im.crop((0, 440, 1200, 1640)).resize((700, 700)).save(f'{work}/src/{n}_pdf.jpg', quality=85); soft(im, n, work)
         return dict(kind='photo', id=n)
-    w, h = map(int, probe(s, 'stream=width,height').split('x')[:2]); cw, ch = min(w, h * 9 / 16), min(h, w * 16 / 9); l = min(max(0, cx * w - cw / 2), w - cw)
+    w, h = map(int, probe(s, 'stream=width,height').replace('x', ' ').split()[:2]); cw, ch = min(w, h * 9 / 16), min(h, w * 16 / 9); l = min(max(0, cx * w - cw / 2), w - cw)
     crop = f'{int(cw) // 2 * 2}:{int(ch) // 2 * 2}:{int(l)}:(ih-oh)/2'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '2', '-i', s, '-frames:v', '1', '-vf', f'crop={crop},scale=1080:1920', f'{work}/src/{n}_still.jpg'], check=True)
     im = Image.open(f'{work}/src/{n}_still.jpg').convert('RGB'); im.crop((0, 420, 1080, 1500)).save(f'{work}/src/{n}_pdf.jpg', quality=88); soft(im, n, work)

@@ -1,0 +1,234 @@
+{
+ "written": "2027-01-02",
+ "until": "2027-05-31",
+ "cur": "MUR",
+ "money": {
+  "room": 3800,
+  "food": 1350,
+  "local": 1000
+ },
+ "good": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "rain": [
+  0,
+  1,
+  2
+ ],
+ "days": [
+  [
+   {
+    "en": "Flic en Flac Beach",
+    "hi": "फ्लिक आन फ्लाक बीच",
+    "screen": "Flic en Flac Beach",
+    "line": "लंबा सफ़ेद बीच, शाम का सनसेट यहीं देखो",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Flic en Flac Mauritius"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Seven Coloured Earth",
+    "hi": "सात रंग की धरती",
+    "screen": "7 Coloured Earth",
+    "line": "एक ही जगह पर, सात अलग रंगों की मिट्टी",
+    "fee": 800,
+    "must": 1,
+    "media": [
+     "Seven Coloured Earth Chamarel",
+     "Chamarel Mauritius"
+    ]
+   },
+   {
+    "en": "Chamarel Waterfall",
+    "hi": "शामारेल झरना",
+    "screen": "Chamarel Waterfall",
+    "line": "घने जंगल के बीच ऊँचा झरना, उसी टिकट में शामिल है",
+    "fee": "in",
+    "must": 1,
+    "media": [
+     "Chamarel Waterfall Mauritius"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Ile aux Cerfs",
+    "hi": "इल ओ सर्फ़ आइलैंड",
+    "screen": "Île aux Cerfs",
+    "line": "सफ़ेद रेत और हल्का नीला पानी, पूरा दिन यहीं बिताओ",
+    "fee": 650,
+    "fee_hi": "नाव, आना जाना",
+    "fee_en": "नाव",
+    "must": 1,
+    "media": [
+     "Ile aux Cerfs Mauritius"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Ganga Talao",
+    "hi": "गंगा तालाब",
+    "screen": "Ganga Talao",
+    "line": "यहाँ भगवान शिव की, एक सौ आठ फ़ीट ऊँची मूर्ति है",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Grand Bassin Mauritius",
+     "Ganga Talao Shiva statue"
+    ]
+   },
+   {
+    "en": "Black River Gorges",
+    "hi": "ब्लैक रिवर गॉर्जेस",
+    "screen": "Black River Gorges",
+    "line": "हरी भरी घाटी, ऊपर वाले व्यू पॉइंट से देखो",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Black River Gorges Mauritius"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Port Louis",
+    "hi": "पोर्ट लुई",
+    "screen": "Port Louis",
+    "line": "राजधानी का पुराना बाज़ार, स्ट्रीट फ़ूड यहीं सबसे अच्छा है",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Port Louis market Mauritius"
+    ]
+   },
+   {
+    "en": "Pamplemousses Garden",
+    "hi": "पैम्पलमूस गार्डन",
+    "screen": "Pamplemousses Garden",
+    "line": "पानी पर तैरते, थाली जैसे बड़े बड़े पत्ते देखो",
+    "fee": 300,
+    "must": 1,
+    "media": [
+     "Pamplemousses giant water lily",
+     "Botanical garden Mauritius"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Le Morne",
+    "hi": "ले मोर्न बीच",
+    "screen": "Le Morne Beach",
+    "line": "समुद्र के किनारे खड़ा पहाड़, फ़ोटो यहाँ की सबसे बढ़िया",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Le Morne Brabant Mauritius"
+    ]
+   }
+  ]
+ ],
+ "foods": [
+  {
+   "en": "Dholl Puri",
+   "hi": "दाल पूरी",
+   "screen": "Dholl Puri",
+   "media": [
+    "dholl puri Mauritius"
+   ]
+  },
+  {
+   "en": "Mine Frite",
+   "hi": "मीन फ़्रीत",
+   "screen": "Mine Frite",
+   "media": [
+    "fried noodles plate"
+   ]
+  }
+ ],
+ "tips": [
+  {
+   "say": "इल ओ सर्फ़ से आख़िरी नाव, शाम चार पाँच बजे के बीच निकल जाती है",
+   "title": "आख़िरी नाव मत छोड़ना",
+   "sub": "शाम 4-5 बजे तक"
+  },
+  {
+   "say": "लोकल बस से घूमो, पूरे आइलैंड में चलती है और सबसे सस्ती है",
+   "title": "Local Bus लो",
+   "sub": "पूरे Island में"
+  }
+ ],
+ "clips": [
+  "Mauritius beach aerial",
+  "Mauritius island",
+  "Mauritius lagoon"
+ ],
+ "words": [
+  "mauritius",
+  "chamarel",
+  "island",
+  "beach",
+  "मॉरीशस",
+  "गंगा तालाब"
+ ],
+ "caption": "बिना visa का island, जहाँ नीला समुद्र भी है और गंगा तालाब भी।",
+ "src": [
+  "https://chamarel.org/chamarel-prices-and-opening-hours",
+  "https://mauritiusmaps.com/en/place/ile-aux-cerfs",
+  "https://www.indianholiday.com/blog/mauritius-budget-travel/",
+  "https://gotripzi.com/destinations/mauritius-mu/cost"
+ ],
+ "photos": {
+  "Dholl Puri": [
+   null,
+   0,
+   0
+  ],
+  "Mine Frite": [
+   "pixabay:fried noodles plate|5617583",
+   0.5,
+   0.5
+  ],
+  "Ganga Talao": [
+   "pixabay:mauritius shiva statue|4498044",
+   0.5,
+   0.5
+  ],
+  "Seven Coloured": [
+   "pixabay:chamarel seven coloured earth|2381740",
+   0.5,
+   0.5
+  ],
+  "Le Morne": [
+   "pixabay:le morne brabant|5193923",
+   0.5,
+   0.5
+  ],
+  "Cerfs": [
+   "unsplash:ile aux cerfs|2rP9dRkKgTo",
+   0.5,
+   0.5
+  ],
+  "Black River": [
+   "unsplash:black river gorges|EsMrI2bx3xw",
+   0.5,
+   0.5
+  ],
+  "Pamplemousses": [
+   "unsplash:pamplemousses garden|g7xs8yTq6xk",
+   0.5,
+   0.5
+  ]
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "written": "2027-01-02",
+ "until": "2027-05-31",
+ "cur": "USD",
+ "money": {
+  "room": 5500,
+  "food": 1700,
+  "local": 150
+ },
+ "good": [
+  0,
+  1,
+  2,
+  3,
+  10,
+  11
+ ],
+ "rain": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "by_hi": "स्पीडबोट, टैक्सी,",
+ "move_hi": "और वहाँ का टैक्स मिलाकर",
+ "move_en": "Speedboat + Green Tax",
+ "trips": [
+  {
+   "name": "Speedboat Malé - Maafushi, आना-जाना",
+   "amt": 50
+  },
+  {
+   "name": "Green Tax, 3 रात",
+   "amt": 18
+  }
+ ],
+ "days": [
+  [
+   {
+    "en": "Maafushi Beach",
+    "hi": "माफ़ुशी आइलैंड",
+    "screen": "Maafushi Island",
+    "line": "एयरपोर्ट से स्पीडबोट लो, सफ़ेद रेत और नीला पानी होटल के पास ही है",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Maafushi Maldives",
+     "Maldives local island beach"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Coral Reef Snorkeling",
+    "hi": "कोरल रीफ़ स्नॉर्कलिंग",
+    "screen": "Snorkeling",
+    "line": "रंग बिरंगी मछलियाँ और कछुए, पानी के अंदर देखो",
+    "fee": 40,
+    "fee_hi": "नाव का पूरा टूर",
+    "fee_en": "Boat Tour",
+    "must": 1,
+    "media": [
+     "snorkeling Maldives reef",
+     "sea turtle Maldives"
+    ]
+   },
+   {
+    "en": "Maldives Sandbank",
+    "hi": "सैंडबैंक",
+    "screen": "Sandbank",
+    "line": "समुद्र के बीच रेत का छोटा सा टापू, इसी टूर में शामिल है",
+    "fee": "in",
+    "must": 1,
+    "media": [
+     "sandbank Maldives"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Dolphin Cruise",
+    "hi": "डॉल्फ़िन क्रूज़",
+    "screen": "Dolphin Cruise",
+    "line": "शाम को नाव के साथ साथ, डॉल्फ़िन के झुंड तैरते हैं",
+    "fee": 30,
+    "fee_hi": "इसका टूर",
+    "fee_en": "Dolphin Tour",
+    "must": 1,
+    "media": [
+     "dolphins Maldives",
+     "spinner dolphins"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Male City",
+    "hi": "माले शहर",
+    "screen": "Malé City",
+    "line": "मूँगे के पत्थर की पुरानी मस्जिद और मछली बाज़ार देखो",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Male Maldives city",
+     "Malé Maldives"
+    ]
+   }
+  ]
+ ],
+ "foods": [
+  {
+   "en": "Mas Huni",
+   "hi": "मस हुनी",
+   "screen": "Mas Huni",
+   "media": [
+    "mas huni Maldives breakfast"
+   ]
+  },
+  {
+   "en": "Grilled Fish",
+   "hi": "ग्रिल्ड फ़िश",
+   "screen": "Grilled Fish",
+   "media": [
+    "grilled fish plate"
+   ]
+  }
+ ],
+ "tips": [
+  {
+   "say": "लोकल आइलैंड पर शराब मना है, और बिकिनी सिर्फ़ बिकिनी बीच पर चलती है",
+   "title": "Local Island के नियम",
+   "sub": "शराब मना, Beach अलग"
+  },
+  {
+   "say": "पहुँचने से पहले, ट्रैवलर डिक्लेरेशन फ़ॉर्म ऑनलाइन भर देना, ये फ़्री है",
+   "title": "Online Form FREE",
+   "sub": "पहुँचने से पहले"
+  }
+ ],
+ "clips": [
+  "Maldives beach aerial",
+  "Maldives island",
+  "Maldives ocean"
+ ],
+ "words": [
+  "maldives",
+  "maafushi",
+  "island",
+  "beach",
+  "मालदीव",
+  "माले"
+ ],
+ "caption": "महँगे resort में नहीं, local island पर रुककर Maldives budget में ऐसे घूमो।",
+ "src": [
+  "https://amaldives.com/blog/maafushi-island-complete-guide-2026",
+  "https://amaldives.com/blog/maldives-free-cheap-activities-2026",
+  "https://www.momondo.in/hotels/maafushi"
+ ],
+ "photos": {
+  "Maafushi": [
+   "unsplash:maafushi|p1bm8vIzTK0",
+   0.45,
+   0.5
+  ]
+ }
+}

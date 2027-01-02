@@ -1,0 +1,186 @@
+{
+ "written": "2027-01-02",
+ "until": "2027-05-31",
+ "cur": "NPR",
+ "money": {
+  "room": 1600,
+  "food": 900,
+  "local": 400
+ },
+ "good": [
+  2,
+  3,
+  9,
+  10
+ ],
+ "rain": [
+  5,
+  6,
+  7,
+  8
+ ],
+ "days": [
+  [
+   {
+    "en": "Boudhanath Stupa",
+    "hi": "बौद्धनाथ स्तूप",
+    "screen": "Boudhanath Stupa",
+    "line": "दुनिया के सबसे बड़े स्तूपों में से एक, शाम को यहाँ बहुत शांति मिलती है",
+    "fee": 100,
+    "must": 1
+   }
+  ],
+  [
+   {
+    "en": "Pashupatinath Temple",
+    "hi": "पशुपतिनाथ मंदिर",
+    "screen": "Pashupatinath",
+    "line": "भगवान शिव के सबसे बड़े धामों में से एक, शाम की आरती ज़रूर देखो",
+    "fee": 0,
+    "must": 1
+   },
+   {
+    "en": "Swayambhunath Stupa",
+    "hi": "स्वयंभूनाथ स्तूप",
+    "screen": "Swayambhunath",
+    "line": "पहाड़ी के ऊपर से, पूरा काठमांडू दिखता है",
+    "fee": 50,
+    "must": 1,
+    "media": [
+     "Swayambhunath Kathmandu",
+     "monkey temple Kathmandu"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Phewa Lake",
+    "hi": "फेवा झील",
+    "screen": "Phewa Lake",
+    "line": "नाव में बैठकर, झील के बीच वाले मंदिर तक जाओ",
+    "fee": 300,
+    "fee_hi": "नाव का किराया",
+    "fee_en": "नाव",
+    "must": 1
+   }
+  ],
+  [
+   {
+    "en": "Sarangkot",
+    "hi": "सारंगकोट",
+    "screen": "Sarangkot",
+    "line": "सूरज उगते ही, अन्नपूर्णा की बर्फ़ीली चोटियाँ चमकने लगती हैं",
+    "fee": 1000,
+    "fee_hi": "केबल कार, आना जाना",
+    "fee_en": "Cable Car",
+    "must": 1,
+    "media": [
+     "Sarangkot sunrise",
+     "Annapurna from Pokhara"
+    ]
+   },
+   {
+    "en": "World Peace Pagoda",
+    "hi": "शांति स्तूप",
+    "screen": "World Peace Pagoda",
+    "line": "यहाँ से पूरा पोखरा और झील, एक साथ दिखती है",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "World Peace Pagoda Pokhara",
+     "Shanti Stupa Pokhara"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Thamel",
+    "hi": "थमेल बाज़ार",
+    "screen": "Thamel Market",
+    "line": "रंग बिरंगी गलियाँ, सस्ती शॉपिंग यहीं से कर लो",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Thamel street Kathmandu"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Patan Durbar Square",
+    "hi": "पाटन दरबार स्क्वायर",
+    "screen": "Patan Durbar Square",
+    "line": "पुराना राजमहल और नक्काशी वाले मंदिर, एक ही चौक में",
+    "fee": 500,
+    "must": 1
+   }
+  ]
+ ],
+ "foods": [
+  {
+   "en": "Momo",
+   "hi": "मोमो",
+   "screen": "Momo",
+   "media": [
+    "momo dumplings Nepal"
+   ]
+  },
+  {
+   "en": "Dal Bhat",
+   "hi": "दाल भात",
+   "screen": "Dal Bhat",
+   "media": [
+    "dal bhat thali"
+   ]
+  }
+ ],
+ "tips": [
+  {
+   "say": "पशुपतिनाथ के अंदर, कैमरा और चमड़े का सामान मना है",
+   "title": "Camera मना है",
+   "sub": "Pashupatinath के अंदर"
+  },
+  {
+   "say": "पोखरा की बस सुबह जल्दी निकलती है, टिकट एक दिन पहले ले लेना",
+   "title": "Bus सुबह जल्दी",
+   "sub": "Ticket एक दिन पहले"
+  }
+ ],
+ "clips": [
+  "Kathmandu Nepal",
+  "Himalaya mountains Nepal",
+  "Pokhara lake Nepal"
+ ],
+ "words": [
+  "nepal",
+  "kathmandu",
+  "pokhara",
+  "नेपाल",
+  "काठमांडू",
+  "पोखरा"
+ ],
+ "caption": "पशुपतिनाथ से अन्नपूर्णा के नज़ारे तक, बिना visa का सबसे आसान विदेश trip।",
+ "src": [
+  "https://ntb.gov.np/plan-your-trip/before-you-come/heritage-site-entry-fees",
+  "https://phewa-lake.org/tal-barahi-temple/",
+  "https://www.holidaystonepal.in/blog/sarangkot-pokhara",
+  "https://12go.asia/en/travel/kathmandu/pokhara"
+ ],
+ "photos": {
+  "Sarangkot": [
+   "unsplash:sarangkot|CXzGEG7UCQc",
+   0.5,
+   0.4
+  ],
+  "Phewa": [
+   "pixabay:phewa lake|5259878",
+   0.5,
+   0.6
+  ],
+  "Dal Bhat": [
+   "unsplash:dal bhat|EvxE8j6lfyY",
+   0.55,
+   0.5
+  ]
+ }
+}

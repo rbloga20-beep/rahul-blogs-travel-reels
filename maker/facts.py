@@ -1,6 +1,6 @@
 """Collects one place's facts. Prices are read by code straight from the price pages (never by the AI) and compared between sites.
 The AI only picks sights, food and tips out of the pages, and every pick must carry a quote that really stands in the page."""
-import datetime, re, statistics as st, urllib.parse
+import copy, datetime, re, statistics as st, urllib.parse
 import budget
 from net import *
 from hindi import MEN
@@ -376,6 +376,46 @@ def tally(F):
     M['by_air'] = M['land'] + M['flight_used']
 
 
+def fares(fl, top):
+    """The flight part of the sums: range of the two cheapest cities, the fare from Delhi or Bengaluru that is counted."""
+    lo, hi = r500(min(r['lo'] for r in top)), r500(max(r['top'] for r in top), True); hi = min(hi, r500(lo * 2)); home = next((r for r in fl if r['code'] in ('DEL', 'BLR') and r.get('second')), None)
+    if not home: raise RuntimeError('flight price from Delhi or Bengaluru not confirmed')
+    return dict(flight=[lo, hi], flight_used=r500((home['lo'] + min(home['top'], home['lo'] * 2)) / 2, True), home=home['city'], home_hi=home['hi'], cities=[r['hi'] for r in top], cities_en=[r['city'] for r in top], table=[[r['city'], r['lo'], r['top']] for r in fl])
+
+
+def hand(t):
+    """A script written by hand with prices looked up one by one: scripts/<slug>.json (Rahul 2027-01-02). It counts until its date "until"; without one, or after that day, the maker writes everything itself as before."""
+    H = load(f'{HERE}/scripts/{t["slug"]}.json', None)
+    return H if H and str(datetime.date.today()) <= H['until'] else None
+
+
+def written(t, H, F, b_url):
+    """The facts of a guide out of its hand-written script. Prices stand there in the money of the country and are changed into rupees at today's rate; the fares are live as always."""
+    Q = json.loads(get('https://open.er-api.com/v6/latest/INR', BOT, tries=3) or '{}').get('rates', {}); inr_ = lambda v, c=None: int(round(v / Q[c or H['cur']] / 50) * 50) or 50
+    t['hand'] = H['written']; t['fees'] = {s['en']: s['fee'] for d in H['days'] for s in d if s['fee'] is not None}; t['fee_cur'] = H['cur']
+    t.update({k: H[k] for k in ('by_hi', 'move_hi', 'move_en', 'photos') if k in H}); t['trips'] = [dict(x, inr=inr_(x['amt'])) for x in H.get('trips', [])]; F['days'] = []
+    for d in H['days']:
+        L = []
+        for s in d:
+            s = {k: v for k, v in s.items() if k != 'must'} | dict(price=None, closed=s.get('closed')); v = s.pop('fee')
+            s['ticket'] = 'ask' if v is None else 'inside' if v == 'in' else 'free' if v == 0 else 'checked'
+            if s['ticket'] == 'checked': s['price'] = inr_(v)
+            L.append(s)
+        F['days'].append(dict(spots=L, extra=[]))
+    if len(F['days']) != t['nights'] + 1: raise RuntimeError(f'script: {len(F["days"])} days for {t["nights"]} nights')
+    if t.get('stops'):
+        for d, (i, _, leg) in zip(F['days'], route(t)):
+            x = t['stops'][i]; d['city'], d['city_hi'] = x['name'], x['hi']
+            if leg: d['leg'] = dict(leg, inr=inr_(leg['amt'], leg['cur']), start=t['stops'][i - 1]['name'])
+        F['back'] = dict(t['back'], inr=inr_(t['back']['amt'], t['back']['cur'])) if t.get('back') else None
+    t['famous'] = {'None': (t['name'], [s['en'] for d in H['days'] for s in d if s.get('must')], [s['en'] for d in H['days'] for s in d])}
+    F.update({k: H[k] for k in ('foods', 'good', 'rain', 'clips', 'caption', 'words')}); F['tips'] = ([dict(t['entry'], visa=1)] if t.get('entry') else []) + H['tips']
+    F.update(air_km=t['air_km'], train=None, rail=None, at=list(AIR[t['iata']]), sources={f'H{i}': u for i, u in enumerate(H['src'])})
+    F['money'].update(H['money'], src=dict(daily=H['src'][0], scope='written by hand ' + H['written'], hotel=b_url), fun_sum=0); tally(F); budget.check(F, tally)
+    if F['money'].get('repaired'): print('  the inspector changed a figure of the hand-written script:', F['money']['repaired'])
+    return F
+
+
 def collect(t):
     today = datetime.date.today(); F = dict(topic=t, date=str(today), month=today.strftime('%B %Y'))
     ab = t.get('country', 'India') != 'India'; AIR.setdefault(t['iata'], tuple(t['air'])) if ab else None
@@ -385,6 +425,11 @@ def collect(t):
     fl = [] if only else flights(t['iata'], t.get('mom')); print('  flights', [(r['city'], r['low'], r['lo'], r['top'], r.get('second')) for r in fl[:5]])
     top = fl[:2]
     if not only and (len(fl) < 3 or not all(r.get('second') for r in top)): raise RuntimeError('flight prices could not be confirmed by two pages')
+    H = hand(t) if ab else None
+    if H:
+        print('  script written by hand,', H['written']); T = copy.deepcopy(t)
+        try: return written(T, H, dict(F, topic=T, money=fares(fl, top)), H['src'][-1])
+        except Exception as e: print('  the hand-written script does not pass, the maker writes its own:', str(e)[:200])
     def cost(x):
         b, h = byt(x['byt'], ab), hotels(x['momondo'], x['slug']); print('  costs', x.get('name'), b, h)
         if not b: raise RuntimeError('no daily cost page')

@@ -1,0 +1,186 @@
+{
+ "written": "2027-01-02",
+ "until": "2027-05-31",
+ "cur": "AZN",
+ "money": {
+  "room": 2300,
+  "food": 1150,
+  "local": 500
+ },
+ "good": [
+  3,
+  4,
+  5,
+  8,
+  9
+ ],
+ "rain": [],
+ "days": [
+  [
+   {
+    "en": "Flame Towers",
+    "hi": "फ़्लेम टावर्स",
+    "screen": "Flame Towers",
+    "line": "रात को ये तीनों इमारतें, आग की लपटों जैसी चमकती हैं",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Flame Towers Baku night"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Old City Baku",
+    "hi": "बाकू का पुराना शहर",
+    "screen": "Old City, Baku",
+    "line": "क़िले के अंदर पत्थर की पुरानी गलियाँ, पैदल घूमो",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Icherisheher Baku",
+     "Baku old city"
+    ]
+   },
+   {
+    "en": "Maiden Tower",
+    "hi": "मेडन टावर",
+    "screen": "Maiden Tower",
+    "line": "समुद्र के पास खड़ा, सदियों पुराना गोल टावर",
+    "fee": null,
+    "must": 1,
+    "media": [
+     "Maiden Tower Baku"
+    ],
+    "note": "बाहर से देखना free, ऊपर जाने का ticket 15 मनात"
+   }
+  ],
+  [
+   {
+    "en": "Gobustan Mud Volcanoes",
+    "hi": "गोबुस्तान",
+    "screen": "Gobustan",
+    "line": "ज़मीन से बुलबुले मारता कीचड़, और हज़ारों साल पुराने चित्र",
+    "fee": 59,
+    "fee_hi": "टूर और टिकट",
+    "fee_en": "Tour + Ticket",
+    "must": 1,
+    "media": [
+     "mud volcano Azerbaijan",
+     "Gobustan Azerbaijan"
+    ]
+   },
+   {
+    "en": "Ateshgah Fire Temple",
+    "hi": "आतेशगाह मंदिर",
+    "screen": "Ateshgah Fire Temple",
+    "line": "आग का पुराना मंदिर, दीवारों पर संस्कृत भी लिखी है",
+    "fee": 25,
+    "must": 1,
+    "media": [
+     "Ateshgah Baku"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Gabala",
+    "hi": "गबाला",
+    "screen": "Gabala",
+    "line": "बाकू से पूरे दिन का टूर, बर्फ़ीले पहाड़ झील और जंगल एक साथ",
+    "fee": 40,
+    "fee_hi": "ग्रुप टूर",
+    "fee_en": "Group Tour",
+    "must": 1,
+    "media": [
+     "Gabala Azerbaijan",
+     "Qabala Azerbaijan nature"
+    ],
+    "note": "वहाँ की Tufandag cable car का ticket अलग"
+   }
+  ],
+  [
+   {
+    "en": "Heydar Aliyev Center",
+    "hi": "हैदर अलीयेव सेंटर",
+    "screen": "Heydar Aliyev Center",
+    "line": "लहरों जैसी सफ़ेद इमारत, बाहर से फ़ोटो लेना बनता है",
+    "fee": 0,
+    "must": 1
+   }
+  ]
+ ],
+ "foods": [
+  {
+   "en": "Plov",
+   "hi": "प्लोव",
+   "screen": "Plov",
+   "media": [
+    "plov rice Azerbaijan"
+   ]
+  },
+  {
+   "en": "Qutab",
+   "hi": "कुताब",
+   "screen": "Qutab",
+   "media": [
+    "qutab flatbread"
+   ]
+  }
+ ],
+ "tips": [
+  {
+   "say": "बाकू में हवा बहुत तेज़ चलती है, जैकेट साथ रखना",
+   "title": "Jacket साथ रखो",
+   "sub": "हवा बहुत तेज़"
+  },
+  {
+   "say": "गबाला में केबल कार पर भी बैठना हो, तो उसका टिकट अलग है",
+   "title": "Cable Car अलग",
+   "sub": "Gabala में"
+  }
+ ],
+ "clips": [
+  "Baku Azerbaijan",
+  "Baku skyline",
+  "Baku flame towers"
+ ],
+ "words": [
+  "azerbaijan",
+  "baku",
+  "gabala",
+  "gobustan",
+  "अज़रबैजान",
+  "बाकू",
+  "गबाला"
+ ],
+ "caption": "Europe जैसा शहर, आग का मंदिर और पहाड़, वो भी Europe से बहुत कम खर्चे में।",
+ "src": [
+  "https://atitravel.az/gabala-tours-from-baku",
+  "https://www.getyourguide.com/baku-l1408/baku-gobustan-and-absheron-tour-with-lunch-or-entry-tickets-t816094/",
+  "https://gabala-tour.com/",
+  "https://en.wikivoyage.org/wiki/Baku"
+ ],
+ "photos": {
+  "Plov": [
+   "pixabay:plov|3410090",
+   0.5,
+   0.5
+  ],
+  "Flame Towers": [
+   "unsplash:flame towers baku|CqwICExDNu4",
+   0.5,
+   0.5
+  ],
+  "Ateshgah": [
+   "unsplash:ateshgah|cdOcKA3DsAM",
+   0.3,
+   0.5
+  ],
+  "Gabala": [
+   "unsplash:gabala|W5qB6BuD1Y8",
+   0.5,
+   0.5
+  ]
+ }
+}

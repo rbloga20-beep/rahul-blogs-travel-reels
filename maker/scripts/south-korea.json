@@ -1,0 +1,193 @@
+{
+ "written": "2027-01-02",
+ "until": "2027-05-31",
+ "cur": "KRW",
+ "money": {
+  "room": 3200,
+  "food": 1700,
+  "local": 600
+ },
+ "good": [
+  3,
+  4,
+  8,
+  9,
+  10
+ ],
+ "rain": [
+  5,
+  6,
+  7
+ ],
+ "days": [
+  [
+   {
+    "en": "Myeongdong",
+    "hi": "म्योंगडोंग",
+    "screen": "Myeongdong",
+    "line": "स्ट्रीट फ़ूड और शॉपिंग की, सबसे मशहूर जगह",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Myeongdong street Seoul"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Gyeongbokgung Palace",
+    "hi": "ग्योंगबोकगुंग महल",
+    "screen": "Gyeongbokgung Palace",
+    "line": "पुराने राजाओं का महल, कोरियन ड्रेस पहनकर फ़ोटो लो",
+    "fee": 3000,
+    "must": 1,
+    "closed": {
+     "day": "Tuesday"
+    }
+   },
+   {
+    "en": "Bukchon Hanok Village",
+    "hi": "बुकचोन गाँव",
+    "screen": "Bukchon Village",
+    "line": "पुराने कोरियन घरों वाली गलियाँ, महल के पास ही हैं",
+    "fee": 0,
+    "must": 1
+   }
+  ],
+  [
+   {
+    "en": "Nami Island",
+    "hi": "नामी आइलैंड",
+    "screen": "Nami Island",
+    "line": "पेड़ों की लंबी कतारें, टिकट में नाव भी शामिल है",
+    "fee": 19000,
+    "must": 1,
+    "media": [
+     "Nami Island Korea"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Haeundae Beach",
+    "hi": "हेउंडे बीच",
+    "screen": "Haeundae Beach",
+    "line": "ऊँची इमारतों के सामने, लंबा रेतीला बीच",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Haeundae Busan"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Gamcheon Culture Village",
+    "hi": "गामचोन विलेज",
+    "screen": "Gamcheon Village",
+    "line": "पहाड़ी पर बसा, रंग बिरंगे घरों का गाँव",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Gamcheon Busan"
+    ]
+   },
+   {
+    "en": "Haedong Yonggungsa",
+    "hi": "हेदोंग योंगगुंगसा मंदिर",
+    "screen": "Haedong Yonggungsa",
+    "line": "समुद्र की चट्टानों पर बना, बौद्ध मंदिर",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Haedong Yonggungsa Temple Busan"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Namdaemun Market",
+    "hi": "नामदेमुन मार्केट",
+    "screen": "Namdaemun Market",
+    "line": "सियोल का बहुत पुराना बाज़ार, कोरियन खाना यहीं चखो",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Namdaemun market Seoul food"
+    ]
+   }
+  ],
+  [
+   {
+    "en": "Starfield Library",
+    "hi": "स्टारफ़ील्ड लाइब्रेरी",
+    "screen": "Starfield Library",
+    "line": "मॉल के अंदर, छत तक ऊँची किताबों की अलमारियाँ",
+    "fee": 0,
+    "must": 1,
+    "media": [
+     "Starfield Library Seoul",
+     "COEX library Seoul"
+    ]
+   }
+  ]
+ ],
+ "foods": [
+  {
+   "en": "Bibimbap",
+   "hi": "बिबिमबाप",
+   "screen": "Bibimbap",
+   "media": [
+    "Bibimbap"
+   ]
+  },
+  {
+   "en": "Tteokbokki",
+   "hi": "तोकबोक्की",
+   "screen": "Tteokbokki",
+   "media": [
+    "Tteokbokki"
+   ]
+  }
+ ],
+ "tips": [
+  {
+   "say": "एन सियोल टावर में मरम्मत चल रही है, जाने से पहले देख लेना",
+   "title": "Seoul Tower देख लेना",
+   "sub": "मरम्मत, बंद हो सकता है"
+  },
+  {
+   "say": "टी मनी कार्ड ले लो, मेट्रो और बस, दोनों में चलता है",
+   "title": "T-money Card लो",
+   "sub": "Metro + Bus"
+  }
+ ],
+ "clips": [
+  "Seoul South Korea",
+  "Busan Korea",
+  "Korea palace"
+ ],
+ "words": [
+  "korea",
+  "seoul",
+  "busan",
+  "nami",
+  "कोरिया",
+  "सियोल",
+  "बुसान"
+ ],
+ "caption": "K-drama वाली जगहें, Seoul और Busan दोनों, पूरे हिसाब के साथ।",
+ "src": [
+  "https://info.koreacharts.com/tour/en/264244/contents.html",
+  "https://en.wikivoyage.org/wiki/Seoul/Jongno",
+  "https://en.sedaily.com/finance/2026/08/05/korail-to-merge-ktx-and-srt-on-sept-1-cutting-fares-10",
+  "https://koreaupdated.com/n-seoul-tower-closed-2027/"
+ ],
+ "photos": {
+  "Namdaemun": [
+   "pixabay:korean street food market|326146",
+   0.5,
+   0.5
+  ]
+ }
+}

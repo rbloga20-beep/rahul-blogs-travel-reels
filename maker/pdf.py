@@ -31,7 +31,7 @@ def make(F, media, th, W, out):
     tb = lambda rows: '<table>' + ''.join(('<tr class="t">' if r[0] == 'कुल' else '<tr>') + (f'<th>{r[0]}</th><th>{r[1]}</th>' if i == 0 else f'<td>{r[0]}</td><td>{r[1]}</td>') + '</tr>' for i, r in enumerate(rows)) + '</table>'
     span = lambda m: ', '.join(MON[a] if a == b else f'{MON[a]} से {MON[b]}' for a, b in runs(m)); P = []; month = F['month']; c1, c2 = M['cities_en'] or ('', ''); fly = bool(M['flight']); r100 = lambda v: inr(round(v / 100) * 100)
     P.append(f'<div class="hero" style="background-image:url({img(media["clips"][0]["id"], 900)})"><div><h1>{E(t["name"])}</h1><span class="sub">{D} दिन की पूरी Itinerary</span></div></div><div class="grid">'
-             + box('एक नज़र में', ul([f'{D} दिन, {n} रातें', f'सबसे अच्छा मौसम: {span(F["good"])}'] + ([f'बारिश से परेशानी: {span(F["rain"])}'] if F['rain'] else []) + ([f'Airport से दूरी: करीब {F["air_km"]} km'] if fly else []) + ([f'Railway station: {L["station"]}, करीब {L["road"]} km'] if L else [])))
+             + box('एक नज़र में', ul([f'{D} दिन, {n} रातें', f'सबसे अच्छा मौसम: {span(F["good"])}'] + ([f'बारिश से परेशानी: {span(F["rain"])}'] if F['rain'] else []) + ([f'Airport से दूरी: करीब {F["air_km"]} km'] if fly and not t.get('trips') else []) + ([f'Railway station: {L["station"]}, करीब {L["road"]} km'] if L else [])))
              + box('खर्चा, एक इंसान का', ul(([f'Train समेत ({L["base"]["city"]} से, Sleeper): <b>{inr(M["round"])} के आसपास</b>'] + ([f'{M["home"]} से Flight लेकर: {inr(M["by_air"])} के आसपास'] if fly else []) if L else [f'Flight समेत: <b>{inr(M["round"])} के आसपास</b>']) + [f'आने-जाने के बिना: {inr(M["land"])} के आसपास', 'कमरा 2 लोगों में बाँटकर']), 'y') + '</div>'
              + box('ये PDF कैसे इस्तेमाल करें', f'Phone में save कर लो। पहले checklist पूरी करो, फिर दिन के हिसाब से चलो। दाम {month} में देखे गए हैं और बदलते रहते हैं, इसलिए booking से पहले एक बार ज़रूर देख लेना।', 'm'))
     if L:
@@ -45,10 +45,11 @@ def make(F, media, th, W, out):
              [('काम', 'कब'), ('☐ Passport देखो: कम से कम 6 महीने valid', 'सबसे पहले'), ('☐ Visa या e-visa का नियम official site पर देखो', '1-2 महीने पहले'), ('☐ Flight book करो', '1-2 महीने पहले'), ('☐ Hotel book करो', '3-4 हफ़्ते पहले'), ('☐ Forex card या थोड़ा cash, travel insurance', '1 हफ़्ता पहले'), ('☐ Passport, visa, ticket और booking की copy phone में', 'निकलने से पहले')]))
 
     def tick(s):
-        if s.get('price'): return f'Ticket: करीब {inr(s["price"])}'
+        if s.get('price'): return f'{s.get("fee_en", "Ticket")}: करीब {inr(s["price"])}'
         if s['ticket'] == 'free': return 'Entry free'
         if s['ticket'] == 'inside': return 'अलग ticket नहीं, पिछली जगह के ticket में शामिल'
         if s.get('single'): return f'Ticket: करीब {inr(s["single"])} (एक ही जगह लिखा मिला, gate पर देख लेना)'
+        if s.get('note'): return s['note']
         return 'Ticket है या नहीं, gate पर या official site पर देख लेना'
     spare = [c['id'] for c in media['clips'][1:] + media['clips'][:1]]; cards = []; k = 0
     for i, d in enumerate(F['days'], 1):
@@ -61,7 +62,7 @@ def make(F, media, th, W, out):
         if i == D: li.append('फिर घर वापसी')
         cards.append(f'<div class="day"><div class="im" style="background-image:url({img(pic)})"></div><div><b class="n">दिन {i}{", " + E(d["city"]) if d.get("city") else ""}</b><h3>{E(" + ".join(s["en"] for s in sp))}</h3>{ul(li)}</div></div>')
     for a in range(0, len(cards), 3): P.append(f'<h2>दिन {a + 1}' + (f' से {min(a + 3, D)}' if min(a + 3, D) > a + 1 else '') + '</h2>' + ''.join(cards[a:a + 3]))
-    P.append('<h2>पूरा budget, एक इंसान का</h2>' + tb([(f'खर्चा ({D} दिन, {n} रात)', 'लगभग'), ((f'{L["base"]["city"]} से train, Sleeper, आना-जाना', inr(M['go_sum'])) if L else (f'{M["home"]} से flight, आना-जाना', inr(M['go_sum']))), (f'{n} रात होटल ({inr(M["room"])} का कमरा, आधा हिस्सा)', inr(M['stay_sum'])), (f'खाना, {D} दिन', inr(M['food_sum'])), (('शहर में घूमना और एक शहर से दूसरे शहर जाना' if t.get('stops') else f'बस, ऑटो, शेयर टैक्सी ({"station" if L else "airport"} समेत)'), inr(M['move_sum'])), ('जगहों के ticket', inr(M['tickets'])), ('कुल', inr(M['round']))])
+    P.append('<h2>पूरा budget, एक इंसान का</h2>' + tb([(f'खर्चा ({D} दिन, {n} रात)', 'लगभग'), ((f'{L["base"]["city"]} से train, Sleeper, आना-जाना', inr(M['go_sum'])) if L else (f'{M["home"]} से flight, आना-जाना', inr(M['go_sum']))), (f'{n} रात होटल ({inr(M["room"])} का कमरा, आधा हिस्सा)', inr(M['stay_sum'])), (f'खाना, {D} दिन', inr(M['food_sum'])), ((f'Taxi, {t["move_en"]}' if t.get('move_en') else 'शहर में घूमना और एक शहर से दूसरे शहर जाना' if any(x.get('leg') for x in F['days']) else f'बस, ऑटो, शेयर टैक्सी ({"station" if L else "airport"} समेत)'), inr(M['move_sum'])), ('जगहों के ticket', inr(M['tickets'])), ('कुल', inr(M['round']))])
              + f'<p class="s">यह {month} के दामों से निकाला अनुमान है। Shopping, अपनी निजी गाड़ी या taxi' + (' और train में खाने का खर्चा' if L else ', और आपके शहर से वहाँ तक का किराया') + (f' इसमें नहीं है। {M["home"]} से flight लोगे, तो कुल करीब {inr(M["by_air"])}।' if L and fly else ' इसमें नहीं है।') + f'</p><div class="grid m">'
              + box('ध्यान रखना', ul([E(x['say']) for x in F['tips']] or ['जाने से पहले मौसम देख लेना']), 'r') + box('ज़रूर खाना', ul([E(f['en']) for f in F['foods'][:2]]), 'y') + '</div><div class="grid m">'
              + (box('Emergency number', ul(['सब के लिए एक number: <b>112</b>', 'Ambulance: <b>108</b>'])) + box('Tourist helpline', ul(['<b>1363</b> (24 घंटे, भारत सरकार)'])) if t.get('country', 'India') == 'India' else
