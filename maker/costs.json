@@ -744,7 +744,11 @@
   "india/kanyakumari": "2026-12-29",
   "india/visakhapatnam": "2026-12-29",
   "india/bhubaneswar": "2026-12-29",
-  "india/udupi": "2026-12-29"
+  "india/udupi": "2026-12-29",
+  "kazakhstan/almaty": "2027-01-02",
+  "azerbaijan/baku": "2027-01-02",
+  "south-korea/busan": "2027-01-02",
+  "mauritius": "2027-01-02"
  },
  "india/udaipur": {
   "date": "2026-12-27",
@@ -974,6 +978,29 @@
    ],
    "scope": "place",
    "url": "https://www.budgetyourtrip.com/new-zealand/rotorua"
+  }
+ },
+ "hong-kong": {
+  "date": "2027-01-02",
+  "v": {
+   "room": [
+    2995,
+    7113
+   ],
+   "local": [
+    297,
+    814
+   ],
+   "food": [
+    2059,
+    5054
+   ],
+   "fun": [
+    3276,
+    8892
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/hong-kong"
   }
  }
 }
