@@ -24,8 +24,10 @@ const loadGuides = async (log) => {
 };
 // Drive sends the file as "octet-stream", which Instagram refuses (100/2018007); this hands on the same Drive file as a real PDF
 const pdfPath = (g) => `/itinerary/${g.country.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf`;
+// a tips reel has a PDF address of its own (/itinerary/tips-cash-abroad.pdf), which stands in its link (404 until 2027-01-02)
+export const findPdf = (all, path) => all.find((x) => x.file && !x.id?.startsWith('Tips ') && pdfPath(x) === path) || all.find((x) => x.file && (x.link || '').endsWith('workers.dev' + path));
 async function pdf(path) {
-  const g = (await loadGuides(console.log)).find((x) => x.file && pdfPath(x) === path);
+  const g = findPdf(await loadGuides(console.log), path);
   if (!g) return plain('Not found', 404);
   // Drive redirects to a second address, and the cache remembers that one: so it gets a new name every 10 minutes,
   // and a PDF replaced on Drive reaches people quickly
@@ -38,7 +40,7 @@ async function pdf(path) {
   const r = await fetch(to, { cf: { cacheTtl: 600, cacheEverything: true } });
   if (!r.ok || /text\/html/.test(r.headers.get('content-type') || '')) return plain('Please try again later', 502);
   return new Response(r.body, { headers: { 'content-type': 'application/pdf', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex',
-    'content-disposition': `inline; filename="${g.country}_Itinerary_RahulBlogs.pdf"`, 'cache-control': 'public, max-age=300' } });
+    'content-disposition': `inline; filename="${g.id?.startsWith('Tips ') ? 'Travel_Checklist' : g.country + '_Itinerary'}_RahulBlogs.pdf"`, 'cache-control': 'public, max-age=300' } });
 }
 const bot = (env) => env.BOT.get(env.BOT.idFromName('bot'));
 
@@ -126,6 +128,7 @@ export function study(ms) { const ist = new Date(ms + 330 * 60000), d = ist.getU
 async function timer(env, ms) {
   if (study(ms)) await dispatch(env, 'research.yml', { force: 'false' });
   if (morning(ms)) await dispatch(env, 'youtube.yml', { mode: 'post', timer: 'true' });
+  if (new Date(ms).getUTCMinutes() % 30 < 5) await dispatch(env, 'yt_comments.yml', { timer: 'true' });          // PDF links for YouTube comments (Rahul 2027-01-02), switch YT_COMMENTS
   if (due(ms, env.POST_SLOTS || '19:25')) await dispatch(env, 'guide.yml', { dry_run: 'false', timer: 'true' });
   // tips (Wednesday) and packing reels (Friday) at 1 PM IST, never in the evening slot (Rahul 2026-12-27)
   if ([3, 5].includes(new Date(ms + 330 * 60000).getUTCDay()) && due(ms, '12:55')) await dispatch(env, 'tips.yml', { dry_run: 'false', timer: 'true' });

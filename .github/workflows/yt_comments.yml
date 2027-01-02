@@ -1,0 +1,52 @@
+name: YouTube comments
+
+# Whoever asks for the itinerary under a YouTube reel gets the link of its PDF as a reply (YouTube has no direct messages).
+# The Cloudflare timer starts it every 30 minutes; GitHub's own timer is only the backup. Switch: variable YT_COMMENTS.
+on:
+  schedule:
+    - cron: '49 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Only count, answer nobody'
+        type: boolean
+        default: false
+      timer:
+        description: 'started by the timer'
+        default: 'false'
+
+concurrency:
+  group: yt-comments
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  reply:
+    if: vars.YT_COMMENTS == 'on' || inputs.dry
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      DRY: ${{ inputs.dry }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/yt_comments.mjs $([ "$DRY" = true ] && echo --dry)
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "reels-bot"
+          git config user.email "reels-bot@users.noreply.github.com"
+          [ -f state/yt_replied.json ] || exit 0
+          git add state/yt_replied.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "youtube comment state $(date -u +%F' '%H:%M)"
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done

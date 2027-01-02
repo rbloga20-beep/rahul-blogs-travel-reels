@@ -12,4 +12,4 @@ const s = http.createServer(async (q, a) => {
   fs.writeFileSync(F, `${t}\nYT_REFRESH_TOKEN=${j.refresh_token}\n`); a.end('Connected: ' + c.snippet.title + '. You can close this tab.'); console.log('CONNECTED', c.snippet.title); s.close(); process.exit(0);
 });
 s.listen(PORT, '127.0.0.1', () => console.log('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: ENV.YT_CLIENT_ID, redirect_uri: redirect, response_type: 'code', access_type: 'offline', prompt: 'consent select_account', state,
-  scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly' })));
+  scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl' })));

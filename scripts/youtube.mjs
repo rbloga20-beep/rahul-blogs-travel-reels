@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { seo } from './seo.mjs';
 import { ENV, log, sleep, http, short, readJson, writeJson } from './lib.mjs';
 
-const CHANNEL = 'UCGvzSG4Sej15xUbbmEQCxtw', API = 'https://www.googleapis.com/youtube/v3', RELEASE = 'https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/';
+export const CHANNEL = 'UCGvzSG4Sej15xUbbmEQCxtw', API = 'https://www.googleapis.com/youtube/v3', RELEASE = 'https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/';
 const keyOf = (g) => g.id || g.country;
 export const today = (ms = Date.now()) => new Date(ms + 330 * 60000).toISOString().slice(0, 10);          // the date in India
 export const sentToday = (all, ms) => all.some((g) => g.yt_late === today(ms));
@@ -37,14 +37,14 @@ function usual(g) {
 }
 
 let tok;
-async function token() {
+export async function token() {
   if (tok) return tok;
   const r = await http('https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({ client_id: ENV.YT_CLIENT_ID, client_secret: ENV.YT_CLIENT_SECRET,
     refresh_token: ENV.YT_REFRESH_TOKEN, grant_type: 'refresh_token' }) }, 60000, { retry: true });
   if (!r.body.access_token) throw new Error('login: ' + (r.body.error_description || r.body.error || r.status));
   return (tok = r.body.access_token);
 }
-const get = async (p, q) => { const r = await http(`${API}/${p}?${new URLSearchParams(q)}`, { headers: { Authorization: 'Bearer ' + await token() } }); if (!r.ok) throw new Error(`${p}: ` + short(r.body)); return r.body; };
+export const get = async (p, q) => { const r = await http(`${API}/${p}?${new URLSearchParams(q)}`, { headers: { Authorization: 'Bearer ' + await token() } }); if (!r.ok) throw new Error(`${p}: ` + short(r.body)); return r.body; };
 
 export async function channel() {
   const c = (await get('channels', { part: 'snippet,contentDetails', mine: 'true' })).items?.[0];
