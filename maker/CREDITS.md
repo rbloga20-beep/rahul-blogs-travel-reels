@@ -865,3 +865,9 @@ Music: Feel Alive.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/boat-pokhara-nepal-asia-hills-5259878/ | Roaming_Revolution | Pixabay Content License |
 | https://unsplash.com/photos/a-snow-covered-mountain-with-a-yellow-light-on-it-CXzGEG7UCQc | Mamun Srizon | Unsplash License |
 | https://unsplash.com/photos/dal-bhat-with-greens-and-lentil-curry-EvxE8j6lfyY | Frederick Shaw | Unsplash License |
+
+## Cover of Nepal, 2027-01-02
+
+| Page | By | Licence |
+|---|---|---|
+| https://unsplash.com/photos/swayambhunath-stupa-in-nepal-L4NA2qRqK0s | Bikalpa Pokhrel | Unsplash License |
