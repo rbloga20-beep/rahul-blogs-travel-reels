@@ -1378,5 +1378,72 @@
   },
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/shillong-cover-47ddec.jpg",
   "why": "budget: tickets: 400 outside 1500.0-3000.0"
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "budget": {
+   "ok": true,
+   "date": "2027-01-02",
+   "total": 10000,
+   "days": 4,
+   "land": 9200,
+   "home": true,
+   "guess": {
+    "room": [
+     1900.0,
+     3650.0
+    ],
+    "food": [
+     850.0,
+     1550.0
+    ],
+    "local": [
+     600.0,
+     1150.0
+    ],
+    "tickets": [
+     1150.0,
+     1950.0
+    ]
+   }
+  },
+  "style": "guide",
+  "not_before": "2027-01-03",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/goa-january-2027.mp4",
+  "bytes": 69331340,
+  "seconds": 117.27,
+  "cover_ms": 4880,
+  "fare": {
+   "iata": "GOI",
+   "cities": [
+    "Pune",
+    "Bengaluru"
+   ],
+   "range": [
+    5500,
+    11000
+   ],
+   "date": "2027-01-02",
+   "slug": "goa"
+  },
+  "guide": {
+   "country": "Goa January 2027",
+   "words": [
+    "beaches",
+    "dudhsagar",
+    "goa",
+    "panjim",
+    "travel",
+    "गोआ",
+    "गोवा",
+    "दूधसागर",
+    "पंजिम",
+    "बीच",
+    "यात्रा"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/goa-january-2027.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/goa-january-2027.pdf"
+  }
  }
 ]

@@ -1,5 +1,5 @@
 {
- "turn": 36,
+ "turn": 37,
  "used": [
   {
    "slug": "munnar",
@@ -85,6 +85,11 @@
    "slug": "jaisalmer",
    "date": "2026-12-30",
    "name": "Jaisalmer"
+  },
+  {
+   "slug": "goa",
+   "date": "2027-01-02",
+   "name": "Goa January 2027"
   }
  ],
  "failed": {},
@@ -116,7 +121,5 @@
    }
   }
  },
- "first": [
-  "goa"
- ]
+ "first": []
 }

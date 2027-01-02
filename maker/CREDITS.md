@@ -768,3 +768,23 @@ Music: Serene View.mp3 (Mixkit Stock Music Free License)
 | Page | By | Licence |
 |---|---|---|
 | https://unsplash.com/photos/a-river-with-trees-and-hills-around-it-9Z0r2NuwABQ | Kunwar Raj Singh Ranhotra | Unsplash License |
+
+## Goa January 2027, 2027-01-02
+
+Music: A Special Feeling.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://wordpress.org/photos/photo/461675b38e/ | Sahib Khan | CC0 |
+| https://wordpress.org/photos/photo/397675b38b/ | Sahib Khan | CC0 |
+| https://wordpress.org/photos/photo/866ab2c440/ | Swetha B Chandran | CC0 |
+| https://pixabay.com/photos/goa-anjuna-india-travel-asia-4878501/ | mirkosajkov | Pixabay Content License |
+| https://pixabay.com/photos/dudhsagar-waterfall-dudh-sagar-goa-233696/ | sarangib | Pixabay Content License |
+| https://pixabay.com/photos/fort-watchtower-aguada-fortress-250240/ | mittalpatel | Pixabay Content License |
+| https://wordpress.org/photos/photo/695662884a/ | Meet Makadia | CC0 |
+| https://pixabay.com/photos/fried-prawn-prawn-seafood-lunch-1737593/ | sharonang | Pixabay Content License |
+| https://pixabay.com/videos/id-175338/ | AntonioCPacheco | Pixabay Content License |
+| https://pixabay.com/videos/id-175339/ | AntonioCPacheco | Pixabay Content License |
+| https://unsplash.com/photos/blue-body-of-water-under-sunny-sky-bWJiSZjIgTM | alexey turenkov | Unsplash License |
+| https://unsplash.com/photos/beach-huts-and-palm-trees-eSRtxPd9q1c | Sumit Sourav | Unsplash License |
+| https://pixabay.com/photos/forests-valley-nature-mountains-179269/ | sarangib | Pixabay Content License |
