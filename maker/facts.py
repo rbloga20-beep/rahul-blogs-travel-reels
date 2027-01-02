@@ -1,6 +1,7 @@
 """Collects one place's facts. Prices are read by code straight from the price pages (never by the AI) and compared between sites.
 The AI only picks sights, food and tips out of the pages, and every pick must carry a quote that really stands in the page."""
 import datetime, re, statistics as st, urllib.parse
+import budget
 from net import *
 from hindi import MEN
 from coords import AIR, KM
@@ -48,6 +49,11 @@ def usd():
 
 
 def byt(slug, abroad=False):
+    """The daily figures, never believed blindly: the page of Goa said $946 a day (2027-01-01), so a figure far from the average of India is not used (budget.py)."""
+    v = byt_any(slug, abroad); return v if abroad else budget.sane(slug, v)
+
+
+def byt_any(slug, abroad=False):
     """byt_live, or (the site often gives no answer) the last figures it gave, at most 45 days old. maker/costs.json is filled by costs.py."""
     C = load(HERE + '/costs.json', {})
     if not abroad and slug in C.get('_none', {}) and slug not in C: slug = 'india'          # that place has no cost page: no waiting for it
@@ -437,7 +443,7 @@ def collect(t):
     F['sources'] = {k: p['url'] for k, p in P.items()}
     # money: one person, room shared by two; inside India the way there is counted by train (sleeper), flight is the second choice
     F['rail'] = F['rail'] if only else None if ab else rail(t['slug']); print('  train', F['rail'] and (F['rail']['station'], [(r['city'], r['sl'], r['ac'], r['fast']) for r in F['rail']['table']]))
-    F['money']['fun_sum'] = (b['fun'][0] + b['fun'][1]) / 2 * (t['nights'] + 1) if ab else b['fun'][0]; checked(t, F); tally(F)
+    F['money']['fun_sum'] = (b['fun'][0] + b['fun'][1]) / 2 * (t['nights'] + 1) if ab else b['fun'][0]; checked(t, F); tally(F); budget.check(F, tally)
     return F
 
 

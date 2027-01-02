@@ -4,7 +4,7 @@ Nothing reaches the stock unless every check passes. A place that fails is skipp
 import hashlib, datetime, io, os, re, shutil, subprocess, sys, traceback
 from PIL import Image
 from net import *
-import build, facts, media, pdf, plan, voice_make
+import budget, build, facts, media, pdf, plan, voice_make
 from hindi import inr
 
 REPO = os.environ.get('GITHUB_REPOSITORY') or 'rbloga20-beep/rahul-blogs-travel-reels'
@@ -76,9 +76,9 @@ def theme(n):
 def make(t, turn):
     W = f'{HERE}/work/{t["slug"]}'; shutil.rmtree(W, ignore_errors=True)
     for d in ('assets', 'voice', 'src', 'out'): os.makedirs(f'{W}/{d}')
-    F = facts.collect(t); save(W + '/facts.json', F); m = media.find(F, W); facts.tally(F); save(W + '/facts.json', F); save(W + '/media.json', m)          # a sight may have changed, so the sums run again
+    F = facts.collect(t); save(W + '/facts.json', F); m = media.find(F, W); facts.tally(F); budget.again(F); save(W + '/facts.json', F); save(W + '/media.json', m)          # a sight may have changed, so the sums run again
     P = plan.make(F, turn, m); F['concept'] = P['concept']; save(W + '/facts.json', F); P['media'] = m; save(W + '/plan.json', P); save(W + '/script.json', P['script']); print('  plan', P['concept'], len(P['scenes']), 'scenes'); [print('   ', *x) for x in P['script']]
-    th = theme(turn); pdf.make(F, m, th, W, W + '/out/itinerary.pdf')          # cheap steps first, the voice quota is small
+    th = theme(turn); pdf.make(F, m, th, W, W + '/out/itinerary.pdf'); budget.texts(F, caption(F), W + '/out/itinerary.pdf')          # cheap steps first, the voice quota is small
     return finish(W, F, P, th, turn, m)
 
 
@@ -333,7 +333,8 @@ def caption(F):
 def publish(r, git, again):
     F = r['F']; t = F['topic']; name = t['name'] + (now.strftime(' %B %Y') if again else ''); slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
     v, p = release('stock', r['video'], slug + '.mp4'), release('itinerary', r['pdf'], slug + '.pdf')
-    entry = dict(approved=True, auto=True, style=F.get('concept', ''), not_before=(now + datetime.timedelta(days=1)).strftime('%Y-%m-%d'), video=v, bytes=os.path.getsize(r['video']), seconds=r['seconds'], cover_ms=r['cover'],
+    budget.texts(F, caption(F), r['pdf'])
+    entry = dict(approved=True, auto=True, budget=F['money']['stamp'], style=F.get('concept', ''), not_before=(now + datetime.timedelta(days=1)).strftime('%Y-%m-%d'), video=v, bytes=os.path.getsize(r['video']), seconds=r['seconds'], cover_ms=r['cover'],
                  fare=dict(iata=t['iata'], cities=F['money']['cities_en'], range=F['money']['flight'], date=today, slug=t['slug']) if F['money']['flight'] else None, guide=dict(country=name, words=sorted({w.lower() for w in [t['name'], t['hi'], *F['words']]}), link=f'{SELF}/itinerary/{slug}.pdf', file=p))
 
     def change():
@@ -415,6 +416,8 @@ def main():
         except Exception as e: print('fare check failed:', e)
         try: costs(git)
         except Exception as e: print('cost pages failed:', str(e)[:200])
+        try: budget.stock(put, git)                                   # the strict budget inspector looks at every waiting reel (Rahul 2027-01-02)
+        except Exception as e: print('budget check failed:', str(e)[:200])
     n = len([g for g in waiting(load(STOCK, [])) if not g.get('series') and not g.get('tips')]); st = load(STATE, dict(turn=0, used=[], failed={})); print(f'stock {n} of {TARGET}, made so far {st["turn"]}')
     if '--series' in sys.argv and sys.argv[sys.argv.index('--series') + 1] == 'tips': tips_run(git, keep, one or None); return
     if '--series' in sys.argv: series_run(git, keep, (one, sys.argv[sys.argv.index('--series') + 1])); return

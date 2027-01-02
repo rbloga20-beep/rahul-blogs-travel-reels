@@ -276,7 +276,7 @@
   }
  },
  "india/goa": {
-  "date": "2026-12-24",
+  "date": "2027-01-02",
   "v": {
    "room": [
     10147,
@@ -437,23 +437,23 @@
   }
  },
  "switzerland/zurich": {
-  "date": "2026-12-24",
+  "date": "2027-01-02",
   "v": {
    "room": [
-    6966,
-    16904
+    6926,
+    16848
    ],
    "local": [
-    1486,
-    3529
+    1497,
+    3556
    ],
    "food": [
-    4365,
-    10588
+    4399,
+    10576
    ],
    "fun": [
-    1486,
-    3529
+    1497,
+    3556
    ],
    "scope": "place",
    "url": "https://www.budgetyourtrip.com/switzerland/zurich"
@@ -928,6 +928,52 @@
    ],
    "scope": "place",
    "url": "https://www.budgetyourtrip.com/india/mysore"
+  }
+ },
+ "france/nice": {
+  "date": "2027-01-02",
+  "v": {
+   "room": [
+    2527,
+    6084
+   ],
+   "local": [
+    842,
+    2340
+   ],
+   "food": [
+    3463,
+    8517
+   ],
+   "fun": [
+    561,
+    1216
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/france/nice"
+  }
+ },
+ "new-zealand/rotorua": {
+  "date": "2027-01-02",
+  "v": {
+   "room": [
+    1778,
+    4118
+   ],
+   "local": [
+    187,
+    468
+   ],
+   "food": [
+    1684,
+    4212
+   ],
+   "fun": [
+    1216,
+    2901
+   ],
+   "scope": "place",
+   "url": "https://www.budgetyourtrip.com/new-zealand/rotorua"
   }
  }
 }

@@ -302,7 +302,7 @@
   "tried": "2026-12-31"
  },
  {
-  "approved": true,
+  "approved": false,
   "auto": true,
   "style": "guide",
   "not_before": "2026-12-25",
@@ -339,7 +339,8 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/krabi.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/krabi.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/krabi-cover-946e81.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/krabi-cover-946e81.jpg",
+  "why": "budget: local: 240 outside 600.0-1250.0"
  },
  {
   "approved": true,
@@ -420,7 +421,33 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/pondicherry.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/pondicherry.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/pondicherry-cover-bc33d8.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/pondicherry-cover-bc33d8.jpg",
+  "budget": {
+   "ok": true,
+   "date": "2027-01-02",
+   "total": 6500,
+   "days": 3,
+   "land": 5900,
+   "home": true,
+   "guess": {
+    "room": [
+     1650.0,
+     3250.0
+    ],
+    "food": [
+     700.0,
+     1350.0
+    ],
+    "local": [
+     300.0,
+     700.0
+    ],
+    "tickets": [
+     200.0,
+     550.0
+    ]
+   }
+  }
  },
  {
   "approved": true,
@@ -442,7 +469,8 @@
     35500
    ],
    "date": "2026-12-25",
-   "slug": "hanoi"
+   "slug": "hanoi",
+   "checked": "2027-01-02"
   },
   "guide": {
    "country": "Hanoi",
@@ -457,7 +485,33 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/hanoi.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/hanoi.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/hanoi-cover-d24c82.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/hanoi-cover-d24c82.jpg",
+  "budget": {
+   "ok": true,
+   "date": "2027-01-02",
+   "total": 40500,
+   "days": 5,
+   "land": 11000,
+   "home": false,
+   "guess": {
+    "room": [
+     1850.0,
+     3150.0
+    ],
+    "food": [
+     900.0,
+     1600.0
+    ],
+    "local": [
+     450.0,
+     900.0
+    ],
+    "tickets": [
+     1750.0,
+     3500.0
+    ]
+   }
+  }
  },
  {
   "approved": true,
@@ -535,10 +589,36 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/darjeeling.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/darjeeling.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/darjeeling-cover-5723d2.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/darjeeling-cover-5723d2.jpg",
+  "budget": {
+   "ok": true,
+   "date": "2027-01-02",
+   "total": 11000,
+   "days": 4,
+   "land": 9700,
+   "home": true,
+   "guess": {
+    "room": [
+     1650.0,
+     3500.0
+    ],
+    "food": [
+     700.0,
+     1450.0
+    ],
+    "local": [
+     450.0,
+     1200.0
+    ],
+    "tickets": [
+     1000.0,
+     2250.0
+    ]
+   }
+  }
  },
  {
-  "approved": true,
+  "approved": false,
   "auto": true,
   "style": "guide",
   "not_before": "2026-12-27",
@@ -572,7 +652,8 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/maldives.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/maldives.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/maldives-cover-343406.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/maldives-cover-343406.jpg",
+  "why": "budget: food: 4650 outside 1500.0-3250.0"
  },
  {
   "approved": true,
@@ -610,7 +691,33 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/chikmagalur.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/chikmagalur.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/chikmagalur-cover-a7d9c0.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/chikmagalur-cover-a7d9c0.jpg",
+  "budget": {
+   "ok": true,
+   "date": "2027-01-02",
+   "total": 6500,
+   "days": 3,
+   "land": 6100,
+   "home": true,
+   "guess": {
+    "room": [
+     2150.0,
+     3750.0
+    ],
+    "food": [
+     700.0,
+     1300.0
+    ],
+    "local": [
+     500.0,
+     1050.0
+    ],
+    "tickets": [
+     400.0,
+     950.0
+    ]
+   }
+  }
  },
  {
   "approved": true,
@@ -766,7 +873,7 @@
   "tried": "2027-01-01"
  },
  {
-  "approved": true,
+  "approved": false,
   "auto": true,
   "style": "guide",
   "not_before": "2026-12-30",
@@ -802,10 +909,11 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/nepal.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/nepal.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/nepal-cover-0419ff.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/nepal-cover-0419ff.jpg",
+  "why": "budget: food: 500 outside 950.0-1850.0"
  },
  {
-  "approved": true,
+  "approved": false,
   "auto": true,
   "style": "guide",
   "not_before": "2026-12-30",
@@ -840,7 +948,8 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/leh.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/leh.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/leh-cover-d6ece9.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/leh-cover-d6ece9.jpg",
+  "why": "budget: local: 475 outside 1350.0-2750.0"
  },
  {
   "approved": true,
@@ -878,7 +987,33 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/shimla.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/shimla.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/shimla-cover-acb7ca.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/shimla-cover-acb7ca.jpg",
+  "budget": {
+   "ok": true,
+   "date": "2027-01-02",
+   "total": 8500,
+   "days": 4,
+   "land": 8000,
+   "home": true,
+   "guess": {
+    "room": [
+     2150.0,
+     4000.0
+    ],
+    "food": [
+     700.0,
+     1350.0
+    ],
+    "local": [
+     325.0,
+     750.0
+    ],
+    "tickets": [
+     750.0,
+     1650.0
+    ]
+   }
+  }
  },
  {
   "approved": true,
@@ -917,7 +1052,33 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/varanasi.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/varanasi.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/varanasi-cover-d5d8a9.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/varanasi-cover-d5d8a9.jpg",
+  "budget": {
+   "ok": true,
+   "date": "2027-01-02",
+   "total": 5500,
+   "days": 3,
+   "land": 4600,
+   "home": true,
+   "guess": {
+    "room": [
+     1200.0,
+     2500.0
+    ],
+    "food": [
+     550.0,
+     1100.0
+    ],
+    "local": [
+     225.0,
+     550.0
+    ],
+    "tickets": [
+     250.0,
+     650.0
+    ]
+   }
+  }
  },
  {
   "approved": true,
@@ -957,7 +1118,33 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/pattaya.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/pattaya.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/pattaya-cover-bb076a.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/pattaya-cover-bb076a.jpg",
+  "budget": {
+   "ok": true,
+   "date": "2027-01-02",
+   "total": 47500,
+   "days": 4,
+   "land": 17500,
+   "home": false,
+   "guess": {
+    "room": [
+     2350.0,
+     4500.0
+    ],
+    "food": [
+     1200.0,
+     2350.0
+    ],
+    "local": [
+     600.0,
+     1350.0
+    ],
+    "tickets": [
+     4000.0,
+     8500.0
+    ]
+   }
+  }
  },
  {
   "approved": true,
@@ -994,7 +1181,33 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/jaisalmer.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaisalmer.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/jaisalmer-cover-bf5825.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/jaisalmer-cover-bf5825.jpg",
+  "budget": {
+   "ok": true,
+   "date": "2027-01-02",
+   "total": 8500,
+   "days": 3,
+   "land": 7600,
+   "home": true,
+   "guess": {
+    "room": [
+     1500.0,
+     3000.0
+    ],
+    "food": [
+     600.0,
+     1200.0
+    ],
+    "local": [
+     325.0,
+     750.0
+    ],
+    "tickets": [
+     900.0,
+     2000.0
+    ]
+   }
+  }
  },
  {
   "approved": true,
@@ -1019,7 +1232,7 @@
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/tips-duty-free-cover-568ad7.jpg"
  },
  {
-  "approved": true,
+  "approved": false,
   "auto": true,
   "style": "guide",
   "not_before": "2026-12-22",
@@ -1054,10 +1267,11 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/jaipur.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/jaipur.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/jaipur-cover-928a61.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/jaipur-cover-928a61.jpg",
+  "why": "budget: local: 100 outside 450.0-950.0; tickets: 200 outside 1350.0-2250.0"
  },
  {
-  "approved": true,
+  "approved": false,
   "auto": true,
   "style": "wallet",
   "not_before": "2027-01-01",
@@ -1091,7 +1305,8 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/udaipur.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/udaipur.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/udaipur-cover-ea0bb9.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/udaipur-cover-ea0bb9.jpg",
+  "why": "budget: tickets: 300 outside 800.0-1500.0"
  },
  {
   "approved": true,
@@ -1124,7 +1339,7 @@
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/goa-packing-cover-1cb15e.jpg"
  },
  {
-  "approved": true,
+  "approved": false,
   "auto": true,
   "style": "guide",
   "not_before": "2027-01-03",
@@ -1161,6 +1376,7 @@
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/shillong.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/shillong.pdf"
   },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/shillong-cover-47ddec.jpg"
+  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/shillong-cover-47ddec.jpg",
+  "why": "budget: tickets: 400 outside 1500.0-3000.0"
  }
 ]

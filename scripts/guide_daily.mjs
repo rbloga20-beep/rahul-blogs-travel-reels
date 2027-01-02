@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { log, sleep, readJson, writeJson } from './lib.mjs';
 import { seo, withTags } from './seo.mjs';
+import { money } from './budget.mjs';
 
 const dry = process.env.DRY_RUN === 'true', now = process.env.NOW === 'true';
 // TIPS=true: the short reels at 1 PM IST, apart from the daily guide (Rahul 2026-12-27: tips and packing reels go out at 1 PM only, 7:30 PM belongs to the guides).
@@ -22,14 +23,18 @@ if (!dry && stock.some((g) => g.tried === today && short(g) === tips)) { log('th
 const key = (x) => x.guide.id || x.guide.country;
 // Rahul 2026-12-24: one day a place abroad, the next day a place in India;
 // inside each group the reels in the Thailand style ("guide") go before the older styles.
-const home = new Set([...readJson('maker/topics.json', []), ...readJson('maker/trend_topics.json', [])].filter((t) => (t.country || 'India') === 'India').map((t) => t.name));
+const homes = new Set([...readJson('maker/topics.json', []), ...readJson('maker/trend_topics.json', [])].filter((t) => (t.country || 'India') === 'India').map((t) => t.name));
+const home = { has: (n) => homes.has(n) || [...homes].some((h) => n.startsWith(h + ' ')) };          // "Goa January 2027" is Goa
+// the strict budget check (budget.mjs, Rahul 2027-01-02): a reel with an unbelievable total never goes out
+const cash = new Map(ready.map((x) => { const f = `guides/${key(x).toLowerCase()}.txt`, m = fs.existsSync(f) ? money(x, fs.readFileSync(f, 'utf8'), home.has(x.guide.country)) : { state: 'bad', why: 'caption missing' }; log(`budget ${key(x)}: ${m.state}, ${m.why}`); return [x, m.state]; }));
+const sure = ready.filter((x) => cash.get(x) === 'good'), safe = sure.length ? sure : ready.filter((x) => cash.get(x) === 'plain');
 // inside the same kind the place that trends most this week goes first (research/latest.json, Rahul 2026-12-27); without fresh research the order of the stock stays
 const R = readJson('research/latest.json', {}), fresh = Date.now() - Date.parse(R.at) < 3 * 864e5;
 const hot = (x) => (fresh && R.places?.find((p) => p.name === x.guide.country)?.score) || 0;
-const mains = [...ready].sort((a, b) => (b.style === 'guide') - (a.style === 'guide') || hot(b) - hot(a));
+const mains = [...safe].sort((a, b) => (b.style === 'guide') - (a.style === 'guide') || hot(b) - hot(a));
 const last = stock.filter((x) => x.tried && !x.series && !x.tips).sort((a, b) => b.tried.localeCompare(a.tried)).slice(0, 1);
 const wantHome = last.length === 1 && !home.has(last[0].guide.country);
-const g = tips ? ready.find((x) => (day === 5 ? x.series : x.tips)) : mains.find((x) => home.has(x.guide.country) === wantHome) || mains[0];
+const g = tips ? safe.find((x) => (day === 5 ? x.series : x.tips)) : mains.find((x) => home.has(x.guide.country) === wantHome) || mains[0];
 if (!g) { log(stock.some((x) => x.approved && !x.tried) ? 'the next reel is for a later day' : 'STOCK IS EMPTY'); process.exit(0); }
 
 const caption = `guides/${key(g).toLowerCase()}.txt`;
