@@ -1,5 +1,5 @@
 {
- "turn": 37,
+ "turn": 38,
  "used": [
   {
    "slug": "munnar",
@@ -90,6 +90,11 @@
    "slug": "goa",
    "date": "2027-01-02",
    "name": "Goa January 2027"
+  },
+  {
+   "slug": "maldives",
+   "date": "2027-01-02",
+   "name": "Maldives"
   }
  ],
  "failed": {},
@@ -122,7 +127,6 @@
   }
  },
  "first": [
-  "maldives",
   "nepal",
   "hong-kong",
   "krabi",

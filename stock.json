@@ -618,44 +618,6 @@
   }
  },
  {
-  "approved": false,
-  "auto": true,
-  "style": "guide",
-  "not_before": "2026-12-27",
-  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/maldives.mp4",
-  "bytes": 58801175,
-  "seconds": 109.37,
-  "cover_ms": 5120,
-  "fare": {
-   "iata": "MLE",
-   "cities": [
-    "Ahmedabad",
-    "Mumbai"
-   ],
-   "range": [
-    20500,
-    41000
-   ],
-   "date": "2026-12-26",
-   "slug": "maldives"
-  },
-  "guide": {
-   "country": "Maldives",
-   "words": [
-    "maldives",
-    "male",
-    "scuba diving",
-    "snorkelling",
-    "water sports",
-    "मालदीव"
-   ],
-   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/maldives.pdf",
-   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/maldives.pdf"
-  },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/maldives-cover-343406.jpg",
-  "why": "budget: food: 4650 outside 1500.0-3250.0"
- },
- {
   "approved": true,
   "auto": true,
   "style": "days",
@@ -1446,5 +1408,67 @@
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/goa-january-2027.pdf"
   },
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/goa-january-2027-cover-da5a7c.jpg"
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "budget": {
+   "ok": true,
+   "date": "2027-01-02",
+   "total": 58500,
+   "days": 4,
+   "land": 29000,
+   "home": false,
+   "guess": {
+    "room": [
+     4350.0,
+     8000.0
+    ],
+    "food": [
+     1600.0,
+     3050.0
+    ],
+    "local": [
+     1050.0,
+     2150.0
+    ],
+    "tickets": [
+     6000.0,
+     11000.0
+    ]
+   }
+  },
+  "style": "guide",
+  "not_before": "2026-12-27",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/maldives.mp4",
+  "bytes": 74334944,
+  "seconds": 118.13,
+  "cover_ms": 5000,
+  "fare": {
+   "iata": "MLE",
+   "cities": [
+    "Chennai",
+    "Ahmedabad"
+   ],
+   "range": [
+    20500,
+    41000
+   ],
+   "date": "2027-01-02",
+   "slug": "maldives"
+  },
+  "guide": {
+   "country": "Maldives",
+   "words": [
+    "beach",
+    "island",
+    "maafushi",
+    "maldives",
+    "मालदीव",
+    "माले"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/maldives.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/maldives.pdf"
+  }
  }
 ]

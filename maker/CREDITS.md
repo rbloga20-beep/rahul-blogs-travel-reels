@@ -788,3 +788,22 @@ Music: A Special Feeling.mp3 (Mixkit Stock Music Free License)
 | https://unsplash.com/photos/blue-body-of-water-under-sunny-sky-bWJiSZjIgTM | alexey turenkov | Unsplash License |
 | https://unsplash.com/photos/beach-huts-and-palm-trees-eSRtxPd9q1c | Sumit Sourav | Unsplash License |
 | https://pixabay.com/photos/forests-valley-nature-mountains-179269/ | sarangib | Pixabay Content License |
+
+## Maldives, 2027-01-02
+
+Music: Harp Relax.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/maldives-trip-color-underwater-1268661/ | giusti596 | Pixabay Content License |
+| https://www.rawpixel.com/image/3294689/free-photo-image-beach-atoll-aerial-view | ? | CC0 |
+| https://pixabay.com/photos/dolphin-ocean-atlantic-buzzer-8949505/ | makabera | Pixabay Content License |
+| https://pixabay.com/photos/maldives-masculine-city-4354113/ | JonnyBelvedere | Pixabay Content License |
+| https://pixabay.com/photos/fish-meal-grill-mackerel-food-4515626/ | planet_fox | Pixabay Content License |
+| https://pixabay.com/videos/id-306068/ | MODIkasmi | Pixabay Content License |
+| https://pixabay.com/videos/id-143868/ | RobertoMyLife | Pixabay Content License |
+| https://pixabay.com/videos/id-219992/ | Natures_Embrace | Pixabay Content License |
+| https://pixabay.com/photos/maldives-coconut-tree-sea-resort-262516/ | FonthipWard | Pixabay Content License |
+| https://pixabay.com/photos/holiday-maldives-paradise-3220774/ | pasja1000 | Pixabay Content License |
+| https://pixabay.com/photos/the-pier-paradise-maldives-3536874/ | pasja1000 | Pixabay Content License |
+| https://unsplash.com/photos/an-aerial-view-of-a-beach-and-hotels-p1bm8vIzTK0 | Matheen Faiz | Unsplash License |
