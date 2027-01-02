@@ -895,3 +895,9 @@ Music: Slow Pop.mp3 (Mixkit Stock Music Free License)
 | https://pixabay.com/photos/hong-kong-ferry-ships-2440531/ | Manne1409 | Pixabay Content License |
 | https://unsplash.com/photos/red-and-yellow-paper-lanterns-hanging-besides-white-canopy-tent-vj0aHUzZeqQ | P. Bc | Unsplash License |
 | https://unsplash.com/photos/a-group-of-people-walking-down-a-street-next-to-tall-buildings-qj8nt15ycWw | Richard Lu | Unsplash License |
+
+## Cover of Hong Kong, 2027-01-02
+
+| Page | By | Licence |
+|---|---|---|
+| https://unsplash.com/photos/hong-kong-skyline-across-victoria-harbour-4vf1KEkD7Gc | Manson | Unsplash License |
