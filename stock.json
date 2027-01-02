@@ -1421,29 +1421,29 @@
    "home": false,
    "guess": {
     "room": [
-     4350.0,
-     8000.0
+     3500.0,
+     6500.0
     ],
     "food": [
-     1600.0,
-     3050.0
+     1150.0,
+     2200.0
     ],
     "local": [
-     1050.0,
-     2150.0
+     550.0,
+     1250.0
     ],
     "tickets": [
-     6000.0,
-     11000.0
+     2900.0,
+     5500.0
     ]
    }
   },
   "style": "guide",
   "not_before": "2026-12-27",
   "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/maldives.mp4",
-  "bytes": 74334944,
-  "seconds": 118.13,
-  "cover_ms": 5000,
+  "bytes": 74908478,
+  "seconds": 116.37,
+  "cover_ms": 4819,
   "fare": {
    "iata": "MLE",
    "cities": [
@@ -1469,7 +1469,6 @@
    ],
    "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/maldives.pdf",
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/maldives.pdf"
-  },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/maldives-cover-ce4871.jpg"
+  }
  }
 ]

@@ -813,3 +813,24 @@ Music: Harp Relax.mp3 (Mixkit Stock Music Free License)
 | Page | By | Licence |
 |---|---|---|
 | https://pixabay.com/photos/maldives-atoll-from-above-seascape-4354115/ | JonnyBelvedere | Pixabay Content License |
+
+## Maldives, 2027-01-02
+
+Music: Feel Alive.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/videos/id-273747/ | Jackdrafahl | Pixabay Content License |
+| https://www.rawpixel.com/image/3294689/free-photo-image-beach-atoll-aerial-view | ? | CC0 |
+| https://pixabay.com/photos/dolphin-ocean-atlantic-buzzer-8949505/ | makabera | Pixabay Content License |
+| https://pixabay.com/photos/maldives-masculine-city-4354113/ | JonnyBelvedere | Pixabay Content License |
+| https://pixabay.com/photos/grill-restaurant-food-grilled-4709068/ | Kallis_4seconds | Pixabay Content License |
+| https://pixabay.com/videos/id-306068/ | MODIkasmi | Pixabay Content License |
+| https://pixabay.com/videos/id-219992/ | Natures_Embrace | Pixabay Content License |
+| https://pixabay.com/videos/id-143868/ | RobertoMyLife | Pixabay Content License |
+| https://pixabay.com/videos/id-253907/ | LisaOlivia | Pixabay Content License |
+| https://pixabay.com/videos/id-221543/ | Natures_Embrace | Pixabay Content License |
+| https://pixabay.com/photos/maldives-coconut-tree-sea-resort-262516/ | FonthipWard | Pixabay Content License |
+| https://pixabay.com/photos/holiday-maldives-paradise-3220774/ | pasja1000 | Pixabay Content License |
+| https://pixabay.com/photos/the-pier-paradise-maldives-3536874/ | pasja1000 | Pixabay Content License |
+| https://unsplash.com/photos/an-aerial-view-of-a-beach-and-hotels-p1bm8vIzTK0 | Matheen Faiz | Unsplash License |
