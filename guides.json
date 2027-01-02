@@ -278,8 +278,15 @@
   ],
   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/goa.pdf",
   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/goa.pdf",
-  "ig_media_id": "18123623444088338",
-  "fb_post_id": "1931075477892907",
-  "yt_video_id": "BrNvmMRTjZY"
+  "ig_media_id": "",
+  "fb_post_id": "",
+  "yt_video_id": "",
+  "removed": {
+   "date": "2027-01-02",
+   "why": "wrong budget",
+   "ig": "18123623444088338",
+   "fb": "1931075477892907",
+   "yt": "BrNvmMRTjZY"
+  }
  }
 ]
