@@ -119,7 +119,7 @@ def make(F, turn, media):
 
     def move():
         sec('move'); a = b(dict(guide='और घूमना।', quiz='घूमने का खर्चा?', wallet='अब घूमना।', bill='चौथा खर्चा, घूमना।', days='अब घूमना।')[con]); c = b(t['by_hi'] if t.get('by_hi') else 'बस, ऑटो और शेयर टैक्सी से,' if t.get('country', 'India') == 'India' else 'मेट्रो, बस और टैक्सी से,' if t['country'] in METRO else 'बस और टैक्सी से,'); d = b(f'{"शहर बदलने का किराया भी जोड़कर" if any(x.get("leg") for x in F["days"]) else t.get("move_hi", "सब मिलाकर")}, करीब {say(M["move_sum"])} रुपये।'); pay(d, M['move_sum'])
-        scene(a, toon(0, 'bus'), T('घूमना', 'Bus + Auto + Shared Taxi' if t.get('country', 'India') == 'India' else t['move_en'] if t.get('move_en') else 'Metro + Bus + Taxi' if t['country'] in METRO else 'Bus + Taxi', badge()), [card(d, f'पूरे {D} दिन' + grn(inr(M['move_sum']), 1.4), 1, 66)], wipe=1)
+        scene(a, toon(0, 'boat' if 'boat' in t.get('move_en', '').lower() else 'bus'), T('घूमना', 'Bus + Auto + Shared Taxi' if t.get('country', 'India') == 'India' else t['move_en'] if t.get('move_en') else 'Metro + Bus + Taxi' if t['country'] in METRO else 'Bus + Taxi', badge()), [card(d, f'पूरे {D} दिन' + grn(inr(M['move_sum']), 1.4), 1, 66)], wipe=1)
 
     def days():
         sec('days'); intro = b(dict(guide='अब देखना क्या है?', quiz=f'{N[D]} दिन में क्या देखें?', wallet='अब रास्ता देखो!', bill='अब घूमना शुरू!', days='अब दिन के हिसाब से देखो!')[con]); first = True

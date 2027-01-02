@@ -79,8 +79,10 @@ def photos(key, name, tip=None, spots=()):
     """The reel's own checked photos (from CREDITS.md) and a few more of the same place."""
     import urllib.parse, media; from net import get, env
     s = open(HERE + '/CREDITS.md', encoding='utf-8').read(); s = ('\n' + s).split(f'\n## {key}, '); rows = re.findall(r'^\| (https?://\S+) \| (.*?) \| (.*?) \|$', s[-1].split('\n## ')[0], re.M) if len(s) > 1 else []; R = []
+    kept = {o['page']: n for n, o in media.load(HERE + '/hand/hand.json', {}).items()}
     for page, by, lic in rows:
         try:
+            if page in kept: R += [dict(x, name=re.sub(r'[-_.]', ' ', x['name'])) for x in media.hand(kept[page])]; continue          # its copy lies in the project: no hourly limit (Maldives, 2027-01-02)
             if '/videos/' in page or any(f'-{n}/' in page for n in media.STOLEN): continue
             if m := re.search(r'pixabay\.com/photos/(?:([a-z0-9-]+)-)?(\d+)/', page):
                 h = json.loads(get(f'https://pixabay.com/api/?key={env("PIXABAY_API_KEY")}&id={m[2]}', media.UA))['hits'][0]; R.append(dict(kind='photo', small=h['webformatURL'], url=h['largeImageURL'], page=page, by=by, lic=lic, name=(m[1] or '') + ' ' + h['tags']))
