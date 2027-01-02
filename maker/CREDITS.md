@@ -840,3 +840,28 @@ Music: Feel Alive.mp3 (Mixkit Stock Music Free License)
 | Page | By | Licence |
 |---|---|---|
 | https://pixabay.com/photos/maldives-palm-tree-hammock-beach-3220702/ | pasja1000 | Pixabay Content License |
+
+## Nepal, 2027-01-02
+
+Music: Feel Alive.mp3 (Mixkit Stock Music Free License)
+
+| Page | By | Licence |
+|---|---|---|
+| https://pixabay.com/photos/nepal-bodnath-stupa-908837/ | delmee | Pixabay Content License |
+| https://wordpress.org/photos/photo/24565a1014/ | Nischal Dhungel | CC0 |
+| https://unsplash.com/photos/a-very-tall-building-with-a-lot-of-flags-on-top-of-it-zgxtbI8et3I | Martijn Vonk | Unsplash License |
+| https://unsplash.com/photos/white-and-gray-concrete-structure-VhKot3A5ZE4 | Prasesh Shiwakoti (Lomash) | Unsplash License |
+| https://pixabay.com/photos/bicycle-man-canister-ride-street-3821996/ | adliwahid | Pixabay Content License |
+| https://pixabay.com/photos/temple-palace-durbar-square-street-5790082/ | 10914001 | Pixabay Content License |
+| https://pixabay.com/photos/meal-dish-plate-thukpa-momos-5590186/ | MomoKing | Pixabay Content License |
+| https://pixabay.com/videos/id-395058/ | rajivdhojbista | Pixabay Content License |
+| https://pixabay.com/videos/id-258653/ | TungArt7 | Pixabay Content License |
+| https://pixabay.com/videos/id-258656/ | TungArt7 | Pixabay Content License |
+| https://pixabay.com/videos/id-153821/ | dbghale | Pixabay Content License |
+| https://pixabay.com/videos/id-258654/ | TungArt7 | Pixabay Content License |
+| https://pixabay.com/videos/id-131045/ | lilanathtajpuriya | Pixabay Content License |
+| https://pixabay.com/videos/id-148611/ | majidvj | Pixabay Content License |
+| https://pixabay.com/videos/id-390479/ | rajivdhojbista | Pixabay Content License |
+| https://pixabay.com/photos/boat-pokhara-nepal-asia-hills-5259878/ | Roaming_Revolution | Pixabay Content License |
+| https://unsplash.com/photos/a-snow-covered-mountain-with-a-yellow-light-on-it-CXzGEG7UCQc | Mamun Srizon | Unsplash License |
+| https://unsplash.com/photos/dal-bhat-with-greens-and-lentil-curry-EvxE8j6lfyY | Frederick Shaw | Unsplash License |

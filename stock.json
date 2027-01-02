@@ -839,46 +839,6 @@
   "auto": true,
   "style": "guide",
   "not_before": "2026-12-30",
-  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/nepal.mp4",
-  "bytes": 87076482,
-  "seconds": 139.1,
-  "cover_ms": 4720,
-  "fare": {
-   "iata": "KTM",
-   "cities": [
-    "Delhi",
-    "Mumbai"
-   ],
-   "range": [
-    13500,
-    27000
-   ],
-   "date": "2026-12-29",
-   "slug": "nepal"
-  },
-  "guide": {
-   "country": "Nepal",
-   "words": [
-    "annapurna",
-    "kathmandu",
-    "nepal",
-    "phewa",
-    "pokhara",
-    "काठमांडू",
-    "नेपाल",
-    "पोखरा"
-   ],
-   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/nepal.pdf",
-   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/nepal.pdf"
-  },
-  "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/nepal-cover-0419ff.jpg",
-  "why": "budget: food: 500 outside 950.0-1850.0"
- },
- {
-  "approved": false,
-  "auto": true,
-  "style": "guide",
-  "not_before": "2026-12-30",
   "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/leh.mp4",
   "bytes": 70918992,
   "seconds": 112.43,
@@ -1471,5 +1431,67 @@
    "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/maldives.pdf"
   },
   "cover": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/maldives-cover-4adb3f.jpg"
+ },
+ {
+  "approved": true,
+  "auto": true,
+  "budget": {
+   "ok": true,
+   "date": "2027-01-02",
+   "total": 33500,
+   "days": 6,
+   "land": 15500,
+   "home": false,
+   "guess": {
+    "room": [
+     950.0,
+     1800.0
+    ],
+    "food": [
+     450.0,
+     850.0
+    ],
+    "local": [
+     225.0,
+     500.0
+    ],
+    "tickets": [
+     475.0,
+     900.0
+    ]
+   }
+  },
+  "style": "guide",
+  "not_before": "2026-12-30",
+  "video": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/stock/nepal.mp4",
+  "bytes": 95821331,
+  "seconds": 143.1,
+  "cover_ms": 5220,
+  "fare": {
+   "iata": "KTM",
+   "cities": [
+    "Delhi",
+    "Mumbai"
+   ],
+   "range": [
+    13500,
+    27000
+   ],
+   "date": "2027-01-02",
+   "slug": "nepal"
+  },
+  "guide": {
+   "country": "Nepal",
+   "words": [
+    "kathmandu",
+    "nepal",
+    "pokhara",
+    "काठमांडू",
+    "नेपाल",
+    "पोखरा"
+   ],
+   "link": "https://rahul-blogs-dm.rbloga20.workers.dev/itinerary/nepal.pdf",
+   "file": "https://github.com/rbloga20-beep/rahul-blogs-travel-reels/releases/download/itinerary/nepal.pdf"
+  }
  }
 ]
